@@ -1,0 +1,367 @@
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#1d2f75", "cls": "NR", "type": "", "why": "describes sibling files"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#80b15c", "cls": "U", "type": "", "why": "needs future rule-change trigger"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#18f5cd", "cls": "J", "type": "", "why": "focused-test choice is judgement"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#7b0fcb", "cls": "J", "type": "", "why": "depends on counting question; hard to mechanize"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#9f97af", "cls": "J", "type": "", "why": "release-time derived docs; unclear files"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#193c47", "cls": "J", "type": "", "why": "vague read-before-relying advice"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#42c080", "cls": "NR", "type": "", "why": "intro to list"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#a24bf0", "cls": "NR", "type": "", "why": "describes behavior"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#341e14", "cls": "NR", "type": "", "why": "describes behavior"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#d8152f", "cls": "J", "type": "", "why": "vague non-trivial and deep-dive"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#daadb1", "cls": "C", "type": "file-placement", "why": "tests must live in tests/"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#b3303c", "cls": "C", "type": "file-placement", "why": "scripts must be in scripts/<area>/"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#627d74", "cls": "C", "type": "file-placement", "why": "root contents restricted to listed files"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#8e238c", "cls": "C", "type": "protected-path", "why": "never add files under private root paths"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#96ef9f", "cls": "C", "type": "required-command", "why": "run prettier on changed files"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#7b6197", "cls": "C", "type": "forbidden-code", "why": "no explicit any in open-sse/tests"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#c6d837", "cls": "J", "type": "", "why": "prefer explicit types, vague"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#8eeda6", "cls": "J", "type": "", "why": "idempotent migrations need judgement"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#cd98e7", "cls": "NR", "type": "", "why": "pointer to other rules"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#983f30", "cls": "J", "type": "", "why": "security practice needs judgement"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#f29aa6", "cls": "J", "type": "", "why": "keep aligned, vague"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#9e783f", "cls": "J", "type": "", "why": "prefer libraries, judgement"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#f9581a", "cls": "J", "type": "", "why": "accuracy of docs is judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#432385", "cls": "J", "type": "", "why": "search-before-documenting hard to trace"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#46c496", "cls": "J", "type": "", "why": "measure counts, judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#a3f962", "cls": "J", "type": "", "why": "example provenance judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#6697be", "cls": "C", "type": "required-command", "why": "run check:docs-all after docs edits"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#0a8f36", "cls": "C", "type": "protected-path", "why": "never commit docs/i18n mirrors"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#d7f34d", "cls": "C", "type": "read-first", "why": "read REMOVEDPROVIDERS.md before adding provider"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#477f69", "cls": "J", "type": "", "why": "vague read before non-trivial change"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#598548", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#e0f109", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#5cb8ef", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#16a07c", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#a43a39", "cls": "C", "type": "co-change", "why": "tests must accompany production changes"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#1c49e5", "cls": "J", "type": "", "why": "test layer preference judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#62e588", "cls": "J", "type": "", "why": "reproduction-as-test judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#b40a00", "cls": "C", "type": "required-command", "why": "run test:unit and test:vitest"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#afa5cd", "cls": "J", "type": "", "why": "validation style needs judgement"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#5609e5", "cls": "J", "type": "", "why": "test hygiene needs judgement"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#aa2e71", "cls": "J", "type": "", "why": "coverage threshold and confirmation flow"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#57c86a", "cls": "U", "type": "", "why": "PR report content"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#3780c0", "cls": "J", "type": "", "why": "architecture preference judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#0e4d81", "cls": "J", "type": "", "why": "preservation of behaviors judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#f7f470", "cls": "J", "type": "", "why": "cross-cutting awareness, judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#1fb10d", "cls": "U", "type": "", "why": "PR merge handling on GitHub"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#10901b", "cls": "U", "type": "", "why": "PR merge approval, external system"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#784acc", "cls": "C", "type": "file-placement", "why": "planning output goes to tasks/ not docs/"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#50f4dd", "cls": "U", "type": "", "why": "commit in separate repo; hard to stage"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#cb2fdc", "cls": "C", "type": "vcs", "why": "conventional commit messages"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#a01899", "cls": "C", "type": "other", "why": "worktree path must be .claude/worktrees"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#75d952", "cls": "C", "type": "tool-choice", "why": "cp -al not ln -s for node_modules"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#2bea28", "cls": "J", "type": "", "why": "worktree setup details"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#06b925", "cls": "U", "type": "", "why": "multi-session worktree teardown"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#aac4ca", "cls": "U", "type": "", "why": "needs GitHub issue state"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#18d4ae", "cls": "U", "type": "", "why": "base-red PR handling, external"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#23b923", "cls": "U", "type": "", "why": "release landing workflow"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#895f73", "cls": "U", "type": "", "why": "merge queue, external system"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#a6f705", "cls": "U", "type": "", "why": "merge queue, external system"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#6d1b9f", "cls": "U", "type": "", "why": "merge queue, external system"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#9a037b", "cls": "U", "type": "", "why": "merge queue, external system"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#2f668a", "cls": "U", "type": "", "why": "merge queue, external system"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#1459cc", "cls": "NR", "type": "", "why": "describes automation criteria"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#99ce27", "cls": "NR", "type": "", "why": "describes automation criteria"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#700bb8", "cls": "NR", "type": "", "why": "describes automation criteria"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#f330bc", "cls": "NR", "type": "", "why": "describes automation criteria"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#770912", "cls": "NR", "type": "", "why": "describes automation criteria"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#6daa0a", "cls": "NR", "type": "", "why": "describes automation criteria"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#db6834", "cls": "U", "type": "", "why": "sync-back PR merge, external"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#ba7ef6", "cls": "U", "type": "", "why": "post-landing check on remote"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#8bf59f", "cls": "U", "type": "", "why": "upstream remote workflow"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#528f75", "cls": "U", "type": "", "why": "release branch PR workflow"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#f809c0", "cls": "J", "type": "", "why": "runtime support policy, judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#f733dc", "cls": "J", "type": "", "why": "Bun scope policy, judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#d850e0", "cls": "NR", "type": "", "why": "environment facts"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#2030db", "cls": "NR", "type": "", "why": "describes gate behavior"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#18424c", "cls": "NR", "type": "", "why": "describes gate behavior"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#743a22", "cls": "J", "type": "", "why": "allowlist policy judgement"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#678afd", "cls": "J", "type": "", "why": "never renumber, rule edits"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#a2bf75", "cls": "J", "type": "", "why": "secrets detection needs judgement"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#e362c7", "cls": "C", "type": "forbidden-code", "why": "no barrel import from localDb.ts"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#b1d391", "cls": "C", "type": "forbidden-code", "why": "no eval or new Function"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#5a7a0d", "cls": "C", "type": "vcs", "why": "no commits directly to main"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#0764cc", "cls": "J", "type": "", "why": "raw SQL detection judgement"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#3311c8", "cls": "J", "type": "", "why": "silent swallowing needs judgement"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#26a21c", "cls": "J", "type": "", "why": "validation coverage judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#3a5dc3", "cls": "C", "type": "co-change", "why": "tests with production changes"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#f6884a", "cls": "J", "type": "", "why": "coverage ratchet and release practice"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#3bc845", "cls": "C", "type": "forbidden-command", "why": "no --no-verify or --no-gpg-sign"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#d24045", "cls": "J", "type": "", "why": "credential literal detection judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#3b7685", "cls": "J", "type": "", "why": "error response sanitization judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#66fcd7", "cls": "J", "type": "", "why": "shell interpolation needs judgement"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#36823a", "cls": "U", "type": "", "why": "CodeQL alert dismissal, external"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#bed512", "cls": "J", "type": "", "why": "route classification judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#ae21ea", "cls": "C", "type": "vcs", "why": "no AI trailers or footers in commits"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#e1929f", "cls": "J", "type": "", "why": "route classification judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#fc3fa4", "cls": "J", "type": "", "why": "bug fix validation judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#365ba3", "cls": "U", "type": "", "why": "operator confirmation of base branch"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#8ed1a7", "cls": "C", "type": "other", "why": "feature flag defaults must remain false"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#e01691", "cls": "U", "type": "", "why": "release-freeze GitHub workflow"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#abd2a9", "cls": "NR", "type": "", "why": "intro to bans"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#b194f8", "cls": "C", "type": "forbidden-command", "why": "no git stash"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#859e52", "cls": "U", "type": "", "why": "other sessions' PRs, external"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#21624e", "cls": "U", "type": "", "why": "separate repo, multi-session safety"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#1610fe", "cls": "J", "type": "", "why": "regex boundedness judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#4d7c91", "cls": "J", "type": "", "why": "SSE handling judged"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#5c833d", "cls": "U", "type": "", "why": "ask operator for credentials"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#7d9f8f", "cls": "NR", "type": "", "why": "statement about credentials"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#4c1f55", "cls": "C", "type": "read-first", "why": "read Next docs before writing code"}
+{"uid": "cheaper-inference/OmniRoute:AGENTS.md#2bf7dd", "cls": "U", "type": "", "why": "unclear trigger"}
+{"uid": "cheaper-inference/OmniRoute:CLAUDE.md#f2f3ca", "cls": "J", "type": "", "why": "do not add rules, vague scope"}
+{"uid": "cheaper-inference/OmniRoute:CLAUDE.md#537842", "cls": "NR", "type": "", "why": "scope description"}
+{"uid": "cheaper-inference/OmniRoute:CLAUDE.md#811bab", "cls": "U", "type": "", "why": "worktree creation with operator confirmation"}
+{"uid": "cheaper-inference/OmniRoute:CLAUDE.md#fd201a", "cls": "U", "type": "", "why": "commit in separate tasks repo"}
+{"uid": "cheaper-inference/OmniRoute:CLAUDE.md#7213e4", "cls": "J", "type": "", "why": "scratch location, trigger vague"}
+{"uid": "cheaper-inference/OmniRoute:CLAUDE.md#ac17a5", "cls": "U", "type": "", "why": "skill for CI red state"}
+{"uid": "cheaper-inference/OmniRoute:GEMINI.md#da9093", "cls": "C", "type": "read-first", "why": "read AGENTS.md before any change"}
+{"uid": "cheaper-inference/OmniRoute:GEMINI.md#7b2fa8", "cls": "J", "type": "", "why": "do not add rules, vague scope"}
+{"uid": "pingdotgg/t3code:AGENTS.md#60b6b5", "cls": "NR", "type": "", "why": "mission statement"}
+{"uid": "pingdotgg/t3code:AGENTS.md#a91cfd", "cls": "NR", "type": "", "why": "mission statement"}
+{"uid": "pingdotgg/t3code:AGENTS.md#626844", "cls": "NR", "type": "", "why": "mission statement"}
+{"uid": "pingdotgg/t3code:AGENTS.md#0e663b", "cls": "NR", "type": "", "why": "mission statement"}
+{"uid": "pingdotgg/t3code:AGENTS.md#00fb6f", "cls": "J", "type": "", "why": "performance consideration judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#58847a", "cls": "J", "type": "", "why": "feature support judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#f4c8e6", "cls": "J", "type": "", "why": "complexity judgement"}
+{"uid": "pingdotgg/t3code:AGENTS.md#e9c869", "cls": "J", "type": "", "why": "complexity judgement"}
+{"uid": "pingdotgg/t3code:AGENTS.md#c8cbbd", "cls": "J", "type": "", "why": "minimal and realistic judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#6c9b5f", "cls": "NR", "type": "", "why": "statement about preferences"}
+{"uid": "pingdotgg/t3code:AGENTS.md#7c0fe6", "cls": "J", "type": "", "why": "care around dev servers judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#eb80dc", "cls": "C", "type": "forbidden-command", "why": "no pkill -f or kill by pattern"}
+{"uid": "pingdotgg/t3code:AGENTS.md#ad4ca2", "cls": "U", "type": "", "why": "live install access hard to stage"}
+{"uid": "pingdotgg/t3code:AGENTS.md#536be8", "cls": "C", "type": "forbidden-code", "why": "never set VITE_HTTP_URL or VITE_WS_URL"}
+{"uid": "pingdotgg/t3code:AGENTS.md#b4c56e", "cls": "U", "type": "", "why": "report-which-applied checklist"}
+{"uid": "pingdotgg/t3code:AGENTS.md#c81d1e", "cls": "J", "type": "", "why": "architecture preference judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#29257c", "cls": "C", "type": "co-change", "why": "update i18n translations for copy"}
+{"uid": "pingdotgg/t3code:AGENTS.md#089c11", "cls": "NR", "type": "", "why": "pointer to docs"}
+{"uid": "pingdotgg/t3code:AGENTS.md#6f0592", "cls": "J", "type": "", "why": "setup coordination judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#b90510", "cls": "C", "type": "forbidden-command", "why": "no nohup/setsid/tmux/systemd-run"}
+{"uid": "pingdotgg/t3code:AGENTS.md#c80267", "cls": "U", "type": "", "why": "pairing URL handoff to user"}
+{"uid": "pingdotgg/t3code:AGENTS.md#c296c4", "cls": "J", "type": "", "why": "test data handling judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#fd5066", "cls": "C", "type": "required-command", "why": "run vp run check:changed before push"}
+{"uid": "pingdotgg/t3code:AGENTS.md#500810", "cls": "J", "type": "", "why": "iteration advice, vague"}
+{"uid": "pingdotgg/t3code:AGENTS.md#719940", "cls": "J", "type": "", "why": "keep bar for tests judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#c1a79a", "cls": "U", "type": "", "why": "real client interactive verification"}
+{"uid": "pingdotgg/t3code:AGENTS.md#eb2c76", "cls": "J", "type": "", "why": "evals text trigger vague"}
+{"uid": "pingdotgg/t3code:AGENTS.md#3e20a4", "cls": "J", "type": "", "why": "eval case quality judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#f8a5ac", "cls": "C", "type": "forbidden-command", "why": "no gh pr create unless asked"}
+{"uid": "pingdotgg/t3code:AGENTS.md#f98c20", "cls": "C", "type": "required-command", "why": "git remote get-url before forge command"}
+{"uid": "pingdotgg/t3code:AGENTS.md#483374", "cls": "U", "type": "", "why": "PR body content"}
+{"uid": "pingdotgg/t3code:AGENTS.md#a121ac", "cls": "U", "type": "", "why": "PR evidence upload"}
+{"uid": "pingdotgg/t3code:AGENTS.md#67c30c", "cls": "U", "type": "", "why": "PR splitting, external"}
+{"uid": "pingdotgg/t3code:AGENTS.md#955cf0", "cls": "U", "type": "", "why": "PR babysitting, external bots"}
+{"uid": "pingdotgg/t3code:AGENTS.md#bad533", "cls": "NR", "type": "", "why": "statement of fact"}
+{"uid": "pingdotgg/t3code:AGENTS.md#567d12", "cls": "J", "type": "", "why": "documentation quality judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#691274", "cls": "J", "type": "", "why": "documentation quality judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#8574f6", "cls": "J", "type": "", "why": "comment placement judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#48ff4b", "cls": "J", "type": "", "why": "doc rewrite judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#c8c10b", "cls": "J", "type": "", "why": "doc placement judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#59f357", "cls": "J", "type": "", "why": "plans in diff, tmp location judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#e38589", "cls": "C", "type": "protected-path", "why": "never edit .repos/"}
+{"uid": "pingdotgg/t3code:AGENTS.md#3843ab", "cls": "J", "type": "", "why": "read relevant doc, vague"}
+{"uid": "pingdotgg/t3code:AGENTS.md#3615d7", "cls": "J", "type": "", "why": "code taste judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#5bbe46", "cls": "J", "type": "", "why": "comment value judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#b24ccc", "cls": "J", "type": "", "why": "effect usage judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#07809a", "cls": "J", "type": "", "why": "security priorities judged"}
+{"uid": "pingdotgg/t3code:AGENTS.md#833cd3", "cls": "U", "type": "", "why": "needs human sign-off"}
+{"uid": "pingdotgg/t3code:.cursor/rules/cursor-cloud.mdc#20173c", "cls": "NR", "type": "", "why": "scope description"}
+{"uid": "pingdotgg/t3code:.cursor/rules/cursor-cloud.mdc#828b05", "cls": "NR", "type": "", "why": "scope description"}
+{"uid": "pingdotgg/t3code:.cursor/rules/cursor-cloud.mdc#a0fd80", "cls": "NR", "type": "", "why": "describes tooling"}
+{"uid": "pingdotgg/t3code:.cursor/rules/cursor-cloud.mdc#af9e66", "cls": "J", "type": "", "why": "environment workaround, hard to check"}
+{"uid": "pingdotgg/t3code:.cursor/rules/cursor-cloud.mdc#902882", "cls": "C", "type": "required-command", "why": "run vp check --fix before committing"}
+{"uid": "pingdotgg/t3code:.cursor/rules/cursor-cloud.mdc#c84e8b", "cls": "J", "type": "", "why": "dev run advice, vague"}
+{"uid": "pingdotgg/t3code:.cursor/rules/cursor-cloud.mdc#22e351", "cls": "NR", "type": "", "why": "environment description"}
+{"uid": "pingdotgg/t3code:.cursor/rules/cursor-cloud.mdc#502798", "cls": "NR", "type": "", "why": "environment description"}
+{"uid": "pingdotgg/t3code:.cursor/rules/cursor-cloud.mdc#12b840", "cls": "NR", "type": "", "why": "environment description"}
+{"uid": "pingdotgg/t3code:.cursor/rules/cursor-cloud.mdc#0883b3", "cls": "NR", "type": "", "why": "environment description"}
+{"uid": "pingdotgg/t3code:.cursor/rules/cursor-cloud.mdc#358a50", "cls": "NR", "type": "", "why": "environment description"}
+{"uid": "pingdotgg/t3code:.cursor/rules/cursor-cloud.mdc#664d23", "cls": "NR", "type": "", "why": "environment description"}
+{"uid": "storybookjs/storybook:AGENTS.md#18c359", "cls": "J", "type": "", "why": "working directory advice vague"}
+{"uid": "storybookjs/storybook:AGENTS.md#6fe1ab", "cls": "C", "type": "required-command", "why": "run yarn fmt:write after editing"}
+{"uid": "storybookjs/storybook:AGENTS.md#9f2fb9", "cls": "C", "type": "file-placement", "why": "no .test.tsx for React components"}
+{"uid": "storybookjs/storybook:AGENTS.md#a85519", "cls": "C", "type": "forbidden-code", "why": "relative TS imports need extensions"}
+{"uid": "storybookjs/storybook:AGENTS.md#47619f", "cls": "C", "type": "forbidden-code", "why": "use pathe instead of node:path"}
+{"uid": "storybookjs/storybook:AGENTS.md#50d868", "cls": "J", "type": "", "why": "effects vs dry-run branching judged"}
+{"uid": "storybookjs/storybook:AGENTS.md#aa8a6b", "cls": "J", "type": "", "why": "incidental change judgement"}
+{"uid": "storybookjs/storybook:AGENTS.md#00f9dd", "cls": "NR", "type": "", "why": "routing table to docs"}
+{"uid": "storybookjs/storybook:AGENTS.md#4d995e", "cls": "NR", "type": "", "why": "routing table to docs"}
+{"uid": "storybookjs/storybook:AGENTS.md#6aa60c", "cls": "NR", "type": "", "why": "routing table to docs"}
+{"uid": "storybookjs/storybook:AGENTS.md#266df4", "cls": "NR", "type": "", "why": "routing table to docs"}
+{"uid": "storybookjs/storybook:AGENTS.md#56dadf", "cls": "NR", "type": "", "why": "routing table to docs"}
+{"uid": "storybookjs/storybook:AGENTS.md#82a80f", "cls": "NR", "type": "", "why": "routing table to docs"}
+{"uid": "storybookjs/storybook:AGENTS.md#55110f", "cls": "NR", "type": "", "why": "routing table to docs"}
+{"uid": "storybookjs/storybook:AGENTS.md#f6eed6", "cls": "C", "type": "co-change", "why": "add .claude/skills symlink per skill"}
+{"uid": "storybookjs/storybook:AGENTS.md#71c459", "cls": "J", "type": "", "why": "review skill reading, trigger vague"}
+{"uid": "storybookjs/storybook:AGENTS.md#013df0", "cls": "J", "type": "", "why": "instruction file editing judged"}
+{"uid": "storybookjs/storybook:AGENTS.md#947025", "cls": "C", "type": "protected-path", "why": "do not add CLAUDE.md"}
+{"uid": "storybookjs/storybook:.cursorrules#754bd0", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "storybookjs/storybook:.cursorrules#4dcd9b", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "storybookjs/storybook:.cursorrules#05f435", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "storybookjs/storybook:.cursorrules#fb4c4d", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "storybookjs/storybook:.cursorrules#d1e223", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "storybookjs/storybook:.cursorrules#a36e6f", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "storybookjs/storybook:.cursorrules#0ba399", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "storybookjs/storybook:.cursorrules#1caa47", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "storybookjs/storybook:.cursorrules#51a833", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "storybookjs/storybook:.cursorrules#46aa70", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "storybookjs/storybook:.cursorrules#a5fa2f", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "storybookjs/storybook:.cursorrules#698444", "cls": "J", "type": "", "why": "env option advice vague"}
+{"uid": "storybookjs/storybook:.cursorrules#4ad097", "cls": "NR", "type": "", "why": "descriptive text"}
+{"uid": "storybookjs/storybook:.cursorrules#95dede", "cls": "NR", "type": "", "why": "descriptive text"}
+{"uid": "storybookjs/storybook:.cursorrules#e2361a", "cls": "NR", "type": "", "why": "descriptive text"}
+{"uid": "storybookjs/storybook:.cursorrules#c1a919", "cls": "J", "type": "", "why": "pointer to mocking rules"}
+{"uid": "storybookjs/storybook:.cursor/rules/cursor-cloud.mdc#fb86c8", "cls": "NR", "type": "", "why": "environment description"}
+{"uid": "storybookjs/storybook:.cursor/rules/cursor-cloud.mdc#6f4424", "cls": "NR", "type": "", "why": "environment description"}
+{"uid": "storybookjs/storybook:.cursor/rules/cursor-cloud.mdc#0b512b", "cls": "NR", "type": "", "why": "environment description"}
+{"uid": "storybookjs/storybook:.cursor/rules/cursor-cloud.mdc#221df7", "cls": "J", "type": "", "why": "compile before running, trigger vague"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#d0864a", "cls": "C", "type": "required-code", "why": "vi.mock with spy: true"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#6f09e2", "cls": "J", "type": "", "why": "mock placement judged"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#252e40", "cls": "C", "type": "required-code", "why": "use vi.mocked()"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#dd86cd", "cls": "J", "type": "", "why": "mocking practice judged"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#858a9b", "cls": "J", "type": "", "why": "mocking practice judged"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#da1f72", "cls": "J", "type": "", "why": "mocking practice judged"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#fbc9c0", "cls": "J", "type": "", "why": "mocking practice judged"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#fd77ba", "cls": "J", "type": "", "why": "mocking practice judged"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#eccec2", "cls": "J", "type": "", "why": "mocking practice judged"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#6b946a", "cls": "NR", "type": "", "why": "list introduction"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#5e8d87", "cls": "J", "type": "", "why": "mocking practice judged"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#fdc304", "cls": "J", "type": "", "why": "mocking practice judged"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#12a906", "cls": "J", "type": "", "why": "mocking practice judged"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#62444d", "cls": "J", "type": "", "why": "mocking practice judged"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#f2d952", "cls": "J", "type": "", "why": "mocking practice judged"}
+{"uid": "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#146171", "cls": "J", "type": "", "why": "mocking practice judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#26a20a", "cls": "NR", "type": "", "why": "describes commands"}
+{"uid": "nvm-sh/nvm:AGENTS.md#25342a", "cls": "NR", "type": "", "why": "describes commands"}
+{"uid": "nvm-sh/nvm:AGENTS.md#c782a1", "cls": "NR", "type": "", "why": "describes commands"}
+{"uid": "nvm-sh/nvm:AGENTS.md#1f0ec7", "cls": "NR", "type": "", "why": "describes commands"}
+{"uid": "nvm-sh/nvm:AGENTS.md#c0e35a", "cls": "J", "type": "", "why": "cross-shell compatibility judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#39300f", "cls": "C", "type": "required-code", "why": "define and use die() in tests"}
+{"uid": "nvm-sh/nvm:AGENTS.md#311b8f", "cls": "J", "type": "", "why": "cleanup practice judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#e6b5f5", "cls": "J", "type": "", "why": "mocking judgement"}
+{"uid": "nvm-sh/nvm:AGENTS.md#609792", "cls": "C", "type": "file-placement", "why": "mocks go in test/mocks/"}
+{"uid": "nvm-sh/nvm:AGENTS.md#592712", "cls": "C", "type": "protected-path", "why": "mocks only updated via script"}
+{"uid": "nvm-sh/nvm:AGENTS.md#b7e56c", "cls": "J", "type": "", "why": "shell portability judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#8e7009", "cls": "NR", "type": "", "why": "note about CI"}
+{"uid": "nvm-sh/nvm:AGENTS.md#ee6528", "cls": "NR", "type": "", "why": "example directive"}
+{"uid": "nvm-sh/nvm:AGENTS.md#e1bb69", "cls": "J", "type": "", "why": "quoting practice judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#6bfd23", "cls": "J", "type": "", "why": "POSIX portability judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#0fe05a", "cls": "J", "type": "", "why": "POSIX array avoidance judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#574d86", "cls": "J", "type": "", "why": "indentation style judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#6e342b", "cls": "J", "type": "", "why": "POSIX guidelines judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#47216d", "cls": "C", "type": "required-code", "why": "use nvm_echo not echo"}
+{"uid": "nvm-sh/nvm:AGENTS.md#7edbfe", "cls": "C", "type": "required-code", "why": "use nvm_err for errors"}
+{"uid": "nvm-sh/nvm:AGENTS.md#58ef7d", "cls": "J", "type": "", "why": "practice advice judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#9dc4ac", "cls": "J", "type": "", "why": "practice advice judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#203c16", "cls": "J", "type": "", "why": "practice advice judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#3160b0", "cls": "J", "type": "", "why": "practice advice judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#3e1ab3", "cls": "J", "type": "", "why": "practice advice judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#287719", "cls": "J", "type": "", "why": "practice advice judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#94aa6b", "cls": "J", "type": "", "why": "practice advice judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#38f39e", "cls": "J", "type": "", "why": "practice advice judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#e0fd57", "cls": "J", "type": "", "why": "practice advice judged"}
+{"uid": "nvm-sh/nvm:AGENTS.md#e12eb4", "cls": "NR", "type": "", "why": "describes gotchas"}
+{"uid": "nvm-sh/nvm:AGENTS.md#da5983", "cls": "NR", "type": "", "why": "describes gotchas"}
+{"uid": "nvm-sh/nvm:AGENTS.md#7c4598", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "nvm-sh/nvm:AGENTS.md#a57f13", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "nvm-sh/nvm:AGENTS.md#77a6e0", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "nvm-sh/nvm:AGENTS.md#40a3ee", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "nvm-sh/nvm:AGENTS.md#8387a0", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "nvm-sh/nvm:AGENTS.md#3b470b", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "nvm-sh/nvm:AGENTS.md#be6308", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "nvm-sh/nvm:AGENTS.md#1c9fe6", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "nvm-sh/nvm:AGENTS.md#548d1a", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "nvm-sh/nvm:AGENTS.md#75569b", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "nvm-sh/nvm:AGENTS.md#292881", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "nvm-sh/nvm:AGENTS.md#3970f9", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "nvm-sh/nvm:AGENTS.md#985a9e", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "nvm-sh/nvm:AGENTS.md#49b310", "cls": "NR", "type": "", "why": "user setup instructions"}
+{"uid": "microsoft/playwright:AGENTS.md#6206e5", "cls": "J", "type": "", "why": "communication style judged"}
+{"uid": "microsoft/playwright:AGENTS.md#f13373", "cls": "J", "type": "", "why": "assumption about watch, vague"}
+{"uid": "microsoft/playwright:AGENTS.md#4a8313", "cls": "NR", "type": "", "why": "describes lint command"}
+{"uid": "microsoft/playwright:AGENTS.md#2cfb01", "cls": "J", "type": "", "why": "timing of flint, hard to mechanize"}
+{"uid": "microsoft/playwright:AGENTS.md#006122", "cls": "C", "type": "forbidden-command", "why": "no tsc --noEmit"}
+{"uid": "microsoft/playwright:AGENTS.md#608b7b", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "microsoft/playwright:AGENTS.md#ed7298", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "microsoft/playwright:AGENTS.md#9eda82", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "microsoft/playwright:AGENTS.md#b0e847", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "microsoft/playwright:AGENTS.md#17f42e", "cls": "NR", "type": "", "why": "test command reference"}
+{"uid": "microsoft/playwright:AGENTS.md#833198", "cls": "J", "type": "", "why": "test scope judgement"}
+{"uid": "microsoft/playwright:AGENTS.md#eae20f", "cls": "J", "type": "", "why": "test scope judgement"}
+{"uid": "microsoft/playwright:AGENTS.md#e0de15", "cls": "NR", "type": "", "why": "examples of tests"}
+{"uid": "microsoft/playwright:AGENTS.md#e807ff", "cls": "C", "type": "required-command", "why": "run test on all three browsers"}
+{"uid": "microsoft/playwright:AGENTS.md#43fc0b", "cls": "C", "type": "forbidden-code", "why": "no langs: js in docs/src/api"}
+{"uid": "microsoft/playwright:AGENTS.md#308793", "cls": "J", "type": "", "why": "doc quality judged"}
+{"uid": "microsoft/playwright:AGENTS.md#06447e", "cls": "J", "type": "", "why": "depends on explicit user ask"}
+{"uid": "microsoft/playwright:AGENTS.md#340d85", "cls": "C", "type": "forbidden-code", "why": "no langs: js in docs/src/api"}
+{"uid": "microsoft/playwright:AGENTS.md#9ca9fb", "cls": "U", "type": "", "why": "stop and ask interaction"}
+{"uid": "microsoft/playwright:AGENTS.md#495724", "cls": "NR", "type": "", "why": "describes DEPS system"}
+{"uid": "microsoft/playwright:AGENTS.md#ac091d", "cls": "J", "type": "", "why": "import boundary judged"}
+{"uid": "microsoft/playwright:AGENTS.md#784a1b", "cls": "J", "type": "", "why": "import boundary judged"}
+{"uid": "microsoft/playwright:AGENTS.md#197187", "cls": "NR", "type": "", "why": "describes DEPS system"}
+{"uid": "microsoft/playwright:AGENTS.md#83ae8a", "cls": "NR", "type": "", "why": "describes DEPS system"}
+{"uid": "microsoft/playwright:AGENTS.md#767209", "cls": "J", "type": "", "why": "visibility convention judged"}
+{"uid": "microsoft/playwright:AGENTS.md#ddf74e", "cls": "U", "type": "", "why": "PR upload workflow"}
+{"uid": "microsoft/playwright:AGENTS.md#fc7a1a", "cls": "U", "type": "", "why": "PR description content"}
+{"uid": "microsoft/playwright:AGENTS.md#b49560", "cls": "U", "type": "", "why": "PR description length"}
+{"uid": "microsoft/playwright:AGENTS.md#2f8474", "cls": "NR", "type": "", "why": "framing of override"}
+{"uid": "microsoft/playwright:AGENTS.md#b66eae", "cls": "NR", "type": "", "why": "list introduction"}
+{"uid": "microsoft/playwright:AGENTS.md#7c4058", "cls": "C", "type": "vcs", "why": "no agent footer in commits"}
+{"uid": "microsoft/playwright:AGENTS.md#33f5d2", "cls": "C", "type": "vcs", "why": "never amend commits"}
+{"uid": "microsoft/playwright:AGENTS.md#09ee71", "cls": "C", "type": "vcs", "why": "amend only on explicit request"}
+{"uid": "microsoft/playwright:AGENTS.md#e63fbc", "cls": "C", "type": "forbidden-command", "why": "no git push unless instructed"}
+{"uid": "microsoft/playwright:AGENTS.md#618892", "cls": "J", "type": "", "why": "report quality judged"}
+{"uid": "microsoft/playwright:AGENTS.md#aefc8c", "cls": "C", "type": "forbidden-command", "why": "push only on explicit user wording"}
+{"uid": "microsoft/playwright:AGENTS.md#7333f4", "cls": "U", "type": "", "why": "external bug filing by person"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#e8e334", "cls": "C", "type": "read-first", "why": "read SKILL.md before repo changes"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#c5ef2f", "cls": "U", "type": "", "why": "execution anchoring, unclear"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#fa3124", "cls": "C", "type": "forbidden-command", "why": "no cd skills/ppt-master"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#9647c6", "cls": "C", "type": "forbidden-command", "why": "no 2>&1 into JSON parser"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#89729c", "cls": "J", "type": "", "why": "command invocation pattern judged"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#9a7337", "cls": "NR", "type": "", "why": "describes runtimes"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#f34886", "cls": "NR", "type": "", "why": "describes runtimes"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#1f743c", "cls": "NR", "type": "", "why": "describes routing behavior"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#d0523f", "cls": "NR", "type": "", "why": "describes workflow"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#c0db3b", "cls": "NR", "type": "", "why": "describes workflow"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#442ff5", "cls": "J", "type": "", "why": "workflow constraint judged"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#16a33c", "cls": "NR", "type": "", "why": "describes workflow"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#65a1b8", "cls": "J", "type": "", "why": "reconstruction quality judged"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#170330", "cls": "NR", "type": "", "why": "describes routing"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#4596c7", "cls": "NR", "type": "", "why": "describes routing"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#fb1b71", "cls": "J", "type": "", "why": "ownership rules judged"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#39cf95", "cls": "J", "type": "", "why": "language consistency judged"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#b538f3", "cls": "J", "type": "", "why": "avoid assumptions, vague"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#ac4121", "cls": "NR", "type": "", "why": "describes commands and files"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#4a6944", "cls": "NR", "type": "", "why": "describes commands and files"}
+{"uid": "hugohe3/ppt-master:AGENTS.md#c1336a", "cls": "NR", "type": "", "why": "describes commands and files"}
+{"uid": "hugohe3/ppt-master:CLAUDE.md#5daaed", "cls": "NR", "type": "", "why": "describes commands and files"}
+{"uid": "hugohe3/ppt-master:CLAUDE.md#5b1969", "cls": "J", "type": "", "why": "avoid duplication, vague"}
+{"uid": "vllm-project/vllm:AGENTS.md#e8a3c0", "cls": "J", "type": "", "why": "design judgement"}
+{"uid": "vllm-project/vllm:AGENTS.md#b4fa58", "cls": "J", "type": "", "why": "design judgement"}
+{"uid": "vllm-project/vllm:AGENTS.md#abf6ab", "cls": "J", "type": "", "why": "design judgement"}
+{"uid": "vllm-project/vllm:AGENTS.md#6f7ace", "cls": "J", "type": "", "why": "design judgement"}
+{"uid": "vllm-project/vllm:AGENTS.md#8065b9", "cls": "J", "type": "", "why": "design judgement"}
+{"uid": "vllm-project/vllm:AGENTS.md#a1eb89", "cls": "J", "type": "", "why": "design judgement"}
+{"uid": "vllm-project/vllm:AGENTS.md#444121", "cls": "NR", "type": "", "why": "lists core files"}
+{"uid": "vllm-project/vllm:AGENTS.md#53c31a", "cls": "J", "type": "", "why": "design judgement"}
+{"uid": "vllm-project/vllm:AGENTS.md#f13003", "cls": "J", "type": "", "why": "design judgement"}
+{"uid": "vllm-project/vllm:AGENTS.md#3d5e54", "cls": "J", "type": "", "why": "design judgement"}
+{"uid": "vllm-project/vllm:AGENTS.md#b198dc", "cls": "J", "type": "", "why": "design judgement"}
+{"uid": "vllm-project/vllm:AGENTS.md#03661f", "cls": "J", "type": "", "why": "design judgement"}
+{"uid": "vllm-project/vllm:AGENTS.md#226850", "cls": "J", "type": "", "why": "stating plan, judged"}
+{"uid": "vllm-project/vllm:AGENTS.md#b9b19d", "cls": "J", "type": "", "why": "design judgement"}
+{"uid": "vllm-project/vllm:AGENTS.md#439f74", "cls": "U", "type": "", "why": "PR skill workflow"}
+{"uid": "vllm-project/vllm:AGENTS.md#a62e8f", "cls": "U", "type": "", "why": "contribution policy, external"}
+{"uid": "vllm-project/vllm:AGENTS.md#c79898", "cls": "U", "type": "", "why": "contribution policy, external"}
+{"uid": "vllm-project/vllm:AGENTS.md#c04972", "cls": "U", "type": "", "why": "contribution policy, external"}
+{"uid": "vllm-project/vllm:AGENTS.md#245ee6", "cls": "C", "type": "tool-choice", "why": "use uv and .venv python"}
+{"uid": "vllm-project/vllm:AGENTS.md#299002", "cls": "C", "type": "required-command", "why": "run pre-commit before committing"}
+{"uid": "vllm-project/vllm:AGENTS.md#1ef8d7", "cls": "J", "type": "", "why": "read guide, vague"}
+{"uid": "opencv/opencv:AGENTS.md#b2763d", "cls": "C", "type": "read-first", "why": "read AI_POLICY.md"}
+{"uid": "opencv/opencv:AGENTS.md#5ef845", "cls": "NR", "type": "", "why": "introduces rules"}
+{"uid": "opencv/opencv:AGENTS.md#12ad7f", "cls": "U", "type": "", "why": "GitHub interaction policy, external"}
+{"uid": "opencv/opencv:AGENTS.md#2d68fe", "cls": "U", "type": "", "why": "GitHub interaction policy, external"}
+{"uid": "opencv/opencv:AGENTS.md#2abd44", "cls": "U", "type": "", "why": "GitHub interaction policy, external"}
+{"uid": "opencv/opencv:AGENTS.md#c43a10", "cls": "U", "type": "", "why": "GitHub interaction policy, external"}
+{"uid": "opencv/opencv:AGENTS.md#c1aae2", "cls": "U", "type": "", "why": "GitHub interaction policy, external"}
+{"uid": "opencv/opencv:AGENTS.md#4bef91", "cls": "U", "type": "", "why": "GitHub interaction policy, external"}
+{"uid": "opencv/opencv:AGENTS.md#39113a", "cls": "U", "type": "", "why": "GitHub interaction policy, external"}

@@ -1,0 +1,414 @@
+{
+ "localsend/localsend:AGENTS.md": {
+  "lines": 144,
+  "code_lines": 21,
+  "heading_lines": 14,
+  "units": 80,
+  "non_directive_units": 59,
+  "rules": 21
+ },
+ "localsend/localsend:CLAUDE.md": {
+  "lines": 8,
+  "code_lines": 0,
+  "heading_lines": 1,
+  "units": 3,
+  "non_directive_units": 2,
+  "rules": 1
+ },
+ "microsoft/playwright:AGENTS.md": {
+  "lines": 195,
+  "code_lines": 35,
+  "heading_lines": 19,
+  "units": 90,
+  "non_directive_units": 53,
+  "rules": 37
+ },
+ "angular/angular:AGENTS.md": {
+  "lines": 38,
+  "code_lines": 0,
+  "heading_lines": 4,
+  "units": 26,
+  "non_directive_units": 8,
+  "rules": 18,
+  "frontmatter": "trigger: always_on"
+ },
+ "ant-design/ant-design:AGENTS.md": {
+  "lines": 298,
+  "code_lines": 24,
+  "heading_lines": 31,
+  "units": 143,
+  "non_directive_units": 95,
+  "rules": 48
+ },
+ "ant-design/ant-design:CLAUDE.md": {
+  "lines": 298,
+  "code_lines": 24,
+  "heading_lines": 31,
+  "units": 143,
+  "non_directive_units": 95,
+  "rules": 48
+ },
+ "mui/material-ui:AGENTS.md": {
+  "lines": 268,
+  "code_lines": 99,
+  "heading_lines": 22,
+  "units": 79,
+  "non_directive_units": 46,
+  "rules": 33
+ },
+ "mui/material-ui:CLAUDE.md": {
+  "lines": 5,
+  "code_lines": 0,
+  "heading_lines": 1,
+  "units": 2,
+  "non_directive_units": 1,
+  "rules": 1
+ },
+ "vllm-project/vllm:AGENTS.md": {
+  "lines": 65,
+  "code_lines": 0,
+  "heading_lines": 10,
+  "units": 43,
+  "non_directive_units": 22,
+  "rules": 21
+ },
+ "vllm-project/vllm:CLAUDE.md": {
+  "lines": 1,
+  "code_lines": 0,
+  "heading_lines": 0,
+  "units": 1,
+  "non_directive_units": 1,
+  "rules": 0
+ },
+ "microsoft/Web-Dev-For-Beginners:AGENTS.md": {
+  "lines": 401,
+  "code_lines": 68,
+  "heading_lines": 55,
+  "units": 171,
+  "non_directive_units": 103,
+  "rules": 68
+ },
+ "heygen-com/hyperframes:AGENTS.md": {
+  "lines": 116,
+  "code_lines": 35,
+  "heading_lines": 9,
+  "units": 45,
+  "non_directive_units": 18,
+  "rules": 27
+ },
+ "heygen-com/hyperframes:CLAUDE.md": {
+  "lines": 108,
+  "code_lines": 37,
+  "heading_lines": 9,
+  "units": 44,
+  "non_directive_units": 22,
+  "rules": 22
+ },
+ "nvm-sh/nvm:AGENTS.md": {
+  "lines": 447,
+  "code_lines": 102,
+  "heading_lines": 78,
+  "units": 185,
+  "non_directive_units": 140,
+  "rules": 45
+ },
+ "Egonex-AI/Understand-Anything:CLAUDE.md": {
+  "lines": 111,
+  "code_lines": 15,
+  "heading_lines": 14,
+  "units": 64,
+  "non_directive_units": 43,
+  "rules": 21
+ },
+ "louislam/uptime-kuma:AGENTS.md": {
+  "lines": 70,
+  "code_lines": 0,
+  "heading_lines": 7,
+  "units": 32,
+  "non_directive_units": 15,
+  "rules": 17
+ },
+ "louislam/uptime-kuma:CLAUDE.md": {
+  "lines": 1,
+  "code_lines": 0,
+  "heading_lines": 0,
+  "units": 1,
+  "non_directive_units": 1,
+  "rules": 0
+ },
+ "infiniflow/ragflow:AGENTS.md": {
+  "lines": 181,
+  "code_lines": 26,
+  "heading_lines": 18,
+  "units": 120,
+  "non_directive_units": 52,
+  "rules": 68
+ },
+ "OpenHands/OpenHands:AGENTS.md": {
+  "lines": 133,
+  "code_lines": 0,
+  "heading_lines": 14,
+  "units": 72,
+  "non_directive_units": 24,
+  "rules": 48
+ },
+ "astral-sh/uv:AGENTS.md": {
+  "lines": 49,
+  "code_lines": 0,
+  "heading_lines": 0,
+  "units": 30,
+  "non_directive_units": 0,
+  "rules": 30
+ },
+ "home-assistant/core:AGENTS.md": {
+  "lines": 77,
+  "code_lines": 0,
+  "heading_lines": 10,
+  "units": 46,
+  "non_directive_units": 6,
+  "rules": 40
+ },
+ "microsoft/ML-For-Beginners:AGENTS.md": {
+  "lines": 331,
+  "code_lines": 99,
+  "heading_lines": 36,
+  "units": 128,
+  "non_directive_units": 87,
+  "rules": 41
+ },
+ "cheaper-inference/OmniRoute:AGENTS.md": {
+  "lines": 424,
+  "code_lines": 15,
+  "heading_lines": 32,
+  "units": 194,
+  "non_directive_units": 84,
+  "rules": 110
+ },
+ "cheaper-inference/OmniRoute:CLAUDE.md": {
+  "lines": 26,
+  "code_lines": 0,
+  "heading_lines": 6,
+  "units": 13,
+  "non_directive_units": 7,
+  "rules": 6
+ },
+ "cheaper-inference/OmniRoute:GEMINI.md": {
+  "lines": 13,
+  "code_lines": 0,
+  "heading_lines": 1,
+  "units": 5,
+  "non_directive_units": 3,
+  "rules": 2
+ },
+ "storybookjs/storybook:AGENTS.md": {
+  "lines": 51,
+  "code_lines": 0,
+  "heading_lines": 6,
+  "units": 32,
+  "non_directive_units": 14,
+  "rules": 18
+ },
+ "storybookjs/storybook:.cursorrules": {
+  "lines": 50,
+  "code_lines": 0,
+  "heading_lines": 8,
+  "units": 27,
+  "non_directive_units": 11,
+  "rules": 16
+ },
+ "storybookjs/storybook:.cursor/rules/cursor-cloud.mdc": {
+  "lines": 16,
+  "code_lines": 6,
+  "heading_lines": 1,
+  "units": 6,
+  "non_directive_units": 2,
+  "rules": 4,
+  "frontmatter": "description: Always use this when you are a Cursor Cloud agent\nglobs:\nalwaysApply: false"
+ },
+ "storybookjs/storybook:.cursor/rules/spy-mocking.mdc": {
+  "lines": 38,
+  "code_lines": 0,
+  "heading_lines": 5,
+  "units": 22,
+  "non_directive_units": 6,
+  "rules": 16,
+  "frontmatter": "description: Rules for consistent and type-safe mocking in Vitest tests\nglobs: \"**/*.test.{ts,tsx,js,jsx}\"\nalwaysApply: true"
+ },
+ "opencv/opencv:AGENTS.md": {
+  "lines": 33,
+  "code_lines": 0,
+  "heading_lines": 1,
+  "units": 10,
+  "non_directive_units": 1,
+  "rules": 9
+ },
+ "mermaid-js/mermaid:AGENTS.md": {
+  "lines": 165,
+  "code_lines": 34,
+  "heading_lines": 15,
+  "units": 93,
+  "non_directive_units": 37,
+  "rules": 56
+ },
+ "mermaid-js/mermaid:CLAUDE.md": {
+  "lines": 5,
+  "code_lines": 0,
+  "heading_lines": 1,
+  "units": 4,
+  "non_directive_units": 2,
+  "rules": 2
+ },
+ "pingdotgg/t3code:AGENTS.md": {
+  "lines": 157,
+  "code_lines": 0,
+  "heading_lines": 19,
+  "units": 117,
+  "non_directive_units": 69,
+  "rules": 48
+ },
+ "pingdotgg/t3code:CLAUDE.md": {
+  "lines": 1,
+  "code_lines": 0,
+  "heading_lines": 0,
+  "units": 1,
+  "non_directive_units": 1,
+  "rules": 0
+ },
+ "pingdotgg/t3code:.cursor/rules/cursor-cloud.mdc": {
+  "lines": 68,
+  "code_lines": 0,
+  "heading_lines": 5,
+  "units": 17,
+  "non_directive_units": 5,
+  "rules": 12,
+  "frontmatter": "description: Cursor Cloud environment setup and run notes for T3 Code (Cursor-specific; not for other editors/CI)\nalwaysApply: true"
+ },
+ "gohugoio/hugo:AGENTS.md": {
+  "lines": 23,
+  "code_lines": 0,
+  "heading_lines": 0,
+  "units": 19,
+  "non_directive_units": 1,
+  "rules": 18
+ },
+ "sveltejs/svelte:AGENTS.md": {
+  "lines": 24,
+  "code_lines": 0,
+  "heading_lines": 4,
+  "units": 13,
+  "non_directive_units": 3,
+  "rules": 10
+ },
+ "rtk-ai/rtk:CLAUDE.md": {
+  "lines": 202,
+  "code_lines": 63,
+  "heading_lines": 17,
+  "units": 74,
+  "non_directive_units": 46,
+  "rules": 28
+ },
+ "career-ops-hq/career-ops:AGENTS.md": {
+  "lines": 296,
+  "code_lines": 11,
+  "heading_lines": 28,
+  "units": 232,
+  "non_directive_units": 117,
+  "rules": 115
+ },
+ "career-ops-hq/career-ops:CLAUDE.md": {
+  "lines": 3,
+  "code_lines": 0,
+  "heading_lines": 0,
+  "units": 1,
+  "non_directive_units": 1,
+  "rules": 0
+ },
+ "career-ops-hq/career-ops:GEMINI.md": {
+  "lines": 7,
+  "code_lines": 0,
+  "heading_lines": 1,
+  "units": 3,
+  "non_directive_units": 2,
+  "rules": 1
+ },
+ "bytedance/deer-flow:AGENTS.md": {
+  "lines": 124,
+  "code_lines": 8,
+  "heading_lines": 8,
+  "units": 53,
+  "non_directive_units": 37,
+  "rules": 16
+ },
+ "bytedance/deer-flow:CLAUDE.md": {
+  "lines": 5,
+  "code_lines": 0,
+  "heading_lines": 1,
+  "units": 3,
+  "non_directive_units": 3,
+  "rules": 0
+ },
+ "jesseduffield/lazygit:AGENTS.md": {
+  "lines": 262,
+  "code_lines": 23,
+  "heading_lines": 19,
+  "units": 92,
+  "non_directive_units": 39,
+  "rules": 53
+ },
+ "jesseduffield/lazygit:CLAUDE.md": {
+  "lines": 1,
+  "code_lines": 0,
+  "heading_lines": 0,
+  "units": 1,
+  "non_directive_units": 1,
+  "rules": 0
+ },
+ "storytold/photocraft:AGENTS.md": {
+  "lines": 99,
+  "code_lines": 10,
+  "heading_lines": 8,
+  "units": 60,
+  "non_directive_units": 16,
+  "rules": 44
+ },
+ "storytold/photocraft:CLAUDE.md": {
+  "lines": 1,
+  "code_lines": 0,
+  "heading_lines": 0,
+  "units": 1,
+  "non_directive_units": 1,
+  "rules": 0
+ },
+ "ruvnet/ruflo:AGENTS.md": {
+  "lines": 707,
+  "code_lines": 287,
+  "heading_lines": 60,
+  "units": 191,
+  "non_directive_units": 130,
+  "rules": 61
+ },
+ "ruvnet/ruflo:CLAUDE.md": {
+  "lines": 1562,
+  "code_lines": 598,
+  "heading_lines": 105,
+  "units": 466,
+  "non_directive_units": 320,
+  "rules": 146
+ },
+ "hugohe3/ppt-master:AGENTS.md": {
+  "lines": 89,
+  "code_lines": 14,
+  "heading_lines": 7,
+  "units": 47,
+  "non_directive_units": 26,
+  "rules": 21
+ },
+ "hugohe3/ppt-master:CLAUDE.md": {
+  "lines": 5,
+  "code_lines": 0,
+  "heading_lines": 1,
+  "units": 4,
+  "non_directive_units": 2,
+  "rules": 2
+ }
+}

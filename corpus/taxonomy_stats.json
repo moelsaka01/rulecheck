@@ -1,0 +1,187 @@
+{
+ "units": 1469,
+ "missing": 0,
+ "extra": 0,
+ "classes": {
+  "NR": 401,
+  "U": 267,
+  "J": 583,
+  "C": 218
+ },
+ "rules": 1068,
+ "shares": {
+  "C": {
+   "n": 218,
+   "share": 0.204,
+   "wilson95": [
+    0.181,
+    0.229
+   ]
+  },
+  "J": {
+   "n": 583,
+   "share": 0.546,
+   "wilson95": [
+    0.516,
+    0.576
+   ]
+  },
+  "U": {
+   "n": 267,
+   "share": 0.25,
+   "wilson95": [
+    0.225,
+    0.277
+   ]
+  }
+ },
+ "checkable_types": [
+  [
+   "forbidden-code",
+   47
+  ],
+  [
+   "required-command",
+   43
+  ],
+  [
+   "forbidden-command",
+   20
+  ],
+  [
+   "file-placement",
+   19
+  ],
+  [
+   "protected-path",
+   18
+  ],
+  [
+   "read-first",
+   16
+  ],
+  [
+   "tool-choice",
+   14
+  ],
+  [
+   "required-code",
+   13
+  ],
+  [
+   "vcs",
+   10
+  ],
+  [
+   "co-change",
+   9
+  ],
+  [
+   "other",
+   7
+  ],
+  [
+   "dependency",
+   2
+  ]
+ ],
+ "repos_with_type": [
+  [
+   "forbidden-code",
+   19
+  ],
+  [
+   "required-command",
+   19
+  ],
+  [
+   "forbidden-command",
+   12
+  ],
+  [
+   "read-first",
+   11
+  ],
+  [
+   "protected-path",
+   11
+  ],
+  [
+   "tool-choice",
+   9
+  ],
+  [
+   "co-change",
+   7
+  ],
+  [
+   "required-code",
+   7
+  ],
+  [
+   "file-placement",
+   6
+  ],
+  [
+   "vcs",
+   5
+  ],
+  [
+   "other",
+   2
+  ],
+  [
+   "dependency",
+   2
+  ]
+ ],
+ "per_repo_checkable_share": {
+  "min": 0.08,
+  "median": 0.22,
+  "max": 0.43
+ },
+ "per_batch_classes": {
+  "batch_0": {
+   "NR": 132,
+   "U": 108,
+   "J": 76,
+   "C": 49
+  },
+  "batch_1": {
+   "NR": 110,
+   "U": 54,
+   "J": 141,
+   "C": 62
+  },
+  "batch_2": {
+   "NR": 104,
+   "C": 49,
+   "J": 179,
+   "U": 39
+  },
+  "batch_3": {
+   "NR": 55,
+   "J": 187,
+   "C": 58,
+   "U": 66
+  }
+ },
+ "reliability": {
+  "n": 60,
+  "agreement": 0.767,
+  "kappa": 0.691,
+  "confusion(rater1,rater2)": {
+   "C>C": 7,
+   "C>U": 1,
+   "J>C": 7,
+   "J>J": 13,
+   "J>U": 3,
+   "NR>C": 1,
+   "NR>J": 1,
+   "NR>NR": 14,
+   "NR>U": 1,
+   "U>U": 12
+  },
+  "C_vs_notC_agreement": 0.85
+ }
+}

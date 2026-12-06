@@ -1,0 +1,7206 @@
+{
+ "meta": {
+  "generated_utc": "2026-12-06T20:43:19Z",
+  "min_stars": 5000,
+  "licences": [
+   "mit",
+   "apache-2.0",
+   "bsd-2-clause",
+   "bsd-3-clause",
+   "isc"
+  ],
+  "min_bytes": 500,
+  "licence_cutoffs": {
+   "mit": 17806,
+   "apache-2.0": 10589,
+   "bsd-2-clause": 5000,
+   "bsd-3-clause": 5000,
+   "isc": 5000
+  },
+  "star_floor": 17806,
+  "examined": 1613,
+  "eligible": 558
+ },
+ "repos": [
+  {
+   "rank": 1,
+   "repo": "morluto/rea",
+   "stars": 491311,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "826dcc549410ce5231fe7d0bc23f00ff21d753f0",
+   "files": {
+    "AGENTS.md": 13985
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 2,
+   "repo": "openclaw/openclaw",
+   "stars": 395740,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "216a5107fbf6d7b575abd34e0dfe3af2466480a5",
+   "files": {
+    "AGENTS.md": 19735
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 3,
+   "repo": "mattpocock/skills",
+   "stars": 341148,
+   "licence": "mit",
+   "language": "Shell",
+   "sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 4206
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 4,
+   "repo": "obra/superpowers",
+   "stars": 333823,
+   "licence": "mit",
+   "language": "Shell",
+   "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "files": {
+    "AGENTS.md": 9911,
+    "GEMINI.md": 92
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 5,
+   "repo": "affaan-m/ECC",
+   "stars": 317634,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+   "files": {
+    "AGENTS.md": 13278,
+    "CLAUDE.md": 4421,
+    ".github/copilot-instructions.md": 4592
+   },
+   "cursor_rules": {
+    "common-agents.md": 1618,
+    "common-coding-style.md": 1521,
+    "common-development-workflow.md": 1037,
+    "common-git-workflow.md": 902,
+    "common-hooks.md": 941,
+    "common-patterns.md": 1124,
+    "common-performance.md": 2548,
+    "common-security.md": 968,
+    "common-testing.md": 872,
+    "golang-coding-style.md": 621,
+    "golang-hooks.md": 448,
+    "golang-patterns.md": 931,
+    "golang-security.md": 600,
+    "golang-testing.md": 499,
+    "kotlin-coding-style.md": 1016,
+    "kotlin-hooks.md": 467,
+    "kotlin-patterns.md": 1167,
+    "kotlin-security.md": 1397,
+    "kotlin-testing.md": 780,
+    "php-coding-style.md": 850,
+    "php-hooks.md": 718,
+    "php-patterns.md": 841,
+    "php-security.md": 851,
+    "php-testing.md": 740,
+    "python-coding-style.md": 760,
+    "python-hooks.md": 473,
+    "python-patterns.md": 872,
+    "python-security.md": 573,
+    "python-testing.md": 630,
+    "swift-coding-style.md": 1400,
+    "swift-hooks.md": 556,
+    "swift-patterns.md": 1574,
+    "swift-security.md": 1065,
+    "swift-testing.md": 1052,
+    "typescript-coding-style.md": 1186,
+    "typescript-hooks.md": 608,
+    "typescript-patterns.md": 1077,
+    "typescript-security.md": 595,
+    "typescript-testing.md": 422
+   }
+  },
+  {
+   "rank": 6,
+   "repo": "deepseek-ai/deepseek-harness",
+   "stars": 291551,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "da0d9842537f4ce472691d53ad9467eaa5a0b0a8",
+   "files": {
+    "AGENTS.md": 19705,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 7,
+   "repo": "NousResearch/hermes-agent",
+   "stars": 268762,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "8fcabfdc170bcd2ddeb381bd00918a7c39f24a6e",
+   "files": {
+    "AGENTS.md": 11913
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 8,
+   "repo": "anomalyco/opencode",
+   "stars": 231395,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "e243abbfa874e25940e4c83e020c4b7d4cf2ada1",
+   "files": {
+    "AGENTS.md": 19591
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 9,
+   "repo": "TheAlgorithms/Python",
+   "stars": 226673,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "30507bbe41397065728167fb09aa820f9fce8dc7",
+   "files": {
+    "AGENTS.md": 2902
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 10,
+   "repo": "DietrichGebert/ponytail",
+   "stars": 205880,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+   "files": {
+    "AGENTS.md": 2721,
+    ".github/copilot-instructions.md": 2623
+   },
+   "cursor_rules": {
+    "ponytail.mdc": 2748
+   }
+  },
+  {
+   "rank": 11,
+   "repo": "avelino/awesome-go",
+   "stars": 197893,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "55112b70a7c07ee7b348b57efadbe849af50abfb",
+   "files": {
+    "AGENTS.md": 3359,
+    ".cursorrules": 9,
+    ".github/copilot-instructions.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 12,
+   "repo": "ultraworkers/claw-code",
+   "stars": 194631,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "61946162d3cf66c70ff774eded468e43ecd680cf",
+   "files": {
+    "AGENTS.md": 6316,
+    "CLAUDE.md": 1181
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 13,
+   "repo": "ohmyzsh/ohmyzsh",
+   "stars": 191196,
+   "licence": "mit",
+   "language": "Shell",
+   "sha": "2dee1cb94f5221de0bc13f4f3fa3680d58207f9e",
+   "files": {
+    "AGENTS.md": 1504
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 14,
+   "repo": "twbs/bootstrap",
+   "stars": 175146,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "36e9d48b0acabf91ed1415e9c669631b8d3e428c",
+   "files": {
+    "AGENTS.md": 8042
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 15,
+   "repo": "huggingface/transformers",
+   "stars": 169695,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "fbdb715c41eba47b8e507e3688f55a375be27b0e",
+   "files": {
+    "AGENTS.md": 7189,
+    "CLAUDE.md": 11,
+    "GEMINI.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 16,
+   "repo": "stablyai/orca",
+   "stars": 159982,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "abace578531207681d58f8cb8c856806be1db0aa",
+   "files": {
+    "AGENTS.md": 3860
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 17,
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "stars": 159864,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "10c940056cce709c05df020b40e7113d62b3a30e",
+   "files": {
+    "AGENTS.md": 4871,
+    "CLAUDE.md": 6457,
+    ".github/copilot-instructions.md": 5049
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 18,
+   "repo": "Graphify-Labs/graphify",
+   "stars": 157763,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "da1245e367935c31d41d6ec99d9d9b6f6f213134",
+   "files": {
+    "AGENTS.md": 563,
+    "GEMINI.md": 1587
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 19,
+   "repo": "langflow-ai/langflow",
+   "stars": 157123,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "effd1a5dd0e4db1aca3f97599be9b1ca18dacf58",
+   "files": {
+    "AGENTS.md": 11859,
+    "CLAUDE.md": 427
+   },
+   "cursor_rules": {
+    "docs_development.mdc": 6654
+   }
+  },
+  {
+   "rank": 20,
+   "repo": "github/spec-kit",
+   "stars": 154153,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "be0c8d65066b576ddf734ea7a58db0b45c0e0b0f",
+   "files": {
+    "AGENTS.md": 3747
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 21,
+   "repo": "langchain-ai/langchain",
+   "stars": 150448,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "92755211c7b991226b0ff42dfdfffce1b5c7968f",
+   "files": {
+    "AGENTS.md": 22070
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 22,
+   "repo": "vercel/next.js",
+   "stars": 143974,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "fd00e804dee64f1c8c32fe6bf5db688a5a965fdb",
+   "files": {
+    "AGENTS.md": 30556
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 23,
+   "repo": "yangshun/tech-interview-handbook",
+   "stars": 143895,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "e1d28e8886c0b6ff3e50da991ce0e895134ddc59",
+   "files": {
+    "AGENTS.md": 4153
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 24,
+   "repo": "garrytan/gstack",
+   "stars": 142700,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "8f0b1a05d876ccbe72696484a08ee784dd8202ab",
+   "files": {
+    "AGENTS.md": 18683,
+    "CLAUDE.md": 35397
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 25,
+   "repo": "microsoft/PowerToys",
+   "stars": 141852,
+   "licence": "mit",
+   "language": "C",
+   "sha": "7060cd09a87bc9b9ace904987ab21771bb7d9d27",
+   "files": {
+    "AGENTS.md": 8700,
+    ".github/copilot-instructions.md": 1454
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 26,
+   "repo": "ggml-org/llama.cpp",
+   "stars": 137915,
+   "licence": "mit",
+   "language": "C++",
+   "sha": "e07f2c6cb5a89f7a6439f39656fc24d2ad80455e",
+   "files": {
+    "AGENTS.md": 11634,
+    "CLAUDE.md": 106
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 27,
+   "repo": "excalidraw/excalidraw",
+   "stars": 137005,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "4ad1c828a43f06a0526ac9c72d8a07031bce9891",
+   "files": {
+    "AGENTS.md": 2191,
+    "CLAUDE.md": 1589,
+    ".github/copilot-instructions.md": 1638
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 28,
+   "repo": "kubernetes/kubernetes",
+   "stars": 128966,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "d576041686e15799e3a81389c1164bc1bbff0df7",
+   "files": {
+    "AGENTS.md": 1885
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 29,
+   "repo": "react/react-native",
+   "stars": 127061,
+   "licence": "mit",
+   "language": "C++",
+   "sha": "a04d9cc4c5bec93223653914d001c4a33cfd9589",
+   "files": {
+    "AGENTS.md": 8203
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 30,
+   "repo": "earendil-works/pi",
+   "stars": 125886,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "38884a82562f5dade0a86ba838e3c6c32c440462",
+   "files": {
+    "AGENTS.md": 14924
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 31,
+   "repo": "JuliusBrussee/caveman",
+   "stars": 125238,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4",
+   "files": {
+    "AGENTS.md": 8947,
+    "CLAUDE.md": 11,
+    "GEMINI.md": 188
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 32,
+   "repo": "microsoft/generative-ai-for-beginners",
+   "stars": 124968,
+   "licence": "mit",
+   "language": "Jupyter Notebook",
+   "sha": "ba92d0892d41ff5b9a74d365426cca31fd79e58e",
+   "files": {
+    "AGENTS.md": 12702
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 33,
+   "repo": "electron/electron",
+   "stars": 124343,
+   "licence": "mit",
+   "language": "C++",
+   "sha": "ec6e04945b217e661e38e00daa0a3118077884ac",
+   "files": {
+    "CLAUDE.md": 14134,
+    ".github/copilot-instructions.md": 4707
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 34,
+   "repo": "addyosmani/agent-skills",
+   "stars": 123035,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+   "files": {
+    "AGENTS.md": 5454,
+    "CLAUDE.md": 4354
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 35,
+   "repo": "pbakaus/impeccable",
+   "stars": 122964,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "2c8eadfe116fd49e53ac8bc7e0b90495758335e5",
+   "files": {
+    "AGENTS.md": 19028,
+    "CLAUDE.md": 64154
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 36,
+   "repo": "browser-use/browser-use",
+   "stars": 122895,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "30dffbb9285e7bd8d2c81698d8a4712d5953ada5",
+   "files": {
+    "AGENTS.md": 3296,
+    "CLAUDE.md": 3296
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 37,
+   "repo": "rust-lang/rust",
+   "stars": 122473,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "6d93540a2aa48bf81ab37e47cfa1c7f475a6ea41",
+   "files": {
+    "AGENTS.md": 14532
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 38,
+   "repo": "thedotmack/claude-mem",
+   "stars": 121995,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "b1887292f0eb8026d74f7c23f32c1ca879291e70",
+   "files": {
+    "AGENTS.md": 2398,
+    "CLAUDE.md": 178
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 39,
+   "repo": "mrdoob/three.js",
+   "stars": 120482,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "0f9ea4b144ce62dc49cc1a5be9e97f5b4d5af3d5",
+   "files": {
+    "AGENTS.md": 2948
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 40,
+   "repo": "paperclipai/paperclip",
+   "stars": 119955,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "52a1dfb5982abb6451527c31d6e476e8e2ef93e6",
+   "files": {
+    "AGENTS.md": 10945
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 41,
+   "repo": "supabase/supabase",
+   "stars": 115931,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "9140cc71a49e5d90fd83ce740655bb5c661ec2ff",
+   "files": {
+    "AGENTS.md": 6814,
+    "CLAUDE.md": 11,
+    ".github/copilot-instructions.md": 7144
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 42,
+   "repo": "microsoft/TypeScript",
+   "stars": 112009,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "7141cc0b494f07bdb0171029644c51ac451e267f",
+   "files": {
+    "AGENTS.md": 7333
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 43,
+   "repo": "nexu-io/open-design",
+   "stars": 111299,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "de4359c6ee6b4f36f9585b7d6c146e26ccb7f2bf",
+   "files": {
+    "AGENTS.md": 59523,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 44,
+   "repo": "fatedier/frp",
+   "stars": 111057,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "7ec6ac82f2cb51c2090922f2c040df6418c3eab5",
+   "files": {
+    "AGENTS.md": 1063,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 45,
+   "repo": "google-gemini/gemini-cli",
+   "stars": 109697,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6",
+   "files": {
+    "GEMINI.md": 4610
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 46,
+   "repo": "axios/axios",
+   "stars": 109562,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "1ac7a189c416c7ce37a3d876e3c04c20dcc79627",
+   "files": {
+    "AGENTS.md": 15633,
+    ".github/copilot-instructions.md": 6444
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 47,
+   "repo": "denoland/deno",
+   "stars": 109129,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "2353841199ecc07fd8683da5b1619560ff04b1ac",
+   "files": {
+    "CLAUDE.md": 11866,
+    ".github/copilot-instructions.md": 12567
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 48,
+   "repo": "ruvnet/RuView",
+   "stars": 106303,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "ac573401e290f894bae13bf01d4b7cbda71b5995",
+   "files": {
+    "AGENTS.md": 7931,
+    "CLAUDE.md": 9910
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 49,
+   "repo": "microsoft/terminal",
+   "stars": 105600,
+   "licence": "mit",
+   "language": "C++",
+   "sha": "74da6b602c25b333e24261e39fc39a3820ddd0d0",
+   "files": {
+    "AGENTS.md": 2264
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 50,
+   "repo": "tt-a1i/archify",
+   "stars": 104433,
+   "licence": "apache-2.0",
+   "language": "JavaScript",
+   "sha": "fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f",
+   "files": {
+    "AGENTS.md": 2621,
+    "CLAUDE.md": 71
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 51,
+   "repo": "localsend/localsend",
+   "stars": 102519,
+   "licence": "apache-2.0",
+   "language": "Dart",
+   "sha": "2da80e7877490586e5352262a3d96b59279b2c2a",
+   "files": {
+    "AGENTS.md": 13031,
+    "CLAUDE.md": 270
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 52,
+   "repo": "microsoft/playwright",
+   "stars": 101962,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "2cfa0bc6777a4b385a39d02c398738c850f03602",
+   "files": {
+    "AGENTS.md": 11051,
+    ".github/copilot-instructions.md": 635
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 53,
+   "repo": "angular/angular",
+   "stars": 101758,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "37fba39d56fd05c71b39eaa5ebb3d1760863f1f9",
+   "files": {
+    "AGENTS.md": 2229
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 54,
+   "repo": "ant-design/ant-design",
+   "stars": 100505,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "4333525f4c6be21bad365f1f2b2a0dbeb48c8af5",
+   "files": {
+    "AGENTS.md": 15223,
+    "CLAUDE.md": 9,
+    ".github/copilot-instructions.md": 9593
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 55,
+   "repo": "mui/material-ui",
+   "stars": 99461,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "eb5ec306519d879f57f56d2ee104a8ec395fc1b5",
+   "files": {
+    "AGENTS.md": 10459,
+    "CLAUDE.md": 174
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 56,
+   "repo": "vllm-project/vllm",
+   "stars": 98326,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "b338d2085f78c39e0085b80daf79ba70f7021fc0",
+   "files": {
+    "AGENTS.md": 6367,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 57,
+   "repo": "microsoft/Web-Dev-For-Beginners",
+   "stars": 97251,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "93b9967af14efd43246c713217dad40d7c27c2f5",
+   "files": {
+    "AGENTS.md": 11847
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 58,
+   "repo": "heygen-com/hyperframes",
+   "stars": 96639,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "f00fff5892cc5d1300bf408f2ebaa037bd419956",
+   "files": {
+    "AGENTS.md": 7605,
+    "CLAUDE.md": 9773
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 59,
+   "repo": "nvm-sh/nvm",
+   "stars": 96414,
+   "licence": "mit",
+   "language": "Shell",
+   "sha": "c5ed25a2e1bd700c9998db89810a08ff2e2b4621",
+   "files": {
+    "AGENTS.md": 17433
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 60,
+   "repo": "Egonex-AI/Understand-Anything",
+   "stars": 95636,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
+   "files": {
+    "CLAUDE.md": 8786
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 61,
+   "repo": "louislam/uptime-kuma",
+   "stars": 95264,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "d8e08ffb17a8ce7bfffaf362e303fb4f60be2048",
+   "files": {
+    "AGENTS.md": 3128,
+    "CLAUDE.md": 11,
+    ".github/copilot-instructions.md": 16707
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 62,
+   "repo": "infiniflow/ragflow",
+   "stars": 95237,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "ab0327fd7c51386d961ee506ad16016c96d335a5",
+   "files": {
+    "AGENTS.md": 19166,
+    ".github/copilot-instructions.md": 558
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 63,
+   "repo": "OpenHands/OpenHands",
+   "stars": 95018,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "fff263e1c68fb6dee971b2348620783f584dadbc",
+   "files": {
+    "AGENTS.md": 10552
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 64,
+   "repo": "astral-sh/uv",
+   "stars": 93101,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "03d0f8f8fec327067e9295136b3308018d76faee",
+   "files": {
+    "AGENTS.md": 3746
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 65,
+   "repo": "home-assistant/core",
+   "stars": 92786,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "7bfa817d6103dbca234474db032b6ba8c0f8f1f1",
+   "files": {
+    "AGENTS.md": 10166
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 66,
+   "repo": "microsoft/ML-For-Beginners",
+   "stars": 92649,
+   "licence": "mit",
+   "language": "Jupyter Notebook",
+   "sha": "8e5c0dfffdb56181450363f9ccd880bc69737ae8",
+   "files": {
+    "AGENTS.md": 10760
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 67,
+   "repo": "cheaper-inference/OmniRoute",
+   "stars": 92604,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "c99dcd69fab729a441607061fdefffa1efc057ef",
+   "files": {
+    "AGENTS.md": 38031,
+    "CLAUDE.md": 2056,
+    "GEMINI.md": 675,
+    ".github/copilot-instructions.md": 981
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 68,
+   "repo": "storybookjs/storybook",
+   "stars": 91909,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "925c7d74b76dc291e1922eceafefe54af7dc2cde",
+   "files": {
+    "AGENTS.md": 4504,
+    ".cursorrules": 1763
+   },
+   "cursor_rules": {
+    "cursor-cloud.mdc": 1893,
+    "spy-mocking.mdc": 1521
+   }
+  },
+  {
+   "rank": 69,
+   "repo": "opencv/opencv",
+   "stars": 91868,
+   "licence": "apache-2.0",
+   "language": "C++",
+   "sha": "3b1611ef32d358924ae1bc027d5dedb47f18b539",
+   "files": {
+    "AGENTS.md": 2337
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 70,
+   "repo": "mermaid-js/mermaid",
+   "stars": 91361,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "07a4df85aabd3a72b192095706fdc4f9eeb6602c",
+   "files": {
+    "AGENTS.md": 18222,
+    "CLAUDE.md": 185
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 71,
+   "repo": "pingdotgg/t3code",
+   "stars": 91042,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "d8e049f9ed80700dbe21eb33a4f3f4922148c6e0",
+   "files": {
+    "AGENTS.md": 18898,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {
+    "cursor-cloud.mdc": 4897
+   }
+  },
+  {
+   "rank": 72,
+   "repo": "gohugoio/hugo",
+   "stars": 90654,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "11898832e075404247e5de9b126f41291d111925",
+   "files": {
+    "AGENTS.md": 1821
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 73,
+   "repo": "sveltejs/svelte",
+   "stars": 90284,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "653d2d0216a2c45b61b762421caaf0bd8b8104a4",
+   "files": {
+    "AGENTS.md": 1551
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 74,
+   "repo": "rtk-ai/rtk",
+   "stars": 88965,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "15bbde24ccd73d2c823edafad5037915133fed47",
+   "files": {
+    "CLAUDE.md": 9664,
+    ".github/copilot-instructions.md": 3429
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 75,
+   "repo": "career-ops-hq/career-ops",
+   "stars": 86766,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "81f57923f13f8ef594bbc00d23900632379adaf4",
+   "files": {
+    "AGENTS.md": 35030,
+    "CLAUDE.md": 103,
+    "GEMINI.md": 298,
+    ".github/copilot-instructions.md": 5362
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 76,
+   "repo": "bytedance/deer-flow",
+   "stars": 86182,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "80ffe5163bc820748ebf116c743865ef3648f54f",
+   "files": {
+    "AGENTS.md": 5929,
+    "CLAUDE.md": 184,
+    ".github/copilot-instructions.md": 7915
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 77,
+   "repo": "jesseduffield/lazygit",
+   "stars": 84372,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "04325fff5c79c357c3935ac698d6c01a06755d2d",
+   "files": {
+    "AGENTS.md": 13189,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 78,
+   "repo": "storytold/photocraft",
+   "stars": 83329,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "94db50ca84ac3fe763ad523fb4f88108726818dc",
+   "files": {
+    "AGENTS.md": 12038,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 79,
+   "repo": "ruvnet/ruflo",
+   "stars": 82968,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "89c295b80a99d3c116798c1a59d93f19c214ddbe",
+   "files": {
+    "AGENTS.md": 24566,
+    "CLAUDE.md": 72531
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 80,
+   "repo": "hugohe3/ppt-master",
+   "stars": 82761,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "5f2ce775eec40082777c20f5d519ea2b6907fd38",
+   "files": {
+    "AGENTS.md": 11994,
+    "CLAUDE.md": 307
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 81,
+   "repo": "microsoft/ai-agents-for-beginners",
+   "stars": 82103,
+   "licence": "mit",
+   "language": "Jupyter Notebook",
+   "sha": "aab2f40139c776699a2f46961ac99c8438c3c184",
+   "files": {
+    "AGENTS.md": 10766
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 82,
+   "repo": "rohitg00/ai-engineering-from-scratch",
+   "stars": 81812,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "31b15de75b93b3f679e68a6c970d9b6f01ea5f86",
+   "files": {
+    "AGENTS.md": 19009
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 83,
+   "repo": "headroomlabs-ai/headroom",
+   "stars": 81633,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "d72e56fbbc58373058f89fd8476604e6f1baaefa",
+   "files": {
+    "AGENTS.md": 3494,
+    ".github/copilot-instructions.md": 697
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 84,
+   "repo": "abi/screenshot-to-code",
+   "stars": 81593,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "f2e5bbdd1dd5d93c259548d9bccf54e2a5f06a30",
+   "files": {
+    "AGENTS.md": 3383,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 85,
+   "repo": "mvanhorn/last30days-skill",
+   "stars": 81401,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7",
+   "files": {
+    "AGENTS.md": 19004,
+    "CLAUDE.md": 11,
+    ".github/copilot-instructions.md": 1183
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 86,
+   "repo": "dair-ai/Prompt-Engineering-Guide",
+   "stars": 80602,
+   "licence": "mit",
+   "language": "MDX",
+   "sha": "57673726396dd94acb23bdb1e67f27c78ee85a8e",
+   "files": {
+    "CLAUDE.md": 629
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 87,
+   "repo": "caddyserver/caddy",
+   "stars": 80040,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "23ef0d17ecbf79da414e48e2918886d4d1356d34",
+   "files": {
+    "AGENTS.md": 9482
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 88,
+   "repo": "cathrynlavery/diagram-design",
+   "stars": 79861,
+   "licence": "mit",
+   "language": "HTML",
+   "sha": "bba73a8115d619bf7b48256b1bf81d5351f26463",
+   "files": {
+    "AGENTS.md": 2856,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 89,
+   "repo": "colbymchenry/codegraph",
+   "stars": 79664,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "2571b3d11a82e945527ae2138d3f8ffa0cd89267",
+   "files": {
+    "AGENTS.md": 54937,
+    "CLAUDE.md": 735
+   },
+   "cursor_rules": {
+    "codegraph.mdc": 2515
+   }
+  },
+  {
+   "rank": 90,
+   "repo": "usestrix/strix",
+   "stars": 79375,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "8215c77901eb6db6aa31aa719483460b0b9cf8a4",
+   "files": {
+    "AGENTS.md": 7328
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 91,
+   "repo": "openai/openai-cookbook",
+   "stars": 77695,
+   "licence": "mit",
+   "language": "Jupyter Notebook",
+   "sha": "dfd760b4de0bd175b51ad05b9b5260c36dfea09c",
+   "files": {
+    "AGENTS.md": 5675
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 92,
+   "repo": "blader/humanizer",
+   "stars": 77676,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "a32f24407364c74c812b43c15926d638bee1e072",
+   "files": {
+    "AGENTS.md": 3616
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 93,
+   "repo": "ZhuLinsen/daily_stock_analysis",
+   "stars": 76392,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "c70a4a528dd73d828e909f8ce8f188526f3a976d",
+   "files": {
+    "AGENTS.md": 12238,
+    "CLAUDE.md": 9,
+    ".github/copilot-instructions.md": 842
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 94,
+   "repo": "apache/superset",
+   "stars": 75811,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "ac104b470d9b5bc955b38a891354c3a3694ccc39",
+   "files": {
+    "AGENTS.md": 18448,
+    "CLAUDE.md": 9,
+    "GEMINI.md": 9,
+    ".github/copilot-instructions.md": 12
+   },
+   "cursor_rules": {
+    "dev-standard.mdc": 4968
+   }
+  },
+  {
+   "rank": 95,
+   "repo": "thedaviddias/Front-End-Checklist",
+   "stars": 74944,
+   "licence": "mit",
+   "language": "MDX",
+   "sha": "4bab469fa87246679a299596e619e730a174e1f9",
+   "files": {
+    "AGENTS.md": 21200,
+    "CLAUDE.md": 211
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 96,
+   "repo": "ai-job-search-dev/ai-job-search",
+   "stars": 74782,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "6404e978ffa5a0c0475df7a19ebcc0e5dc54ebc0",
+   "files": {
+    "AGENTS.md": 1699,
+    "CLAUDE.md": 9810
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 97,
+   "repo": "nektos/act",
+   "stars": 72890,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "9ae6f10002ba61c3af7112d2a2df1458e22d872a",
+   "files": {
+    "AGENTS.md": 6168
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 98,
+   "repo": "moby/moby",
+   "stars": 72358,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "b33fe34839bab1cf65323dfc413a54eeaae137c9",
+   "files": {
+    "AGENTS.md": 554,
+    "CLAUDE.md": 9,
+    ".github/copilot-instructions.md": 1885
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 99,
+   "repo": "cline/cline",
+   "stars": 72102,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "fa6a3452b84b64cf6b04c59aebdb42f1386c540a",
+   "files": {
+    "AGENTS.md": 5449,
+    ".github/copilot-instructions.md": 3804
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 100,
+   "repo": "microsoft/AI-For-Beginners",
+   "stars": 71618,
+   "licence": "mit",
+   "language": "Jupyter Notebook",
+   "sha": "1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3",
+   "files": {
+    "AGENTS.md": 9690
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 101,
+   "repo": "docling-project/docling",
+   "stars": 71530,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "a0bd0155522ad8d058d78a642f65b7fb4335a652",
+   "files": {
+    "AGENTS.md": 5819
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 102,
+   "repo": "mem0ai/mem0",
+   "stars": 70129,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "cae3d8cda89437863e047a311688d7f44cceef60",
+   "files": {
+    "AGENTS.md": 11997,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 103,
+   "repo": "shanraisshan/claude-code-best-practice",
+   "stars": 69706,
+   "licence": "mit",
+   "language": "HTML",
+   "sha": "5c1040076267dd27aaf9dd50b075139de4d15092",
+   "files": {
+    "CLAUDE.md": 8099
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 104,
+   "repo": "openinterpreter/openinterpreter",
+   "stars": 69035,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "c26b3c78ecd1e1180091e74a281c6ddc1d7118a7",
+   "files": {
+    "AGENTS.md": 22397
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 105,
+   "repo": "scikit-learn/scikit-learn",
+   "stars": 68506,
+   "licence": "bsd-3-clause",
+   "language": "Python",
+   "sha": "92040160de3c6ce20b53c6456dc5f42a771b5f14",
+   "files": {
+    "AGENTS.md": 1317
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 106,
+   "repo": "prometheus/prometheus",
+   "stars": 68226,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "c50088ffe0041069b2efd7dc3d24aa3a1d2df557",
+   "files": {
+    "AGENTS.md": 6669,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 107,
+   "repo": "coollabsio/coolify",
+   "stars": 67934,
+   "licence": "apache-2.0",
+   "language": "PHP",
+   "sha": "d79e91c97e90f9dbf2de907a9a2708fbdba9544b",
+   "files": {
+    "AGENTS.md": 54605
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 108,
+   "repo": "apache/echarts",
+   "stars": 67889,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "2319385b6af51a784cd5fd275f6f04c7b436924f",
+   "files": {
+    "AGENTS.md": 4545
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 109,
+   "repo": "Nutlope/hallmark",
+   "stars": 67748,
+   "licence": "mit",
+   "language": "CSS",
+   "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+   "files": {
+    "AGENTS.md": 3947
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 110,
+   "repo": "ChrisTitusTech/winutil",
+   "stars": 67232,
+   "licence": "mit",
+   "language": "PowerShell",
+   "sha": "b1b01a53c6251930d719935ecd84e0eaf318669e",
+   "files": {
+    "AGENTS.md": 18220,
+    "CLAUDE.md": 23,
+    "GEMINI.md": 108,
+    ".github/copilot-instructions.md": 119
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 111,
+   "repo": "meta/docusaurus",
+   "stars": 66859,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "1223ca77b185b984d6e92a8caf9fa6794adba545",
+   "files": {
+    "AGENTS.md": 13593
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 112,
+   "repo": "webpack/webpack",
+   "stars": 66034,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "dcb5414869c4d9b3fe4069d4fd7e5528d879ca33",
+   "files": {
+    "AGENTS.md": 38432
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 113,
+   "repo": "traefik/traefik",
+   "stars": 66008,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "43b27758c5ffc5fd92f50652fa1bcb7a4d97cf2b",
+   "files": {
+    "AGENTS.md": 15148,
+    "CLAUDE.md": 10
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 114,
+   "repo": "HKUDS/DeepTutor",
+   "stars": 65941,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "a3bbcc70b34bd19d603fd1c702cc40c5936105a7",
+   "files": {
+    "AGENTS.md": 11056
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 115,
+   "repo": "scrapy/scrapy",
+   "stars": 65807,
+   "licence": "bsd-3-clause",
+   "language": "Python",
+   "sha": "d890731bd74d2da560df5d1e77e7004400fc1e82",
+   "files": {
+    "AGENTS.md": 4920
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 116,
+   "repo": "hindsightai/hindsight",
+   "stars": 65236,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "75a7b99b197596afaad617a876341f6ea1114f5c",
+   "files": {
+    "AGENTS.md": 92,
+    "CLAUDE.md": 26758
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 117,
+   "repo": "ghostty-org/ghostty",
+   "stars": 64959,
+   "licence": "mit",
+   "language": "Zig",
+   "sha": "83fbe39d4102802cfdbb3aef79087174035a57b5",
+   "files": {
+    "AGENTS.md": 1466
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 118,
+   "repo": "usememos/memos",
+   "stars": 64921,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "16bcfc31bb8e25a67ebcebcfbe1c6b21deb3b8b6",
+   "files": {
+    "AGENTS.md": 14501
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 119,
+   "repo": "ayghri/i-have-adhd",
+   "stars": 64916,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "cac5dd3efd9edbc241056c5059e0d7cf6da89311",
+   "files": {
+    "AGENTS.md": 5716,
+    "GEMINI.md": 314
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 120,
+   "repo": "coreyhaines31/marketingskills",
+   "stars": 64759,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "7f27586ad939437a79600c5643278073cdbc089d",
+   "files": {
+    "AGENTS.md": 13045,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 121,
+   "repo": "marktext/marktext",
+   "stars": 64704,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "9e3bee9d4076f3587fae93b0688e068d5cd07665",
+   "files": {
+    "AGENTS.md": 17483
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 122,
+   "repo": "crewAIInc/crewAI",
+   "stars": 61582,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "4a8b2e56c9d81348f1cfc2eea899eb3e6c079946",
+   "files": {
+    "AGENTS.md": 1869
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 123,
+   "repo": "rclone/rclone",
+   "stars": 61582,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "2884f218a14ffca51dee2b29eca395b1e4c0d020",
+   "files": {
+    "AGENTS.md": 8333,
+    "CLAUDE.md": 151
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 124,
+   "repo": "ChromeDevTools/chrome-devtools-mcp",
+   "stars": 61297,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "dff6128a7aca57ad2b8655285adeacd00a1b4d5f",
+   "files": {
+    "AGENTS.md": 14619
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 125,
+   "repo": "nuxt/nuxt",
+   "stars": 61202,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "52f27526d4c09c5cccb14e698aa08270265d98af",
+   "files": {
+    "AGENTS.md": 948
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 126,
+   "repo": "MemPalace/mempalace",
+   "stars": 60848,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "f7f28547de0d2ef8f4285b57adff113e3c9a9f23",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 8387
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 127,
+   "repo": "spring-projects/spring-framework",
+   "stars": 60347,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "2f596edabdc036ccbcaed748b6a45fad2951b918",
+   "files": {
+    "AGENTS.md": 5412
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 128,
+   "repo": "router-for-me/CLIProxyAPI",
+   "stars": 60175,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "b2e9927fc1f8be7e4c801f1bec58a8fe6c2a3f00",
+   "files": {
+    "AGENTS.md": 6778,
+    "CLAUDE.md": 10
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 129,
+   "repo": "K-Dense-AI/scientific-agent-skills",
+   "stars": 59742,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "4c84072e38c381581b8217a314211d24cc20a4d3",
+   "files": {
+    "AGENTS.md": 18546
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 130,
+   "repo": "go-gitea/gitea",
+   "stars": 59508,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "7d84529f221f16eb02c37b39ffea3e359146ad94",
+   "files": {
+    "AGENTS.md": 3556
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 131,
+   "repo": "rails/rails",
+   "stars": 59229,
+   "licence": "mit",
+   "language": "Ruby",
+   "sha": "c7d1a3ed033f4dcd973185ffc0b386c55ff623f5",
+   "files": {
+    "AGENTS.md": 6957
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 132,
+   "repo": "appwrite/appwrite",
+   "stars": 58921,
+   "licence": "bsd-3-clause",
+   "language": "TypeScript",
+   "sha": "5ee9a153cae8884e43dd153a440a4af6359f8f98",
+   "files": {
+    "AGENTS.md": 29761,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 133,
+   "repo": "alibaba/open-code-review",
+   "stars": 58454,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "22cfc246eec3436e19716c3f2af8a3d7a4bbbf38",
+   "files": {
+    "AGENTS.md": 6082,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 134,
+   "repo": "Zie619/n8n-workflows",
+   "stars": 57385,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "94007c1445d9258a7da116646b79473e7c7c3282",
+   "files": {
+    "CLAUDE.md": 4745
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 135,
+   "repo": "aaif-goose/goose",
+   "stars": 57361,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "fa09753f35bfbfc42686c79b2f7e59268ceb9e56",
+   "files": {
+    "AGENTS.md": 6242,
+    "CLAUDE.md": 11,
+    ".github/copilot-instructions.md": 4637
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 136,
+   "repo": "FuelLabs/fuel-core",
+   "stars": 56719,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "8bd82d4d1ff4e6da7a0e9febbe96e6a864d79f1f",
+   "files": {
+    "AGENTS.md": 1843
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 137,
+   "repo": "remix-run/react-router",
+   "stars": 56664,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "841342556282fb20f62083de94ed1cedd97b290b",
+   "files": {
+    "AGENTS.md": 7415,
+    "CLAUDE.md": 988
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 138,
+   "repo": "TryGhost/Ghost",
+   "stars": 55988,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "0e97dba6ca8917b5838837f00fee3840f6df66af",
+   "files": {
+    "AGENTS.md": 5748
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 139,
+   "repo": "ggml-org/whisper.cpp",
+   "stars": 55959,
+   "licence": "mit",
+   "language": "C++",
+   "sha": "197887742188b0ca0368e350b6815e57a80e1375",
+   "files": {
+    "AGENTS.md": 6192
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 140,
+   "repo": "anthropics/claude-cookbooks",
+   "stars": 55763,
+   "licence": "mit",
+   "language": "Jupyter Notebook",
+   "sha": "8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3",
+   "files": {
+    "CLAUDE.md": 3733
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 141,
+   "repo": "vercel-labs/agent-browser",
+   "stars": 55742,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "f5457eab66a1f086deb6a0052bad0df7003a9b96",
+   "files": {
+    "AGENTS.md": 10101
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 142,
+   "repo": "herdrdev/herdr",
+   "stars": 54458,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "fc0f99a5c54e40e60270c4f91c20ebaef03bb924",
+   "files": {
+    "AGENTS.md": 30942
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 143,
+   "repo": "mozilla/pdf.js",
+   "stars": 54247,
+   "licence": "apache-2.0",
+   "language": "JavaScript",
+   "sha": "ea88574477e5de8e5150930f61637b05e64f575f",
+   "files": {
+    "AGENTS.md": 7102
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 144,
+   "repo": "expo/expo",
+   "stars": 54033,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "bf03cb507f3fe62f21e64ff0dad5589b7f9a0179",
+   "files": {
+    "AGENTS.md": 9801
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 145,
+   "repo": "Niko1221/Strata",
+   "stars": 53535,
+   "licence": "mit",
+   "language": "C++",
+   "sha": "209be8e612f987e3f1ccb76f74e2dd16368106eb",
+   "files": {
+    "AGENTS.md": 7817
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 146,
+   "repo": "dbeaver/dbeaver",
+   "stars": 52636,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "4d588a13358ecfd0c2350df62241dad817649bbd",
+   "files": {
+    "AGENTS.md": 7097,
+    ".github/copilot-instructions.md": 130
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 147,
+   "repo": "moeru-ai/airi",
+   "stars": 52122,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "f62a7a2ab97cae329f6b44f1e25de0fc8f36435c",
+   "files": {
+    "AGENTS.md": 20683,
+    "CLAUDE.md": 11,
+    ".github/copilot-instructions.md": 1135
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 148,
+   "repo": "roboflow/supervision",
+   "stars": 51953,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "0b069214df2f68e79c0abced209f5650da466e05",
+   "files": {
+    "AGENTS.md": 12852,
+    "CLAUDE.md": 163,
+    ".github/copilot-instructions.md": 4809
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 149,
+   "repo": "astral-sh/ruff",
+   "stars": 51885,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "1c3067871d09b97268840b99f1e051011dfe3035",
+   "files": {
+    "AGENTS.md": 20594,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 150,
+   "repo": "cypress-io/cypress",
+   "stars": 51083,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "a76ef073218fa31f2fd77fb3814b09fc240f07e4",
+   "files": {
+    "AGENTS.md": 30518,
+    "CLAUDE.md": 5833
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 151,
+   "repo": "sickn33/agentic-awesome-skills",
+   "stars": 50934,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "548044633bf7c1b2b426447cb79cb27139df3cd7",
+   "files": {
+    "AGENTS.md": 10805
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 152,
+   "repo": "TanStack/query",
+   "stars": 50852,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "d03679b8f634106d013b7ebafcfaaa44116a8667",
+   "files": {
+    "AGENTS.md": 4247
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 153,
+   "repo": "pandas-dev/pandas",
+   "stars": 50772,
+   "licence": "bsd-3-clause",
+   "language": "Python",
+   "sha": "0d0f4c55b3b4e41fba948c74781f3ce2c35406f8",
+   "files": {
+    "AGENTS.md": 3508
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 154,
+   "repo": "mudler/LocalAI",
+   "stars": 50730,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "f7a60087ad25c8784e9b7968ebefd8a98a6841ff",
+   "files": {
+    "AGENTS.md": 13705,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 155,
+   "repo": "calcom/cal.diy",
+   "stars": 50630,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "ae027bb70e694e2d2c44569f398d6cbcee0389b1",
+   "files": {
+    "AGENTS.md": 9225,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 156,
+   "repo": "HKUDS/nanobot",
+   "stars": 50588,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "0c027ece563d632128b524cecdbda62b8c3783a9",
+   "files": {
+    "AGENTS.md": 764
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 157,
+   "repo": "Homebrew/brew",
+   "stars": 50532,
+   "licence": "bsd-2-clause",
+   "language": "Ruby",
+   "sha": "56d6afe70432f9186f1416f84b5c899d4af1c655",
+   "files": {
+    "AGENTS.md": 7652,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 158,
+   "repo": "storytold/craft-anything",
+   "stars": 49531,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "bb3209f684b1c46c7bb03a7786a9bef06c02738a",
+   "files": {
+    "AGENTS.md": 11282,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 159,
+   "repo": "JuliaLang/julia",
+   "stars": 49325,
+   "licence": "mit",
+   "language": "Julia",
+   "sha": "9d4af009a4a1ae00714574a8e22b89799e9596cb",
+   "files": {
+    "AGENTS.md": 6733
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 160,
+   "repo": "exo-explore/exo",
+   "stars": 48714,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "a60b95698ca81737d367443674dd5563cbc9559b",
+   "files": {
+    "AGENTS.md": 6925,
+    "CLAUDE.md": 9,
+    ".cursorrules": 3126
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 161,
+   "repo": "omacom/omarchy",
+   "stars": 48207,
+   "licence": "mit",
+   "language": "Shell",
+   "sha": "5167e7b83fe1d89f1ec2f24e55a2d1e476fb7aaa",
+   "files": {
+    "AGENTS.md": 16816,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 162,
+   "repo": "gogs/gogs",
+   "stars": 48031,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "43bf2190ee540967c0564fddfd9ae8168a37d0c1",
+   "files": {
+    "AGENTS.md": 6375,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 163,
+   "repo": "LibreChat-AI/LibreChat",
+   "stars": 47894,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "7b580c48848bfefd26d5777eb8cd1ca87f8ac9d9",
+   "files": {
+    "AGENTS.md": 18403
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 164,
+   "repo": "luongnv89/claude-howto",
+   "stars": 47876,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "5609e68a6ce838579e15fd31ceb6025be08841df",
+   "files": {
+    "CLAUDE.md": 4435
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 165,
+   "repo": "moment/moment",
+   "stars": 47859,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "c2a703a4d84aa57ee2722ff8fb4a8016279fb3c4",
+   "files": {
+    "AGENTS.md": 3215
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 166,
+   "repo": "apache/airflow",
+   "stars": 47854,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "6dcf1b05d9eec8fe6713a8c814dacab9dd9dc8c6",
+   "files": {
+    "AGENTS.md": 24796
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 167,
+   "repo": "prisma/orm",
+   "stars": 47826,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "a189b069ca35c9e0454a25f314692dda43a066b3",
+   "files": {
+    "AGENTS.md": 11706,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 168,
+   "repo": "cli/cli",
+   "stars": 47555,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "a2e5290fb623f189fd78b631d755e295a454ee42",
+   "files": {
+    "AGENTS.md": 5859
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 169,
+   "repo": "files-community/Files",
+   "stars": 46990,
+   "licence": "mit",
+   "language": "C#",
+   "sha": "52948c4b3cd7bfe98f764adcce246ce00adad7e1",
+   "files": {
+    "AGENTS.md": 22965,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 170,
+   "repo": "milvus-io/milvus",
+   "stars": 46819,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "6af72fa252bdea81d388d4c7f1be0ee360f11a71",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 11321
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 171,
+   "repo": "streamlit/streamlit",
+   "stars": 46661,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "641129d0806dc49b3d16796a3ad618dcf264a8ff",
+   "files": {
+    "AGENTS.md": 10459,
+    "CLAUDE.md": 13
+   },
+   "cursor_rules": {
+    "agents.mdc": 3753,
+    "e2e_playwright.mdc": 10441,
+    "embedded_skills.mdc": 3295,
+    "overview.mdc": 10622,
+    "protobuf.mdc": 1039,
+    "python.mdc": 5192,
+    "python_lib.mdc": 25190,
+    "python_tests.mdc": 3514,
+    "scripts.mdc": 535,
+    "skills.mdc": 4699,
+    "specs.mdc": 35091,
+    "typescript.mdc": 23436,
+    "workflows.mdc": 12540
+   }
+  },
+  {
+   "rank": 172,
+   "repo": "juanfont/headscale",
+   "stars": 46531,
+   "licence": "bsd-3-clause",
+   "language": "Go",
+   "sha": "9597398856d5812bef8a4199c9733626fd07ba99",
+   "files": {
+    "AGENTS.md": 5477
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 173,
+   "repo": "reactive-resume/reactive-resume",
+   "stars": 46410,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "649d04bc5e832822f12f6603e1c0ca8187254ea3",
+   "files": {
+    "AGENTS.md": 13328,
+    "CLAUDE.md": 9,
+    ".github/copilot-instructions.md": 691
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 174,
+   "repo": "yetone/magpie",
+   "stars": 46203,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "24f0612990774309865102c3fec1388e61a16f87",
+   "files": {
+    "AGENTS.md": 7172,
+    "CLAUDE.md": 23
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 175,
+   "repo": "payloadcms/payload",
+   "stars": 46153,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "977eb1ad3e6f75c65dc743055f6bf429f92c5d8d",
+   "files": {
+    "AGENTS.md": 6902
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 176,
+   "repo": "Leaflet/Leaflet",
+   "stars": 46043,
+   "licence": "bsd-2-clause",
+   "language": "JavaScript",
+   "sha": "5c424eca059870cd267a3fbf61f04ca51c1d2547",
+   "files": {
+    "AGENTS.md": 1678
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 177,
+   "repo": "langchain-ai/langgraph",
+   "stars": 45920,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "c3c96aea56269a2f1c4cc546b5b25547dd27bfaa",
+   "files": {
+    "AGENTS.md": 4234
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 178,
+   "repo": "THU-MAIC/OpenMAIC",
+   "stars": 45875,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "05c9815a04ee07f05b20ed03060db6d18a215025",
+   "files": {
+    "AGENTS.md": 3295
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 179,
+   "repo": "zhaoxuya520/reverse-skill",
+   "stars": 45843,
+   "licence": "mit",
+   "language": "PowerShell",
+   "sha": "b972ad0e90f26d8f044828f004da22a4a585da12",
+   "files": {
+    "AGENTS.md": 3676,
+    "CLAUDE.md": 1374
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 180,
+   "repo": "ColorlibHQ/AdminLTE",
+   "stars": 45719,
+   "licence": "mit",
+   "language": "Astro",
+   "sha": "6b146dc63cde8fffabd0089ca0fae0597167236f",
+   "files": {
+    "AGENTS.md": 2985
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 181,
+   "repo": "grpc/grpc",
+   "stars": 45487,
+   "licence": "apache-2.0",
+   "language": "C++",
+   "sha": "507a953784e9ea8e02b2bae95f0c0568eb1b6ac1",
+   "files": {
+    "AGENTS.md": 3176
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 182,
+   "repo": "ccxt/ccxt",
+   "stars": 45106,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "c8ac0b4547f98559a626166f50b9fe24c0e18ad9",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 41342
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 183,
+   "repo": "apache/spark",
+   "stars": 44741,
+   "licence": "apache-2.0",
+   "language": "Scala",
+   "sha": "94dacb084b1b881c37f9d065406c7b52485df844",
+   "files": {
+    "AGENTS.md": 7078,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 184,
+   "repo": "colinhacks/zod",
+   "stars": 44643,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+   "files": {
+    "AGENTS.md": 22032,
+    "CLAUDE.md": 9,
+    ".cursorrules": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 185,
+   "repo": "ray-project/ray",
+   "stars": 44468,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "85a0b259cea3e7b14a1596f6c0781b0bc28154f1",
+   "files": {
+    "AGENTS.md": 5989
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 186,
+   "repo": "gradio-app/gradio",
+   "stars": 44256,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "e68854a38114e6cc3b02ac8729258fddc0506681",
+   "files": {
+    "AGENTS.md": 3799
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 187,
+   "repo": "babel/babel",
+   "stars": 44088,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "ab263aa580b7d5dfd995018a2bf7cf614c50e2da",
+   "files": {
+    "AGENTS.md": 11441
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 188,
+   "repo": "sxyazi/yazi",
+   "stars": 43930,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "d827362816782cba518c6bba9a8c7bec95b8a982",
+   "files": {
+    "AGENTS.md": 13097
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 189,
+   "repo": "duckdb/duckdb",
+   "stars": 43800,
+   "licence": "mit",
+   "language": "C++",
+   "sha": "c3285b74725adf478a95b17c43a17083cf0a1586",
+   "files": {
+    "AGENTS.md": 19993,
+    "CLAUDE.md": 10
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 190,
+   "repo": "agno-agi/agno",
+   "stars": 43409,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "a98f850aab9097c029b3c8022ab0f37f835daded",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 8475,
+    ".cursorrules": 4446
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 191,
+   "repo": "deepspeedai/DeepSpeed",
+   "stars": 43391,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "a6f3beb11e4897b28a4cbda6af84f06765938c16",
+   "files": {
+    "AGENTS.md": 8040
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 192,
+   "repo": "wshobson/agents",
+   "stars": 43280,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+   "files": {
+    "AGENTS.md": 7035,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {
+    "000-project-conventions.mdc": 1253,
+    "010-python-tooling.mdc": 675,
+    "020-agent-skill-authoring.mdc": 1483
+   }
+  },
+  {
+   "rank": 193,
+   "repo": "storytold/artcraft",
+   "stars": 43176,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "02f782f20aec5e375f199f0fc1030b95786d75a1",
+   "files": {
+    "AGENTS.md": 11405,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 194,
+   "repo": "fastlane/fastlane",
+   "stars": 42594,
+   "licence": "mit",
+   "language": "Ruby",
+   "sha": "bdbf48e84b1581709b932ab8db0c37806b492491",
+   "files": {
+    "AGENTS.md": 1576
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 195,
+   "repo": "vercel-labs/skills",
+   "stars": 42558,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862",
+   "files": {
+    "AGENTS.md": 15451
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 196,
+   "repo": "lfnovo/open-notebook",
+   "stars": 42541,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "ef2ef536f0a22af363c03429333af699f0e643ca",
+   "files": {
+    "AGENTS.md": 4121,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 197,
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "stars": 42324,
+   "licence": "mit",
+   "language": "Shell",
+   "sha": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+   "files": {
+    "CLAUDE.md": 3416
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 198,
+   "repo": "facebookresearch/faiss",
+   "stars": 42051,
+   "licence": "mit",
+   "language": "C++",
+   "sha": "8347d00d18539ab6a5f97c5acef414d03865cf6e",
+   "files": {
+    "AGENTS.md": 8749
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 199,
+   "repo": "php/php-src",
+   "stars": 41894,
+   "licence": "bsd-3-clause",
+   "language": "C",
+   "sha": "fde0a472a23eaa70b81e403f3a753c1a2da875c8",
+   "files": {
+    "AGENTS.md": 552
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 200,
+   "repo": "github/awesome-copilot",
+   "stars": 41882,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "43a11657b19afaa96568f4736a14f80583b8f583",
+   "files": {
+    "AGENTS.md": 18016,
+    ".github/copilot-instructions.md": 4629
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 201,
+   "repo": "anthropics/financial-services",
+   "stars": 41711,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "18162e3e891fc005e5e44523e392e73a1a202da8",
+   "files": {
+    "CLAUDE.md": 3712
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 202,
+   "repo": "cjpais/Handy",
+   "stars": 41606,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "81acb85ccc0a08e920e00264edb0c32a08213066",
+   "files": {
+    "AGENTS.md": 14719,
+    "CLAUDE.md": 16
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 203,
+   "repo": "apache/dubbo",
+   "stars": 41564,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "ecad882b2c43e42de0f26d9f2ffb376e8b3eda4d",
+   "files": {
+    "AGENTS.md": 1677
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 204,
+   "repo": "appsmithorg/appsmith",
+   "stars": 41350,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "a1abc1fa2d1ebc0fb1dc3854379a7e9141de78f8",
+   "files": {},
+   "cursor_rules": {
+    "README.md": 1658,
+    "agent-behavior.mdc": 3795,
+    "backend.mdc": 1558,
+    "frontend.mdc": 1697,
+    "index.mdc": 2036,
+    "infra.mdc": 1709,
+    "playwright.mdc": 13655,
+    "regen-helm-schema.mdc": 2520
+   }
+  },
+  {
+   "rank": 205,
+   "repo": "nushell/nushell",
+   "stars": 41329,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "822b13724233ac7eb9aefebb5a0b83d797f2bf64",
+   "files": {
+    "AGENTS.md": 2365,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 206,
+   "repo": "Yeachan-Heo/oh-my-claudecode",
+   "stars": 41237,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+   "files": {
+    "AGENTS.md": 23024,
+    "CLAUDE.md": 6002
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 207,
+   "repo": "codewhale-hq/Codewhale",
+   "stars": 41218,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "6de77844cd6e3f414774a1f1a9fa0ddfd51485e6",
+   "files": {
+    "AGENTS.md": 5811,
+    "CLAUDE.md": 472
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 208,
+   "repo": "schollz/croc",
+   "stars": 41115,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "7b4b92fae080aecad8b8f1fe5c0d36b5f642a9b9",
+   "files": {
+    "AGENTS.md": 4178
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 209,
+   "repo": "HKUDS/LightRAG",
+   "stars": 41052,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "0c1b5e7b240334a022fc6931cc119d9c88486c58",
+   "files": {
+    "AGENTS.md": 45991,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 210,
+   "repo": "trpc/trpc",
+   "stars": 41045,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "c2ea990c35360a12a4349f9793c90f05f9eb97f2",
+   "files": {
+    "AGENTS.md": 3607
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 211,
+   "repo": "styled-components/styled-components",
+   "stars": 41040,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "2adbccb48ed970826ca6b496ab118968d81688c0",
+   "files": {
+    "AGENTS.md": 37667
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 212,
+   "repo": "hyprwm/Hyprland",
+   "stars": 40920,
+   "licence": "bsd-3-clause",
+   "language": "C++",
+   "sha": "87a4d945eefd0f74bb06a9d3a1fc05aa4cee8ee3",
+   "files": {
+    "AGENTS.md": 6206
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 213,
+   "repo": "pingcap/tidb",
+   "stars": 40810,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "86e528b330bf0df5a8f9fcc2f7099b992f5ee022",
+   "files": {
+    "AGENTS.md": 14516,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 214,
+   "repo": "chakra-ui/chakra-ui",
+   "stars": 40779,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "289a1a0ef83ed12265a023d1de3b83aceb0b9a89",
+   "files": {
+    "CLAUDE.md": 9398
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 215,
+   "repo": "JCodesMore/ai-website-cloner-template",
+   "stars": 40778,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "14085f8ba2a15b5e7f509c78dfc4017dbbfced6d",
+   "files": {
+    "AGENTS.md": 3164,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 216,
+   "repo": "can1357/oh-my-pi",
+   "stars": 40632,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "8a4926cf608e19d8ac403b148a714d851dd66dbb",
+   "files": {
+    "AGENTS.md": 29454
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 217,
+   "repo": "microsoft/playwright-mcp",
+   "stars": 40607,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "1c3292069e5e04b6f206734eaa64464c6fc10cea",
+   "files": {
+    "AGENTS.md": 5256
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 218,
+   "repo": "gofiber/fiber",
+   "stars": 40436,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "2baff8448fdbeb5e4a1ec30c1c836874e8bed07d",
+   "files": {
+    "AGENTS.md": 8300,
+    ".github/copilot-instructions.md": 404
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 219,
+   "repo": "Kong/insomnia",
+   "stars": 40203,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "d02bc193e34b94d9e58fc6cd8d465ebcfee360ca",
+   "files": {
+    "AGENTS.md": 10164,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 220,
+   "repo": "DioxusLabs/dioxus",
+   "stars": 40033,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "53c8f4555bcbc1c0869b3d8e5ead760d2ea37743",
+   "files": {
+    "AGENTS.md": 3939
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 221,
+   "repo": "mindsdb/mindshub",
+   "stars": 39914,
+   "licence": "mit",
+   "language": "Makefile",
+   "sha": "3f7d3c690295c52b64f512333c59465d20bce0b9",
+   "files": {
+    "CLAUDE.md": 7452
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 222,
+   "repo": "virgiliojr94/book-to-skill",
+   "stars": 39824,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "7675fe1c59cd0999953a0935c5617185370724e9",
+   "files": {
+    "AGENTS.md": 5693,
+    "CLAUDE.md": 134
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 223,
+   "repo": "spacedriveapp/spacedrive",
+   "stars": 39702,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "7638d9e3cea1a2fb5ecc5cda426c149eb0a06f30",
+   "files": {
+    "AGENTS.md": 23473,
+    "CLAUDE.md": 4086
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 224,
+   "repo": "The-Vibe-Company/quivr",
+   "stars": 39673,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "2e2b0f85dd844504371d42fbd1108275de41e46d",
+   "files": {
+    "AGENTS.md": 7603
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 225,
+   "repo": "AlexsJones/llmfit",
+   "stars": 39640,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "4b6109fde51b1132526f88872eb3319f6072d662",
+   "files": {
+    "AGENTS.md": 13299
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 226,
+   "repo": "docker/compose",
+   "stars": 39294,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "2beea81d5c5981b98b3643793e26d41110e4dddf",
+   "files": {
+    "AGENTS.md": 6394,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 227,
+   "repo": "ueberdosis/tiptap",
+   "stars": 39232,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "484adbeeb15597750cc93cf9b9c733db65a7cea4",
+   "files": {
+    "AGENTS.md": 12366,
+    "CLAUDE.md": 9,
+    ".github/copilot-instructions.md": 182
+   },
+   "cursor_rules": {
+    "pull-request.mdc": 262
+   }
+  },
+  {
+   "rank": 228,
+   "repo": "CopilotKit/CopilotKit",
+   "stars": 39156,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "bd8b22b29fddae1132198838da577115eac9cfbc",
+   "files": {
+    "AGENTS.md": 10100,
+    "CLAUDE.md": 4472
+   },
+   "cursor_rules": {
+    "agent-development.mdc": 4039,
+    "copilotkit-architecture.mdc": 1871,
+    "development-workflow.mdc": 1959,
+    "examples-and-demos.mdc": 2479,
+    "frontend-development.mdc": 4771,
+    "quick-reference.mdc": 2671,
+    "suggestions-development.mdc": 6359,
+    "working-with-rules.mdc": 246
+   }
+  },
+  {
+   "rank": 229,
+   "repo": "h4ckf0r0day/obscura",
+   "stars": 39104,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "369edbe037f5fac5d9c379561e047a18f843f632",
+   "files": {
+    "AGENTS.md": 10629
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 230,
+   "repo": "ant-design/ant-design-pro",
+   "stars": 39013,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "c70e0d89525933c4dab373143d486c93331392fb",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 6083
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 231,
+   "repo": "microsoft/Data-Science-For-Beginners",
+   "stars": 38275,
+   "licence": "mit",
+   "language": "Jupyter Notebook",
+   "sha": "4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f",
+   "files": {
+    "AGENTS.md": 11068
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 232,
+   "repo": "blakeblackshear/frigate",
+   "stars": 38273,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "b931eee28e75b2d1d95ddce0c779c08f41668e9e",
+   "files": {
+    "AGENTS.md": 14393,
+    "CLAUDE.md": 9,
+    ".github/copilot-instructions.md": 9
+   },
+   "cursor_rules": {
+    "frontend-always-use-translation-files.mdc": 166
+   }
+  },
+  {
+   "rank": 233,
+   "repo": "keycloak/keycloak",
+   "stars": 38253,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "c41e335a8ef722a0842e8ce2a9c91b62190f4bd5",
+   "files": {
+    "AGENTS.md": 3125,
+    "CLAUDE.md": 11,
+    ".github/copilot-instructions.md": 3995
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 234,
+   "repo": "vlang/v",
+   "stars": 38185,
+   "licence": "mit",
+   "language": "V",
+   "sha": "aecda3a234fdd73aeb6a34818811dfac7f86ee00",
+   "files": {
+    "AGENTS.md": 9660
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 235,
+   "repo": "block/buzz",
+   "stars": 37941,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "f6ed6aeec4bd95675afc2a914c69a29039f9190d",
+   "files": {
+    "AGENTS.md": 41380,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 236,
+   "repo": "alibaba/arthas",
+   "stars": 37651,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "f320dddd3a7041135834aa6cc208a60bf6d4b8dc",
+   "files": {
+    "AGENTS.md": 3461
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 237,
+   "repo": "anywhere-labs/dsh-desktop",
+   "stars": 37362,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "e87983988b6168e1d19fc46ea9b8df5a4ed193dd",
+   "files": {
+    "AGENTS.md": 7254,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 238,
+   "repo": "huggingface/pytorch-image-models",
+   "stars": 37324,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "1fe0e65de3e52ecf83cd4bcc997d2c3abd9232cc",
+   "files": {
+    "AGENTS.md": 3493,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 239,
+   "repo": "wailsapp/wails",
+   "stars": 37295,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "9ae63bca6edcdfefadd07d048f278e25b2e62794",
+   "files": {
+    "AGENTS.md": 10886,
+    "CLAUDE.md": 493
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 240,
+   "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+   "stars": 37228,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "54a798831d2266a3ca61ce68a7acb80b81160d57",
+   "files": {
+    "AGENTS.md": 2472,
+    ".github/copilot-instructions.md": 16809
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 241,
+   "repo": "pnpm/pnpm",
+   "stars": 37223,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "4fd56cc45dc9367498e20ba82089910e4e371d36",
+   "files": {
+    "AGENTS.md": 28245
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 242,
+   "repo": "utmapp/UTM",
+   "stars": 37203,
+   "licence": "apache-2.0",
+   "language": "Swift",
+   "sha": "3d4b8d8cb1ce93a8b1a9610695c12487685f0c15",
+   "files": {
+    "AGENTS.md": 3172,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 243,
+   "repo": "solidjs/solid",
+   "stars": 37106,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "c6b68980dfd19825eb7e5a072a4fd91ce436ace1",
+   "files": {
+    "AGENTS.md": 16859
+   },
+   "cursor_rules": {
+    "signals.mdc": 5760,
+    "solid-core.mdc": 3481,
+    "testing-patterns.mdc": 2867,
+    "web.mdc": 6564
+   }
+  },
+  {
+   "rank": 244,
+   "repo": "rustfs/rustfs",
+   "stars": 36963,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "e40c529f7411f69930769c0edba65dfe15a437d1",
+   "files": {
+    "AGENTS.md": 16224,
+    ".github/copilot-instructions.md": 12
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 245,
+   "repo": "jdx/mise",
+   "stars": 36833,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "c3104aa22747bfa1ace2c7338f3e07904f956a15",
+   "files": {
+    "AGENTS.md": 34522,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {
+    "conventional_commits.mdc": 1625,
+    "development.mdc": 489,
+    "testing.mdc": 929
+   }
+  },
+  {
+   "rank": 246,
+   "repo": "gchq/CyberChef",
+   "stars": 36678,
+   "licence": "apache-2.0",
+   "language": "JavaScript",
+   "sha": "d5bf6b50fe9677b04f490c30232d16a15990b6a8",
+   "files": {
+    "AGENTS.md": 3679
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 247,
+   "repo": "NandhaKishorM/laya",
+   "stars": 36215,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "a105ae3e720666d8b75907ce2e77576344829718",
+   "files": {
+    "AGENTS.md": 2782
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 248,
+   "repo": "motiondivision/motion",
+   "stars": 36143,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "00dc9a024f3793fdd8f1d7b377cf61d0fd274db4",
+   "files": {
+    "AGENTS.md": 1270,
+    "CLAUDE.md": 13214,
+    ".cursorrules": 235
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 249,
+   "repo": "alan2207/bulletproof-react",
+   "stars": 36098,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "9506629ed003a561c6627735480cce4994244bb4",
+   "files": {
+    "AGENTS.md": 9161
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 250,
+   "repo": "google-research/timesfm",
+   "stars": 36048,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "918df02c9d366b2145bc5876135fa2131d3ed2a6",
+   "files": {
+    "AGENTS.md": 1261
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 251,
+   "repo": "lerna/lerna",
+   "stars": 36030,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "b3b870558009d0d4fd79c5f3c9ec92dcb40a40ca",
+   "files": {
+    "AGENTS.md": 3306,
+    "CLAUDE.md": 6755
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 252,
+   "repo": "qdrant/qdrant",
+   "stars": 35908,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "0e7061a7ad2e0660ca7507ad154eb2e95e6f51c6",
+   "files": {
+    "CLAUDE.md": 5589
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 253,
+   "repo": "vxcontrol/pentagi",
+   "stars": 35785,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "bfe9bf15a5748c71d265cad6c1ef8eab293ce98b",
+   "files": {
+    "CLAUDE.md": 34667
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 254,
+   "repo": "sahat/hackathon-starter",
+   "stars": 35254,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "11c0106fea0f2fb886cdc314802d812cfaa1819c",
+   "files": {
+    "AGENTS.md": 30069,
+    "CLAUDE.md": 171
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 255,
+   "repo": "meta/astryx",
+   "stars": 35212,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "08c80908b90bec71353fd87a674721680fe4682a",
+   "files": {
+    "AGENTS.md": 16906,
+    "CLAUDE.md": 232
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 256,
+   "repo": "netty/netty",
+   "stars": 35073,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "1781208e027d56bb6a376d438960c07b40c2c40e",
+   "files": {
+    "AGENTS.md": 3843
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 257,
+   "repo": "backstage/backstage",
+   "stars": 34996,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "e0697c3be927b7bd18cd2bc916cd851eee120d96",
+   "files": {
+    "AGENTS.md": 8807,
+    ".github/copilot-instructions.md": 2855
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 258,
+   "repo": "NginxProxyManager/nginx-proxy-manager",
+   "stars": 34970,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "ed29cccd26422e5cc7118251f87d707737ba856f",
+   "files": {
+    "AGENTS.md": 6955,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 259,
+   "repo": "AgriciDaniel/claude-seo",
+   "stars": 34930,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+   "files": {
+    "AGENTS.md": 10239,
+    "CLAUDE.md": 21876
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 260,
+   "repo": "davila7/claude-code-templates",
+   "stars": 34855,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "f878669f683c5d1f75c3efb1eee86384467ce7f0",
+   "files": {
+    "CLAUDE.md": 84434
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 261,
+   "repo": "iOfficeAI/AionUi",
+   "stars": 34680,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "e108b6b56b1a6eb99a00904878d0582f657b2908",
+   "files": {
+    "AGENTS.md": 7768,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 262,
+   "repo": "SeleniumHQ/selenium",
+   "stars": 34624,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "fbeba66da36b3f182670b043a07338c081e769a6",
+   "files": {
+    "AGENTS.md": 6065,
+    "CLAUDE.md": 11,
+    ".github/copilot-instructions.md": 110
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 263,
+   "repo": "trycua/cua",
+   "stars": 34559,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "0b7a14ae514900f65eae7da871795c2e09a86823",
+   "files": {
+    "AGENTS.md": 11474,
+    "CLAUDE.md": 43
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 264,
+   "repo": "apache/kafka",
+   "stars": 34421,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "d0f8e2d0674fa8914823f6868238705c47abdf92",
+   "files": {
+    "AGENTS.md": 10000
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 265,
+   "repo": "pcottle/learnGitBranching",
+   "stars": 34298,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "d8a16333aad3616ac638c0c5692fbe9aa20fe54c",
+   "files": {
+    "CLAUDE.md": 8910
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 266,
+   "repo": "78/xiaozhi-esp32",
+   "stars": 34267,
+   "licence": "mit",
+   "language": "C++",
+   "sha": "64fce182127080bcb7854c13206dc37a60ccd217",
+   "files": {
+    "AGENTS.md": 4866
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 267,
+   "repo": "swc-project/swc",
+   "stars": 34225,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "49957544a2049c4a57ff5ec7ff40387f0f3f7436",
+   "files": {
+    "AGENTS.md": 10360
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 268,
+   "repo": "garrytan/gbrain",
+   "stars": 33984,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "b93a1a938ba6915b7c5f74fac9803f35e83e2b28",
+   "files": {
+    "AGENTS.md": 14166,
+    "CLAUDE.md": 12174
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 269,
+   "repo": "topoteretes/cognee",
+   "stars": 33869,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "351fc3274bd7697307e5caec3cd487fdcac62329",
+   "files": {
+    "AGENTS.md": 6477,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 270,
+   "repo": "k1tbyte/Wand-Enhancer",
+   "stars": 33698,
+   "licence": "apache-2.0",
+   "language": "C#",
+   "sha": "e8aecad4f9ea26c3820dfebda6371c6fef0f3035",
+   "files": {
+    "AGENTS.md": 107,
+    "CLAUDE.md": 2365
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 271,
+   "repo": "zeroclaw-labs/zeroclaw",
+   "stars": 33696,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "8d6269acae09f2f4a76b893503c71606de54fd70",
+   "files": {
+    "AGENTS.md": 4563,
+    "CLAUDE.md": 431
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 272,
+   "repo": "google/comprehensive-rust",
+   "stars": 33645,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "fe9f54e3e164901c5ada65b8daa39f7e2eba56ca",
+   "files": {
+    "GEMINI.md": 11785
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 273,
+   "repo": "projectdiscovery/nuclei",
+   "stars": 33595,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "a716951fdc2b24e184016852681941beacd036e6",
+   "files": {
+    "CLAUDE.md": 4224
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 274,
+   "repo": "remix-run/remix",
+   "stars": 33574,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "5651744e63ad691a41af50f337aecfa875d9c428",
+   "files": {
+    "AGENTS.md": 10548,
+    "CLAUDE.md": 469
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 275,
+   "repo": "alibaba/nacos",
+   "stars": 33561,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "d58e2bf4cd86f927e9877f551802bd6b677496b0",
+   "files": {
+    "AGENTS.md": 24727,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 276,
+   "repo": "podman-container-tools/podman",
+   "stars": 33474,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "bcab6c9b5aaa8cf823180901f61338975c5b1bf9",
+   "files": {
+    "AGENTS.md": 9132
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 277,
+   "repo": "getzep/graphiti",
+   "stars": 33347,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "736cc2a1bf96a375242c94d2642b5ecb1b1fe1e2",
+   "files": {
+    "AGENTS.md": 7644,
+    "CLAUDE.md": 6365,
+    ".github/copilot-instructions.md": 2172
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 278,
+   "repo": "Zackriya-Solutions/meetily",
+   "stars": 33317,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "2166bc6fe3ba585580f3f94b79cda7e7b91deb76",
+   "files": {
+    "AGENTS.md": 6600,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 279,
+   "repo": "binarywang/WxJava",
+   "stars": 33228,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "d9bd1bc136142641d1bdedb91f1e186c974375a9",
+   "files": {
+    "AGENTS.md": 9188,
+    ".github/copilot-instructions.md": 6815
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 280,
+   "repo": "decolua/9router",
+   "stars": 33205,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "1f3117cd4102fa576654301a7d7f7b207361492b",
+   "files": {
+    "CLAUDE.md": 8186
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 281,
+   "repo": "ScrapeGraphAI/Scrapegraph-ai",
+   "stars": 33092,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "194055e203afce41ed4e70365dbc416bad756115",
+   "files": {
+    "AGENTS.md": 5217
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 282,
+   "repo": "tirth8205/code-review-graph",
+   "stars": 33059,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "bbdda4b9e4b4818a9f04d7ef96ac0e50da13f208",
+   "files": {
+    "AGENTS.md": 2958,
+    "CLAUDE.md": 16063,
+    "GEMINI.md": 457,
+    ".github/copilot-instructions.md": 2354
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 283,
+   "repo": "labstack/echo",
+   "stars": 32930,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "59aacddc4a13904b8a80a76f1ec838c495b5feca",
+   "files": {
+    "CLAUDE.md": 3132
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 284,
+   "repo": "atuinsh/atuin",
+   "stars": 32914,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "df364cf9fb75476992f810213d89b96ba4b93a76",
+   "files": {
+    "AGENTS.md": 10545
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 285,
+   "repo": "filamentphp/filament",
+   "stars": 32659,
+   "licence": "mit",
+   "language": "PHP",
+   "sha": "5be5dd00270b7a4c72ce6580d3d6d8bd4aadab91",
+   "files": {
+    "AGENTS.md": 7822,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 286,
+   "repo": "googleworkspace/cli",
+   "stars": 32645,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+   "files": {
+    "AGENTS.md": 11981,
+    "CLAUDE.md": 110
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 287,
+   "repo": "conductor-oss/conductor",
+   "stars": 32540,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "4791d391c923c6eef6c6ccffc12528938bd5f563",
+   "files": {
+    "AGENTS.md": 9532,
+    "CLAUDE.md": 2889
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 288,
+   "repo": "floci-io/floci",
+   "stars": 32367,
+   "licence": "mit",
+   "language": "Java",
+   "sha": "94a5ab27cb0e4c23a5fb537c78e35cba9d613936",
+   "files": {
+    "AGENTS.md": 27798,
+    ".github/copilot-instructions.md": 5683
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 289,
+   "repo": "openai/openai-python",
+   "stars": 32316,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "22bb48120f0835d23f049e198f95dcb29d982c2f",
+   "files": {
+    "AGENTS.md": 4470
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 290,
+   "repo": "hasura/graphql-engine",
+   "stars": 32122,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "37ba00959084b032529fb8015cf457d0ae1bf40f",
+   "files": {
+    "AGENTS.md": 1857
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 291,
+   "repo": "supermemoryai/supermemory",
+   "stars": 32110,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "df8f44b73652dc28f7a37ec0c4c355bcb3ef6721",
+   "files": {
+    "AGENTS.md": 12373,
+    "CLAUDE.md": 3975
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 292,
+   "repo": "mantinedev/mantine",
+   "stars": 32073,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "95566bdab62a3aa1ff9924341d0a519d11a914b2",
+   "files": {
+    "AGENTS.md": 2165,
+    "CLAUDE.md": 5001
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 293,
+   "repo": "alpinejs/alpine",
+   "stars": 32062,
+   "licence": "mit",
+   "language": "HTML",
+   "sha": "5e024b4aa33a39cbbc3cafbf5d52cf2e3be2d040",
+   "files": {
+    "CLAUDE.md": 3466
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 294,
+   "repo": "tobi/qmd",
+   "stars": 31891,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "335195b753096a232a6a0171ec9c1e11f0d51719",
+   "files": {
+    "CLAUDE.md": 7566
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 295,
+   "repo": "langchain-ai/deepagents",
+   "stars": 31823,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "1a78691df5d639707fc94a9b0a51a9e425c69dc1",
+   "files": {
+    "AGENTS.md": 12629
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 296,
+   "repo": "ReactiveX/rxjs",
+   "stars": 31731,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "60d632c3878d7237f2d405d9517091899d553f6d",
+   "files": {
+    "AGENTS.md": 3735
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 297,
+   "repo": "fabricjs/fabric.js",
+   "stars": 31573,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "fa7d6677ab2be987105e34bc3a4d3221ac9a8023",
+   "files": {
+    "AGENTS.md": 4403
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 298,
+   "repo": "ComposioHQ/composio",
+   "stars": 31469,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "9f844a8c1cadcb4ffbc9de181398c9605e20fd91",
+   "files": {
+    "AGENTS.md": 7111,
+    "CLAUDE.md": 199
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 299,
+   "repo": "vercel/turborepo",
+   "stars": 31433,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "adcc3e4bad4e9683a8b0076920328b1a859225cb",
+   "files": {
+    "AGENTS.md": 2365
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 300,
+   "repo": "heroui-inc/heroui",
+   "stars": 31363,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "1779d14600e21bb7a2bcffe18f847fe00cd6f8b0",
+   "files": {
+    "AGENTS.md": 19330,
+    "CLAUDE.md": 35211
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 301,
+   "repo": "nanocoai/nanoclaw",
+   "stars": 31222,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "7189cc58ef24e10c12734b7a466093ebd0bbd22a",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 34122
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 302,
+   "repo": "QwenLM/qwen-code",
+   "stars": 31164,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "ca374af951e450afe833d8184d50c7aeef759e93",
+   "files": {
+    "AGENTS.md": 19302,
+    "CLAUDE.md": 323
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 303,
+   "repo": "shardeum/shardeum",
+   "stars": 31136,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "0c454caf067f7b896569eabdd5f47cb8b61738b3",
+   "files": {
+    "CLAUDE.md": 4042
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 304,
+   "repo": "transloadit/uppy",
+   "stars": 31103,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "8e6e067c3efcc7dc37bcd5b84bdaa4993f8f2d60",
+   "files": {
+    "AGENTS.md": 5014
+   },
+   "cursor_rules": {
+    "headless-components.mdc": 3127,
+    "svelte.mdc": 2437,
+    "uppy-core.mdc": 9373
+   }
+  },
+  {
+   "rank": 305,
+   "repo": "assafelovic/gpt-researcher",
+   "stars": 31083,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+   "files": {
+    ".cursorrules": 5939
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 306,
+   "repo": "openai/openai-agents-python",
+   "stars": 31074,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "a63c6112882b1c6d9bee9a74b057208d6dd10d92",
+   "files": {
+    "AGENTS.md": 16627,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 307,
+   "repo": "better-auth/better-auth",
+   "stars": 31006,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "6420ad7a37b831bed2f3494c9f858ca2d15cac50",
+   "files": {
+    "AGENTS.md": 6526,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 308,
+   "repo": "milind-soni/OpenMausBot",
+   "stars": 30998,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "8da3d5f4e1294a5d3f43c5ffb67c8b3452eb7d15",
+   "files": {
+    "AGENTS.md": 1346
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 309,
+   "repo": "alirezarezvani/claude-skills",
+   "stars": 30981,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+   "files": {
+    "CLAUDE.md": 124263,
+    "GEMINI.md": 3114
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 310,
+   "repo": "rohitg00/agentmemory",
+   "stars": 30794,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "4b592eab3d5134cc42641a0750b33eac8aa69834",
+   "files": {
+    "AGENTS.md": 7711
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 311,
+   "repo": "actualbudget/actual",
+   "stars": 30729,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "e76d7a2e2f4353c0702e794a36370fc8284d3703",
+   "files": {
+    "AGENTS.md": 19740,
+    "CLAUDE.md": 50
+   },
+   "cursor_rules": {
+    "pr-and-commit.mdc": 353
+   }
+  },
+  {
+   "rank": 312,
+   "repo": "huggingface/smolagents",
+   "stars": 30693,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "d70f95ee6f03f670b05db903504b5d4c31d388c2",
+   "files": {
+    "AGENTS.md": 1226
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 313,
+   "repo": "statelyai/xstate",
+   "stars": 30613,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "8a951d8c5ebf8b5ca06673f34f05c48b443e91ab",
+   "files": {
+    "AGENTS.md": 1601,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 314,
+   "repo": "helm/helm",
+   "stars": 30611,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "3624c86f651d96355af11f0ca0ad3ccb56a09f1c",
+   "files": {
+    "AGENTS.md": 3626
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 315,
+   "repo": "kestra-io/kestra",
+   "stars": 30469,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "61fba4983b322a669bff428aa0f31e49db423a80",
+   "files": {
+    "AGENTS.md": 31178,
+    "CLAUDE.md": 10
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 316,
+   "repo": "jitsi/jitsi-meet",
+   "stars": 30370,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "f1fa2295bfaba55679250a98f4b537b7ada12b69",
+   "files": {
+    "CLAUDE.md": 15086
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 317,
+   "repo": "Genesis-Embodied-AI/genesis-world",
+   "stars": 30366,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "4099d24b3ca63d36dbec6f2ec5ae39f98b368132",
+   "files": {
+    "AGENTS.md": 69473,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 318,
+   "repo": "simstudioai/sim",
+   "stars": 30266,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "9db78c69e65984cec1e4ad1e70e79362954103d7",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 12664
+   },
+   "cursor_rules": {
+    "constitution.mdc": 4356,
+    "emcn-components.mdc": 10891,
+    "sim-api-contracts.mdc": 10383,
+    "sim-architecture.mdc": 3290,
+    "sim-caching.mdc": 5525,
+    "sim-components.mdc": 3297,
+    "sim-content-delivery.mdc": 8410,
+    "sim-hooks.mdc": 4829,
+    "sim-imports.mdc": 3145,
+    "sim-integrations.mdc": 3972,
+    "sim-list-ordering.mdc": 8449,
+    "sim-queries.mdc": 11365,
+    "sim-react-performance.mdc": 8121,
+    "sim-sandbox.mdc": 6316,
+    "sim-settings-pages.mdc": 24076,
+    "sim-stores.mdc": 4847,
+    "sim-styling.mdc": 10545,
+    "sim-testing.mdc": 12188,
+    "sim-ui-copy.mdc": 3222,
+    "sim-url-state.mdc": 22464,
+    "sim-workflow-code.mdc": 15058
+   }
+  },
+  {
+   "rank": 319,
+   "repo": "square/leakcanary",
+   "stars": 30014,
+   "licence": "apache-2.0",
+   "language": "Kotlin",
+   "sha": "145f83b2a7fb5d59d945b6f6c24b54834380d29b",
+   "files": {
+    "AGENTS.md": 9815,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 320,
+   "repo": "sampotts/plyr",
+   "stars": 29963,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "5cc85fb53d3682d124bd1872f90735ab348e4603",
+   "files": {
+    "AGENTS.md": 1891
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 321,
+   "repo": "every-app/open-seo",
+   "stars": 29878,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "67c22388ece0ed8a7cdc0ea99120875263459a53",
+   "files": {
+    "AGENTS.md": 8892
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 322,
+   "repo": "chroma-core/chroma",
+   "stars": 29836,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "de23e66316caa9edbc571427c9d9e617a8abf458",
+   "files": {
+    "AGENTS.md": 129,
+    "CLAUDE.md": 2149
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 323,
+   "repo": "apolloconfig/apollo",
+   "stars": 29817,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "d6e9a212b1c37d1af417cc942e6bb768088f2af4",
+   "files": {
+    "AGENTS.md": 4103
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 324,
+   "repo": "alibaba/page-agent",
+   "stars": 29790,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "d8dd334487cb2de14206aa8ca939a1613cd612dc",
+   "files": {
+    "AGENTS.md": 7327,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 325,
+   "repo": "srbhr/Resume-Matcher",
+   "stars": 29522,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "959e4587dab33d7ff849d822b8182e11e7669dfc",
+   "files": {
+    "AGENTS.md": 1114,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 326,
+   "repo": "nrwl/nx",
+   "stars": 29508,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "1bdfcdc55e0b647f99ace34b790de39466269eb0",
+   "files": {
+    "AGENTS.md": 9809,
+    "CLAUDE.md": 10528
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 327,
+   "repo": "gastownhall/beads",
+   "stars": 29427,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "c9d5848a9f844883f269ec59442bb95a0fdc5311",
+   "files": {
+    "AGENTS.md": 13557,
+    "CLAUDE.md": 9,
+    ".github/copilot-instructions.md": 746
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 328,
+   "repo": "ml-explore/mlx",
+   "stars": 29401,
+   "licence": "mit",
+   "language": "C++",
+   "sha": "7666ea5718970a65111a454d6d8319868af4b0ea",
+   "files": {
+    "AGENTS.md": 1595
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 329,
+   "repo": "pmndrs/react-spring",
+   "stars": 29371,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "f04909a395ef580b60bbc5601a356b99f48be23b",
+   "files": {
+    "CLAUDE.md": 16455
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 330,
+   "repo": "jarrodwatts/claude-hud",
+   "stars": 29352,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "2e6e2bffb00adcd1ed97ee702294530b004ad921",
+   "files": {
+    "CLAUDE.md": 5849
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 331,
+   "repo": "envoyproxy/envoy",
+   "stars": 29351,
+   "licence": "apache-2.0",
+   "language": "C++",
+   "sha": "c7806241222ae09952f0251621e41c28a4bc8b85",
+   "files": {
+    "AGENTS.md": 12655
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 332,
+   "repo": "huggingface/lerobot",
+   "stars": 29262,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "56d1c5b1829bb3f06e719f1bd80441bb117de77d",
+   "files": {
+    "AGENTS.md": 5175,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 333,
+   "repo": "invoke-ai/InvokeAI",
+   "stars": 29250,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "f9c489687277bc6fda5cd8ecb246bb6290614b60",
+   "files": {
+    "AGENTS.md": 9558
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 334,
+   "repo": "ArchiveBox/ArchiveBox",
+   "stars": 29166,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "cc6d0ad86793e5c9f0aaf599edd0a64eb5851890",
+   "files": {
+    "AGENTS.md": 3991
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 335,
+   "repo": "mlflow/mlflow",
+   "stars": 29106,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "5e7d23d9d69a517329930bcf19f1bfe1b2a847a0",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 7677
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 336,
+   "repo": "swagger-api/swagger-ui",
+   "stars": 29103,
+   "licence": "apache-2.0",
+   "language": "JavaScript",
+   "sha": "3ff8bf610f65834bae5df80c2d15c555b229314d",
+   "files": {
+    "CLAUDE.md": 32539
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 337,
+   "repo": "yikart/AiToEarn",
+   "stars": 29100,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "5c327587468445ce7dfb9364212a5402a166f50d",
+   "files": {
+    "AGENTS.md": 2056
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 338,
+   "repo": "reflex-dev/reflex",
+   "stars": 29087,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "7417c3abc292b4637a0cd79190761cd04823cbaf",
+   "files": {
+    "AGENTS.md": 14740,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 339,
+   "repo": "BloopAI/vibe-kanban",
+   "stars": 28920,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "09576b3e6589abe3ee11d090fc1abd506bc39272",
+   "files": {
+    "AGENTS.md": 4081,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 340,
+   "repo": "PrefectHQ/fastmcp",
+   "stars": 28878,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "8202f045cc455278eafc4cb5b7327ae0f939f0de",
+   "files": {
+    "AGENTS.md": 21404,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 341,
+   "repo": "HumanSignal/label-studio",
+   "stars": 28827,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "ff5dfa5b18ee3d668ee1c6e0d2338d83cff9f510",
+   "files": {},
+   "cursor_rules": {
+    "async_migrations.mdc": 5432,
+    "cypress_tests.mdc": 20487,
+    "design.mdc": 9360,
+    "iterate_queryset.md": 429,
+    "no-lodash.mdc": 1880,
+    "react.mdc": 4885,
+    "storage-provider.mdc": 21888,
+    "tailwind.mdc": 3577,
+    "typescript.mdc": 2062
+   }
+  },
+  {
+   "rank": 342,
+   "repo": "TanStack/table",
+   "stars": 28742,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "6d48b56fa6391526b9e38214e13b46e90d5e9501",
+   "files": {
+    "AGENTS.md": 2447
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 343,
+   "repo": "bagisto/bagisto",
+   "stars": 28470,
+   "licence": "mit",
+   "language": "PHP",
+   "sha": "407d29eb5fa86ff478a3c66357746f597d116f7e",
+   "files": {
+    "AGENTS.md": 15569,
+    "CLAUDE.md": 119,
+    ".github/copilot-instructions.md": 343
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 344,
+   "repo": "OthmanAdi/planning-with-files",
+   "stars": 28395,
+   "licence": "mit",
+   "language": "Shell",
+   "sha": "0b841ab3c17db9383fa9ec789ea99fe395b5bf8c",
+   "files": {
+    "AGENTS.md": 4699
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 345,
+   "repo": "locustio/locust",
+   "stars": 28325,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "caa7282f2b5c243e0f7bcf20ee6890481bc4f3cb",
+   "files": {
+    "AGENTS.md": 5765
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 346,
+   "repo": "vercel-labs/agent-desktop",
+   "stars": 28298,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "0cb38a8aa9f52837420cd891da51698d7fea81e4",
+   "files": {
+    "AGENTS.md": 4610
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 347,
+   "repo": "JimLiu/baoyu-skills",
+   "stars": 28255,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+   "files": {
+    "CLAUDE.md": 7182
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 348,
+   "repo": "Kilo-Org/kilocode",
+   "stars": 28221,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "e3dedc5ab692910962d10905a4d7a8b68727d98e",
+   "files": {
+    "AGENTS.md": 18553
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 349,
+   "repo": "earthtojake/text-to-cad",
+   "stars": 28218,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "93bdb1a43b705e9964408848d7f11b94f421b433",
+   "files": {
+    "AGENTS.md": 9177
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 350,
+   "repo": "onlook-dev/onlook",
+   "stars": 28202,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "6fbe097f62026fa1742e9e6609c3c094e052e9c2",
+   "files": {
+    "AGENTS.md": 9470,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 351,
+   "repo": "alibaba/druid",
+   "stars": 28128,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "fa8dc9912637a2f729eef9f55356621fec18d40e",
+   "files": {
+    "AGENTS.md": 2447
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 352,
+   "repo": "promptfoo/promptfoo",
+   "stars": 28069,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "058dd5b732045ba754d1183875db2e147c92a826",
+   "files": {
+    "AGENTS.md": 22473
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 353,
+   "repo": "valkey-io/valkey",
+   "stars": 28042,
+   "licence": "bsd-3-clause",
+   "language": "C",
+   "sha": "9eba2f6a3b8188f2e9fe39cc2b4d2bd8bbaf4862",
+   "files": {
+    "AGENTS.md": 3156,
+    ".github/copilot-instructions.md": 1588
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 354,
+   "repo": "agentskills/agentskills",
+   "stars": 27928,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "83021e2be457a9b6679148719c1f6074f0ad975e",
+   "files": {
+    "AGENTS.md": 1960,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 355,
+   "repo": "element-plus/element-plus",
+   "stars": 27891,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "8eb137f0f70e1412846a2bf45ec9bf1e1dfa72fb",
+   "files": {
+    "AGENTS.md": 3674
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 356,
+   "repo": "recharts/recharts",
+   "stars": 27890,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "8c8ebc789b3e77b06328bab4d80f1b843ba68f84",
+   "files": {
+    "AGENTS.md": 2653
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 357,
+   "repo": "eslint/eslint",
+   "stars": 27696,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "26d59893aad873e703ddd8f0b9e477c821e2f55e",
+   "files": {
+    "AGENTS.md": 8242
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 358,
+   "repo": "microsoft/vcpkg",
+   "stars": 27664,
+   "licence": "mit",
+   "language": "CMake",
+   "sha": "0e54c56a29db185d784a3afeb864b8ca822c1866",
+   "files": {
+    "AGENTS.md": 826,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 359,
+   "repo": "Molunerfinn/PicGo",
+   "stars": 27546,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "54240ebb0f86fb4a72df1e7a0746e4d18becb440",
+   "files": {
+    "AGENTS.md": 11866
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 360,
+   "repo": "Devolutions/UniGetUI",
+   "stars": 27536,
+   "licence": "mit",
+   "language": "C#",
+   "sha": "f32560b48d44911357a6311d6a5635451c492f80",
+   "files": {
+    "AGENTS.md": 36824,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 361,
+   "repo": "OpenZeppelin/openzeppelin-contracts",
+   "stars": 27378,
+   "licence": "mit",
+   "language": "Solidity",
+   "sha": "b93ba9f5f01cb21cd7cf1951d1ba946b98b7be21",
+   "files": {
+    "CLAUDE.md": 10493
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 362,
+   "repo": "icsharpcode/ILSpy",
+   "stars": 27281,
+   "licence": "mit",
+   "language": "C#",
+   "sha": "88c628c82d1440c8a54ab44063eb5cad3fef2520",
+   "files": {
+    "AGENTS.md": 16173
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 363,
+   "repo": "quasarframework/quasar",
+   "stars": 27198,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "7ebeed07cec1a5ccb63c495d046230901ae435cc",
+   "files": {
+    "AGENTS.md": 5252
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 364,
+   "repo": "deepset-ai/haystack",
+   "stars": 27175,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "9ed16e372d84b4f4238b438a81b8ccc36a1a8eea",
+   "files": {
+    "AGENTS.md": 9001,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 365,
+   "repo": "angular/angular-cli",
+   "stars": 27019,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "f1ac88214d11765b364ce440840a917ef0861423",
+   "files": {
+    "AGENTS.md": 4723
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 366,
+   "repo": "VoltAgent/awesome-claude-code-subagents",
+   "stars": 26980,
+   "licence": "mit",
+   "language": "Shell",
+   "sha": "ed74d115b7fb7026a22a4f816a8e3250f425e3b4",
+   "files": {
+    "CLAUDE.md": 2488
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 367,
+   "repo": "walkinglabs/learn-harness-engineering",
+   "stars": 26946,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "fe2c4ebd2010aa877b504e141437729296c934e8",
+   "files": {
+    "CLAUDE.md": 3275
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 368,
+   "repo": "microsoft/winget-cli",
+   "stars": 26676,
+   "licence": "mit",
+   "language": "C++",
+   "sha": "794d29b57265de6508aae1fefb41839b7e7a1006",
+   "files": {
+    "AGENTS.md": 1312,
+    ".github/copilot-instructions.md": 8633
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 369,
+   "repo": "AprilNEA/OpenLogi",
+   "stars": 26611,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "61c286b218ea076cfda4a8230966b5a416f47975",
+   "files": {
+    "AGENTS.md": 19412
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 370,
+   "repo": "apache/flink",
+   "stars": 26515,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "b285dbd808c1d4ab40ab2217d5d1b66f55998b3d",
+   "files": {
+    "AGENTS.md": 33149
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 371,
+   "repo": "anomalyco/sst",
+   "stars": 26481,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "6bb81a17bc1525978f6328a674abb3751836b8df",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 1104
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 372,
+   "repo": "citrolabs/ego-lite",
+   "stars": 26478,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "1d6c2e61c99f445f97c5ab1e91b47ee86f207ff9",
+   "files": {
+    "AGENTS.md": 7240
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 373,
+   "repo": "zulip/zulip",
+   "stars": 26388,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "f59fabadc7e916d5095e98b83f13a37a7aaf2adc",
+   "files": {
+    "AGENTS.md": 15929
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 374,
+   "repo": "biomejs/biome",
+   "stars": 26381,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "2782fe170d2b8dce2c7f30d557f25dbf1f68c90e",
+   "files": {
+    "AGENTS.md": 5145
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 375,
+   "repo": "EveryInc/compound-engineering-plugin",
+   "stars": 26351,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
+   "files": {
+    "AGENTS.md": 40711,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 376,
+   "repo": "browserbase/stagehand",
+   "stars": 26272,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "e9c01b35120b944ed9fd92c5b86d1797ec577c87",
+   "files": {
+    "AGENTS.md": 2212
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 377,
+   "repo": "vapor/vapor",
+   "stars": 26227,
+   "licence": "mit",
+   "language": "Swift",
+   "sha": "098aabfec8e30ae8dc47da942b6ae7f3b174a52a",
+   "files": {
+    "AGENTS.md": 3127
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 378,
+   "repo": "bendlang/bend",
+   "stars": 26222,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "7ac3ae514b9b3f7caf9ba579e3a3fab012072554",
+   "files": {
+    "AGENTS.md": 3282
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 379,
+   "repo": "bazelbuild/bazel",
+   "stars": 26166,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "c02f8f798ff65c7e37c64296a83109715eeb004f",
+   "files": {
+    "AGENTS.md": 2357
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 380,
+   "repo": "pascalorg/editor",
+   "stars": 26033,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "470a48576c6006fd3f7462cafe589627df9837a7",
+   "files": {
+    "AGENTS.md": 2985,
+    "CLAUDE.md": 9,
+    "GEMINI.md": 9,
+    ".github/copilot-instructions.md": 12
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 381,
+   "repo": "pulumi/pulumi",
+   "stars": 25982,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "80b2ea983aaed9f838358187f60ac0983b2c54c1",
+   "files": {
+    "AGENTS.md": 5468,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 382,
+   "repo": "mihonapp/mihon",
+   "stars": 25966,
+   "licence": "apache-2.0",
+   "language": "Kotlin",
+   "sha": "200ec95c0f7ef7316244fb7c1b61ea9a0ef99ed2",
+   "files": {
+    "AGENTS.md": 5083,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 383,
+   "repo": "cilium/cilium",
+   "stars": 25961,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "996c426fe2972a363754babf1c1e833a7495a002",
+   "files": {
+    "AGENTS.md": 6485
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 384,
+   "repo": "agentsmd/agents.md",
+   "stars": 25886,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "d001185d792eb6402a58e4cbef1c228b309ec25d",
+   "files": {
+    "AGENTS.md": 2031
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 385,
+   "repo": "NativeScript/NativeScript",
+   "stars": 25712,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "c7015d4c29160f14648f783924032eb4e82a21d4",
+   "files": {
+    "AGENTS.md": 5636
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 386,
+   "repo": "homebridge/homebridge",
+   "stars": 25576,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "40cbf08eed3785fa272be7d147704b0368d7c059",
+   "files": {
+    "CLAUDE.md": 11593,
+    ".github/copilot-instructions.md": 10830
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 387,
+   "repo": "google/elephant-goldfish-model",
+   "stars": 25481,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "e295575105a0877cf5773d315001192d2993b775",
+   "files": {
+    "AGENTS.md": 3968
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 388,
+   "repo": "tursodatabase/turso",
+   "stars": 25463,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "12401e8c873fe676f1ab149d8951ac17f90aaa39",
+   "files": {
+    "AGENTS.md": 6668,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 389,
+   "repo": "Dao-AILab/flash-attention",
+   "stars": 25386,
+   "licence": "bsd-3-clause",
+   "language": "Python",
+   "sha": "cee706055392ec091d41f43a03000dfd965e1709",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 10066
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 390,
+   "repo": "flipped-aurora/gin-vue-admin",
+   "stars": 25163,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "dcac232afb56d17c167840f69864d2765c2ca512",
+   "files": {},
+   "cursor_rules": {
+    "project_rules.md": 638
+   }
+  },
+  {
+   "rank": 391,
+   "repo": "neoclide/coc.nvim",
+   "stars": 25132,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "2f73f5006cc0a62b73abaca048cc43100fa3704e",
+   "files": {
+    "AGENTS.md": 2089
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 392,
+   "repo": "xerj-org/xerj",
+   "stars": 25110,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "6dc137b1994c954ed7e3712e8838c576c01633c5",
+   "files": {
+    "AGENTS.md": 31147
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 393,
+   "repo": "ayangweb/BongoCat",
+   "stars": 25082,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "47a73ed1765b13fdd674ec356d51b5b16a6b5a5b",
+   "files": {
+    "AGENTS.md": 33159
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 394,
+   "repo": "modelcontextprotocol/python-sdk",
+   "stars": 25079,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "77001c96f9507be0f4d009b83210a384a5e08bda",
+   "files": {
+    "AGENTS.md": 8714,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 395,
+   "repo": "apache/skywalking",
+   "stars": 25040,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "be6d22d8db0e8eec2c305f8bcf4c58ee8d9bc5e4",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 27468
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 396,
+   "repo": "highlightjs/highlight.js",
+   "stars": 25026,
+   "licence": "bsd-3-clause",
+   "language": "JavaScript",
+   "sha": "3241b455734fc65d0afd40310cb7b75ace087219",
+   "files": {
+    "AGENTS.md": 6727
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 397,
+   "repo": "slopus/happy",
+   "stars": 24994,
+   "licence": "mit",
+   "language": "Swift",
+   "sha": "ecbe32fc9a260c8ae1912341425d0deaba84a719",
+   "files": {
+    "AGENTS.md": 1747
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 398,
+   "repo": "go-delve/delve",
+   "stars": 24986,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "a1d041f0cb77d26e4ddc5fd8963858b23c867254",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 12850
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 399,
+   "repo": "lexmount/moli",
+   "stars": 24950,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "19af92b1615bacbac2364a4f7ba98f2abe4bc345",
+   "files": {
+    "AGENTS.md": 609
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 400,
+   "repo": "temporalio/temporal",
+   "stars": 24904,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "c973d3f23eacddea94d872aad63335fc4008d59c",
+   "files": {
+    "AGENTS.md": 2824,
+    ".github/copilot-instructions.md": 14022
+   },
+   "cursor_rules": {
+    "review.mdc": 190
+   }
+  },
+  {
+   "rank": 401,
+   "repo": "browser-use/jev-ultrafast",
+   "stars": 24875,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "86e0096bf086cc327dccfc365e6cf06af38ac7e6",
+   "files": {
+    "AGENTS.md": 1176
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 402,
+   "repo": "argoproj/argo-cd",
+   "stars": 24768,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "1211894333b37eb367f896ea7deb810ca58f8d63",
+   "files": {
+    "AGENTS.md": 4512,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 403,
+   "repo": "simdjson/simdjson",
+   "stars": 24739,
+   "licence": "apache-2.0",
+   "language": "C++",
+   "sha": "e1aec421bdbb6c0c177ba2c7c8ebb353faa11f5b",
+   "files": {
+    "AGENTS.md": 8482
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 404,
+   "repo": "jundot/omlx",
+   "stars": 24710,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "7ddbe4bc0b529c7bb52d184f2b1f34e6c262598f",
+   "files": {
+    "AGENTS.md": 7427
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 405,
+   "repo": "TecharoHQ/anubis",
+   "stars": 24639,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "c7971de2bd79d4b132bb314165a1ba2301b2b257",
+   "files": {
+    "AGENTS.md": 1287,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 406,
+   "repo": "CymChad/BaseRecyclerViewAdapterHelper",
+   "stars": 24550,
+   "licence": "mit",
+   "language": "Kotlin",
+   "sha": "40997b531652019b10ed2fdd2712da5709dd90d3",
+   "files": {
+    "AGENTS.md": 3055,
+    "CLAUDE.md": 7954
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 407,
+   "repo": "plotly/dash",
+   "stars": 24525,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "c25e077c1541b31092aa1ea2c31b7d2b18b061d9",
+   "files": {
+    "AGENTS.md": 444,
+    "CLAUDE.md": 2711,
+    ".github/copilot-instructions.md": 1576
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 408,
+   "repo": "uutils/coreutils",
+   "stars": 24479,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "91776f6fb8855876830a88cf4ca04c03253c5493",
+   "files": {
+    "AGENTS.md": 2603
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 409,
+   "repo": "verl-project/verl",
+   "stars": 24472,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "acaee214fc1a9af4802718effb02e6995a30dfab",
+   "files": {
+    "AGENTS.md": 2883,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 410,
+   "repo": "onevcat/Kingfisher",
+   "stars": 24417,
+   "licence": "mit",
+   "language": "Swift",
+   "sha": "cf23b422d0e25779a1510a8da1a0bb461552318d",
+   "files": {
+    "AGENTS.md": 4022,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 411,
+   "repo": "super-productivity/super-productivity",
+   "stars": 24395,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "2fc86d607ab1a2f63449fe00b8e8399327a08dc0",
+   "files": {
+    "AGENTS.md": 15601,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 412,
+   "repo": "PrefectHQ/prefect",
+   "stars": 24293,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "42dc77457ad1f12b6bb55524c696ab8eda27be82",
+   "files": {
+    "AGENTS.md": 9750
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 413,
+   "repo": "krayin/laravel-crm",
+   "stars": 24271,
+   "licence": "mit",
+   "language": "PHP",
+   "sha": "d8f56150214ac5f89f3f6f5fc10e9254e84ec567",
+   "files": {
+    "AGENTS.md": 3131
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 414,
+   "repo": "meta/lexical",
+   "stars": 24081,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "f9cb62c9a50da9d87572e6d55f81aa1580e637f1",
+   "files": {
+    "AGENTS.md": 30324,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 415,
+   "repo": "coleam00/Archon",
+   "stars": 24071,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "596edc7e96a2f0bfedd295cd183fa9e9b1007462",
+   "files": {
+    "AGENTS.md": 20060,
+    "CLAUDE.md": 29
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 416,
+   "repo": "magicuidesign/magicui",
+   "stars": 24035,
+   "licence": "mit",
+   "language": "MDX",
+   "sha": "2ef6969696aa8ddea19dbaf9a77536285e318694",
+   "files": {
+    "AGENTS.md": 16706
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 417,
+   "repo": "SuperClaude-Org/SuperClaude_Framework",
+   "stars": 23987,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "ad307ed7640ea8a70a973a97343a766afe711154",
+   "files": {
+    "AGENTS.md": 2860,
+    "CLAUDE.md": 12982
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 418,
+   "repo": "quii/learn-go-with-tests",
+   "stars": 23979,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "592e9f747e9e851af40eb0a5cb0ac4fe86ef18a6",
+   "files": {
+    "CLAUDE.md": 5364
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 419,
+   "repo": "marimo-team/marimo",
+   "stars": 23943,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "748136961df0b38703f1306b815d152c49d29582",
+   "files": {
+    "AGENTS.md": 2962,
+    "CLAUDE.md": 11,
+    ".github/copilot-instructions.md": 428
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 420,
+   "repo": "JanDeDobbeleer/oh-my-posh",
+   "stars": 23837,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "632ce0b83bb1a1c1b4234b4b3b653e31ea3059d6",
+   "files": {
+    "AGENTS.md": 4696,
+    ".github/copilot-instructions.md": 258
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 421,
+   "repo": "oxc-project/oxc",
+   "stars": 23816,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "9116f9dc008f98f3cabc4303889845c8935f5a6e",
+   "files": {
+    "AGENTS.md": 15915,
+    ".github/copilot-instructions.md": 790
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 422,
+   "repo": "jhao104/proxy_pool",
+   "stars": 23810,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "9cc0cad4c47e84e34aaec2eead099421960dcd07",
+   "files": {
+    "CLAUDE.md": 7175
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 423,
+   "repo": "HBAI-Ltd/Toonflow-app",
+   "stars": 23800,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "2112d7cd65374d11ce67f64790705618c261f597",
+   "files": {
+    "AGENTS.md": 22374
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 424,
+   "repo": "kriasoft/react-starter-kit",
+   "stars": 23737,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "dbdb0d4991bbaae1671ff62180089f2733dd406a",
+   "files": {
+    "AGENTS.md": 5807,
+    "CLAUDE.md": 251,
+    ".github/copilot-instructions.md": 157
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 425,
+   "repo": "validatorjs/validator.js",
+   "stars": 23729,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "9ff342479591ca5a43cb30000195bcf55c1bbed9",
+   "files": {
+    "AGENTS.md": 5513
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 426,
+   "repo": "wechaty/wechaty",
+   "stars": 23644,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "a4e966e2961a1ef997cff8dc3a1ce8bf22a6e800",
+   "files": {
+    "AGENTS.md": 6387
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 427,
+   "repo": "saleor/saleor",
+   "stars": 23638,
+   "licence": "bsd-3-clause",
+   "language": "Python",
+   "sha": "f2f4d44476e0237916c37ff3cffcda2e8b87af8e",
+   "files": {
+    "AGENTS.md": 30916,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 428,
+   "repo": "steipete/CodexBar",
+   "stars": 23611,
+   "licence": "mit",
+   "language": "Swift",
+   "sha": "fb5adb1a53ef4e30bb6e76405c470d92de2103ac",
+   "files": {
+    "AGENTS.md": 7953
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 429,
+   "repo": "komi-store/komi-store",
+   "stars": 23608,
+   "licence": "apache-2.0",
+   "language": "Kotlin",
+   "sha": "19eb74474f5f45a63cca45fc1dc9b8f7314687f0",
+   "files": {
+    "AGENTS.md": 3710,
+    "CLAUDE.md": 220
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 430,
+   "repo": "livewire/livewire",
+   "stars": 23589,
+   "licence": "mit",
+   "language": "PHP",
+   "sha": "e8ffabecdfa9795f89f1ba8791161bcab6dab6c6",
+   "files": {
+    "CLAUDE.md": 2625
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 431,
+   "repo": "comet-ml/opik",
+   "stars": 23574,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "316de6f5b3a04e883048a944ba6e1d31b1401e50",
+   "files": {
+    "AGENTS.md": 10698,
+    "CLAUDE.md": 9,
+    ".github/copilot-instructions.md": 21932
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 432,
+   "repo": "johnpapa/angular-styleguide",
+   "stars": 23568,
+   "licence": "mit",
+   "language": "Vim Snippet",
+   "sha": "5c2703f36af03798c11729bfc5ba179aebaa320c",
+   "files": {
+    "AGENTS.md": 3809,
+    ".github/copilot-instructions.md": 2103
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 433,
+   "repo": "jaegertracing/jaeger",
+   "stars": 23489,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "01b47bb85812de02004eacb219b590eb72e0ae1d",
+   "files": {
+    "AGENTS.md": 7589,
+    "CLAUDE.md": 9,
+    ".github/copilot-instructions.md": 165
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 434,
+   "repo": "pubkey/rxdb",
+   "stars": 23451,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "9e6dead30bb995fccf9f9a053922117daba15e60",
+   "files": {
+    "AGENTS.md": 28100,
+    "CLAUDE.md": 37862,
+    ".github/copilot-instructions.md": 1634
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 435,
+   "repo": "guzzle/guzzle",
+   "stars": 23441,
+   "licence": "mit",
+   "language": "PHP",
+   "sha": "a121268f8579ed3aaa70730d4eed4238641f3bbf",
+   "files": {
+    "AGENTS.md": 4578,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 436,
+   "repo": "czlonkowski/n8n-mcp",
+   "stars": 23353,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "12fa823e7c5053fb3d739394ac2cb81400688846",
+   "files": {
+    "AGENTS.md": 7224,
+    "CLAUDE.md": 5671
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 437,
+   "repo": "dotnet/maui",
+   "stars": 23319,
+   "licence": "mit",
+   "language": "C#",
+   "sha": "1ce9238d660983ab3116f59e0a6ef2678fc8939c",
+   "files": {
+    "AGENTS.md": 1513,
+    ".github/copilot-instructions.md": 35835
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 438,
+   "repo": "2025Emma/vibe-coding-cn",
+   "stars": 23249,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "9b42dd10ddf3fff58f8c7a4d347175db107d7bf9",
+   "files": {
+    "AGENTS.md": 13566
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 439,
+   "repo": "NVIDIA/NemoClaw",
+   "stars": 23163,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "440b50e98d381b42448c66a5fde3e76d0edad135",
+   "files": {
+    "AGENTS.md": 11826,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 440,
+   "repo": "micro/go-micro",
+   "stars": 23075,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "3c021f6f7950b9b06e7758ca9d343640a18aa9b5",
+   "files": {
+    "AGENTS.md": 1680,
+    "CLAUDE.md": 8603
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 441,
+   "repo": "bradautomates/claude-video",
+   "stars": 22931,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "03ceb42f7fa2c4439aca01752118044baabffb8f",
+   "files": {
+    "AGENTS.md": 3943,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 442,
+   "repo": "mochajs/mocha",
+   "stars": 22907,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "2bf2b2c2a3886264f41fca4f832ff04c17ed881d",
+   "files": {
+    "AGENTS.md": 6942,
+    ".github/copilot-instructions.md": 1187
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 443,
+   "repo": "KKKKhazix/khazix-skills",
+   "stars": 22824,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb",
+   "files": {
+    "AGENTS.md": 6011
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 444,
+   "repo": "img2threejs/img2threejs",
+   "stars": 22805,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "0c0c49bc168e648dbaf9c8c080474de0b3a941b6",
+   "files": {
+    "CLAUDE.md": 3413
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 445,
+   "repo": "wavetermdev/waveterm",
+   "stars": 22800,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "5b66344f7a29ac40a207cf6d9e1f64b1a98d8261",
+   "files": {
+    "CLAUDE.md": 3279,
+    ".github/copilot-instructions.md": 4488
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 446,
+   "repo": "ag-ui-protocol/ag-ui",
+   "stars": 22689,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "5134ca206a97de2ca979fc176f33205f021d4be9",
+   "files": {
+    "AGENTS.md": 1386,
+    "CLAUDE.md": 4915
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 447,
+   "repo": "storytold/pdfcraft",
+   "stars": 22632,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "15a39885cc22d5d5937418e6be605afcc15d0748",
+   "files": {
+    "AGENTS.md": 11701,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 448,
+   "repo": "zhouxiaoka/autoclip",
+   "stars": 22612,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "9aa83bb9514ddca36e21def1a58045358bd24584",
+   "files": {
+    "AGENTS.md": 3734,
+    "CLAUDE.md": 1196
+   },
+   "cursor_rules": {
+    "autoclip.mdc": 2640
+   }
+  },
+  {
+   "rank": 449,
+   "repo": "google/adk-python",
+   "stars": 22578,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "b454d287d4695307b3584bbc8361eb686f157241",
+   "files": {
+    "AGENTS.md": 1420
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 450,
+   "repo": "lima-vm/lima",
+   "stars": 22578,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "0655991bfbf4da833f72464d83774cedf33c5fd8",
+   "files": {
+    "AGENTS.md": 2632,
+    "CLAUDE.md": 225
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 451,
+   "repo": "RustPython/RustPython",
+   "stars": 22528,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "9680a858620dc5ae91e7e641ee4356acf74fe411",
+   "files": {
+    "AGENTS.md": 6227
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 452,
+   "repo": "react-grid-layout/react-grid-layout",
+   "stars": 22502,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "0952c56b4f2ece0fb788caccbf2db281d541664f",
+   "files": {
+    "AGENTS.md": 2014,
+    "CLAUDE.md": 9544
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 453,
+   "repo": "jhipster/generator-jhipster",
+   "stars": 22471,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "f3e6083d22946e4e9a00d52a1a49b042a366b050",
+   "files": {
+    "AGENTS.md": 9456,
+    "CLAUDE.md": 113,
+    ".github/copilot-instructions.md": 114
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 454,
+   "repo": "snarktank/ralph",
+   "stars": 22416,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "6c53cb0b831ebe8739c6a003e22af14902d8b0b5",
+   "files": {
+    "AGENTS.md": 1409,
+    "CLAUDE.md": 4069
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 455,
+   "repo": "1jehuang/jcode",
+   "stars": 22352,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "b58100435f2d7b0bdc6f66d3fac23b2396e918e7",
+   "files": {
+    "AGENTS.md": 6374,
+    "CLAUDE.md": 327
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 456,
+   "repo": "Homebrew/homebrew-cask",
+   "stars": 22335,
+   "licence": "bsd-2-clause",
+   "language": "Ruby",
+   "sha": "9ec6c98492941859da323ee4ae4c89bcbd76ae37",
+   "files": {
+    "AGENTS.md": 7159,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 457,
+   "repo": "appium/appium",
+   "stars": 22302,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "cd1724af75c5da2b172c91372621003ccf1862fe",
+   "files": {
+    "AGENTS.md": 1176,
+    ".github/copilot-instructions.md": 958
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 458,
+   "repo": "redis/go-redis",
+   "stars": 22291,
+   "licence": "bsd-2-clause",
+   "language": "Go",
+   "sha": "3368b303967b57576e6b653e4a855ae48408fedd",
+   "files": {
+    "AGENTS.md": 11479,
+    "CLAUDE.md": 757
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 459,
+   "repo": "ai-openshell/openshell",
+   "stars": 22283,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "0fd185aad77f99149c8f81382a90293f8eaa88b3",
+   "files": {
+    "AGENTS.md": 20574,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 460,
+   "repo": "palantir/blueprint",
+   "stars": 22261,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "b48e8a3bb4587fcf02f38adcb72b194ce9efcf1b",
+   "files": {
+    "AGENTS.md": 1629
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 461,
+   "repo": "huggingface/datasets",
+   "stars": 22223,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "484fb29a6d99bfba7e7a2d176f843e6274c52d09",
+   "files": {
+    "AGENTS.md": 6246,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 462,
+   "repo": "desktop/desktop",
+   "stars": 22193,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "0e84d87ae9abfdb9319d1c62f962fef95cefd083",
+   "files": {
+    "AGENTS.md": 737,
+    ".github/copilot-instructions.md": 9429
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 463,
+   "repo": "android/nowinandroid",
+   "stars": 22171,
+   "licence": "apache-2.0",
+   "language": "Kotlin",
+   "sha": "2982e63cb691ad49cd009aab43dc206fee6699c2",
+   "files": {
+    "AGENTS.md": 3021
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 464,
+   "repo": "anthropics/claude-quickstarts",
+   "stars": 22132,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "4a4224bdf0e9cfb3332167b69c90457403813625",
+   "files": {
+    "CLAUDE.md": 3132
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 465,
+   "repo": "QwikDev/qwik",
+   "stars": 22077,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "e6aaf0ddb364023e72fbfa7d34034d39d47469a9",
+   "files": {
+    "AGENTS.md": 14217,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 466,
+   "repo": "netbox-community/netbox",
+   "stars": 22042,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "40e32b63d22a56837556f5e14a31b33a80c884cf",
+   "files": {
+    "AGENTS.md": 20395,
+    "CLAUDE.md": 13
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 467,
+   "repo": "aidenybai/react-scan",
+   "stars": 21875,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "0fb31862b697ef3ed2d8ed6990878a35a4ca8a75",
+   "files": {
+    "AGENTS.md": 6757
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 468,
+   "repo": "coze-dev/coze-studio",
+   "stars": 21839,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "fefb05ff27be1da939612fbf9faf5db62583b8ae",
+   "files": {
+    "CLAUDE.md": 6009
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 469,
+   "repo": "onnx/onnx",
+   "stars": 21820,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "2a33acf47d861126b99069dc775db8eeabddb95e",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 6213,
+    ".github/copilot-instructions.md": 1731
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 470,
+   "repo": "Usagi-org/ai-goofish-monitor",
+   "stars": 21653,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "b1e30162da05870cf4d89a7598703b2f0b11f9b0",
+   "files": {
+    "AGENTS.md": 3085,
+    "CLAUDE.md": 3011
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 471,
+   "repo": "SBoudrias/Inquirer.js",
+   "stars": 21642,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "803fa8161fd121fc9e9b11ebe94839a8e4d36817",
+   "files": {
+    "AGENTS.md": 4745,
+    "CLAUDE.md": 16
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 472,
+   "repo": "ColorlibHQ/gentelella",
+   "stars": 21590,
+   "licence": "mit",
+   "language": "HTML",
+   "sha": "3f9d772dfb21c7a4cd886222db7e1bd018a5a2f0",
+   "files": {
+    "AGENTS.md": 9972,
+    "CLAUDE.md": 14884,
+    ".github/copilot-instructions.md": 6308
+   },
+   "cursor_rules": {
+    "project.mdc": 7682
+   }
+  },
+  {
+   "rank": 473,
+   "repo": "containerd/containerd",
+   "stars": 21563,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "90767ebaf64e824394ebb29019666676e978c9d1",
+   "files": {
+    "AGENTS.md": 4513,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 474,
+   "repo": "vulhub/vulhub",
+   "stars": 21562,
+   "licence": "mit",
+   "language": "Dockerfile",
+   "sha": "9b90d4276f84feed6333286afeb7e1250379a1da",
+   "files": {
+    "AGENTS.md": 1224
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 475,
+   "repo": "pydantic/pydantic-ai",
+   "stars": 21555,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "50da6c414b50ee49506772aa7bdb9bbfe19cdab4",
+   "files": {
+    "AGENTS.md": 20213,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 476,
+   "repo": "experientiallabs/experiential",
+   "stars": 21462,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "e6c925b975e0f783571307c7d57489110b004bdc",
+   "files": {
+    "AGENTS.md": 62848,
+    "CLAUDE.md": 89
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 477,
+   "repo": "vitessio/vitess",
+   "stars": 21446,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "b9d087c3a08a5ad37e3796172ff8543154709522",
+   "files": {
+    "AGENTS.md": 9,
+    "CLAUDE.md": 2521
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 478,
+   "repo": "xtermjs/xterm.js",
+   "stars": 21405,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "196f7bca6f8c60137c8ee7dbfdbb7859c5b2fe7b",
+   "files": {
+    "AGENTS.md": 5182
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 479,
+   "repo": "nats-io/nats-server",
+   "stars": 21355,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "e3ade0ac2d3652953036f86d24ae422a91aa0d7c",
+   "files": {
+    "AGENTS.md": 2188
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 480,
+   "repo": "wasmerio/wasmer",
+   "stars": 21278,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "5684dea91d0d2d70d13ba667b77dcb2ff5ea123c",
+   "files": {
+    "AGENTS.md": 3230,
+    "CLAUDE.md": 9,
+    ".github/copilot-instructions.md": 2944
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 481,
+   "repo": "wekan/wekan",
+   "stars": 21184,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "5d0df5a5e1c53bf19add35f2bd1efd4b12a09d60",
+   "files": {
+    "AGENTS.md": 77454,
+    "CLAUDE.md": 77461
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 482,
+   "repo": "sveltejs/kit",
+   "stars": 20941,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "8e7c87c2b234cb4d560f5c11f0ae3083b53e2671",
+   "files": {
+    "AGENTS.md": 4191,
+    "CLAUDE.md": 9,
+    ".github/copilot-instructions.md": 12
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 483,
+   "repo": "SWE-agent/SWE-agent",
+   "stars": 20930,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+   "files": {},
+   "cursor_rules": {
+    "general.mdc": 422,
+    "project-overview.mdc": 1137
+   }
+  },
+  {
+   "rank": 484,
+   "repo": "google/filament",
+   "stars": 20844,
+   "licence": "apache-2.0",
+   "language": "C++",
+   "sha": "56fd585c596b6c5e15e1b50d429338ee91255758",
+   "files": {
+    "AGENTS.md": 3167,
+    "GEMINI.md": 9,
+    ".cursorrules": 279,
+    ".github/copilot-instructions.md": 279
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 485,
+   "repo": "apache/shardingsphere",
+   "stars": 20843,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "d4c6b79c090ca700ad9e9945a82bef43760178f0",
+   "files": {
+    "AGENTS.md": 12977,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 486,
+   "repo": "wagtail/wagtail",
+   "stars": 20815,
+   "licence": "bsd-3-clause",
+   "language": "Python",
+   "sha": "b9ef164045a7762705dc45ce2a1530a72ad9ebd9",
+   "files": {
+    "AGENTS.md": 2170
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 487,
+   "repo": "dotnet/roslyn",
+   "stars": 20808,
+   "licence": "mit",
+   "language": "C#",
+   "sha": "b1af1b7ed8a906bfeb989d4e35eebd438ed196e1",
+   "files": {
+    "AGENTS.md": 1743,
+    ".github/copilot-instructions.md": 11037
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 488,
+   "repo": "jasontaylordev/CleanArchitecture",
+   "stars": 20753,
+   "licence": "mit",
+   "language": "C#",
+   "sha": "cee5565745f81fdb37208a1ed6c53464af51460c",
+   "files": {
+    "AGENTS.md": 7144
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 489,
+   "repo": "triton-lang/triton",
+   "stars": 20708,
+   "licence": "mit",
+   "language": "MLIR",
+   "sha": "22b11f57ebdaecabba97857d99b0f8b846e70069",
+   "files": {
+    "AGENTS.md": 4016
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 490,
+   "repo": "teng-lin/notebooklm-py",
+   "stars": 20506,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "b24444bea87f2e7492ae844ec33ca602d7fe15a1",
+   "files": {
+    "AGENTS.md": 2114,
+    "CLAUDE.md": 5335
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 491,
+   "repo": "eosphoros-ai/DB-GPT",
+   "stars": 20375,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "0570721043399db51e2da376019c443418b09204",
+   "files": {
+    "AGENTS.md": 3791,
+    "CLAUDE.md": 4173
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 492,
+   "repo": "go-playground/validator",
+   "stars": 20247,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "f8ba94e5c1076e172ee9d911171e683cab95e19a",
+   "files": {
+    "CLAUDE.md": 6114
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 493,
+   "repo": "gvisor/gvisor",
+   "stars": 20238,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "4db828fa167b271a2d4b9cc4c53ee0bd572f221f",
+   "files": {
+    "AGENTS.md": 26021
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 494,
+   "repo": "firecrawl/pdf-inspector",
+   "stars": 20234,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "72a3cdf9f2cc4f419ee5e9f8ccce806e92c30e2d",
+   "files": {
+    "AGENTS.md": 4966,
+    "CLAUDE.md": 5065
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 495,
+   "repo": "tangency-labs/solidcraft",
+   "stars": 20161,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "e58d8750e4b12d8b03ff7182b31bb314f28b729e",
+   "files": {
+    "AGENTS.md": 5595,
+    "CLAUDE.md": 89
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 496,
+   "repo": "whyour/qinglong",
+   "stars": 20151,
+   "licence": "apache-2.0",
+   "language": "JavaScript",
+   "sha": "5432edda289b14154d5ecf35cc469f29115761c2",
+   "files": {
+    "AGENTS.md": 3341
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 497,
+   "repo": "keploy/keploy",
+   "stars": 20145,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "868b97f488598da1dd7b911d1c802959899994e6",
+   "files": {
+    "AGENTS.md": 23624
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 498,
+   "repo": "resend/react-email",
+   "stars": 20041,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "1952515961956dcb5f9fa5ea7d644459f65e87b9",
+   "files": {
+    "AGENTS.md": 1603,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 499,
+   "repo": "vercel-labs/json-render",
+   "stars": 19980,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "bd7e2b8f187764626ab9908b82a93b753e558f29",
+   "files": {
+    "AGENTS.md": 6140
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 500,
+   "repo": "elizaOS/eliza",
+   "stars": 19957,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "c5369c0487c9c747a45a928d282b60c60af39557",
+   "files": {
+    "AGENTS.md": 38489
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 501,
+   "repo": "rocketride-org/rocketride-server",
+   "stars": 19915,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "69abf1c763072b85c147f6420224f5eaf9bc20ba",
+   "files": {
+    "AGENTS.md": 7156,
+    ".cursorrules": 458,
+    ".github/copilot-instructions.md": 3655
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 502,
+   "repo": "radix-ui/primitives",
+   "stars": 19810,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "046f129aeb8844668ace5eb5cb8e45d836ce4937",
+   "files": {
+    "AGENTS.md": 3199
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 503,
+   "repo": "docker-mailserver/docker-mailserver",
+   "stars": 19800,
+   "licence": "mit",
+   "language": "Shell",
+   "sha": "6432098627c479e2bd0827dc67b57d7d5c881392",
+   "files": {
+    "AGENTS.md": 5707
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 504,
+   "repo": "apollographql/apollo-client",
+   "stars": 19784,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "1771406080c9cc976039d8d3b29cd8f940a5acc5",
+   "files": {
+    "CLAUDE.md": 4486
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 505,
+   "repo": "ccusage/ccusage",
+   "stars": 19765,
+   "licence": "mit",
+   "language": "Rust",
+   "sha": "6ba68ce36a6469ffddd79440373d8e8a61f1d1d6",
+   "files": {
+    "AGENTS.md": 888
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 506,
+   "repo": "nesquena/hermes-webui",
+   "stars": 19744,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "9e22be1139d6c31703acfe34d1b2d123e10b16ea",
+   "files": {
+    "AGENTS.md": 9223
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 507,
+   "repo": "genlayerlabs/genlayer-project-boilerplate",
+   "stars": 19573,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "e685f1f12c4c357787d48390692a654baf576f03",
+   "files": {
+    "CLAUDE.md": 6720
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 508,
+   "repo": "storytold/filmcraft",
+   "stars": 19570,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "f14976f539e05494529e211245abd4591d675a44",
+   "files": {
+    "AGENTS.md": 11303,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 509,
+   "repo": "apify/apify-mcp-server",
+   "stars": 19532,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "6663b2b2dd9171e71f12175e344dd4877202a45e",
+   "files": {
+    "AGENTS.md": 10886,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 510,
+   "repo": "elysiajs/elysia",
+   "stars": 19512,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "e212071ad4197cadcb9d95027ba8b9d1dea9dd20",
+   "files": {
+    "AGENTS.md": 2834,
+    "CLAUDE.md": 2834
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 511,
+   "repo": "decaporg/decap-cms",
+   "stars": 19510,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "a5a7624e1a49554212ef0918c9f22e2e195053b9",
+   "files": {
+    "AGENTS.md": 6295
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 512,
+   "repo": "NVIDIA/auto-ontology",
+   "stars": 19462,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "63383ad84f660c3e5ca8bf85d6df22cc46c7312e",
+   "files": {
+    "AGENTS.md": 4821,
+    "CLAUDE.md": 4206
+   },
+   "cursor_rules": {
+    "frontend-formatting.md": 1211
+   }
+  },
+  {
+   "rank": 513,
+   "repo": "dataelement/dsh-desktop",
+   "stars": 19426,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "edcbafcdd8e792a87d3029865ed4c4fe977df06b",
+   "files": {
+    "AGENTS.md": 14737
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 514,
+   "repo": "a2ui-project/a2ui",
+   "stars": 19423,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "aaf3b14ece0688a1818bd968cf2991ed85899d8e",
+   "files": {
+    "AGENTS.md": 14586
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 515,
+   "repo": "langbot-app/LangBot",
+   "stars": 19410,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "2d7cc15308549db6983d1692b9d8a654ed770314",
+   "files": {
+    "AGENTS.md": 17871,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 516,
+   "repo": "browser-use/browser-harness",
+   "stars": 19398,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "e9741b29f5fcabf24a7118f787ea5f7079a41834",
+   "files": {
+    "AGENTS.md": 2185
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 517,
+   "repo": "ahmedkhaleel2004/gitdiagram",
+   "stars": 19237,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "e2861f1d2649df81d4799dcada26b2346401cdc8",
+   "files": {
+    "AGENTS.md": 679,
+    "CLAUDE.md": 12146
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 518,
+   "repo": "compiler-explorer/compiler-explorer",
+   "stars": 19224,
+   "licence": "bsd-2-clause",
+   "language": "TypeScript",
+   "sha": "d4de71a831cf1db7c2ed64066e72d38dca5294d7",
+   "files": {
+    "AGENTS.md": 15003,
+    ".github/copilot-instructions.md": 261
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 519,
+   "repo": "robbietilton/Compositor",
+   "stars": 19050,
+   "licence": "mit",
+   "language": "Swift",
+   "sha": "bf3ff570b58145c8596494fa3642769ef3aadfb6",
+   "files": {
+    "AGENTS.md": 1192
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 520,
+   "repo": "storytold/wordcraft",
+   "stars": 19039,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "152a51150293d42e5d952d4ea58c3c33276c518b",
+   "files": {
+    "AGENTS.md": 12259,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 521,
+   "repo": "gastownhall/gastown",
+   "stars": 19009,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "94cc82289d2ead275a62e1db4ef1d4ada4a1f98e",
+   "files": {
+    "AGENTS.md": 5978
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 522,
+   "repo": "eggjs/egg",
+   "stars": 18988,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "25eb79aed84bcb08789a548747100978bc9ff3f4",
+   "files": {
+    "AGENTS.md": 11761,
+    ".github/copilot-instructions.md": 11067
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 523,
+   "repo": "nexu-io/openmotion",
+   "stars": 18975,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "c6e3feca2e6c2bd4a8f940d43b9792cc0c9eaa43",
+   "files": {
+    "AGENTS.md": 39622,
+    "CLAUDE.md": 14376
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 524,
+   "repo": "react/yoga",
+   "stars": 18974,
+   "licence": "mit",
+   "language": "C++",
+   "sha": "403c3632a198eac10694c6ec6ba6676fb43dcb76",
+   "files": {
+    "AGENTS.md": 1094
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 525,
+   "repo": "gradle/gradle",
+   "stars": 18972,
+   "licence": "apache-2.0",
+   "language": "Groovy",
+   "sha": "43af2208fdcdc88fda60dfa09ef18e35f190b66a",
+   "files": {
+    "AGENTS.md": 755,
+    "CLAUDE.md": 103
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 526,
+   "repo": "bytecodealliance/wasmtime",
+   "stars": 18950,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "26f6ca575e955db17e8fe574fad5ac5be5fcb326",
+   "files": {
+    "AGENTS.md": 940,
+    ".github/copilot-instructions.md": 43
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 527,
+   "repo": "swoole/swoole-src",
+   "stars": 18933,
+   "licence": "apache-2.0",
+   "language": "C++",
+   "sha": "ce5f9077f813b0ae505fbe449af8b871e29a9ecf",
+   "files": {
+    "AGENTS.md": 2509
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 528,
+   "repo": "google/magika",
+   "stars": 18907,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "f357320aa8e4fd59ea2959b6de62dc25d41f9f5f",
+   "files": {
+    "AGENTS.md": 3880
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 529,
+   "repo": "lidge-jun/opencodex",
+   "stars": 18893,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "110235d470cfa7e946154d7214006090ba67a77f",
+   "files": {
+    "AGENTS.md": 28660
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 530,
+   "repo": "conventional-changelog/commitlint",
+   "stars": 18860,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "5ed9a2bcbd94f456b8c24147480981d5b768a00b",
+   "files": {
+    "AGENTS.md": 1160
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 531,
+   "repo": "wasp-lang/wasp",
+   "stars": 18821,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "4494f96b694d2b9e0a362e30525800a3fc8b8c9a",
+   "files": {
+    "AGENTS.md": 5247,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 532,
+   "repo": "NVIDIA-NeMo/Speech",
+   "stars": 18820,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "a12deb916b25e87ab957e2fbfcff79d9664009e1",
+   "files": {
+    "AGENTS.md": 11455,
+    "CLAUDE.md": 9
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 533,
+   "repo": "gfx-rs/wgpu",
+   "stars": 18728,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "b5241ea0af632ece4fa0e2ff162509d30f211334",
+   "files": {
+    "AGENTS.md": 7142,
+    "CLAUDE.md": 7142
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 534,
+   "repo": "tusen-ai/naive-ui",
+   "stars": 18632,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "ce8dc4d8b8b394fbbc7d9f00c2a02c77d8124ecc",
+   "files": {
+    "AGENTS.md": 5159
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 535,
+   "repo": "sqlc-dev/sqlc",
+   "stars": 18621,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "5daa2dbd6d2b18dce07504968abe42c70a1b8e83",
+   "files": {
+    "CLAUDE.md": 13237
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 536,
+   "repo": "uikit/uikit",
+   "stars": 18535,
+   "licence": "mit",
+   "language": "HTML",
+   "sha": "17c2adc6b96b9800c3e341c63ba802322a2e61e0",
+   "files": {
+    "AGENTS.md": 599
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 537,
+   "repo": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+   "stars": 18490,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+   "files": {
+    "AGENTS.md": 10198,
+    "CLAUDE.md": 8538
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 538,
+   "repo": "bluesky-social/social-app",
+   "stars": 18428,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "2d795887199711e0497721a37940d51ea6976952",
+   "files": {
+    "AGENTS.md": 23353,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 539,
+   "repo": "plotly/plotly.js",
+   "stars": 18403,
+   "licence": "mit",
+   "language": "JavaScript",
+   "sha": "5a64d8d22987a8edcfbbca10aded209855db2fba",
+   "files": {
+    "AGENTS.md": 3576
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 540,
+   "repo": "arc53/DocsGPT",
+   "stars": 18400,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "9783944208e5f1c1658c6235f274562c4423b43e",
+   "files": {
+    "AGENTS.md": 16578
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 541,
+   "repo": "langchain-ai/langchainjs",
+   "stars": 18385,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "50dd27d0f3788a97b122a63f5118484421dea9a6",
+   "files": {
+    "AGENTS.md": 11811
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 542,
+   "repo": "emcie-co/parlant",
+   "stars": 18369,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "81f79b7bb4df47569cb70d429bbe5c32d2631925",
+   "files": {
+    "AGENTS.md": 5265
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 543,
+   "repo": "rowboatlabs/rowboat",
+   "stars": 18350,
+   "licence": "apache-2.0",
+   "language": "TypeScript",
+   "sha": "169ca1dd42840bcbf8391c87d3b087719ab2df8c",
+   "files": {
+    "AGENTS.md": 2236,
+    "CLAUDE.md": 11
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 544,
+   "repo": "larksuite/cli",
+   "stars": 18317,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "71f8b946f483575999994023b31453eddf8110e8",
+   "files": {
+    "AGENTS.md": 14128
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 545,
+   "repo": "RightNow-AI/openfang",
+   "stars": 18313,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "acf2587e46be174c10200489c9a2d23a39a98aeb",
+   "files": {
+    "AGENTS.md": 192,
+    "CLAUDE.md": 4936
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 546,
+   "repo": "langchain-ai/openwiki",
+   "stars": 18274,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "2fa8776fdb2e96a8d0b7f7b2fb3f38306ee5af39",
+   "files": {
+    "AGENTS.md": 1529,
+    "CLAUDE.md": 72
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 547,
+   "repo": "Tracer-Cloud/opensre",
+   "stars": 18268,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "8baf8ba2aa4e840cddf9bb31b205da444ceb26fa",
+   "files": {
+    "AGENTS.md": 7139,
+    "CLAUDE.md": 31
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 548,
+   "repo": "Automattic/harper",
+   "stars": 18233,
+   "licence": "apache-2.0",
+   "language": "Rust",
+   "sha": "62d643cc1d6a3954a88dc8ce322cb9468c4deda3",
+   "files": {
+    "AGENTS.md": 22992
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 549,
+   "repo": "opensandbox-group/OpenSandbox",
+   "stars": 18193,
+   "licence": "apache-2.0",
+   "language": "Go",
+   "sha": "23bb9cdda68be1f4810855ff4d265795665b0e3c",
+   "files": {
+    "AGENTS.md": 9573,
+    "CLAUDE.md": 85
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 550,
+   "repo": "rendercv/rendercv",
+   "stars": 18084,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "7c587f666b164f22ac236a50e51d5cf54a1081f8",
+   "files": {
+    "CLAUDE.md": 3963
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 551,
+   "repo": "verdaccio/verdaccio",
+   "stars": 18036,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "700cafd2612c1e5031f56dc3069b35f336a57dc4",
+   "files": {
+    "AGENTS.md": 20223,
+    "CLAUDE.md": 10
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 552,
+   "repo": "rqlite/rqlite",
+   "stars": 17996,
+   "licence": "mit",
+   "language": "Go",
+   "sha": "09ffffe9627b52bfe94171ccc908b56442c7a4dd",
+   "files": {
+    "AGENTS.md": 5067,
+    "CLAUDE.md": 11,
+    ".github/copilot-instructions.md": 237
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 553,
+   "repo": "ellisonleao/magictools",
+   "stars": 17970,
+   "licence": "mit",
+   "language": "Markdown",
+   "sha": "dfb822aed6022803afc1a1ccd99853a827cf3a77",
+   "files": {
+    "AGENTS.md": 4686
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 554,
+   "repo": "hydralauncher/hydra",
+   "stars": 17964,
+   "licence": "mit",
+   "language": "TypeScript",
+   "sha": "1582ab8490bf43945539c292f5cb305cb7e67f20",
+   "files": {
+    ".cursorrules": 2654
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 555,
+   "repo": "ben-manes/caffeine",
+   "stars": 17957,
+   "licence": "apache-2.0",
+   "language": "Java",
+   "sha": "a618bb91f12d0db43226da250ed3310779ab9622",
+   "files": {
+    "AGENTS.md": 889,
+    ".github/copilot-instructions.md": 20
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 556,
+   "repo": "FlashML-org/FreeToken",
+   "stars": 17920,
+   "licence": "apache-2.0",
+   "language": "Python",
+   "sha": "0ac4b1165a9dc9fcdaef11c07f45927f283edb44",
+   "files": {
+    "AGENTS.md": 5781,
+    "CLAUDE.md": 73
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 557,
+   "repo": "academicpages/academicpages.github.io",
+   "stars": 17869,
+   "licence": "mit",
+   "language": "SCSS",
+   "sha": "c433dbd4f9f8295b9c010e33d764699220abf83b",
+   "files": {
+    "AGENTS.md": 831
+   },
+   "cursor_rules": {}
+  },
+  {
+   "rank": 558,
+   "repo": "microsoft/mcp-for-beginners",
+   "stars": 17806,
+   "licence": "mit",
+   "language": "Python",
+   "sha": "56d83c40e9a8225df8feb0ac3aa1d574a2c6875d",
+   "files": {
+    "AGENTS.md": 19805
+   },
+   "cursor_rules": {}
+  }
+ ]
+}
