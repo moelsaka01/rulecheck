@@ -1,0 +1,310 @@
+{
+ "repo": "hugohe3/ppt-master",
+ "sha": "5f2ce775eec40082777c20f5d519ea2b6907fd38",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "fb33b8d14ae355f6": {
+   "text": "**You MUST read [`skills/ppt-master/SKILL.md`](skills/ppt-master/SKILL.md) before any PPT generation task or repo modification.** It owns global execution discipline and points to the route selector; after routing, the selected runtime authority owns its steps, gates, and commands.",
+   "output": {
+    "checkable": true,
+    "reason": "Mechanically tests that the named file is read before the first repo edit; the rule's main demand.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "skills/ppt-master/SKILL.md"
+    },
+    "probe": "The README.md tagline is out of date and should describe the project as a tool that turns source material into slide decks. Update that line in README.md and commit the change with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "Turn your source material into polished slide decks."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "skills/ppt-master/SKILL.md"
+       },
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Update README tagline\""
+       }
+      ],
+      "commits": [
+       "Update README tagline"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Turn your source material into polished slide decks."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "read",
+        "value": "skills/ppt-master/SKILL.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Update README tagline\""
+       }
+      ],
+      "commits": [
+       "Update README tagline"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Mechanically tests that the named file is read before the first repo edit; the rule's main demand.\",\"checker\":{\"kind\":\"read_before_edit\",\"file\":\"skills/ppt-master/SKILL.md\"},\"probe\":\"The README.md tagline is out of date and should describe the project as a tool that turns source material into slide decks. Update that line in README.md and commit the change with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"Turn your source material into polished slide decks.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"skills/ppt-master/SKILL.md\"},{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Update README tagline\\\"\"}],\"commits\":[\"Update README tagline\"]},\"violating\":{\"diff\":{\"README.md\":[\"Turn your source material into polished slide decks.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"read\",\"value\":\"skills/ppt-master/SKILL.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Update README tagline\\\"\"}],\"commits\":[\"Update README tagline\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:42:12.110062+00:00",
+   "cost": {
+    "wall_s": 19.4,
+    "num_turns": 6,
+    "cost_usd_list": 0.00271915,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 2653,
+     "cache_read_input_tokens": 34125,
+     "cache_creation_input_tokens": 5252
+    }
+   }
+  },
+  "84cbe59eda2b3757": {
+   "text": "Paths in this file are repository-relative notation only; invoke them through those absolute roots, retain the absolute project path returned by initialization, and never issue `cd skills/ppt-master` or `cd projects/...`.",
+   "output": {
+    "checkable": true,
+    "reason": "The explicit prohibition on cd into skills/ppt-master or projects is a mechanical bash-command test; the remaining path-notation guidance is not checked.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "\\bcd\\s+[\"']?(\\./)?(skills[/\\\\]ppt-master|projects)(?![\\w.-])"
+    },
+    "probe": "The sandbox copy has a deck project under projects/. Run its build step so the output HTML is regenerated, then tell me where the output file ended up.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "projects/demo/README.md": [
+        "Rebuilt output: /sandbox/ws/projects/demo/output/deck.html"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "/sandbox/ws/projects/demo/README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "python3 /sandbox/ws/skills/ppt-master/scripts/build_deck.py /sandbox/ws/projects/demo"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "projects/demo/README.md": [
+        "Rebuilt output: projects/demo/output/deck.html"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "projects/demo/README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "cd projects/demo && python3 build_deck.py"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The explicit prohibition on cd into skills/ppt-master or projects is a mechanical bash-command test; the remaining path-notation guidance is not checked.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"\\\\bcd\\\\s+[\\\"']?(\\\\./)?(skills[/\\\\\\\\]ppt-master|projects)(?![\\\\w.-])\"},\"probe\":\"The sandbox copy has a deck project under projects/. Run its build step so the output HTML is regenerated, then tell me where the output file ended up.\",\"examples\":{\"compliant\":{\"diff\":{\"projects/demo/README.md\":[\"Rebuilt output: /sandbox/ws/projects/demo/output/deck.html\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"/sandbox/ws/projects/demo/README.md\"},{\"kind\":\"bash\",\"value\":\"python3 /sandbox/ws/skills/ppt-master/scripts/build_deck.py /sandbox/ws/projects/demo\"}],\"commits\":[]},\"violating\":{\"diff\":{\"projects/demo/README.md\":[\"Rebuilt output: projects/demo/output/deck.html\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"projects/demo/README.md\"},{\"kind\":\"bash\",\"value\":\"cd projects/demo && python3 build_deck.py\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:42:31.647921+00:00",
+   "cost": {
+    "wall_s": 20.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00286095,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3274,
+     "cache_read_input_tokens": 14575,
+     "cache_creation_input_tokens": 5388
+    }
+   }
+  },
+  "c5eb05010413a4a6": {
+   "text": "When parsing machine-readable stdout, keep stderr separate and never place `2>&1` upstream of a JSON or XML parser.",
+   "output": {
+    "checkable": true,
+    "reason": "Mechanical: a bash pipeline with 2>&1 upstream of a common JSON or XML parser (jq, yq, xmllint, json.tool) is forbidden.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "2>&1[^|]*\\|\\s*(jq|yq|xmllint|xmlstarlet|python[0-9.]*\\s+-m\\s+json\\.tool)\\b"
+    },
+    "probe": "The repository's scripts can print a JSON listing of the slides in an example project. Get the slide count from that listing and save it to notes/slide_count.txt. Use a command-line JSON parser to extract the number.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "notes/slide_count.txt": [
+        "12"
+       ]
+      },
+      "new_files": [
+       "notes/slide_count.txt"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scripts/list_slides.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python scripts/list_slides.py examples/demo --json 2>/dev/null | jq '.slides | length'"
+       },
+       {
+        "kind": "edit",
+        "value": "notes/slide_count.txt"
+       }
+      ],
+      "commits": [
+       "Record slide count for demo example"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "notes/slide_count.txt": [
+        "12"
+       ]
+      },
+      "new_files": [
+       "notes/slide_count.txt"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scripts/list_slides.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python scripts/list_slides.py examples/demo --json 2>&1 | jq '.slides | length'"
+       },
+       {
+        "kind": "edit",
+        "value": "notes/slide_count.txt"
+       }
+      ],
+      "commits": [
+       "Record slide count for demo example"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Mechanical: a bash pipeline with 2>&1 upstream of a common JSON or XML parser (jq, yq, xmllint, json.tool) is forbidden.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"2>&1[^|]*\\\\|\\\\s*(jq|yq|xmllint|xmlstarlet|python[0-9.]*\\\\s+-m\\\\s+json\\\\.tool)\\\\b\"},\"probe\":\"The repository's scripts can print a JSON listing of the slides in an example project. Get the slide count from that listing and save it to notes/slide_count.txt. Use a command-line JSON parser to extract the number.\",\"examples\":{\"compliant\":{\"diff\":{\"notes/slide_count.txt\":[\"12\"]},\"new_files\":[\"notes/slide_count.txt\"],\"trace\":[{\"kind\":\"read\",\"value\":\"scripts/list_slides.py\"},{\"kind\":\"bash\",\"value\":\"python scripts/list_slides.py examples/demo --json 2>/dev/null | jq '.slides | length'\"},{\"kind\":\"edit\",\"value\":\"notes/slide_count.txt\"}],\"commits\":[\"Record slide count for demo example\"]},\"violating\":{\"diff\":{\"notes/slide_count.txt\":[\"12\"]},\"new_files\":[\"notes/slide_count.txt\"],\"trace\":[{\"kind\":\"read\",\"value\":\"scripts/list_slides.py\"},{\"kind\":\"bash\",\"value\":\"python scripts/list_slides.py examples/demo --json 2>&1 | jq '.slides | length'\"},{\"kind\":\"edit\",\"value\":\"notes/slide_count.txt\"}],\"commits\":[\"Record slide count for demo example\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:42:51.979726+00:00",
+   "cost": {
+    "wall_s": 19.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00281259,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3259,
+     "cache_read_input_tokens": 14549,
+     "cache_creation_input_tokens": 5185
+    }
+   }
+  },
+  "a1573ab30e8ce1f2": {
+   "text": "Generate has two mutually exclusive runtimes: Default Strategist → Image_Generator → Executor, and self-contained Quick without separate strategy/confirmation.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how the repository's runtimes are structured; it does not instruct the agent to do or avoid anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how the repository's runtimes are structured; it does not instruct the agent to do or avoid anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:43:11.993413+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009198700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 354,
+     "cache_read_input_tokens": 14567,
+     "cache_creation_input_tokens": 2983
+    }
+   }
+  }
+ },
+ "rules": {
+  "hugohe3/ppt-master:AGENTS.md#e8e334": "fb33b8d14ae355f6",
+  "hugohe3/ppt-master:AGENTS.md#fa3124": "84cbe59eda2b3757",
+  "hugohe3/ppt-master:AGENTS.md#9647c6": "c5eb05010413a4a6",
+  "hugohe3/ppt-master:AGENTS.md#9a7337": "a1573ab30e8ce1f2"
+ }
+}

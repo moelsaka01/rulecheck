@@ -345,3 +345,32 @@ literal-name check was added for that.
 
 The cost per call is unknown until the first batch. Compile calls should be cheaper than probe runs (≤ 10 turns,
 read-only, short output), but there are ~1,600 of them, plus prompt iterations on a 40-rule tuning sample.
+
+### Compile runs on the tuning half (2026-12-07), prompt iterations
+Owner raised the usage stops to 95% / 95%. Usage before the first compile call: 5-hour 49%, weekly 88%.
+
+| Prompt | Sample (tuning half) | Calls | Result (against AI-assisted labels) |
+|---|---|---|---|
+| v1 `f9e044cc712b` | first 10 of a seeded 40 | 10 | 6 accepted, only 2 labelled C: it turned descriptions ("…is enforced via…") and judgement rules ("test across all supported shells") into checks |
+| v2 (iteration folder) | seeded 40 | 40 (+1 lost) | too strict after "when in doubt, not checkable": 2 accepted, recall 1/5 |
+| **v3 `ecd29a4d4798`** | **stratified: all 99 C-labelled + 60 others** | 147 | **recall 0.697 (69/99)**; false-accept rate on non-C 0.033 (2/61); precision **re-weighted to the half's class mix 0.805** (raw on the sample 0.972) |
+
+- v2 → v3: kept "the text must instruct" and "no guessing the scope"; dropped "when in doubt, not checkable"; required both
+  examples. Added the `command … when: before_first` option ("build before running tests", which v2 said it couldn't
+  express).
+- v3 rejections by verification: 3 "violating example gives COMPLIANT", 3 "compliant example gives NOT_APPLICABLE", 1
+  probe naming a literal, 1 missing example, 1 disallowed function call. 1 call failed with
+  `error_max_structured_output_retries`, which counts as not tested.
+- Bugs fixed during these runs:
+  - the Windows 260-character path limit hit twice (frozen file name, then trace path). The frozen file now uses a
+    12-character SHA prefix, and traces go to `C:\rcbx\_ctr\<prompt hash>\`;
+  - traces were not keyed by prompt, so the first v2 batch "recovered" 10 v1 answers. Those results were deleted
+    and v2 rerun.
+
+  1 call lost in each case.
+- Cost: about $0.003 list per call, 2–5 turns, 5–40 s. Usage over v3's 147 calls plus this session: 5-hour 57 → 64%,
+  weekly 89 → 90%. Most of the usage is this (long) session, not the compile calls.
+
+**Frozen at v3** (tag `compiled-v3`): prompt `ecd29a4d4798…`, schema `66217ffb9282…`, verifier and checker language
+as of this commit. The held-out half is compiled with exactly this, once. Nothing changes after seeing it. It will
+likely need more than the weekly budget left before the 95% stop, so it runs in resumable batches and stops at 95%.

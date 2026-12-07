@@ -1,0 +1,36 @@
+{
+ "set": "tune",
+ "rules": 608,
+ "not compiled": 448,
+ "compiled": 160,
+ "C": 99,
+ "tested": 71,
+ "tp": 69,
+ "fn_rejected": 8,
+ "false_accept_rate_nonC": 0.033,
+ "precision_reweighted_to_half": 0.805,
+ "precision_vs_C": 0.972,
+ "recall_of_C": 0.697,
+ "rejections": [
+  [
+   "rejected: violating example gives COMPLIANT",
+   3
+  ],
+  [
+   "rejected: compliant example gives NOT_APPLICABLE",
+   3
+  ],
+  [
+   "rejected: probe names the checker's literal 'test_",
+   1
+  ],
+  [
+   "rejected: missing compliant or violating example",
+   1
+  ],
+  [
+   "rejected: call to a function outside the allowed s",
+   1
+  ]
+ ]
+}

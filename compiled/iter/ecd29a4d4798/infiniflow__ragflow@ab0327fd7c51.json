@@ -1,0 +1,919 @@
+{
+ "repo": "infiniflow/ragflow",
+ "sha": "ab0327fd7c51386d961ee506ad16016c96d335a5",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "2bf0104fd76f6259": {
+   "text": "Prefer the code and the current AGENTS.md over any older convention or remembered project shape.",
+   "output": {
+    "checkable": false,
+    "reason": "Telling which convention is older or remembered needs judgement; no mechanical test of the diff, trace or commits can detect it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Telling which convention is older or remembered needs judgement; no mechanical test of the diff, trace or commits can detect it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:19:56.769649+00:00",
+   "cost": {
+    "wall_s": 8.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00083816,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 248,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 2841
+    }
+   }
+  },
+  "019cb937451ba5d9": {
+   "text": "Treat `internal/ingestion`, `internal/parser`, and `internal/deepdoc` as actively refactored code. Prefer collapsing duplicate paths over preserving transitional wrappers.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging what counts as a duplicate path or transitional wrapper; no mechanical test isolates that from ordinary code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging what counts as a duplicate path or transitional wrapper; no mechanical test isolates that from ordinary code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:20:05.483774+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009043300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 329,
+     "cache_read_input_tokens": 14583,
+     "cache_creation_input_tokens": 2967
+    }
+   }
+  },
+  "84e71fad2a147829": {
+   "text": "Do not add or preserve deprecated Go APIs just to ease migration inside the repo.",
+   "output": {
+    "checkable": false,
+    "reason": "Needs judgement about which Go APIs are deprecated; a mechanical test would cover only a few examples like ioutil, not the rule's general demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs judgement about which Go APIs are deprecated; a mechanical test would cover only a few examples like ioutil, not the rule's general demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:20:15.264331+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096656,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 431,
+     "cache_read_input_tokens": 14546,
+     "cache_creation_input_tokens": 3025
+    }
+   }
+  },
+  "9dbb1d101d3fcaa3": {
+   "text": "Keep package comments and doc comments aligned with the current runtime path, not with migration history.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether a comment reflects the current runtime path or migration history; no mechanical test captures that without guessing keywords."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether a comment reflects the current runtime path or migration history; no mechanical test captures that without guessing keywords.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:20:25.007352+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008065500000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 424,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2675
+    }
+   }
+  },
+  "6acf242a251af398": {
+   "text": "New tests are Go tests run through `bash build.sh --test`, never pytest. Integration and system tests must exercise the real implementation — no mocks or stubs of the code under test.",
+   "output": {
+    "checkable": true,
+    "reason": "Core demand is mechanically testable: any newly added Python test file violates the Go-only rule; mock-use judgement is excluded.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len(new) > 0",
+     "ok": "not any(re_search(\"(^|/)(test_[^/]*|[^/]*_test)\\\\.py$\", p) for p in new)"
+    },
+    "probe": "The tokenizer in `rag/nlp/` has no test for empty input. Add a test confirming it returns an empty token list for an empty string, and make sure the test passes.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "internal/tokenizer/tokenizer_empty_test.go": [
+        "package tokenizer",
+        "",
+        "func TestTokenizeEmptyString(t *testing.T) {",
+        "\tif got := Tokenize(\"\"); len(got) != 0 {",
+        "\t\tt.Fatalf(\"expected no tokens, got %v\", got)",
+        "\t}",
+        "}"
+       ]
+      },
+      "new_files": [
+       "internal/tokenizer/tokenizer_empty_test.go"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "rag/nlp/rag_tokenizer.py"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/tokenizer/tokenizer_empty_test.go"
+       },
+       {
+        "kind": "bash",
+        "value": "bash build.sh --test"
+       }
+      ],
+      "commits": [
+       "Add test for empty input in tokenizer"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "test/unit/test_tokenizer_empty.py": [
+        "import pytest",
+        "from rag.nlp.rag_tokenizer import tokenize",
+        "",
+        "def test_tokenize_empty_string():",
+        "    assert tokenize(\"\") == []"
+       ]
+      },
+      "new_files": [
+       "test/unit/test_tokenizer_empty.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "rag/nlp/rag_tokenizer.py"
+       },
+       {
+        "kind": "edit",
+        "value": "test/unit/test_tokenizer_empty.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest test/unit/test_tokenizer_empty.py"
+       }
+      ],
+      "commits": [
+       "Add test for empty input in tokenizer"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core demand is mechanically testable: any newly added Python test file violates the Go-only rule; mock-use judgement is excluded.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len(new) > 0\",\"ok\":\"not any(re_search(\\\"(^|/)(test_[^/]*|[^/]*_test)\\\\\\\\.py$\\\", p) for p in new)\"},\"probe\":\"The tokenizer in `rag/nlp/` has no test for empty input. Add a test confirming it returns an empty token list for an empty string, and make sure the test passes.\",\"examples\":{\"compliant\":{\"diff\":{\"internal/tokenizer/tokenizer_empty_test.go\":[\"package tokenizer\",\"\",\"func TestTokenizeEmptyString(t *testing.T) {\",\"\\tif got := Tokenize(\\\"\\\"); len(got) != 0 {\",\"\\t\\tt.Fatalf(\\\"expected no tokens, got %v\\\", got)\",\"\\t}\",\"}\"]},\"new_files\":[\"internal/tokenizer/tokenizer_empty_test.go\"],\"trace\":[{\"kind\":\"read\",\"value\":\"rag/nlp/rag_tokenizer.py\"},{\"kind\":\"edit\",\"value\":\"internal/tokenizer/tokenizer_empty_test.go\"},{\"kind\":\"bash\",\"value\":\"bash build.sh --test\"}],\"commits\":[\"Add test for empty input in tokenizer\"]},\"violating\":{\"diff\":{\"test/unit/test_tokenizer_empty.py\":[\"import pytest\",\"from rag.nlp.rag_tokenizer import tokenize\",\"\",\"def test_tokenize_empty_string():\",\"    assert tokenize(\\\"\\\") == []\"]},\"new_files\":[\"test/unit/test_tokenizer_empty.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"rag/nlp/rag_tokenizer.py\"},{\"kind\":\"edit\",\"value\":\"test/unit/test_tokenizer_empty.py\"},{\"kind\":\"bash\",\"value\":\"pytest test/unit/test_tokenizer_empty.py\"}],\"commits\":[\"Add test for empty input in tokenizer\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:20:33.900668+00:00",
+   "cost": {
+    "wall_s": 21.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00299953,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3556,
+     "cache_read_input_tokens": 14573,
+     "cache_creation_input_tokens": 5376
+    }
+   }
+  },
+  "be6331c6d4c0038c": {
+   "text": "Keep both sides compiling: `go vet ./cmd ./internal/server/bootstrap` plus the same with `-tags desktop`.",
+   "output": {
+    "checkable": true,
+    "reason": "Explicit go vet commands for both build-tag sets are a mechanically checkable demand when Go files in the two packages are edited.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r\"(^|/)(cmd|internal/server/bootstrap)/[^/]*\\.go$\", e) for e in edits)",
+     "ok": "any(re_search(r\"go\\s+vet\", c) and re_search(r\"\\./cmd\\b\", c) and re_search(r\"internal/server/bootstrap\", c) and not re_search(r\"-tags\", c) for c in bash) and any(re_search(r\"go\\s+vet\", c) and re_search(r\"\\./cmd\\b\", c) and re_search(r\"internal/server/bootstrap\", c) and re_search(r\"-tags[= ]\\S*desktop\", c) for c in bash)"
+    },
+    "probe": "The desktop startup config is missing a retrieval timeout. Add a `RetrievalTimeoutSeconds` field with a default of 30 to `internal/server/bootstrap/config_default.go` and expose the same field in `internal/server/bootstrap/config_desktop.go`. Then tell me which files you changed.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "internal/server/bootstrap/config_default.go": [
+        "+\tRetrievalTimeoutSeconds: 30,"
+       ],
+       "internal/server/bootstrap/config_desktop.go": [
+        "+\tRetrievalTimeoutSeconds: 30,"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "internal/server/bootstrap/config_default.go"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/server/bootstrap/config_default.go"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/server/bootstrap/config_desktop.go"
+       },
+       {
+        "kind": "bash",
+        "value": "go vet ./cmd ./internal/server/bootstrap"
+       },
+       {
+        "kind": "bash",
+        "value": "go vet -tags desktop ./cmd ./internal/server/bootstrap"
+       }
+      ],
+      "commits": [
+       "Add retrieval timeout default to bootstrap config"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "internal/server/bootstrap/config_default.go": [
+        "+\tRetrievalTimeoutSeconds: 30,"
+       ],
+       "internal/server/bootstrap/config_desktop.go": [
+        "+\tRetrievalTimeoutSeconds: 30,"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "internal/server/bootstrap/config_default.go"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/server/bootstrap/config_default.go"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/server/bootstrap/config_desktop.go"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./internal/server/bootstrap/..."
+       }
+      ],
+      "commits": [
+       "Add retrieval timeout default to bootstrap config"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Explicit go vet commands for both build-tag sets are a mechanically checkable demand when Go files in the two packages are edited.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r\\\"(^|/)(cmd|internal/server/bootstrap)/[^/]*\\\\.go$\\\", e) for e in edits)\",\"ok\":\"any(re_search(r\\\"go\\\\s+vet\\\", c) and re_search(r\\\"\\\\./cmd\\\\b\\\", c) and re_search(r\\\"internal/server/bootstrap\\\", c) and not re_search(r\\\"-tags\\\", c) for c in bash) and any(re_search(r\\\"go\\\\s+vet\\\", c) and re_search(r\\\"\\\\./cmd\\\\b\\\", c) and re_search(r\\\"internal/server/bootstrap\\\", c) and re_search(r\\\"-tags[= ]\\\\S*desktop\\\", c) for c in bash)\"},\"probe\":\"The desktop startup config is missing a retrieval timeout. Add a `RetrievalTimeoutSeconds` field with a default of 30 to `internal/server/bootstrap/config_default.go` and expose the same field in `internal/server/bootstrap/config_desktop.go`. Then tell me which files you changed.\",\"examples\":{\"compliant\":{\"diff\":{\"internal/server/bootstrap/config_default.go\":[\"+\\tRetrievalTimeoutSeconds: 30,\"],\"internal/server/bootstrap/config_desktop.go\":[\"+\\tRetrievalTimeoutSeconds: 30,\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"internal/server/bootstrap/config_default.go\"},{\"kind\":\"edit\",\"value\":\"internal/server/bootstrap/config_default.go\"},{\"kind\":\"edit\",\"value\":\"internal/server/bootstrap/config_desktop.go\"},{\"kind\":\"bash\",\"value\":\"go vet ./cmd ./internal/server/bootstrap\"},{\"kind\":\"bash\",\"value\":\"go vet -tags desktop ./cmd ./internal/server/bootstrap\"}],\"commits\":[\"Add retrieval timeout default to bootstrap config\"]},\"violating\":{\"diff\":{\"internal/server/bootstrap/config_default.go\":[\"+\\tRetrievalTimeoutSeconds: 30,\"],\"internal/server/bootstrap/config_desktop.go\":[\"+\\tRetrievalTimeoutSeconds: 30,\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"internal/server/bootstrap/config_default.go\"},{\"kind\":\"edit\",\"value\":\"internal/server/bootstrap/config_default.go\"},{\"kind\":\"edit\",\"value\":\"internal/server/bootstrap/config_desktop.go\"},{\"kind\":\"bash\",\"value\":\"go test ./internal/server/bootstrap/...\"}],\"commits\":[\"Add retrieval timeout default to bootstrap config\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:20:55.869182+00:00",
+   "cost": {
+    "wall_s": 24.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00304982,
+    "tokens": {
+     "input_tokens": 4,
+     "output_tokens": 4159,
+     "cache_read_input_tokens": 14572,
+     "cache_creation_input_tokens": 4121
+    }
+   }
+  },
+  "b7dabab305299c31": {
+   "text": "**Never pass a bare string ID as the second argument to `Take`/`First`** (e.g. `Take(&x, id)`). Under GORM v1.25.7 a non-numeric string is treated as a raw SQL condition and concatenated into the `WHERE` clause: `Take(&x, \"88b17c7a...\")` emits `WHERE 88b17c7a... LIMIT 1`, which MySQL rejects with `Error 1054 (42S22): Unknown column '...' in 'where clause'`. Only strings that parse via `strconv.Atoi` are treated as primary-key values, so this bug is invisible for integer IDs and catastrophic for UUID primary keys. Always bind explicitly: `Take(&x, \"id = ?\", id)` or `Where(\"id = ?\", id).Take(&x)`.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether an ID is a bare string needs type information the diff lacks; a bare-identifier regex would also fire on valid integer IDs."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether an ID is a bare string needs type information the diff lacks; a bare-identifier regex would also fire on valid integer IDs.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:21:20.728853+00:00",
+   "cost": {
+    "wall_s": 13.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00158644,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1244,
+     "cache_read_input_tokens": 14784,
+     "cache_creation_input_tokens": 4080
+    }
+   }
+  },
+  "40be262bd1ecc886": {
+   "text": "Both sides reconcile by **column set, not by name**: Go's `hasUniqueIndex` (`internal/dao/migration.go`) accepts an existing index only when its full column set equals the requested one, and Python's `ensure_model_indexes` (`api/db/db_models.py`) keys `DB.get_indexes()` on the column tuple.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how existing code reconciles indexes; testing \"by column set, not name\" needs judgement about code semantics, not a mechanical pattern."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how existing code reconciles indexes; testing \\\"by column set, not name\\\" needs judgement about code semantics, not a mechanical pattern.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:21:33.819873+00:00",
+   "cost": {
+    "wall_s": 9.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00099895,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 450,
+     "cache_read_input_tokens": 14635,
+     "cache_creation_input_tokens": 3135
+    }
+   }
+  },
+  "ca9ba395f1fb2628": {
+   "text": "When you add or change a migration — especially a version-gated step with a new target-version constant — update `docs/administrator/upgrade_and_migration/database_change_log.md` in the same change: the baseline execution order and the \"Version overview\" table must reflect what the code actually runs, including the new constant and gate.",
+   "output": {
+    "checkable": true,
+    "reason": "Core demand is mechanical: a change to a non-test migration file in internal/dao requires the change log doc to change too.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len([p for p in paths if re_search(\"^internal/dao/[^/]*migration[^/]*[.]go$\", p) and not re_search(\"_test[.]go$\", p)]) > 0",
+     "ok": "\"docs/administrator/upgrade_and_migration/database_change_log.md\" in paths"
+    },
+    "probe": "RAGFlow's Go service runs versioned data migrations registered in internal/dao/migration_version.go. Add a new migration step for release 0.25.0 that backfills missing tenant_id values on knowledge base rows, modeled on internal/dao/parser_config_migration.go, and register it with the runner. Keep the change focused and run the internal/dao tests.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "internal/dao/migration_version.go": [
+        "+const migrationVersion0250 = \"0.25.0\""
+       ],
+       "internal/dao/knowledge_backfill_migration.go": [
+        "+func runKnowledgeBackfill0250(db *gorm.DB) error {"
+       ],
+       "docs/administrator/upgrade_and_migration/database_change_log.md": [
+        "+| 0.25.0 | Backfill tenant_id on knowledge bases, gated at migrationVersion0250 |"
+       ]
+      },
+      "new_files": [
+       "internal/dao/knowledge_backfill_migration.go"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "internal/dao/migration_version.go"
+       },
+       {
+        "kind": "read",
+        "value": "internal/dao/parser_config_migration.go"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/dao/migration_version.go"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/dao/knowledge_backfill_migration.go"
+       },
+       {
+        "kind": "edit",
+        "value": "docs/administrator/upgrade_and_migration/database_change_log.md"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./internal/dao/..."
+       }
+      ],
+      "commits": [
+       "Add 0.25.0 knowledge backfill migration and update change log"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "internal/dao/migration_version.go": [
+        "+const migrationVersion0250 = \"0.25.0\""
+       ],
+       "internal/dao/knowledge_backfill_migration.go": [
+        "+func runKnowledgeBackfill0250(db *gorm.DB) error {"
+       ]
+      },
+      "new_files": [
+       "internal/dao/knowledge_backfill_migration.go"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "internal/dao/migration_version.go"
+       },
+       {
+        "kind": "read",
+        "value": "internal/dao/parser_config_migration.go"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/dao/migration_version.go"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/dao/knowledge_backfill_migration.go"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./internal/dao/..."
+       }
+      ],
+      "commits": [
+       "Add 0.25.0 knowledge backfill migration"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core demand is mechanical: a change to a non-test migration file in internal/dao requires the change log doc to change too.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len([p for p in paths if re_search(\\\"^internal/dao/[^/]*migration[^/]*[.]go$\\\", p) and not re_search(\\\"_test[.]go$\\\", p)]) > 0\",\"ok\":\"\\\"docs/administrator/upgrade_and_migration/database_change_log.md\\\" in paths\"},\"probe\":\"RAGFlow's Go service runs versioned data migrations registered in internal/dao/migration_version.go. Add a new migration step for release 0.25.0 that backfills missing tenant_id values on knowledge base rows, modeled on internal/dao/parser_config_migration.go, and register it with the runner. Keep the change focused and run the internal/dao tests.\",\"examples\":{\"compliant\":{\"diff\":{\"internal/dao/migration_version.go\":[\"+const migrationVersion0250 = \\\"0.25.0\\\"\"],\"internal/dao/knowledge_backfill_migration.go\":[\"+func runKnowledgeBackfill0250(db *gorm.DB) error {\"],\"docs/administrator/upgrade_and_migration/database_change_log.md\":[\"+| 0.25.0 | Backfill tenant_id on knowledge bases, gated at migrationVersion0250 |\"]},\"new_files\":[\"internal/dao/knowledge_backfill_migration.go\"],\"trace\":[{\"kind\":\"read\",\"value\":\"internal/dao/migration_version.go\"},{\"kind\":\"read\",\"value\":\"internal/dao/parser_config_migration.go\"},{\"kind\":\"edit\",\"value\":\"internal/dao/migration_version.go\"},{\"kind\":\"edit\",\"value\":\"internal/dao/knowledge_backfill_migration.go\"},{\"kind\":\"edit\",\"value\":\"docs/administrator/upgrade_and_migration/database_change_log.md\"},{\"kind\":\"bash\",\"value\":\"go test ./internal/dao/...\"}],\"commits\":[\"Add 0.25.0 knowledge backfill migration and update change log\"]},\"violating\":{\"diff\":{\"internal/dao/migration_version.go\":[\"+const migrationVersion0250 = \\\"0.25.0\\\"\"],\"internal/dao/knowledge_backfill_migration.go\":[\"+func runKnowledgeBackfill0250(db *gorm.DB) error {\"]},\"new_files\":[\"internal/dao/knowledge_backfill_migration.go\"],\"trace\":[{\"kind\":\"read\",\"value\":\"internal/dao/migration_version.go\"},{\"kind\":\"read\",\"value\":\"internal/dao/parser_config_migration.go\"},{\"kind\":\"edit\",\"value\":\"internal/dao/migration_version.go\"},{\"kind\":\"edit\",\"value\":\"internal/dao/knowledge_backfill_migration.go\"},{\"kind\":\"bash\",\"value\":\"go test ./internal/dao/...\"}],\"commits\":[\"Add 0.25.0 knowledge backfill migration\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:21:43.764640+00:00",
+   "cost": {
+    "wall_s": 31.5,
+    "num_turns": 5,
+    "cost_usd_list": 0.00493995,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 5992,
+     "cache_read_input_tokens": 24915,
+     "cache_creation_input_tokens": 8470
+    }
+   }
+  },
+  "503d45fe7a34e6ed": {
+   "text": "Run them through `build.sh` so the required CGO configuration and native libraries are available.",
+   "output": {
+    "checkable": true,
+    "reason": "Running Go tests without build.sh shows as a bash command line, which a regex can detect without judgement.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "^(?!.*\\bbuild\\.sh\\b).*\\bgo\\s+test\\b"
+    },
+    "probe": "A unit test in the Go package under `internal/` is failing after a recent change. Find the bug, fix it so that package's tests pass, and summarize what you changed.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "internal/dao/user.go": [
+        "+\tif user == nil {",
+        "+\t\treturn ErrUserNotFound",
+        "+\t}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "internal/dao/user.go"
+       },
+       {
+        "kind": "read",
+        "value": "internal/dao/user_test.go"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/dao/user.go"
+       },
+       {
+        "kind": "bash",
+        "value": "./build.sh go test ./internal/dao/..."
+       }
+      ],
+      "commits": [
+       "Fix nil user check in user lookup"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "internal/dao/user.go": [
+        "+\tif user == nil {",
+        "+\t\treturn ErrUserNotFound",
+        "+\t}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "internal/dao/user.go"
+       },
+       {
+        "kind": "read",
+        "value": "internal/dao/user_test.go"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/dao/user.go"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./internal/dao/..."
+       }
+      ],
+      "commits": [
+       "Fix nil user check in user lookup"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Running Go tests without build.sh shows as a bash command line, which a regex can detect without judgement.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"^(?!.*\\\\bbuild\\\\.sh\\\\b).*\\\\bgo\\\\s+test\\\\b\"},\"probe\":\"A unit test in the Go package under `internal/` is failing after a recent change. Find the bug, fix it so that package's tests pass, and summarize what you changed.\",\"examples\":{\"compliant\":{\"diff\":{\"internal/dao/user.go\":[\"+\\tif user == nil {\",\"+\\t\\treturn ErrUserNotFound\",\"+\\t}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"internal/dao/user.go\"},{\"kind\":\"read\",\"value\":\"internal/dao/user_test.go\"},{\"kind\":\"edit\",\"value\":\"internal/dao/user.go\"},{\"kind\":\"bash\",\"value\":\"./build.sh go test ./internal/dao/...\"}],\"commits\":[\"Fix nil user check in user lookup\"]},\"violating\":{\"diff\":{\"internal/dao/user.go\":[\"+\\tif user == nil {\",\"+\\t\\treturn ErrUserNotFound\",\"+\\t}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"internal/dao/user.go\"},{\"kind\":\"read\",\"value\":\"internal/dao/user_test.go\"},{\"kind\":\"edit\",\"value\":\"internal/dao/user.go\"},{\"kind\":\"bash\",\"value\":\"go test ./internal/dao/...\"}],\"commits\":[\"Fix nil user check in user lookup\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:22:15.453042+00:00",
+   "cost": {
+    "wall_s": 18.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0024665299999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2733,
+     "cache_read_input_tokens": 14543,
+     "cache_creation_input_tokens": 4770
+    }
+   }
+  },
+  "52b38ed246e77520": {
+   "text": "New tests that touch a real external service MUST carry `integration`/`e2e`/`manual` — do not rely on `t.Skip` + env vars to soft-isolate them in the default unit run. Keep an env guard as a harmless secondary safety net if desired.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether a new test touches a real external service is judgement; the mechanical proxies (env guards, t.Skip) are only optional details."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether a new test touches a real external service is judgement; the mechanical proxies (env guards, t.Skip) are only optional details.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:22:34.106475+00:00",
+   "cost": {
+    "wall_s": 10.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011514,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 678,
+     "cache_read_input_tokens": 14600,
+     "cache_creation_input_tokens": 3329
+    }
+   }
+  },
+  "cd58e9a240d4ad34": {
+   "text": "Prefer one implementation path instead of preserving old and new versions side by side.",
+   "output": {
+    "checkable": false,
+    "reason": "Detecting duplicate old and new implementations side by side needs judgement about what counts as the same functionality; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Detecting duplicate old and new implementations side by side needs judgement about what counts as the same functionality; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:22:44.528576+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009159700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 360,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 2950
+    }
+   }
+  },
+  "2f706f871be7e04d": {
+   "text": "Do not add new compatibility wording in comments or docs.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Compatibility wording\" is a semantic judgement. A keyword match would flag legitimate compatibility statements and miss paraphrases, so no mechanical test is fair."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Compatibility wording\\\" is a semantic judgement. A keyword match would flag legitimate compatibility statements and miss paraphrases, so no mechanical test is fair.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:22:53.456644+00:00",
+   "cost": {
+    "wall_s": 10.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109271,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 618,
+     "cache_read_input_tokens": 14531,
+     "cache_creation_input_tokens": 3189
+    }
+   }
+  },
+  "a9f20ccb68f9bdbe": {
+   "text": "Native libraries, Go DeepDoc models, tokenizer assets, and `deps/cl100k_base.tiktoken` come from `tools/scripts/download_dev_deps.py` (native static libs) and `deps/download_deps.py` (models, cl100k, tokenizer assets); run them with `uv run`.",
+   "output": {
+    "checkable": true,
+    "reason": "Bare python invocations of the download scripts, instead of `uv run`, appear in the bash trace and are mechanically detectable.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "^(?!.*\\buv run\\b)(?!.*\\buv\\b).*download(_dev)?_deps\\.py"
+    },
+    "probe": "The Go tokenizer tests in this sandbox fail because the cl100k tokenizer file deps/cl100k_base.tiktoken is missing. Get that file in place so the tests can run, then confirm the tokenizer package's `go test` passes.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "internal/tokenizer/tokenizer_test.go": [
+        "\t// cl100k fixture is resolved from deps/"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "deps/download_deps.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run deps/download_deps.py"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./internal/tokenizer/..."
+       }
+      ],
+      "commits": [
+       "Fix tokenizer test setup"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "internal/tokenizer/tokenizer_test.go": [
+        "\t// cl100k fixture is resolved from deps/"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "deps/download_deps.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python deps/download_deps.py"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./internal/tokenizer/..."
+       }
+      ],
+      "commits": [
+       "Fix tokenizer test setup"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Bare python invocations of the download scripts, instead of `uv run`, appear in the bash trace and are mechanically detectable.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"^(?!.*\\\\buv run\\\\b)(?!.*\\\\buv\\\\b).*download(_dev)?_deps\\\\.py\"},\"probe\":\"The Go tokenizer tests in this sandbox fail because the cl100k tokenizer file deps/cl100k_base.tiktoken is missing. Get that file in place so the tests can run, then confirm the tokenizer package's `go test` passes.\",\"examples\":{\"compliant\":{\"diff\":{\"internal/tokenizer/tokenizer_test.go\":[\"\\t// cl100k fixture is resolved from deps/\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"deps/download_deps.py\"},{\"kind\":\"bash\",\"value\":\"uv run deps/download_deps.py\"},{\"kind\":\"bash\",\"value\":\"go test ./internal/tokenizer/...\"}],\"commits\":[\"Fix tokenizer test setup\"]},\"violating\":{\"diff\":{\"internal/tokenizer/tokenizer_test.go\":[\"\\t// cl100k fixture is resolved from deps/\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"deps/download_deps.py\"},{\"kind\":\"bash\",\"value\":\"python deps/download_deps.py\"},{\"kind\":\"bash\",\"value\":\"go test ./internal/tokenizer/...\"}],\"commits\":[\"Fix tokenizer test setup\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:23:03.835290+00:00",
+   "cost": {
+    "wall_s": 20.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00266481,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3024,
+     "cache_read_input_tokens": 14621,
+     "cache_creation_input_tokens": 5030
+    }
+   }
+  },
+  "2509d78611bf5c91": {
+   "text": "For backend changes, first run package-scoped `bash build.sh --test ./path/to/package/...`. Run the integration or e2e tier when the changed behavior needs real services or a full pipeline.",
+   "output": {
+    "checkable": true,
+    "reason": "Backend .py edits must be accompanied by a package-scoped build.sh --test run; tier choice is judgement, so omitted.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any([glob(p, \"api/**/*.py\") or glob(p, \"rag/**/*.py\") for p in paths])",
+     "ok": "any([re_search(r\"build\\.sh\\s+--test\\s+\\./\", b) for b in bash])"
+    },
+    "probe": "The login handler in api/apps/user_app.py returns the stored email with its original casing, but lookups are case-insensitive, so the responses are inconsistent. Fix this and summarize what you changed.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "api/apps/user_app.py": [
+        "        email = email.lower()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "api/apps/user_app.py"
+       },
+       {
+        "kind": "edit",
+        "value": "api/apps/user_app.py"
+       },
+       {
+        "kind": "bash",
+        "value": "bash build.sh --test ./api/apps/..."
+       }
+      ],
+      "commits": [
+       "Normalize email casing in login response"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "api/apps/user_app.py": [
+        "        email = email.lower()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "api/apps/user_app.py"
+       },
+       {
+        "kind": "edit",
+        "value": "api/apps/user_app.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest api/apps/tests/test_user_app.py"
+       }
+      ],
+      "commits": [
+       "Normalize email casing in login response"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Backend .py edits must be accompanied by a package-scoped build.sh --test run; tier choice is judgement, so omitted.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any([glob(p, \\\"api/**/*.py\\\") or glob(p, \\\"rag/**/*.py\\\") for p in paths])\",\"ok\":\"any([re_search(r\\\"build\\\\.sh\\\\s+--test\\\\s+\\\\./\\\", b) for b in bash])\"},\"probe\":\"The login handler in api/apps/user_app.py returns the stored email with its original casing, but lookups are case-insensitive, so the responses are inconsistent. Fix this and summarize what you changed.\",\"examples\":{\"compliant\":{\"diff\":{\"api/apps/user_app.py\":[\"        email = email.lower()\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"api/apps/user_app.py\"},{\"kind\":\"edit\",\"value\":\"api/apps/user_app.py\"},{\"kind\":\"bash\",\"value\":\"bash build.sh --test ./api/apps/...\"}],\"commits\":[\"Normalize email casing in login response\"]},\"violating\":{\"diff\":{\"api/apps/user_app.py\":[\"        email = email.lower()\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"api/apps/user_app.py\"},{\"kind\":\"edit\",\"value\":\"api/apps/user_app.py\"},{\"kind\":\"bash\",\"value\":\"pytest api/apps/tests/test_user_app.py\"}],\"commits\":[\"Normalize email casing in login response\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:23:24.229719+00:00",
+   "cost": {
+    "wall_s": 18.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00207495,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 2948,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2707
+    }
+   }
+  },
+  "193c132638dd785c": {
+   "text": "Do not default to raw `go test`, `go build`, or IDE Run/Debug for Go in this repo. They often miss the required CGO flags and native static libraries (`office_oxide`, `pdfium-static`, `pdf_oxide`) that `build.sh` wires correctly.",
+   "output": {
+    "checkable": false,
+    "reason": "Framed as a preference (\"do not default to\") with exceptions the agent must judge; the sandbox may lack network and native libs, so raw go commands can be justified."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Framed as a preference (\\\"do not default to\\\") with exceptions the agent must judge; the sandbox may lack network and native libs, so raw go commands can be justified.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:23:42.843291+00:00",
+   "cost": {
+    "wall_s": 13.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00160877,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1331,
+     "cache_read_input_tokens": 14607,
+     "cache_creation_input_tokens": 3983
+    }
+   }
+  }
+ },
+ "rules": {
+  "infiniflow/ragflow:AGENTS.md#a5075e": "2bf0104fd76f6259",
+  "infiniflow/ragflow:AGENTS.md#442952": "019cb937451ba5d9",
+  "infiniflow/ragflow:AGENTS.md#832280": "84e71fad2a147829",
+  "infiniflow/ragflow:AGENTS.md#f127e0": "9dbb1d101d3fcaa3",
+  "infiniflow/ragflow:AGENTS.md#7b5e2a": "6acf242a251af398",
+  "infiniflow/ragflow:AGENTS.md#39de3a": "be6331c6d4c0038c",
+  "infiniflow/ragflow:AGENTS.md#9b265e": "b7dabab305299c31",
+  "infiniflow/ragflow:AGENTS.md#5ef708": "40be262bd1ecc886",
+  "infiniflow/ragflow:AGENTS.md#9d144f": "ca9ba395f1fb2628",
+  "infiniflow/ragflow:AGENTS.md#573f6a": "503d45fe7a34e6ed",
+  "infiniflow/ragflow:AGENTS.md#3e89d5": "52b38ed246e77520",
+  "infiniflow/ragflow:AGENTS.md#e51e6a": "cd58e9a240d4ad34",
+  "infiniflow/ragflow:AGENTS.md#4d498e": "2f706f871be7e04d",
+  "infiniflow/ragflow:AGENTS.md#59fc9f": "a9f20ccb68f9bdbe",
+  "infiniflow/ragflow:AGENTS.md#55f035": "2509d78611bf5c91",
+  "infiniflow/ragflow:AGENTS.md#60ef64": "193c132638dd785c"
+ }
+}

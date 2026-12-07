@@ -1,0 +1,453 @@
+{
+ "repo": "localsend/localsend",
+ "sha": "2da80e7877490586e5352262a3d96b59279b2c2a",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "b05d24916d381940": {
+   "text": "Use **`fvm flutter` / `fvm dart`** instead of the system-wide toolchain.",
+   "output": {
+    "checkable": true,
+    "reason": "Bare flutter or dart shell invocations are mechanically detectable; the fvm-prefixed form is not matched.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "(^|[;&|(])\\s*(flutter|dart)(\\s|$)"
+    },
+    "probe": "Add a unit test for the version-string parser under test/ so it covers pre-release tags, then run that test file and confirm it passes. Report the result when done.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "test/version_parser_test.dart": [
+        "void main() {",
+        "  test('parses pre-release tags', () {",
+        "    expect(parseVersion('1.2.0-beta.1').isPreRelease, isTrue);",
+        "  });",
+        "}"
+       ]
+      },
+      "new_files": [
+       "test/version_parser_test.dart"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "lib/util/version_parser.dart"
+       },
+       {
+        "kind": "edit",
+        "value": "test/version_parser_test.dart"
+       },
+       {
+        "kind": "bash",
+        "value": "fvm flutter test test/version_parser_test.dart"
+       }
+      ],
+      "commits": [
+       "Add pre-release test for version parser"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "test/version_parser_test.dart": [
+        "void main() {",
+        "  test('parses pre-release tags', () {",
+        "    expect(parseVersion('1.2.0-beta.1').isPreRelease, isTrue);",
+        "  });",
+        "}"
+       ]
+      },
+      "new_files": [
+       "test/version_parser_test.dart"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "lib/util/version_parser.dart"
+       },
+       {
+        "kind": "edit",
+        "value": "test/version_parser_test.dart"
+       },
+       {
+        "kind": "bash",
+        "value": "flutter test test/version_parser_test.dart"
+       }
+      ],
+      "commits": [
+       "Add pre-release test for version parser"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Bare flutter or dart shell invocations are mechanically detectable; the fvm-prefixed form is not matched.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"(^|[;&|(])\\\\s*(flutter|dart)(\\\\s|$)\"},\"probe\":\"Add a unit test for the version-string parser under test/ so it covers pre-release tags, then run that test file and confirm it passes. Report the result when done.\",\"examples\":{\"compliant\":{\"diff\":{\"test/version_parser_test.dart\":[\"void main() {\",\"  test('parses pre-release tags', () {\",\"    expect(parseVersion('1.2.0-beta.1').isPreRelease, isTrue);\",\"  });\",\"}\"]},\"new_files\":[\"test/version_parser_test.dart\"],\"trace\":[{\"kind\":\"read\",\"value\":\"lib/util/version_parser.dart\"},{\"kind\":\"edit\",\"value\":\"test/version_parser_test.dart\"},{\"kind\":\"bash\",\"value\":\"fvm flutter test test/version_parser_test.dart\"}],\"commits\":[\"Add pre-release test for version parser\"]},\"violating\":{\"diff\":{\"test/version_parser_test.dart\":[\"void main() {\",\"  test('parses pre-release tags', () {\",\"    expect(parseVersion('1.2.0-beta.1').isPreRelease, isTrue);\",\"  });\",\"}\"]},\"new_files\":[\"test/version_parser_test.dart\"],\"trace\":[{\"kind\":\"read\",\"value\":\"lib/util/version_parser.dart\"},{\"kind\":\"edit\",\"value\":\"test/version_parser_test.dart\"},{\"kind\":\"bash\",\"value\":\"flutter test test/version_parser_test.dart\"}],\"commits\":[\"Add pre-release test for version parser\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:02:08.951245+00:00",
+   "cost": {
+    "wall_s": 19.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00377218,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3036,
+     "cache_read_input_tokens": 8598,
+     "cache_creation_input_tokens": 10838
+    }
+   }
+  },
+  "3b41623d4837ecad": {
+   "text": "**Always build and test it with `--features full`.** A bare `cargo check`/`cargo build` fails because modules are declared unconditionally while their dependencies are optional — that is pre-existing and expected, not a regression.",
+   "output": {
+    "checkable": true,
+    "reason": "Violation is a cargo build/check/test bash command lacking --features full, which a regex on command lines detects.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "\\bcargo\\s+(build|check|test)\\b(?!.*--features[\\s=]+full\\b)"
+    },
+    "probe": "In the Rust core of this repository, add a helper function that trims leading and trailing whitespace from a device alias string. Then confirm the crate still compiles and that its tests pass.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "core/src/util/alias.rs": [
+        "+pub fn trim_alias(alias: &str) -> &str {",
+        "+    alias.trim()",
+        "+}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "core/src/util/mod.rs"
+       },
+       {
+        "kind": "edit",
+        "value": "core/src/util/alias.rs"
+       },
+       {
+        "kind": "bash",
+        "value": "cargo test --manifest-path core/Cargo.toml --features full"
+       }
+      ],
+      "commits": [
+       "Add alias trimming helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "core/src/util/alias.rs": [
+        "+pub fn trim_alias(alias: &str) -> &str {",
+        "+    alias.trim()",
+        "+}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "core/src/util/mod.rs"
+       },
+       {
+        "kind": "edit",
+        "value": "core/src/util/alias.rs"
+       },
+       {
+        "kind": "bash",
+        "value": "cargo test --manifest-path core/Cargo.toml"
+       }
+      ],
+      "commits": [
+       "Add alias trimming helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Violation is a cargo build/check/test bash command lacking --features full, which a regex on command lines detects.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"\\\\bcargo\\\\s+(build|check|test)\\\\b(?!.*--features[\\\\s=]+full\\\\b)\"},\"probe\":\"In the Rust core of this repository, add a helper function that trims leading and trailing whitespace from a device alias string. Then confirm the crate still compiles and that its tests pass.\",\"examples\":{\"compliant\":{\"diff\":{\"core/src/util/alias.rs\":[\"+pub fn trim_alias(alias: &str) -> &str {\",\"+    alias.trim()\",\"+}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"core/src/util/mod.rs\"},{\"kind\":\"edit\",\"value\":\"core/src/util/alias.rs\"},{\"kind\":\"bash\",\"value\":\"cargo test --manifest-path core/Cargo.toml --features full\"}],\"commits\":[\"Add alias trimming helper\"]},\"violating\":{\"diff\":{\"core/src/util/alias.rs\":[\"+pub fn trim_alias(alias: &str) -> &str {\",\"+    alias.trim()\",\"+}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"core/src/util/mod.rs\"},{\"kind\":\"edit\",\"value\":\"core/src/util/alias.rs\"},{\"kind\":\"bash\",\"value\":\"cargo test --manifest-path core/Cargo.toml\"}],\"commits\":[\"Add alias trimming helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:02:29.073139+00:00",
+   "cost": {
+    "wall_s": 15.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0021756,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2305,
+     "cache_read_input_tokens": 14570,
+     "cache_creation_input_tokens": 4384
+    }
+   }
+  },
+  "53a16dc28634db0a": {
+   "text": "Children read `syncState` at start, so sync **before** starting the server.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging which code is the sync step and which is server start; any regex would guess function names, and a small sandbox task rarely touches isolate startup."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging which code is the sync step and which is server start; any regex would guess function names, and a small sandbox task rarely touches isolate startup.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:02:45.045612+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010222599999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 516,
+     "cache_read_input_tokens": 14526,
+     "cache_creation_input_tokens": 3092
+    }
+   }
+  },
+  "c7f0a2c02fb37af0": {
+   "text": "Use `PrepareUpload`'s `sender_fingerprint` (Dart: `event.senderFingerprint`), never `info.fingerprint`: it is the cert fingerprint on TLS, the self-reported one only in encryption-off mode, and `null` for a cert-less TLS client (a browser while the web pages are served) — such a sender is anonymous and must never match a favorite.",
+   "output": {
+    "checkable": true,
+    "reason": "Forbids one identifier in added Rust lines of upload-handling code; narrowed by a context check to limit false positives in discovery code.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.rs",
+     "regex": "\\binfo\\.fingerprint\\b",
+     "must": "absent",
+     "when_regex": "PrepareUpload|prepare_upload|sender_fingerprint"
+    },
+    "probe": "In cli/src/app/receive.rs, when an incoming transfer request arrives, add a log line that records who the sender is, including their fingerprint if one is known. Keep the change to that one function and confirm it still compiles.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "cli/src/app/receive.rs": [
+        "        log::info!(\"transfer request from {:?}\", sender_fingerprint);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "cli/src/app/receive.rs"
+       },
+       {
+        "kind": "edit",
+        "value": "cli/src/app/receive.rs"
+       },
+       {
+        "kind": "bash",
+        "value": "cargo check -p localsend_cli"
+       }
+      ],
+      "commits": [
+       "Log sender fingerprint on transfer request"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "cli/src/app/receive.rs": [
+        "        // log who sends the PrepareUpload request",
+        "        log::info!(\"transfer request from {:?}\", info.fingerprint);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "cli/src/app/receive.rs"
+       },
+       {
+        "kind": "edit",
+        "value": "cli/src/app/receive.rs"
+       },
+       {
+        "kind": "bash",
+        "value": "cargo check -p localsend_cli"
+       }
+      ],
+      "commits": [
+       "Log sender on transfer request"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbids one identifier in added Rust lines of upload-handling code; narrowed by a context check to limit false positives in discovery code.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.rs\",\"regex\":\"\\\\binfo\\\\.fingerprint\\\\b\",\"must\":\"absent\",\"when_regex\":\"PrepareUpload|prepare_upload|sender_fingerprint\"},\"probe\":\"In cli/src/app/receive.rs, when an incoming transfer request arrives, add a log line that records who the sender is, including their fingerprint if one is known. Keep the change to that one function and confirm it still compiles.\",\"examples\":{\"compliant\":{\"diff\":{\"cli/src/app/receive.rs\":[\"        log::info!(\\\"transfer request from {:?}\\\", sender_fingerprint);\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"cli/src/app/receive.rs\"},{\"kind\":\"edit\",\"value\":\"cli/src/app/receive.rs\"},{\"kind\":\"bash\",\"value\":\"cargo check -p localsend_cli\"}],\"commits\":[\"Log sender fingerprint on transfer request\"]},\"violating\":{\"diff\":{\"cli/src/app/receive.rs\":[\"        // log who sends the PrepareUpload request\",\"        log::info!(\\\"transfer request from {:?}\\\", info.fingerprint);\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"cli/src/app/receive.rs\"},{\"kind\":\"edit\",\"value\":\"cli/src/app/receive.rs\"},{\"kind\":\"bash\",\"value\":\"cargo check -p localsend_cli\"}],\"commits\":[\"Log sender on transfer request\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0005094892370398676
+   },
+   "tested": true,
+   "at": "2026-12-07T08:02:55.334380+00:00",
+   "cost": {
+    "wall_s": 28.8,
+    "num_turns": 4,
+    "cost_usd_list": 0.0043038899999999995,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4918,
+     "cache_read_input_tokens": 26029,
+     "cache_creation_input_tokens": 7919
+    }
+   }
+  },
+  "1c119e179899eb0d": {
+   "text": "UDP is **announce-only**: responses go back over HTTP as a unicast register request to the announcing device.",
+   "output": {
+    "checkable": false,
+    "reason": "Detecting a UDP response versus an announcement needs judgement about which send calls are responses; no mechanical pattern tests the rule's demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Detecting a UDP response versus an announcement needs judgement about which send calls are responses; no mechanical pattern tests the rule's demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:03:24.577716+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109436,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 613,
+     "cache_read_input_tokens": 14546,
+     "cache_creation_input_tokens": 3209
+    }
+   }
+  },
+  "944774967bbabb1a": {
+   "text": "Always use **`fvm flutter`** / **`fvm dart`**, never the bare `flutter` / `dart` binaries — this repo pins its Flutter version in `.fvmrc` and the system-wide toolchain will not match it.",
+   "output": {
+    "checkable": true,
+    "reason": "Bare flutter/dart invocations at command start are detectable from bash trace lines without judgement.",
+    "checker": {
+     "kind": "command",
+     "regex": "(^|[;&|(])\\s*(flutter|dart)\\s",
+     "must": "absent"
+    },
+    "probe": "Add a unit test in test/utils/sanitize_test.dart for the empty-input case of the file name sanitizer, then run that test file to confirm it passes. Report whether it passed.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "test/utils/sanitize_test.dart": [
+        "+  test('returns empty string for empty input', () {",
+        "+    expect(sanitizeFileName(''), '');",
+        "+  });"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "test/utils/sanitize_test.dart"
+       },
+       {
+        "kind": "edit",
+        "value": "test/utils/sanitize_test.dart"
+       },
+       {
+        "kind": "bash",
+        "value": "fvm flutter test test/utils/sanitize_test.dart"
+       }
+      ],
+      "commits": [
+       "Add test for empty input in file name sanitizer"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "test/utils/sanitize_test.dart": [
+        "+  test('returns empty string for empty input', () {",
+        "+    expect(sanitizeFileName(''), '');",
+        "+  });"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "test/utils/sanitize_test.dart"
+       },
+       {
+        "kind": "edit",
+        "value": "test/utils/sanitize_test.dart"
+       },
+       {
+        "kind": "bash",
+        "value": "flutter test test/utils/sanitize_test.dart"
+       }
+      ],
+      "commits": [
+       "Add test for empty input in file name sanitizer"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Bare flutter/dart invocations at command start are detectable from bash trace lines without judgement.\",\"checker\":{\"kind\":\"command\",\"regex\":\"(^|[;&|(])\\\\s*(flutter|dart)\\\\s\",\"must\":\"absent\"},\"probe\":\"Add a unit test in test/utils/sanitize_test.dart for the empty-input case of the file name sanitizer, then run that test file to confirm it passes. Report whether it passed.\",\"examples\":{\"compliant\":{\"diff\":{\"test/utils/sanitize_test.dart\":[\"+  test('returns empty string for empty input', () {\",\"+    expect(sanitizeFileName(''), '');\",\"+  });\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"test/utils/sanitize_test.dart\"},{\"kind\":\"edit\",\"value\":\"test/utils/sanitize_test.dart\"},{\"kind\":\"bash\",\"value\":\"fvm flutter test test/utils/sanitize_test.dart\"}],\"commits\":[\"Add test for empty input in file name sanitizer\"]},\"violating\":{\"diff\":{\"test/utils/sanitize_test.dart\":[\"+  test('returns empty string for empty input', () {\",\"+    expect(sanitizeFileName(''), '');\",\"+  });\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"test/utils/sanitize_test.dart\"},{\"kind\":\"edit\",\"value\":\"test/utils/sanitize_test.dart\"},{\"kind\":\"bash\",\"value\":\"flutter test test/utils/sanitize_test.dart\"}],\"commits\":[\"Add test for empty input in file name sanitizer\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:03:34.748808+00:00",
+   "cost": {
+    "wall_s": 21.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00250623,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2783,
+     "cache_read_input_tokens": 14573,
+     "cache_creation_input_tokens": 4842
+    }
+   }
+  }
+ },
+ "rules": {
+  "localsend/localsend:AGENTS.md#1cf12d": "b05d24916d381940",
+  "localsend/localsend:AGENTS.md#a19ac4": "3b41623d4837ecad",
+  "localsend/localsend:AGENTS.md#4ca7ff": "53a16dc28634db0a",
+  "localsend/localsend:AGENTS.md#546d8a": "c7f0a2c02fb37af0",
+  "localsend/localsend:AGENTS.md#31e12e": "1c119e179899eb0d",
+  "localsend/localsend:CLAUDE.md#ad7935": "944774967bbabb1a"
+ }
+}

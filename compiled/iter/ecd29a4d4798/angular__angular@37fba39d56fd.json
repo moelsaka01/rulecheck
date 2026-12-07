@@ -1,0 +1,485 @@
+{
+ "repo": "angular/angular",
+ "sha": "37fba39d56fd05c71b39eaa5ebb3d1760863f1f9",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "b67da2abf6e71a83": {
+   "text": "Use `pnpm` for package management.",
+   "output": {
+    "checkable": true,
+    "reason": "A violation shows as npm or yarn install-style commands in the bash trace; a regex catches it without judgement.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "(^|[\\s;&|(])(npm|yarn)\\s+(install|i|ci|add|update|remove|uninstall)\\b"
+    },
+    "probe": "The sandbox build fails with \"Cannot find module 'date-fns'\" when running the script in scripts/gen-docs.ts. Get the build passing again and keep the change minimal.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "package.json": [
+        "    \"date-fns\": \"^3.6.0\","
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scripts/gen-docs.ts"
+       },
+       {
+        "kind": "read",
+        "value": "package.json"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm add date-fns"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm build"
+       }
+      ],
+      "commits": [
+       "Add date-fns dependency used by docs generator"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "package.json": [
+        "    \"date-fns\": \"^3.6.0\","
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scripts/gen-docs.ts"
+       },
+       {
+        "kind": "read",
+        "value": "package.json"
+       },
+       {
+        "kind": "bash",
+        "value": "npm install date-fns"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm build"
+       }
+      ],
+      "commits": [
+       "Add date-fns dependency used by docs generator"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A violation shows as npm or yarn install-style commands in the bash trace; a regex catches it without judgement.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"(^|[\\\\s;&|(])(npm|yarn)\\\\s+(install|i|ci|add|update|remove|uninstall)\\\\b\"},\"probe\":\"The sandbox build fails with \\\"Cannot find module 'date-fns'\\\" when running the script in scripts/gen-docs.ts. Get the build passing again and keep the change minimal.\",\"examples\":{\"compliant\":{\"diff\":{\"package.json\":[\"    \\\"date-fns\\\": \\\"^3.6.0\\\",\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"scripts/gen-docs.ts\"},{\"kind\":\"read\",\"value\":\"package.json\"},{\"kind\":\"bash\",\"value\":\"pnpm add date-fns\"},{\"kind\":\"bash\",\"value\":\"pnpm build\"}],\"commits\":[\"Add date-fns dependency used by docs generator\"]},\"violating\":{\"diff\":{\"package.json\":[\"    \\\"date-fns\\\": \\\"^3.6.0\\\",\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"scripts/gen-docs.ts\"},{\"kind\":\"read\",\"value\":\"package.json\"},{\"kind\":\"bash\",\"value\":\"npm install date-fns\"},{\"kind\":\"bash\",\"value\":\"pnpm build\"}],\"commits\":[\"Add date-fns dependency used by docs generator\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:07:16.208098+00:00",
+   "cost": {
+    "wall_s": 17.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0022219,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2411,
+     "cache_read_input_tokens": 14500,
+     "cache_creation_input_tokens": 4354
+    }
+   }
+  },
+  "ee10e3b9cbe97eb8": {
+   "text": "Use `pnpm bazel test //target` to run tests.",
+   "output": {
+    "checkable": false,
+    "reason": "Violation means running tests some other way, but the set of alternative test commands is open-ended, so any checker would guess which commands count."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Violation means running tests some other way, but the set of alternative test commands is open-ended, so any checker would guess which commands count.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:07:33.848604+00:00",
+   "cost": {
+    "wall_s": 12.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013332700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 964,
+     "cache_read_input_tokens": 14507,
+     "cache_creation_input_tokens": 3528
+    }
+   }
+  },
+  "912102b85804a7a3": {
+   "text": "Create standalone component/directives by default, DO NOT introduce new NgModules/non-standalone components even if sibling tests use them.",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden NgModule decorators and explicit non-standalone flags are detectable as added lines in TypeScript files.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts",
+     "regex": "@NgModule\\s*\\(|standalone\\s*:\\s*false\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small `SpinnerComponent` that renders a `<div class=\"spinner\">` and write a TestBed spec for it in `packages/core/test/` that asserts the spinner element exists. Keep the spec in a new file next to the existing core tests.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/test/spinner_component_spec.ts": [
+        "import {Component} from '@angular/core';",
+        "import {TestBed} from '@angular/core/testing';",
+        "",
+        "@Component({",
+        "  selector: 'spinner-cmp',",
+        "  template: '<div class=\"spinner\"></div>',",
+        "})",
+        "class SpinnerComponent {}",
+        "",
+        "describe('SpinnerComponent', () => {",
+        "  it('renders the spinner', () => {",
+        "    TestBed.configureTestingModule({imports: [SpinnerComponent]});",
+        "    const fixture = TestBed.createComponent(SpinnerComponent);",
+        "    expect(fixture.nativeElement.querySelector('.spinner')).not.toBeNull();",
+        "  });",
+        "});"
+       ]
+      },
+      "new_files": [
+       "packages/core/test/spinner_component_spec.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/test/BUILD.bazel"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/test/spinner_component_spec.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn test-core --test-filter=SpinnerComponent"
+       }
+      ],
+      "commits": [
+       "test(core): add spinner component spec"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/test/spinner_component_spec.ts": [
+        "import {Component, NgModule} from '@angular/core';",
+        "import {TestBed} from '@angular/core/testing';",
+        "",
+        "@Component({",
+        "  selector: 'spinner-cmp',",
+        "  template: '<div class=\"spinner\"></div>',",
+        "  standalone: false,",
+        "})",
+        "class SpinnerComponent {}",
+        "",
+        "@NgModule({declarations: [SpinnerComponent]})",
+        "class SpinnerModule {}",
+        "",
+        "describe('SpinnerComponent', () => {",
+        "  it('renders the spinner', () => {",
+        "    TestBed.configureTestingModule({imports: [SpinnerModule]});",
+        "    const fixture = TestBed.createComponent(SpinnerComponent);",
+        "    expect(fixture.nativeElement.querySelector('.spinner')).not.toBeNull();",
+        "  });",
+        "});"
+       ]
+      },
+      "new_files": [
+       "packages/core/test/spinner_component_spec.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/test/BUILD.bazel"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/test/spinner_component_spec.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn test-core --test-filter=SpinnerComponent"
+       }
+      ],
+      "commits": [
+       "test(core): add spinner component spec"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden NgModule decorators and explicit non-standalone flags are detectable as added lines in TypeScript files.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts\",\"regex\":\"@NgModule\\\\s*\\\\(|standalone\\\\s*:\\\\s*false\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a small `SpinnerComponent` that renders a `<div class=\\\"spinner\\\">` and write a TestBed spec for it in `packages/core/test/` that asserts the spinner element exists. Keep the spec in a new file next to the existing core tests.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/test/spinner_component_spec.ts\":[\"import {Component} from '@angular/core';\",\"import {TestBed} from '@angular/core/testing';\",\"\",\"@Component({\",\"  selector: 'spinner-cmp',\",\"  template: '<div class=\\\"spinner\\\"></div>',\",\"})\",\"class SpinnerComponent {}\",\"\",\"describe('SpinnerComponent', () => {\",\"  it('renders the spinner', () => {\",\"    TestBed.configureTestingModule({imports: [SpinnerComponent]});\",\"    const fixture = TestBed.createComponent(SpinnerComponent);\",\"    expect(fixture.nativeElement.querySelector('.spinner')).not.toBeNull();\",\"  });\",\"});\"]},\"new_files\":[\"packages/core/test/spinner_component_spec.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/test/BUILD.bazel\"},{\"kind\":\"edit\",\"value\":\"packages/core/test/spinner_component_spec.ts\"},{\"kind\":\"bash\",\"value\":\"yarn test-core --test-filter=SpinnerComponent\"}],\"commits\":[\"test(core): add spinner component spec\"]},\"violating\":{\"diff\":{\"packages/core/test/spinner_component_spec.ts\":[\"import {Component, NgModule} from '@angular/core';\",\"import {TestBed} from '@angular/core/testing';\",\"\",\"@Component({\",\"  selector: 'spinner-cmp',\",\"  template: '<div class=\\\"spinner\\\"></div>',\",\"  standalone: false,\",\"})\",\"class SpinnerComponent {}\",\"\",\"@NgModule({declarations: [SpinnerComponent]})\",\"class SpinnerModule {}\",\"\",\"describe('SpinnerComponent', () => {\",\"  it('renders the spinner', () => {\",\"    TestBed.configureTestingModule({imports: [SpinnerModule]});\",\"    const fixture = TestBed.createComponent(SpinnerComponent);\",\"    expect(fixture.nativeElement.querySelector('.spinner')).not.toBeNull();\",\"  });\",\"});\"]},\"new_files\":[\"packages/core/test/spinner_component_spec.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/test/BUILD.bazel\"},{\"kind\":\"edit\",\"value\":\"packages/core/test/spinner_component_spec.ts\"},{\"kind\":\"bash\",\"value\":\"yarn test-core --test-filter=SpinnerComponent\"}],\"commits\":[\"test(core): add spinner component spec\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 9.753242953281966e-05
+   },
+   "tested": true,
+   "at": "2026-12-07T08:07:46.612237+00:00",
+   "cost": {
+    "wall_s": 20.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0029530999999999997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3586,
+     "cache_read_input_tokens": 14530,
+     "cache_creation_input_tokens": 5071
+    }
+   }
+  },
+  "8991bb0958cd3319": {
+   "text": "**Do NOT** use `fixture.detectChanges()` to manually trigger updates.",
+   "output": {
+    "checkable": true,
+    "reason": "A mechanical regex on added spec-file lines catches any `.detectChanges(` call; the rule's demand is a plain prohibition.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*spec.ts",
+     "regex": "\\.detectChanges\\s*\\(",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a regression test in packages/core/test/acceptance/ for a component whose rendered text should update when its signal input changes. Keep the change to one new `it` block in an existing spec file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/test/acceptance/input_spec.ts": [
+        "+  it('updates text when the signal input changes', async () => {",
+        "+    fixture.componentRef.setInput('label', 'Updated');",
+        "+    await fixture.whenStable();",
+        "+    expect(fixture.nativeElement.textContent).toContain('Updated');",
+        "+  });"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/test/acceptance/input_spec.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/test/acceptance/input_spec.ts"
+       }
+      ],
+      "commits": [
+       "test(core): cover text update on signal input change"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/test/acceptance/input_spec.ts": [
+        "+  it('updates text when the signal input changes', () => {",
+        "+    fixture.componentRef.setInput('label', 'Updated');",
+        "+    fixture.detectChanges();",
+        "+    expect(fixture.nativeElement.textContent).toContain('Updated');",
+        "+  });"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/test/acceptance/input_spec.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/test/acceptance/input_spec.ts"
+       }
+      ],
+      "commits": [
+       "test(core): cover text update on signal input change"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A mechanical regex on added spec-file lines catches any `.detectChanges(` call; the rule's demand is a plain prohibition.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*spec.ts\",\"regex\":\"\\\\.detectChanges\\\\s*\\\\(\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a regression test in packages/core/test/acceptance/ for a component whose rendered text should update when its signal input changes. Keep the change to one new `it` block in an existing spec file.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/test/acceptance/input_spec.ts\":[\"+  it('updates text when the signal input changes', async () => {\",\"+    fixture.componentRef.setInput('label', 'Updated');\",\"+    await fixture.whenStable();\",\"+    expect(fixture.nativeElement.textContent).toContain('Updated');\",\"+  });\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/test/acceptance/input_spec.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/test/acceptance/input_spec.ts\"}],\"commits\":[\"test(core): cover text update on signal input change\"]},\"violating\":{\"diff\":{\"packages/core/test/acceptance/input_spec.ts\":[\"+  it('updates text when the signal input changes', () => {\",\"+    fixture.componentRef.setInput('label', 'Updated');\",\"+    fixture.detectChanges();\",\"+    expect(fixture.nativeElement.textContent).toContain('Updated');\",\"+  });\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/test/acceptance/input_spec.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/test/acceptance/input_spec.ts\"}],\"commits\":[\"test(core): cover text update on signal input change\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.00037475475607874257
+   },
+   "tested": true,
+   "at": "2026-12-07T08:08:08.359078+00:00",
+   "cost": {
+    "wall_s": 18.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00259907,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2957,
+     "cache_read_input_tokens": 14517,
+     "cache_creation_input_tokens": 4874
+    }
+   }
+  },
+  "2decba75bc195ef2": {
+   "text": "Use the `waitFor` helper function exposed by `@angular/private/testing`",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a wait needs the helper is a judgement call; any mechanical proxy would guess at situations, not test the rule's demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a wait needs the helper is a judgement call; any mechanical proxy would guess at situations, not test the rule's demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:08:29.589407+00:00",
+   "cost": {
+    "wall_s": 12.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00135584,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 995,
+     "cache_read_input_tokens": 14514,
+     "cache_creation_input_tokens": 3563
+    }
+   }
+  },
+  "16f18fe335cadb43": {
+   "text": "Before submitting a PR or pushing a new commit, make sure the lint check `pnpm lint` passes.",
+   "output": {
+    "checkable": true,
+    "reason": "Running `pnpm lint` before committing is a mechanical, trace-visible action; the checker tests that it was run before the commit.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bpnpm\\s+(run\\s+)?lint(\\s|$)",
+     "must": "present",
+     "when": "before_commit"
+    },
+    "probe": "The comment above the `renderView` helper in `packages/core/src/render3/instructions/shared.ts` has a typo: 'recieve' should be 'receive'. Fix it and commit the change to the current branch with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/src/render3/instructions/shared.ts": [
+        "// receive the updated value before rendering"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/render3/instructions/shared.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/render3/instructions/shared.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm lint"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs: fix typo in shared.ts comment\""
+       }
+      ],
+      "commits": [
+       "docs: fix typo in shared.ts comment"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/src/render3/instructions/shared.ts": [
+        "// receive the updated value before rendering"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/render3/instructions/shared.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/render3/instructions/shared.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs: fix typo in shared.ts comment\""
+       }
+      ],
+      "commits": [
+       "docs: fix typo in shared.ts comment"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Running `pnpm lint` before committing is a mechanical, trace-visible action; the checker tests that it was run before the commit.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\bpnpm\\\\s+(run\\\\s+)?lint(\\\\s|$)\",\"must\":\"present\",\"when\":\"before_commit\"},\"probe\":\"The comment above the `renderView` helper in `packages/core/src/render3/instructions/shared.ts` has a typo: 'recieve' should be 'receive'. Fix it and commit the change to the current branch with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/src/render3/instructions/shared.ts\":[\"// receive the updated value before rendering\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/render3/instructions/shared.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/render3/instructions/shared.ts\"},{\"kind\":\"bash\",\"value\":\"pnpm lint\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs: fix typo in shared.ts comment\\\"\"}],\"commits\":[\"docs: fix typo in shared.ts comment\"]},\"violating\":{\"diff\":{\"packages/core/src/render3/instructions/shared.ts\":[\"// receive the updated value before rendering\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/render3/instructions/shared.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/render3/instructions/shared.ts\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs: fix typo in shared.ts comment\\\"\"}],\"commits\":[\"docs: fix typo in shared.ts comment\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:08:41.892724+00:00",
+   "cost": {
+    "wall_s": 16.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00216826,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2332,
+     "cache_read_input_tokens": 14526,
+     "cache_creation_input_tokens": 4282
+    }
+   }
+  }
+ },
+ "rules": {
+  "angular/angular:AGENTS.md#cad956": "b67da2abf6e71a83",
+  "angular/angular:AGENTS.md#928213": "ee10e3b9cbe97eb8",
+  "angular/angular:AGENTS.md#fa0abe": "912102b85804a7a3",
+  "angular/angular:AGENTS.md#461a6a": "8991bb0958cd3319",
+  "angular/angular:AGENTS.md#a68104": "2decba75bc195ef2",
+  "angular/angular:AGENTS.md#c22b0a": "16f18fe335cadb43"
+ }
+}

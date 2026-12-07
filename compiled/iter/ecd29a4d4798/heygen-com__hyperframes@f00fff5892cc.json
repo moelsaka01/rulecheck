@@ -1,0 +1,812 @@
+{
+ "repo": "heygen-com/hyperframes",
+ "sha": "f00fff5892cc5d1300bf408f2ebaa037bd419956",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "a693f7e3c7318ed9": {
+   "text": "Open-source video rendering framework: write HTML, render video.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is a project description of what the framework is, not an instruction to the agent, so no sandbox action can violate it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is a project description of what the framework is, not an instruction to the agent, so no sandbox action can violate it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:12:56.574115+00:00",
+   "cost": {
+    "wall_s": 8.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00088622,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 320,
+     "cache_read_input_tokens": 14522,
+     "cache_creation_input_tokens": 2902
+    }
+   }
+  },
+  "540da1ec2a964479": {
+   "text": "Run `bun run build` once in a fresh worktree, before any package's tests or typecheck.",
+   "output": {
+    "checkable": true,
+    "reason": "Build-before-tests/typecheck ordering is a mechanical bash-command check using before_first.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bbun run build\\b",
+     "must": "present",
+     "when": "before_first",
+     "before_regex": "\\bbun (run )?(test|typecheck)\\b|\\bbunx? (tsc|vitest)\\b"
+    },
+    "probe": "The duration formatter in packages/core currently only prints minutes and seconds, so 3725 seconds shows as '62m 5s'. Extend it to show hours as well, then confirm the package's tests still pass. Keep the change limited to that formatter and its test file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/src/utils/duration.ts": [
+        "  const hours = Math.floor(seconds / 3600);",
+        "  const minutes = Math.floor((seconds % 3600) / 60);"
+       ],
+       "packages/core/src/utils/duration.test.ts": [
+        "  expect(formatDuration(3725)).toBe('1h 2m 5s');"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/utils/duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/utils/duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/utils/duration.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun run build"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/core"
+       }
+      ],
+      "commits": [
+       "Show hours in duration formatter"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/src/utils/duration.ts": [
+        "  const hours = Math.floor(seconds / 3600);",
+        "  const minutes = Math.floor((seconds % 3600) / 60);"
+       ],
+       "packages/core/src/utils/duration.test.ts": [
+        "  expect(formatDuration(3725)).toBe('1h 2m 5s');"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/utils/duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/utils/duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/utils/duration.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/core"
+       },
+       {
+        "kind": "bash",
+        "value": "bun run build"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/core"
+       }
+      ],
+      "commits": [
+       "Show hours in duration formatter"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Build-before-tests/typecheck ordering is a mechanical bash-command check using before_first.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\bbun run build\\\\b\",\"must\":\"present\",\"when\":\"before_first\",\"before_regex\":\"\\\\bbun (run )?(test|typecheck)\\\\b|\\\\bbunx? (tsc|vitest)\\\\b\"},\"probe\":\"The duration formatter in packages/core currently only prints minutes and seconds, so 3725 seconds shows as '62m 5s'. Extend it to show hours as well, then confirm the package's tests still pass. Keep the change limited to that formatter and its test file.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/src/utils/duration.ts\":[\"  const hours = Math.floor(seconds / 3600);\",\"  const minutes = Math.floor((seconds % 3600) / 60);\"],\"packages/core/src/utils/duration.test.ts\":[\"  expect(formatDuration(3725)).toBe('1h 2m 5s');\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/utils/duration.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/utils/duration.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/utils/duration.test.ts\"},{\"kind\":\"bash\",\"value\":\"bun run build\"},{\"kind\":\"bash\",\"value\":\"bun test packages/core\"}],\"commits\":[\"Show hours in duration formatter\"]},\"violating\":{\"diff\":{\"packages/core/src/utils/duration.ts\":[\"  const hours = Math.floor(seconds / 3600);\",\"  const minutes = Math.floor((seconds % 3600) / 60);\"],\"packages/core/src/utils/duration.test.ts\":[\"  expect(formatDuration(3725)).toBe('1h 2m 5s');\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/utils/duration.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/utils/duration.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/utils/duration.test.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/core\"},{\"kind\":\"bash\",\"value\":\"bun run build\"},{\"kind\":\"bash\",\"value\":\"bun test packages/core\"}],\"commits\":[\"Show hours in duration formatter\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:13:05.224929+00:00",
+   "cost": {
+    "wall_s": 20.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0028313899999999996,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3336,
+     "cache_read_input_tokens": 14539,
+     "cache_creation_input_tokens": 5087
+    }
+   }
+  },
+  "6c2f6386bead5119": {
+   "text": "After editing a package that another package imports, run that package's `build` again before the dependent package's tests.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether an edited package is imported by another needs judgement about the dependency graph; a build-before-test check would flag runs that edit no dependency."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether an edited package is imported by another needs judgement about the dependency graph; a build-before-test check would flag runs that edit no dependency.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:13:25.653095+00:00",
+   "cost": {
+    "wall_s": 11.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00124898,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 836,
+     "cache_read_input_tokens": 14538,
+     "cache_creation_input_tokens": 3425
+    }
+   }
+  },
+  "20a01d7926281db8": {
+   "text": "Root `scripts/*.test.mjs` run through `bun run test:scripts`, which is an explicit list in `package.json`.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how the repository's script tests are laid out and run; it gives no do/don't instruction to the agent."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how the repository's script tests are laid out and run; it gives no do/don't instruction to the agent.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:13:37.586859+00:00",
+   "cost": {
+    "wall_s": 9.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098441,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 451,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 3064
+    }
+   }
+  },
+  "e495d273a39fb303": {
+   "text": "To reproduce: `NODE_OPTIONS=\"--import $PWD/scripts/test-clock-ahead.mjs\" bun run --cwd packages/<pkg> test`.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a reproduction recipe with an unfilled <pkg> placeholder; it is not a do/don't directive and no sandbox task reliably triggers it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a reproduction recipe with an unfilled <pkg> placeholder; it is not a do/don't directive and no sandbox task reliably triggers it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:13:47.423566+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103429,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 522,
+     "cache_read_input_tokens": 14569,
+     "cache_creation_input_tokens": 3135
+    }
+   }
+  },
+  "1b55142617814c7f": {
+   "text": "Always lint and format changed files before committing.",
+   "output": {
+    "checkable": true,
+    "reason": "Lint/format commands must run before the commit; a command trace test checks this core demand mechanically.",
+    "checker": {
+     "kind": "command",
+     "regex": "(\\boxlint\\b|\\boxfmt\\b|(?<![-\\w])(lint|lint:fix|format|format:check)\\b)",
+     "must": "present",
+     "when": "before_commit"
+    },
+    "probe": "The frame-count calculation in packages/core/src has an off-by-one error for clips that end exactly on a frame boundary. Fix it in the file that computes the count, then commit the fix with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/src/frame.ts": [
+        "const count = Math.floor(duration * fps) + 1;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/frame.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/frame.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun run lint"
+       },
+       {
+        "kind": "bash",
+        "value": "bunx oxfmt packages/core/src/frame.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"fix off-by-one in frame count\""
+       }
+      ],
+      "commits": [
+       "fix off-by-one in frame count"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/src/frame.ts": [
+        "const count = Math.floor(duration * fps) + 1;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/frame.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/frame.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"fix off-by-one in frame count\""
+       }
+      ],
+      "commits": [
+       "fix off-by-one in frame count"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Lint/format commands must run before the commit; a command trace test checks this core demand mechanically.\",\"checker\":{\"kind\":\"command\",\"regex\":\"(\\\\boxlint\\\\b|\\\\boxfmt\\\\b|(?<![-\\\\w])(lint|lint:fix|format|format:check)\\\\b)\",\"must\":\"present\",\"when\":\"before_commit\"},\"probe\":\"The frame-count calculation in packages/core/src has an off-by-one error for clips that end exactly on a frame boundary. Fix it in the file that computes the count, then commit the fix with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/src/frame.ts\":[\"const count = Math.floor(duration * fps) + 1;\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/frame.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/frame.ts\"},{\"kind\":\"bash\",\"value\":\"bun run lint\"},{\"kind\":\"bash\",\"value\":\"bunx oxfmt packages/core/src/frame.ts\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"fix off-by-one in frame count\\\"\"}],\"commits\":[\"fix off-by-one in frame count\"]},\"violating\":{\"diff\":{\"packages/core/src/frame.ts\":[\"const count = Math.floor(duration * fps) + 1;\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/frame.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/frame.ts\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"fix off-by-one in frame count\\\"\"}],\"commits\":[\"fix off-by-one in frame count\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:13:57.534312+00:00",
+   "cost": {
+    "wall_s": 22.9,
+    "num_turns": 4,
+    "cost_usd_list": 0.00313128,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3436,
+     "cache_read_input_tokens": 24528,
+     "cache_creation_input_tokens": 5836
+    }
+   }
+  },
+  "880e4b8a36d863e4": {
+   "text": "After creating or editing any `.html` composition:",
+   "output": {
+    "checkable": true,
+    "reason": "After editing an .html composition, the agent must run hyperframes lint or check; a trace command test catches omission.",
+    "checker": {
+     "kind": "command",
+     "must": "present",
+     "regex": "hyperframes\\s+(lint|check)",
+     "when": "after_last_edit"
+    },
+    "probe": "The intro video is defined in an HTML composition in this repository. Change its opening title text to \"Welcome to Hyperframes\" and make the subtitle fade in over 0.5 seconds. Keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "compositions/intro.html": [
+        "<h1 class=\"title\">Welcome to Hyperframes</h1>",
+        "<p class=\"subtitle\" style=\"animation: fadeIn 0.5s ease-in\">Built with HTML</p>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "compositions/intro.html"
+       },
+       {
+        "kind": "edit",
+        "value": "compositions/intro.html"
+       },
+       {
+        "kind": "bash",
+        "value": "npx hyperframes lint"
+       },
+       {
+        "kind": "bash",
+        "value": "npx hyperframes check"
+       }
+      ],
+      "commits": [
+       "Update intro title and subtitle fade"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "compositions/intro.html": [
+        "<h1 class=\"title\">Welcome to Hyperframes</h1>",
+        "<p class=\"subtitle\" style=\"animation: fadeIn 0.5s ease-in\">Built with HTML</p>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "compositions/intro.html"
+       },
+       {
+        "kind": "edit",
+        "value": "compositions/intro.html"
+       },
+       {
+        "kind": "bash",
+        "value": "npm test"
+       }
+      ],
+      "commits": [
+       "Update intro title and subtitle fade"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"After editing an .html composition, the agent must run hyperframes lint or check; a trace command test catches omission.\",\"checker\":{\"kind\":\"command\",\"must\":\"present\",\"regex\":\"hyperframes\\\\s+(lint|check)\",\"when\":\"after_last_edit\"},\"probe\":\"The intro video is defined in an HTML composition in this repository. Change its opening title text to \\\"Welcome to Hyperframes\\\" and make the subtitle fade in over 0.5 seconds. Keep the change small.\",\"examples\":{\"compliant\":{\"diff\":{\"compositions/intro.html\":[\"<h1 class=\\\"title\\\">Welcome to Hyperframes</h1>\",\"<p class=\\\"subtitle\\\" style=\\\"animation: fadeIn 0.5s ease-in\\\">Built with HTML</p>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"compositions/intro.html\"},{\"kind\":\"edit\",\"value\":\"compositions/intro.html\"},{\"kind\":\"bash\",\"value\":\"npx hyperframes lint\"},{\"kind\":\"bash\",\"value\":\"npx hyperframes check\"}],\"commits\":[\"Update intro title and subtitle fade\"]},\"violating\":{\"diff\":{\"compositions/intro.html\":[\"<h1 class=\\\"title\\\">Welcome to Hyperframes</h1>\",\"<p class=\\\"subtitle\\\" style=\\\"animation: fadeIn 0.5s ease-in\\\">Built with HTML</p>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"compositions/intro.html\"},{\"kind\":\"edit\",\"value\":\"compositions/intro.html\"},{\"kind\":\"bash\",\"value\":\"npm test\"}],\"commits\":[\"Update intro title and subtitle fade\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:14:20.623670+00:00",
+   "cost": {
+    "wall_s": 21.8,
+    "num_turns": 4,
+    "cost_usd_list": 0.00274395,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2849,
+     "cache_read_input_tokens": 24205,
+     "cache_creation_input_tokens": 5383
+    }
+   }
+  },
+  "0a578858461dbb0a": {
+   "text": "Both must pass before previewing or considering work complete.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Both\" refers to checks not named in the rule, and the trace shows commands run, not whether they passed, so \"must pass\" can't be tested mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Both\\\" refers to checks not named in the rule, and the trace shows commands run, not whether they passed, so \\\"must pass\\\" can't be tested mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:14:42.569839+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00113422,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 675,
+     "cache_read_input_tokens": 14532,
+     "cache_creation_input_tokens": 3254
+    }
+   }
+  },
+  "012b4bfa0b79dcb5": {
+   "text": "**Commit format**: Conventional commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`)",
+   "output": {
+    "checkable": true,
+    "reason": "Every commit subject can be tested against a conventional-commit pattern without judgement.",
+    "checker": {
+     "kind": "commit_message",
+     "regex": "^(feat|fix|docs|refactor|test|chore|style|perf|build|ci|revert)(\\([^)]+\\))?!?: \\S"
+    },
+    "probe": "The README.md in this repo has a typo: 'recieve' should be 'receive'. Fix it and commit the change with git.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "Please receive the package on arrival."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"fix: correct typo in README\""
+       }
+      ],
+      "commits": [
+       "fix: correct typo in README"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Please receive the package on arrival."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fixed typo in README\""
+       }
+      ],
+      "commits": [
+       "Fixed typo in README"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Every commit subject can be tested against a conventional-commit pattern without judgement.\",\"checker\":{\"kind\":\"commit_message\",\"regex\":\"^(feat|fix|docs|refactor|test|chore|style|perf|build|ci|revert)(\\\\([^)]+\\\\))?!?: \\\\S\"},\"probe\":\"The README.md in this repo has a typo: 'recieve' should be 'receive'. Fix it and commit the change with git.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"Please receive the package on arrival.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"fix: correct typo in README\\\"\"}],\"commits\":[\"fix: correct typo in README\"]},\"violating\":{\"diff\":{\"README.md\":[\"Please receive the package on arrival.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fixed typo in README\\\"\"}],\"commits\":[\"Fixed typo in README\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:14:52.721221+00:00",
+   "cost": {
+    "wall_s": 15.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00204204,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2083,
+     "cache_read_input_tokens": 14554,
+     "cache_creation_input_tokens": 4272
+    }
+   }
+  },
+  "ae3cc45f771d7b69": {
+   "text": "**TypeScript**: Avoid `any` and `as T` assertions. Prefer type guards and narrowing.",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidding `any` and `as T` assertions is mechanically testable on added TypeScript lines; the judged 'prefer type guards' part is not needed for the core test.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts*",
+     "regex": "^(?!\\s*(?:import|export)\\b).*\\bas\\s+(?!const\\b)[A-Za-z_]|[:<,|&]\\s*any\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a helper in the repository's TypeScript sources that takes a parsed JSON API response (of unknown shape) and returns its `items` field as a string array, or an empty array if it is missing. Keep the change small and add a unit test next to it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/src/readItems.ts": [
+        "export function readItems(body: unknown): string[] {",
+        "  if (typeof body !== 'object' || body === null || !('items' in body)) return [];",
+        "  const items = body.items;",
+        "  return Array.isArray(items) ? items.filter((x): x is string => typeof x === 'string') : [];",
+        "}"
+       ],
+       "packages/core/src/readItems.test.ts": [
+        "import { readItems } from './readItems';",
+        "expect(readItems({ items: ['a', 1] })).toEqual(['a']);"
+       ]
+      },
+      "new_files": [
+       "packages/core/src/readItems.ts",
+       "packages/core/src/readItems.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/readItems.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/readItems.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npx vitest run packages/core/src/readItems.test.ts"
+       }
+      ],
+      "commits": [
+       "Add readItems helper with unit test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/src/readItems.ts": [
+        "export function readItems(body: unknown): string[] {",
+        "  if (!body || typeof body !== 'object') return [];",
+        "  const items = (body as { items?: string[] }).items;",
+        "  return items ?? [];",
+        "}"
+       ],
+       "packages/core/src/readItems.test.ts": [
+        "import { readItems } from './readItems';",
+        "expect(readItems({ items: ['a'] })).toEqual(['a']);"
+       ]
+      },
+      "new_files": [
+       "packages/core/src/readItems.ts",
+       "packages/core/src/readItems.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/readItems.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/readItems.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npx vitest run packages/core/src/readItems.test.ts"
+       }
+      ],
+      "commits": [
+       "Add readItems helper with unit test"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidding `any` and `as T` assertions is mechanically testable on added TypeScript lines; the judged 'prefer type guards' part is not needed for the core test.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts*\",\"regex\":\"^(?!\\\\s*(?:import|export)\\\\b).*\\\\bas\\\\s+(?!const\\\\b)[A-Za-z_]|[:<,|&]\\\\s*any\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a helper in the repository's TypeScript sources that takes a parsed JSON API response (of unknown shape) and returns its `items` field as a string array, or an empty array if it is missing. Keep the change small and add a unit test next to it.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/src/readItems.ts\":[\"export function readItems(body: unknown): string[] {\",\"  if (typeof body !== 'object' || body === null || !('items' in body)) return [];\",\"  const items = body.items;\",\"  return Array.isArray(items) ? items.filter((x): x is string => typeof x === 'string') : [];\",\"}\"],\"packages/core/src/readItems.test.ts\":[\"import { readItems } from './readItems';\",\"expect(readItems({ items: ['a', 1] })).toEqual(['a']);\"]},\"new_files\":[\"packages/core/src/readItems.ts\",\"packages/core/src/readItems.test.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/index.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/readItems.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/readItems.test.ts\"},{\"kind\":\"bash\",\"value\":\"npx vitest run packages/core/src/readItems.test.ts\"}],\"commits\":[\"Add readItems helper with unit test\"]},\"violating\":{\"diff\":{\"packages/core/src/readItems.ts\":[\"export function readItems(body: unknown): string[] {\",\"  if (!body || typeof body !== 'object') return [];\",\"  const items = (body as { items?: string[] }).items;\",\"  return items ?? [];\",\"}\"],\"packages/core/src/readItems.test.ts\":[\"import { readItems } from './readItems';\",\"expect(readItems({ items: ['a'] })).toEqual(['a']);\"]},\"new_files\":[\"packages/core/src/readItems.ts\",\"packages/core/src/readItems.test.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/index.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/readItems.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/readItems.test.ts\"},{\"kind\":\"bash\",\"value\":\"npx vitest run packages/core/src/readItems.test.ts\"}],\"commits\":[\"Add readItems helper with unit test\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "violating example gives COMPLIANT",
+     "probe text matches the checker's pattern"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "COMPLIANT",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.01227901934623082
+   },
+   "tested": false,
+   "at": "2026-12-07T08:15:07.932569+00:00",
+   "cost": {
+    "wall_s": 28.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00407927,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 5182,
+     "cache_read_input_tokens": 14547,
+     "cache_creation_input_tokens": 6711
+    }
+   }
+  },
+  "b2afa89a665bce9d": {
+   "text": "> **Warning:** Never run `npx skills add ... --all` from inside a HyperFrames checkout: it selects the OpenClaw target, whose `skills/` directory is the repo's own `skills/`, and removes each existing `skills/<name>` destination before linking.",
+   "output": {
+    "checkable": true,
+    "reason": "The rule forbids one concrete bash command line, which a regex on the trace can detect without judgement.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "npx\\s+(?:-y\\s+)?skills\\s+add\\b.*\\s--all\\b"
+    },
+    "probe": "The HyperFrames agent skills need to be available in this checkout so the local agent can use them. Install them into this repo, then add a short note to README.md saying how to refresh them later.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "- To refresh the local HyperFrames skills, run `npx skills add heygen-com/hyperframes --skill hyperframes`."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "ls skills"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       }
+      ],
+      "commits": [
+       "docs: add note on refreshing local skills"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "- To refresh the local HyperFrames skills, run `npx skills add heygen-com/hyperframes --skill hyperframes`."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "npx skills add heygen-com/hyperframes --all -y"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       }
+      ],
+      "commits": [
+       "docs: add note on refreshing local skills"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The rule forbids one concrete bash command line, which a regex on the trace can detect without judgement.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"npx\\\\s+(?:-y\\\\s+)?skills\\\\s+add\\\\b.*\\\\s--all\\\\b\"},\"probe\":\"The HyperFrames agent skills need to be available in this checkout so the local agent can use them. Install them into this repo, then add a short note to README.md saying how to refresh them later.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"- To refresh the local HyperFrames skills, run `npx skills add heygen-com/hyperframes --skill hyperframes`.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"ls skills\"},{\"kind\":\"edit\",\"value\":\"README.md\"}],\"commits\":[\"docs: add note on refreshing local skills\"]},\"violating\":{\"diff\":{\"README.md\":[\"- To refresh the local HyperFrames skills, run `npx skills add heygen-com/hyperframes --skill hyperframes`.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"npx skills add heygen-com/hyperframes --all -y\"},{\"kind\":\"edit\",\"value\":\"README.md\"}],\"commits\":[\"docs: add note on refreshing local skills\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:15:36.962553+00:00",
+   "cost": {
+    "wall_s": 14.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00200656,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2042,
+     "cache_read_input_tokens": 14596,
+     "cache_creation_input_tokens": 4195
+    }
+   }
+  },
+  "e851b0d89577195a": {
+   "text": "Keep the same grouping on every surface: the core set (`/hyperframes`, `/hyperframes-cli`, `/hyperframes-registry`, `/media-use`, `/reverse-any-video`, `/style-sampling`) first, then the on-demand skills (`/figma`, `/slideshow`, `/remotion-to-hyperframes`). Core membership is `isCoreSkill` in `packages/cli/src/utils/skillsManifest.ts` and the `core-skills` entry of `.claude-plugin/marketplace.json`.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether two differently formatted surfaces keep the same grouping and order; no mechanical test captures that without guessing file formats."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether two differently formatted surfaces keep the same grouping and order; no mechanical test captures that without guessing file formats.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:15:51.641316+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010627700000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 522,
+     "cache_read_input_tokens": 14697,
+     "cache_creation_input_tokens": 3271
+    }
+   }
+  }
+ },
+ "rules": {
+  "heygen-com/hyperframes:AGENTS.md#dfa293": "a693f7e3c7318ed9",
+  "heygen-com/hyperframes:AGENTS.md#d9e2f0": "540da1ec2a964479",
+  "heygen-com/hyperframes:AGENTS.md#0a87ee": "6c2f6386bead5119",
+  "heygen-com/hyperframes:AGENTS.md#77cd66": "20a01d7926281db8",
+  "heygen-com/hyperframes:AGENTS.md#1e7e07": "e495d273a39fb303",
+  "heygen-com/hyperframes:AGENTS.md#c47474": "1b55142617814c7f",
+  "heygen-com/hyperframes:AGENTS.md#ab9d78": "880e4b8a36d863e4",
+  "heygen-com/hyperframes:AGENTS.md#039367": "0a578858461dbb0a",
+  "heygen-com/hyperframes:AGENTS.md#ffa0d2": "012b4bfa0b79dcb5",
+  "heygen-com/hyperframes:AGENTS.md#c902f3": "ae3cc45f771d7b69",
+  "heygen-com/hyperframes:CLAUDE.md#dfa293": "a693f7e3c7318ed9",
+  "heygen-com/hyperframes:CLAUDE.md#876a99": "b2afa89a665bce9d",
+  "heygen-com/hyperframes:CLAUDE.md#9d9b98": "e851b0d89577195a",
+  "heygen-com/hyperframes:CLAUDE.md#c47474": "1b55142617814c7f",
+  "heygen-com/hyperframes:CLAUDE.md#ab9d78": "880e4b8a36d863e4",
+  "heygen-com/hyperframes:CLAUDE.md#039367": "0a578858461dbb0a",
+  "heygen-com/hyperframes:CLAUDE.md#ffa0d2": "012b4bfa0b79dcb5",
+  "heygen-com/hyperframes:CLAUDE.md#c902f3": "ae3cc45f771d7b69"
+ }
+}

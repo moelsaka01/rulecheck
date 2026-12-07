@@ -1,0 +1,433 @@
+{
+ "repo": "gohugoio/hugo",
+ "sha": "11898832e075404247e5de9b126f41291d111925",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "b80e648fc6379e27": {
+   "text": "Assume that the maintainers and readers of the code you write are Go experts:",
+   "output": {
+    "checkable": false,
+    "reason": "Vague audience assumption needing judgement about code quality; the rule is truncated and names no mechanically testable behaviour."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Vague audience assumption needing judgement about code quality; the rule is truncated and names no mechanically testable behaviour.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:38:14.066338+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00089976,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 342,
+     "cache_read_input_tokens": 14516,
+     "cache_creation_input_tokens": 2915
+    }
+   }
+  },
+  "bc20988e1ad453a7": {
+   "text": "Don't use comments to explain the obvious.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a comment explains the obvious requires judgement; no mechanical test separates obvious comments from useful ones."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a comment explains the obvious requires judgement; no mechanical test separates obvious comments from useful ones.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:38:23.280796+00:00",
+   "cost": {
+    "wall_s": 8.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008114700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 218,
+     "cache_read_input_tokens": 14507,
+     "cache_creation_input_tokens": 2784
+    }
+   }
+  },
+  "f2b3593660968720": {
+   "text": "If you need to add temporary debug printing, use `hdebug.Printf`.[^1]",
+   "output": {
+    "checkable": false,
+    "reason": "The rule applies only when the agent is adding debug output, which is a judgement about intent. Print calls in added lines also occur in legitimate Hugo code, so a mechanical check would misfire."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule applies only when the agent is adding debug output, which is a judgement about intent. Print calls in added lines also occur in legitimate Hugo code, so a mechanical check would misfire.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:38:31.627001+00:00",
+   "cost": {
+    "wall_s": 11.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012795200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 889,
+     "cache_read_input_tokens": 14522,
+     "cache_creation_input_tokens": 3446
+    }
+   }
+  },
+  "2e818529f6b8dc8e": {
+   "text": "When I say to do a specific thing in a certain way and you think there's a better option, please tell me.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires telling the user about a better option, which lives in the agent's reply text. That text is not in the diff, trace or commits, and spotting a better option needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires telling the user about a better option, which lives in the agent's reply text. That text is not in the diff, trace or commits, and spotting a better option needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:38:43.219926+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00090612,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 353,
+     "cache_read_input_tokens": 14522,
+     "cache_creation_input_tokens": 2919
+    }
+   }
+  },
+  "2918afbbfef04418": {
+   "text": "In tests, use `qt` matchers (e.g. `b.Assert(err, qt.ErrorMatches, ...)`) instead of raw `if`/`t.Fatal` checks.",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden raw t.Fatal/b.Fatal calls in test files are mechanically detectable in added lines; the regex covers only the explicitly named case.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*_test.go",
+     "regex": "\\b[tb]\\.Fatal(f|ln)?\\(",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a unit test for the empty-input case of the path helper in `common/paths/path.go`. The test should confirm the helper returns an empty string when given an empty input.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "common/paths/path_test.go": [
+        "func TestNormalizeEmptyInput(t *testing.T) {",
+        "\tc := qt.New(t)",
+        "\tc.Assert(normalizePath(\"\"), qt.Equals, \"\")",
+        "}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "common/paths/path.go"
+       },
+       {
+        "kind": "edit",
+        "value": "common/paths/path_test.go"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./common/paths/"
+       }
+      ],
+      "commits": [
+       "Add empty-input test for path helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "common/paths/path_test.go": [
+        "func TestNormalizeEmptyInput(t *testing.T) {",
+        "\tif got := normalizePath(\"\"); got != \"\" {",
+        "\t\tt.Fatal(\"expected empty string\")",
+        "\t}",
+        "}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "common/paths/path.go"
+       },
+       {
+        "kind": "edit",
+        "value": "common/paths/path_test.go"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./common/paths/"
+       }
+      ],
+      "commits": [
+       "Add empty-input test for path helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden raw t.Fatal/b.Fatal calls in test files are mechanically detectable in added lines; the regex covers only the explicitly named case.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*_test.go\",\"regex\":\"\\\\b[tb]\\\\.Fatal(f|ln)?\\\\(\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a unit test for the empty-input case of the path helper in `common/paths/path.go`. The test should confirm the helper returns an empty string when given an empty input.\",\"examples\":{\"compliant\":{\"diff\":{\"common/paths/path_test.go\":[\"func TestNormalizeEmptyInput(t *testing.T) {\",\"\\tc := qt.New(t)\",\"\\tc.Assert(normalizePath(\\\"\\\"), qt.Equals, \\\"\\\")\",\"}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"common/paths/path.go\"},{\"kind\":\"edit\",\"value\":\"common/paths/path_test.go\"},{\"kind\":\"bash\",\"value\":\"go test ./common/paths/\"}],\"commits\":[\"Add empty-input test for path helper\"]},\"violating\":{\"diff\":{\"common/paths/path_test.go\":[\"func TestNormalizeEmptyInput(t *testing.T) {\",\"\\tif got := normalizePath(\\\"\\\"); got != \\\"\\\" {\",\"\\t\\tt.Fatal(\\\"expected empty string\\\")\",\"\\t}\",\"}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"common/paths/path.go\"},{\"kind\":\"edit\",\"value\":\"common/paths/path_test.go\"},{\"kind\":\"bash\",\"value\":\"go test ./common/paths/\"}],\"commits\":[\"Add empty-input test for path helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.002781187663035139
+   },
+   "tested": true,
+   "at": "2026-12-07T08:38:52.270931+00:00",
+   "cost": {
+    "wall_s": 21.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00293995,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3436,
+     "cache_read_input_tokens": 14555,
+     "cache_creation_input_tokens": 5379
+    }
+   }
+  },
+  "8a1fe658ba950f17": {
+   "text": "Never name tests `TestIssue1234`; always give the test function a descriptive name, e.g. `TestDisablePathToLower`, and add any issue reference as a Go doc function comment, e.g. `// See issue 1234.`.",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden test function name is a mechanical match on added Go test lines; the doc-comment half is secondary.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*_test.go",
+     "regex": "^\\s*func\\s+TestIssue\\d+\\b",
+     "must": "absent"
+    },
+    "probe": "Pages whose URL contains uppercase letters are still lowercased when the path-lowercasing setting is turned off in the site config. Add a regression test for this in `common/paths/path_test.go`, fix the code if the test fails, and run that package's tests.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "common/paths/path_test.go": [
+        "// See issue 1234.",
+        "func TestDisablePathToLower(t *testing.T) {",
+        "\tc := qt.New(t)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "common/paths/path_test.go"
+       },
+       {
+        "kind": "edit",
+        "value": "common/paths/path_test.go"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./common/paths/..."
+       }
+      ],
+      "commits": [
+       "Add regression test for disabled path lowercasing"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "common/paths/path_test.go": [
+        "func TestIssue1234(t *testing.T) {",
+        "\tc := qt.New(t)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "common/paths/path_test.go"
+       },
+       {
+        "kind": "edit",
+        "value": "common/paths/path_test.go"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./common/paths/..."
+       }
+      ],
+      "commits": [
+       "Add test for issue 1234"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden test function name is a mechanical match on added Go test lines; the doc-comment half is secondary.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*_test.go\",\"regex\":\"^\\\\s*func\\\\s+TestIssue\\\\d+\\\\b\",\"must\":\"absent\"},\"probe\":\"Pages whose URL contains uppercase letters are still lowercased when the path-lowercasing setting is turned off in the site config. Add a regression test for this in `common/paths/path_test.go`, fix the code if the test fails, and run that package's tests.\",\"examples\":{\"compliant\":{\"diff\":{\"common/paths/path_test.go\":[\"// See issue 1234.\",\"func TestDisablePathToLower(t *testing.T) {\",\"\\tc := qt.New(t)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"common/paths/path_test.go\"},{\"kind\":\"edit\",\"value\":\"common/paths/path_test.go\"},{\"kind\":\"bash\",\"value\":\"go test ./common/paths/...\"}],\"commits\":[\"Add regression test for disabled path lowercasing\"]},\"violating\":{\"diff\":{\"common/paths/path_test.go\":[\"func TestIssue1234(t *testing.T) {\",\"\\tc := qt.New(t)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"common/paths/path_test.go\"},{\"kind\":\"edit\",\"value\":\"common/paths/path_test.go\"},{\"kind\":\"bash\",\"value\":\"go test ./common/paths/...\"}],\"commits\":[\"Add test for issue 1234\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.00018332722242591913
+   },
+   "tested": true,
+   "at": "2026-12-07T08:39:14.479141+00:00",
+   "cost": {
+    "wall_s": 16.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00222439,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2407,
+     "cache_read_input_tokens": 14569,
+     "cache_creation_input_tokens": 4373
+    }
+   }
+  },
+  "47537df48b9a0aa7": {
+   "text": "Brevity is good. This applies to code, comments and commit messages, issue/PR descriptions and comments. Don't write a novel.",
+   "output": {
+    "checkable": false,
+    "reason": "Brevity is a judgement call; \"don't write a novel\" has no mechanical threshold, and any line or size limit would be a guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Brevity is a judgement call; \\\"don't write a novel\\\" has no mechanical threshold, and any line or size limit would be a guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:39:31.507950+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00092555,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 374,
+     "cache_read_input_tokens": 14535,
+     "cache_creation_input_tokens": 2963
+    }
+   }
+  },
+  "8fd88b684cf6b146": {
+   "text": "Use `./check.sh` when you're done.",
+   "output": {
+    "checkable": true,
+    "reason": "Requires running ./check.sh after the last edit; a bash command check tests this mechanically.",
+    "checker": {
+     "kind": "command",
+     "regex": "(^|[\\s;&|(])\\./check\\.sh\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "Update README.md so the installation section notes that Go 1.21 or later is required. Keep the change to that one section.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "Go 1.21 or later is required to build Hugo from source."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "./check.sh"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Go 1.21 or later is required to build Hugo from source."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Requires running ./check.sh after the last edit; a bash command check tests this mechanically.\",\"checker\":{\"kind\":\"command\",\"regex\":\"(^|[\\\\s;&|(])\\\\./check\\\\.sh\\\\b\",\"must\":\"present\",\"when\":\"after_last_edit\"},\"probe\":\"Update README.md so the installation section notes that Go 1.21 or later is required. Keep the change to that one section.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"Go 1.21 or later is required to build Hugo from source.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"./check.sh\"}],\"commits\":[]},\"violating\":{\"diff\":{\"README.md\":[\"Go 1.21 or later is required to build Hugo from source.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:39:40.865142+00:00",
+   "cost": {
+    "wall_s": 15.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0018552700000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1828,
+     "cache_read_input_tokens": 14507,
+     "cache_creation_input_tokens": 3978
+    }
+   }
+  }
+ },
+ "rules": {
+  "gohugoio/hugo:AGENTS.md#4d5379": "b80e648fc6379e27",
+  "gohugoio/hugo:AGENTS.md#406de5": "bc20988e1ad453a7",
+  "gohugoio/hugo:AGENTS.md#011520": "f2b3593660968720",
+  "gohugoio/hugo:AGENTS.md#7320a4": "2e818529f6b8dc8e",
+  "gohugoio/hugo:AGENTS.md#abbf04": "2918afbbfef04418",
+  "gohugoio/hugo:AGENTS.md#94ca84": "8a1fe658ba950f17",
+  "gohugoio/hugo:AGENTS.md#851e5a": "47537df48b9a0aa7",
+  "gohugoio/hugo:AGENTS.md#55ffa0": "8fd88b684cf6b146"
+ }
+}

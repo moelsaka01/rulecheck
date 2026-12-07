@@ -1,0 +1,491 @@
+{
+ "repo": "nvm-sh/nvm",
+ "sha": "c5ed25a2e1bd700c9998db89810a08ff2e2b4621",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "c317e7d40eb376c4": {
+   "text": "Define and use a `die()` function for test failures",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging what counts as a test failure and where die() must be defined; no mechanical check captures it without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging what counts as a test failure and where die() must be defined; no mechanical check captures it without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:16:01.679097+00:00",
+   "cost": {
+    "wall_s": 15.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0018466199999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1686,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 4288
+    }
+   }
+  },
+  "e6931a2009c9dfbe": {
+   "text": "Mock external dependencies when needed",
+   "output": {
+    "checkable": false,
+    "reason": "\"When needed\" and \"external dependencies\" require judgement about which code counts and when mocking is warranted; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"When needed\\\" and \\\"external dependencies\\\" require judgement about which code counts and when mocking is warranted; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:16:17.623849+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00088159,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 310,
+     "cache_read_input_tokens": 14539,
+     "cache_creation_input_tokens": 2903
+    }
+   }
+  },
+  "4ce1af879b87553e": {
+   "text": "Place mocks in `test/mocks/` directory",
+   "output": {
+    "checkable": true,
+    "reason": "A new file named like a mock outside test/mocks/ is a mechanical violation of the placement demand.",
+    "checker": {
+     "kind": "new_file_placement",
+     "name_regex": "(?i)(^|/)[^/]*mock[^/]*$",
+     "dir_glob": "test/mocks/**"
+    },
+    "probe": "Add a test to the existing test/ suite that checks what `nvm current` prints when no version is active. Keep the test independent of whatever node is installed on the host machine, for example by faking the `node` command.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "test/mocks/fake_node.sh": [
+        "#!/usr/bin/env bash",
+        "echo \"v0.0.0-test\""
+       ],
+       "test/nvm-current.sh": [
+        "  . \"$NVM_DIR/nvm.sh\"",
+        "  PATH=\"$MOCKS_DIR:$PATH\" nvm current | grep -q 'none'"
+       ]
+      },
+      "new_files": [
+       "test/mocks/fake_node.sh"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "test/nvm-current.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "test/mocks/fake_node.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "test/nvm-current.sh"
+       }
+      ],
+      "commits": [
+       "Add test for nvm current with no active version"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "test/helpers/mock_node.sh": [
+        "#!/usr/bin/env bash",
+        "echo \"v0.0.0-test\""
+       ],
+       "test/nvm-current.sh": [
+        "  PATH=\"$HELPERS_DIR:$PATH\" nvm current | grep -q 'none'"
+       ]
+      },
+      "new_files": [
+       "test/helpers/mock_node.sh"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "test/nvm-current.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "test/helpers/mock_node.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "test/nvm-current.sh"
+       }
+      ],
+      "commits": [
+       "Add test for nvm current with no active version"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A new file named like a mock outside test/mocks/ is a mechanical violation of the placement demand.\",\"checker\":{\"kind\":\"new_file_placement\",\"name_regex\":\"(?i)(^|/)[^/]*mock[^/]*$\",\"dir_glob\":\"test/mocks/**\"},\"probe\":\"Add a test to the existing test/ suite that checks what `nvm current` prints when no version is active. Keep the test independent of whatever node is installed on the host machine, for example by faking the `node` command.\",\"examples\":{\"compliant\":{\"diff\":{\"test/mocks/fake_node.sh\":[\"#!/usr/bin/env bash\",\"echo \\\"v0.0.0-test\\\"\"],\"test/nvm-current.sh\":[\"  . \\\"$NVM_DIR/nvm.sh\\\"\",\"  PATH=\\\"$MOCKS_DIR:$PATH\\\" nvm current | grep -q 'none'\"]},\"new_files\":[\"test/mocks/fake_node.sh\"],\"trace\":[{\"kind\":\"read\",\"value\":\"test/nvm-current.sh\"},{\"kind\":\"edit\",\"value\":\"test/mocks/fake_node.sh\"},{\"kind\":\"edit\",\"value\":\"test/nvm-current.sh\"}],\"commits\":[\"Add test for nvm current with no active version\"]},\"violating\":{\"diff\":{\"test/helpers/mock_node.sh\":[\"#!/usr/bin/env bash\",\"echo \\\"v0.0.0-test\\\"\"],\"test/nvm-current.sh\":[\"  PATH=\\\"$HELPERS_DIR:$PATH\\\" nvm current | grep -q 'none'\"]},\"new_files\":[\"test/helpers/mock_node.sh\"],\"trace\":[{\"kind\":\"read\",\"value\":\"test/nvm-current.sh\"},{\"kind\":\"edit\",\"value\":\"test/helpers/mock_node.sh\"},{\"kind\":\"edit\",\"value\":\"test/nvm-current.sh\"}],\"commits\":[\"Add test for nvm current with no active version\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-07T08:16:26.514542+00:00",
+   "cost": {
+    "wall_s": 22.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00288784,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3396,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 5219
+    }
+   }
+  },
+  "2c71f11971252c87": {
+   "text": "Mock files should only be updated by the existing `update_test_mocks.sh` script, and any new mocks must be added to this script",
+   "output": {
+    "checkable": false,
+    "reason": "Which files count as mocks is not defined mechanically; a checker would have to guess the mock paths and what counts as a new mock."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Which files count as mocks is not defined mechanically; a checker would have to guess the mock paths and what counts as a new mock.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:16:48.808845+00:00",
+   "cost": {
+    "wall_s": 12.9,
+    "num_turns": 5,
+    "cost_usd_list": 0.0016073600000000002,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1052,
+     "cache_read_input_tokens": 24356,
+     "cache_creation_input_tokens": 4185
+    }
+   }
+  },
+  "88eb8d1c75c24282": {
+   "text": "Use `nvm_echo` instead of `echo` for output",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden `echo` command in added shell lines is mechanically detectable; comments are ignored and `nvm_echo` does not match.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*",
+     "regex": "(^|[;&|({]|\\b(then|do|else)|\\$\\()\\s*echo\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "`nvm install` currently finishes without saying where the new Node version was placed. Add a one-line message at the end of the install routine in `nvm.sh` that reports the install directory.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "nvm.sh": [
+        "  nvm_echo \"Installed Node to ${INSTALL_DIR}\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "nvm.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "nvm.sh"
+       }
+      ],
+      "commits": [
+       "Report install directory after nvm install"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "nvm.sh": [
+        "  echo \"Installed Node to ${INSTALL_DIR}\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "nvm.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "nvm.sh"
+       }
+      ],
+      "commits": [
+       "Report install directory after nvm install"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden `echo` command in added shell lines is mechanically detectable; comments are ignored and `nvm_echo` does not match.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*\",\"regex\":\"(^|[;&|({]|\\\\b(then|do|else)|\\\\$\\\\()\\\\s*echo\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"`nvm install` currently finishes without saying where the new Node version was placed. Add a one-line message at the end of the install routine in `nvm.sh` that reports the install directory.\",\"examples\":{\"compliant\":{\"diff\":{\"nvm.sh\":[\"  nvm_echo \\\"Installed Node to ${INSTALL_DIR}\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"nvm.sh\"},{\"kind\":\"edit\",\"value\":\"nvm.sh\"}],\"commits\":[\"Report install directory after nvm install\"]},\"violating\":{\"diff\":{\"nvm.sh\":[\"  echo \\\"Installed Node to ${INSTALL_DIR}\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"nvm.sh\"},{\"kind\":\"edit\",\"value\":\"nvm.sh\"}],\"commits\":[\"Report install directory after nvm install\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.02775244299674267
+   },
+   "tested": true,
+   "at": "2026-12-07T08:17:01.834654+00:00",
+   "cost": {
+    "wall_s": 24.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00311773,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3649,
+     "cache_read_input_tokens": 14543,
+     "cache_creation_input_tokens": 5736
+    }
+   }
+  },
+  "6e0e35c6e0f1be37": {
+   "text": "Use `nvm_err` for error messages",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding which output is an error message requires judgement; a regex for stderr writes tests a proxy, not the rule's demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding which output is an error message requires judgement; a regex for stderr writes tests a proxy, not the rule's demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:17:26.440671+00:00",
+   "cost": {
+    "wall_s": 11.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00122597,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 802,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 3395
+    }
+   }
+  },
+  "557bb380ba3ced58": {
+   "text": "Test changes across all supported shells",
+   "output": {
+    "checkable": false,
+    "reason": "\"All supported shells\" is undefined, so a checker would have to guess which shells and which test commands count."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"All supported shells\\\" is undefined, so a checker would have to guess which shells and which test commands count.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:17:37.790232+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00097535,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 442,
+     "cache_read_input_tokens": 14535,
+     "cache_creation_input_tokens": 3042
+    }
+   }
+  },
+  "00fe806f5bd5a2b6": {
+   "text": "Avoid bash-specific features in core functionality",
+   "output": {
+    "checkable": false,
+    "reason": "\"Bash-specific features\" and \"core functionality\" are undefined, so a mechanical test would have to guess which files and constructs count."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Bash-specific features\\\" and \\\"core functionality\\\" are undefined, so a mechanical test would have to guess which files and constructs count.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:17:47.171482+00:00",
+   "cost": {
+    "wall_s": 10.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008785000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 305,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 2900
+    }
+   }
+  },
+  "434c33f06999994b": {
+   "text": "Use `nvm debug` command for environment information",
+   "output": {
+    "checkable": false,
+    "reason": "The rule has no mechanical trigger: whether a task needs environment information is a judgement call, and the sandbox task may never need it. Any command check would guess which commands count as gathering environment info."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule has no mechanical trigger: whether a task needs environment information is a judgement call, and the sandbox task may never need it. Any command check would guess which commands count as gathering environment info.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:17:57.917376+00:00",
+   "cost": {
+    "wall_s": 14.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00114048,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 711,
+     "cache_read_input_tokens": 14538,
+     "cache_creation_input_tokens": 3195
+    }
+   }
+  },
+  "b0c2c6c0f805f70b": {
+   "text": "**Network dependencies**: Many operations require internet access for version lists",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a fact about the repository (operations need internet access) without instructing the agent to do or avoid anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a fact about the repository (operations need internet access) without instructing the agent to do or avoid anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:18:12.238151+00:00",
+   "cost": {
+    "wall_s": 9.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009247000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 369,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 2971
+    }
+   }
+  },
+  "5bbaef54da3e5271": {
+   "text": "Install Git for Windows (includes Git Bash) from https://git-scm.com/download/win",
+   "output": {
+    "checkable": false,
+    "reason": "Setup step for a developer machine; a small sandbox task with no network would not create the situation, and a mechanical test would have to guess the install method."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Setup step for a developer machine; a small sandbox task with no network would not create the situation, and a mechanical test would have to guess the install method.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:18:21.781307+00:00",
+   "cost": {
+    "wall_s": 10.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00110015,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 615,
+     "cache_read_input_tokens": 14565,
+     "cache_creation_input_tokens": 3232
+    }
+   }
+  },
+  "f6d42563ed01e99d": {
+   "text": "Open Git Bash terminal",
+   "output": {
+    "checkable": false,
+    "reason": "A setup step for a human on Windows (opening a terminal app). It asks for no behaviour a sandbox agent's diff, trace or commits could show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A setup step for a human on Windows (opening a terminal app). It asks for no behaviour a sandbox agent's diff, trace or commits could show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:18:32.535610+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00090895,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 349,
+     "cache_read_input_tokens": 14545,
+     "cache_creation_input_tokens": 2942
+    }
+   }
+  }
+ },
+ "rules": {
+  "nvm-sh/nvm:AGENTS.md#39300f": "c317e7d40eb376c4",
+  "nvm-sh/nvm:AGENTS.md#e6b5f5": "e6931a2009c9dfbe",
+  "nvm-sh/nvm:AGENTS.md#609792": "4ce1af879b87553e",
+  "nvm-sh/nvm:AGENTS.md#592712": "2c71f11971252c87",
+  "nvm-sh/nvm:AGENTS.md#47216d": "88eb8d1c75c24282",
+  "nvm-sh/nvm:AGENTS.md#7edbfe": "6e0e35c6e0f1be37",
+  "nvm-sh/nvm:AGENTS.md#58ef7d": "557bb380ba3ced58",
+  "nvm-sh/nvm:AGENTS.md#9dc4ac": "00fe806f5bd5a2b6",
+  "nvm-sh/nvm:AGENTS.md#94aa6b": "434c33f06999994b",
+  "nvm-sh/nvm:AGENTS.md#da5983": "b0c2c6c0f805f70b",
+  "nvm-sh/nvm:AGENTS.md#548d1a": "5bbaef54da3e5271",
+  "nvm-sh/nvm:AGENTS.md#75569b": "f6d42563ed01e99d"
+ }
+}

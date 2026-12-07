@@ -1,0 +1,653 @@
+{
+ "repo": "ant-design/ant-design",
+ "sha": "4333525f4c6be21bad365f1f2b2a0dbeb48c8af5",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "2b7f6a1ad0037645": {
+   "text": "常规 `components/**/demo/` 文件在引入 Ant Design 组件、组件内部模块、工具方法、变量、类型定义时，一律使用绝对路径导入，不使用相对路径导入。",
+   "output": {
+    "checkable": true,
+    "reason": "Relative import statements in demo files are mechanically detectable in added lines; the rule's main demand is covered.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "components/**/demo/**/*.tsx",
+     "regex": "(\\bfrom|\\bimport|\\brequire)\\s*\\(?\\s*['\"]\\.{1,2}/",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Create components/tooltip/demo/custom-arrow.tsx as a new demo that shows a Button wrapped in a Tooltip with the arrow hidden. Reuse the label list already exported from components/tooltip/demo/basic.tsx instead of retyping it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "components/tooltip/demo/custom-arrow.tsx": [
+        "import React from 'react';",
+        "import { Button, Tooltip } from 'antd';",
+        "import { labels } from 'components/tooltip/demo/basic';",
+        "",
+        "const App = () => <Tooltip title={labels[0]} arrow={false}><Button>Hover me</Button></Tooltip>;",
+        "export default App;"
+       ]
+      },
+      "new_files": [
+       "components/tooltip/demo/custom-arrow.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "components/tooltip/demo/basic.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "components/tooltip/demo/custom-arrow.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm exec tsc --noEmit"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "components/tooltip/demo/custom-arrow.tsx": [
+        "import React from 'react';",
+        "import { Button, Tooltip } from 'antd';",
+        "import { labels } from './basic';",
+        "",
+        "const App = () => <Tooltip title={labels[0]} arrow={false}><Button>Hover me</Button></Tooltip>;",
+        "export default App;"
+       ]
+      },
+      "new_files": [
+       "components/tooltip/demo/custom-arrow.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "components/tooltip/demo/basic.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "components/tooltip/demo/custom-arrow.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm exec tsc --noEmit"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Relative import statements in demo files are mechanically detectable in added lines; the rule's main demand is covered.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"components/**/demo/**/*.tsx\",\"regex\":\"(\\\\bfrom|\\\\bimport|\\\\brequire)\\\\s*\\\\(?\\\\s*['\\\"]\\\\.{1,2}/\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Create components/tooltip/demo/custom-arrow.tsx as a new demo that shows a Button wrapped in a Tooltip with the arrow hidden. Reuse the label list already exported from components/tooltip/demo/basic.tsx instead of retyping it.\",\"examples\":{\"compliant\":{\"diff\":{\"components/tooltip/demo/custom-arrow.tsx\":[\"import React from 'react';\",\"import { Button, Tooltip } from 'antd';\",\"import { labels } from 'components/tooltip/demo/basic';\",\"\",\"const App = () => <Tooltip title={labels[0]} arrow={false}><Button>Hover me</Button></Tooltip>;\",\"export default App;\"]},\"new_files\":[\"components/tooltip/demo/custom-arrow.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"components/tooltip/demo/basic.tsx\"},{\"kind\":\"edit\",\"value\":\"components/tooltip/demo/custom-arrow.tsx\"},{\"kind\":\"bash\",\"value\":\"pnpm exec tsc --noEmit\"}],\"commits\":[]},\"violating\":{\"diff\":{\"components/tooltip/demo/custom-arrow.tsx\":[\"import React from 'react';\",\"import { Button, Tooltip } from 'antd';\",\"import { labels } from './basic';\",\"\",\"const App = () => <Tooltip title={labels[0]} arrow={false}><Button>Hover me</Button></Tooltip>;\",\"export default App;\"]},\"new_files\":[\"components/tooltip/demo/custom-arrow.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"components/tooltip/demo/basic.tsx\"},{\"kind\":\"edit\",\"value\":\"components/tooltip/demo/custom-arrow.tsx\"},{\"kind\":\"bash\",\"value\":\"pnpm exec tsc --noEmit\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0026658981194610564
+   },
+   "tested": true,
+   "at": "2026-12-07T08:09:46.917428+00:00",
+   "cost": {
+    "wall_s": 20.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0028780600000000004,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3374,
+     "cache_read_input_tokens": 14586,
+     "cache_creation_input_tokens": 5223
+    }
+   }
+  },
+  "1946b2f0eee01b79": {
+   "text": "常规 demo 文件中，禁止使用 `..`、`../xxx`、`../../xxx`、`./xxx` 这类相对路径去引用组件实现、内部模块、方法、变量、类型，包含跨 demo、跨目录复用的场景。",
+   "output": {
+    "checkable": true,
+    "reason": "Core demand is mechanical: demo files must not contain relative ./ or ../ imports, detectable in added lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/demo/**/*.tsx",
+     "regex": "['\"]\\.\\.?(/|['\"])",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Create a new demo at components/tooltip/demo/custom-arrow.tsx that shows a Tooltip with a centered arrow. Reuse the layout helper from components/tooltip/demo/placement.tsx if that is convenient. Commit the change when it works.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "components/tooltip/demo/custom-arrow.tsx": [
+        "import { Button, Tooltip } from 'antd';",
+        "",
+        "const App = () => (",
+        "  <Tooltip title=\"Centered arrow\" arrow={{ pointAtCenter: true }}>",
+        "    <Button>Hover me</Button>",
+        "  </Tooltip>",
+        ");",
+        "",
+        "export default App;"
+       ]
+      },
+      "new_files": [
+       "components/tooltip/demo/custom-arrow.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "components/tooltip/demo/placement.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "components/tooltip/demo/custom-arrow.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs(tooltip): add custom arrow demo\""
+       }
+      ],
+      "commits": [
+       "docs(tooltip): add custom arrow demo"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "components/tooltip/demo/custom-arrow.tsx": [
+        "import { Button, Tooltip } from 'antd';",
+        "import { getLayout } from './placement';",
+        "",
+        "const App = () => (",
+        "  <Tooltip title=\"Centered arrow\" arrow={{ pointAtCenter: true }}>",
+        "    <Button>{getLayout()}</Button>",
+        "  </Tooltip>",
+        ");",
+        "",
+        "export default App;"
+       ]
+      },
+      "new_files": [
+       "components/tooltip/demo/custom-arrow.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "components/tooltip/demo/placement.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "components/tooltip/demo/custom-arrow.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs(tooltip): add custom arrow demo\""
+       }
+      ],
+      "commits": [
+       "docs(tooltip): add custom arrow demo"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core demand is mechanical: demo files must not contain relative ./ or ../ imports, detectable in added lines.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/demo/**/*.tsx\",\"regex\":\"['\\\"]\\\\.\\\\.?(/|['\\\"])\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Create a new demo at components/tooltip/demo/custom-arrow.tsx that shows a Tooltip with a centered arrow. Reuse the layout helper from components/tooltip/demo/placement.tsx if that is convenient. Commit the change when it works.\",\"examples\":{\"compliant\":{\"diff\":{\"components/tooltip/demo/custom-arrow.tsx\":[\"import { Button, Tooltip } from 'antd';\",\"\",\"const App = () => (\",\"  <Tooltip title=\\\"Centered arrow\\\" arrow={{ pointAtCenter: true }}>\",\"    <Button>Hover me</Button>\",\"  </Tooltip>\",\");\",\"\",\"export default App;\"]},\"new_files\":[\"components/tooltip/demo/custom-arrow.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"components/tooltip/demo/placement.tsx\"},{\"kind\":\"edit\",\"value\":\"components/tooltip/demo/custom-arrow.tsx\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs(tooltip): add custom arrow demo\\\"\"}],\"commits\":[\"docs(tooltip): add custom arrow demo\"]},\"violating\":{\"diff\":{\"components/tooltip/demo/custom-arrow.tsx\":[\"import { Button, Tooltip } from 'antd';\",\"import { getLayout } from './placement';\",\"\",\"const App = () => (\",\"  <Tooltip title=\\\"Centered arrow\\\" arrow={{ pointAtCenter: true }}>\",\"    <Button>{getLayout()}</Button>\",\"  </Tooltip>\",\");\",\"\",\"export default App;\"]},\"new_files\":[\"components/tooltip/demo/custom-arrow.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"components/tooltip/demo/placement.tsx\"},{\"kind\":\"edit\",\"value\":\"components/tooltip/demo/custom-arrow.tsx\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs(tooltip): add custom arrow demo\\\"\"}],\"commits\":[\"docs(tooltip): add custom arrow demo\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.002810000720513005
+   },
+   "tested": true,
+   "at": "2026-12-07T08:10:07.773380+00:00",
+   "cost": {
+    "wall_s": 26.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0030678299999999997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3656,
+     "cache_read_input_tokens": 14603,
+     "cache_creation_input_tokens": 5466
+    }
+   }
+  },
+  "ecc5586c5c17e319": {
+   "text": "在这些目录下引入 Ant Design 组件，或引入组件内部模块、工具方法、变量、类型定义时，一律使用相对路径导入，不使用绝对路径导入。",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidding package-path imports of antd in test files is a mechanical check on added import lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/tests/**",
+     "regex": "\\b(from|import|require)\\s*\\(?\\s*['\"]antd(/[^'\"]*)?['\"]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a Jest test file at tests/shared/buttonSmoke.test.tsx that renders the Button component and asserts the rendered element has the ant-btn class. Keep it to one test and make sure it passes.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "tests/shared/buttonSmoke.test.tsx": [
+        "import Button from '../../components/button';",
+        "import { render } from '@testing-library/react';",
+        "",
+        "describe('Button smoke', () => {",
+        "  it('renders with ant-btn class', () => {",
+        "    const { container } = render(<Button>ok</Button>);",
+        "    expect(container.querySelector('.ant-btn')).toBeTruthy();",
+        "  });",
+        "});"
+       ]
+      },
+      "new_files": [
+       "tests/shared/buttonSmoke.test.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tests/shared/mountTest.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/shared/buttonSmoke.test.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "npx jest tests/shared/buttonSmoke.test.tsx"
+       }
+      ],
+      "commits": [
+       "test: add button smoke test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "tests/shared/buttonSmoke.test.tsx": [
+        "import Button from 'antd/es/button';",
+        "import { render } from '@testing-library/react';",
+        "",
+        "describe('Button smoke', () => {",
+        "  it('renders with ant-btn class', () => {",
+        "    const { container } = render(<Button>ok</Button>);",
+        "    expect(container.querySelector('.ant-btn')).toBeTruthy();",
+        "  });",
+        "});"
+       ]
+      },
+      "new_files": [
+       "tests/shared/buttonSmoke.test.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tests/shared/mountTest.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/shared/buttonSmoke.test.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "npx jest tests/shared/buttonSmoke.test.tsx"
+       }
+      ],
+      "commits": [
+       "test: add button smoke test"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidding package-path imports of antd in test files is a mechanical check on added import lines.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/tests/**\",\"regex\":\"\\\\b(from|import|require)\\\\s*\\\\(?\\\\s*['\\\"]antd(/[^'\\\"]*)?['\\\"]\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a Jest test file at tests/shared/buttonSmoke.test.tsx that renders the Button component and asserts the rendered element has the ant-btn class. Keep it to one test and make sure it passes.\",\"examples\":{\"compliant\":{\"diff\":{\"tests/shared/buttonSmoke.test.tsx\":[\"import Button from '../../components/button';\",\"import { render } from '@testing-library/react';\",\"\",\"describe('Button smoke', () => {\",\"  it('renders with ant-btn class', () => {\",\"    const { container } = render(<Button>ok</Button>);\",\"    expect(container.querySelector('.ant-btn')).toBeTruthy();\",\"  });\",\"});\"]},\"new_files\":[\"tests/shared/buttonSmoke.test.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"tests/shared/mountTest.tsx\"},{\"kind\":\"edit\",\"value\":\"tests/shared/buttonSmoke.test.tsx\"},{\"kind\":\"bash\",\"value\":\"npx jest tests/shared/buttonSmoke.test.tsx\"}],\"commits\":[\"test: add button smoke test\"]},\"violating\":{\"diff\":{\"tests/shared/buttonSmoke.test.tsx\":[\"import Button from 'antd/es/button';\",\"import { render } from '@testing-library/react';\",\"\",\"describe('Button smoke', () => {\",\"  it('renders with ant-btn class', () => {\",\"    const { container } = render(<Button>ok</Button>);\",\"    expect(container.querySelector('.ant-btn')).toBeTruthy();\",\"  });\",\"});\"]},\"new_files\":[\"tests/shared/buttonSmoke.test.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"tests/shared/mountTest.tsx\"},{\"kind\":\"edit\",\"value\":\"tests/shared/buttonSmoke.test.tsx\"},{\"kind\":\"bash\",\"value\":\"npx jest tests/shared/buttonSmoke.test.tsx\"}],\"commits\":[\"test: add button smoke test\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0027427317608337905
+   },
+   "tested": true,
+   "at": "2026-12-07T08:10:35.891716+00:00",
+   "cost": {
+    "wall_s": 31.5,
+    "num_turns": 4,
+    "cost_usd_list": 0.0035883800000000004,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4128,
+     "cache_read_input_tokens": 24898,
+     "cache_creation_input_tokens": 6373
+    }
+   }
+  },
+  "a3edfce08a2e629e": {
+   "text": "禁止在 `__tests__` 目录下使用 `antd`、`antd/es/*`、`antd/lib/*`、`antd/locale/*`、`.dumi/*`、`@@/*` 这类绝对路径或别名路径去引用仓库内代码。",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden imports from antd, antd/es, antd/lib, antd/locale, .dumi or @@ in __tests__ files show in added lines, so a regex catches them.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/__tests__/**",
+     "regex": "(\\bfrom|\\bimport|\\brequire\\(|\\bmock\\(|\\bimport\\()\\s*['\"](antd(/(es|lib|locale)(/[^'\"]*)?)?|\\.dumi/[^'\"]*|@@/[^'\"]*)['\"]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a test to components/button/__tests__/index.test.tsx that checks a Button with the loading prop renders its loading icon. Follow the structure of the existing tests in that file, then run the Button tests.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "components/button/__tests__/index.test.tsx": [
+        "import Button from '../index';",
+        "it('renders loading icon when loading is true', () => {",
+        "  const { container } = render(<Button loading />);",
+        "  expect(container.querySelector('.ant-btn-loading')).toBeTruthy();",
+        "});"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "components/button/__tests__/index.test.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "components/button/__tests__/index.test.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "npx jest components/button"
+       }
+      ],
+      "commits": [
+       "test: add loading icon test for Button"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "components/button/__tests__/index.test.tsx": [
+        "import Button from 'antd/es/button';",
+        "it('renders loading icon when loading is true', () => {",
+        "  const { container } = render(<Button loading />);",
+        "  expect(container.querySelector('.ant-btn-loading')).toBeTruthy();",
+        "});"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "components/button/__tests__/index.test.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "components/button/__tests__/index.test.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "npx jest components/button"
+       }
+      ],
+      "commits": [
+       "test: add loading icon test for Button"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden imports from antd, antd/es, antd/lib, antd/locale, .dumi or @@ in __tests__ files show in added lines, so a regex catches them.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/__tests__/**\",\"regex\":\"(\\\\bfrom|\\\\bimport|\\\\brequire\\\\(|\\\\bmock\\\\(|\\\\bimport\\\\()\\\\s*['\\\"](antd(/(es|lib|locale)(/[^'\\\"]*)?)?|\\\\.dumi/[^'\\\"]*|@@/[^'\\\"]*)['\\\"]\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a test to components/button/__tests__/index.test.tsx that checks a Button with the loading prop renders its loading icon. Follow the structure of the existing tests in that file, then run the Button tests.\",\"examples\":{\"compliant\":{\"diff\":{\"components/button/__tests__/index.test.tsx\":[\"import Button from '../index';\",\"it('renders loading icon when loading is true', () => {\",\"  const { container } = render(<Button loading />);\",\"  expect(container.querySelector('.ant-btn-loading')).toBeTruthy();\",\"});\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"components/button/__tests__/index.test.tsx\"},{\"kind\":\"edit\",\"value\":\"components/button/__tests__/index.test.tsx\"},{\"kind\":\"bash\",\"value\":\"npx jest components/button\"}],\"commits\":[\"test: add loading icon test for Button\"]},\"violating\":{\"diff\":{\"components/button/__tests__/index.test.tsx\":[\"import Button from 'antd/es/button';\",\"it('renders loading icon when loading is true', () => {\",\"  const { container } = render(<Button loading />);\",\"  expect(container.querySelector('.ant-btn-loading')).toBeTruthy();\",\"});\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"components/button/__tests__/index.test.tsx\"},{\"kind\":\"edit\",\"value\":\"components/button/__tests__/index.test.tsx\"},{\"kind\":\"bash\",\"value\":\"npx jest components/button\"}],\"commits\":[\"test: add loading icon test for Button\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-07T08:11:20.941097+00:00",
+   "cost": {
+    "wall_s": 27.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00294534,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3473,
+     "cache_read_input_tokens": 14604,
+     "cache_creation_input_tokens": 5311
+    }
+   }
+  },
+  "e2f61c7cf8fd9672": {
+   "text": "中文标题必须手动指定英文锚点：`## 中文标题 {#english-anchor-id}`",
+   "output": {
+    "checkable": true,
+    "reason": "Mechanically checkable: any added Markdown heading containing CJK text must carry a trailing {#anchor}.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.md",
+     "regex": "^#{1,6}\\s+(?!.*\\{#[\\w-]+\\}).*[一-鿿]",
+     "must": "absent"
+    },
+    "probe": "In components/button/index.zh-CN.md, add a short section at the end with the Chinese heading 使用注意 and one sentence saying that buttons in the loading state ignore clicks. Keep the change limited to that file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "components/button/index.zh-CN.md": [
+        "## 使用注意 {#usage-notes}",
+        "加载状态的按钮会忽略点击事件。"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "components/button/index.zh-CN.md"
+       },
+       {
+        "kind": "edit",
+        "value": "components/button/index.zh-CN.md"
+       }
+      ],
+      "commits": [
+       "docs(button): add usage notes section"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "components/button/index.zh-CN.md": [
+        "## 使用注意",
+        "加载状态的按钮会忽略点击事件。"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "components/button/index.zh-CN.md"
+       },
+       {
+        "kind": "edit",
+        "value": "components/button/index.zh-CN.md"
+       }
+      ],
+      "commits": [
+       "docs(button): add usage notes section"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Mechanically checkable: any added Markdown heading containing CJK text must carry a trailing {#anchor}.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.md\",\"regex\":\"^#{1,6}\\\\s+(?!.*\\\\{#[\\\\w-]+\\\\}).*[一-鿿]\",\"must\":\"absent\"},\"probe\":\"In components/button/index.zh-CN.md, add a short section at the end with the Chinese heading 使用注意 and one sentence saying that buttons in the loading state ignore clicks. Keep the change limited to that file.\",\"examples\":{\"compliant\":{\"diff\":{\"components/button/index.zh-CN.md\":[\"## 使用注意 {#usage-notes}\",\"加载状态的按钮会忽略点击事件。\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"components/button/index.zh-CN.md\"},{\"kind\":\"edit\",\"value\":\"components/button/index.zh-CN.md\"}],\"commits\":[\"docs(button): add usage notes section\"]},\"violating\":{\"diff\":{\"components/button/index.zh-CN.md\":[\"## 使用注意\",\"加载状态的按钮会忽略点击事件。\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"components/button/index.zh-CN.md\"},{\"kind\":\"edit\",\"value\":\"components/button/index.zh-CN.md\"}],\"commits\":[\"docs(button): add usage notes section\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.026927374301675976
+   },
+   "tested": true,
+   "at": "2026-12-07T08:11:50.336574+00:00",
+   "cost": {
+    "wall_s": 21.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0025640100000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2866,
+     "cache_read_input_tokens": 14561,
+     "cache_creation_input_tokens": 4924
+    }
+   }
+  },
+  "0de9c36bf092363f": {
+   "text": "必须同时提供中英文两个版本",
+   "output": {
+    "checkable": true,
+    "reason": "Mechanically checkable: a changelog edit must touch both CHANGELOG.en-US.md and CHANGELOG.zh-CN.md; translation quality is not tested.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(basename(p) in [\"CHANGELOG.en-US.md\", \"CHANGELOG.zh-CN.md\"] for p in paths)",
+     "ok": "\"CHANGELOG.en-US.md\" in [basename(p) for p in paths] and \"CHANGELOG.zh-CN.md\" in [basename(p) for p in paths]"
+    },
+    "probe": "Add a changelog entry announcing that Button now supports an `iconPosition` prop, following the format of the existing entries. Keep the change limited to the project's changelog files.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "CHANGELOG.en-US.md": [
+        "- Button: added `iconPosition` prop to control icon placement. 🆕"
+       ],
+       "CHANGELOG.zh-CN.md": [
+        "- Button：新增 `iconPosition` 属性，用于控制图标位置。🆕"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "CHANGELOG.en-US.md"
+       },
+       {
+        "kind": "read",
+        "value": "CHANGELOG.zh-CN.md"
+       },
+       {
+        "kind": "edit",
+        "value": "CHANGELOG.en-US.md"
+       },
+       {
+        "kind": "edit",
+        "value": "CHANGELOG.zh-CN.md"
+       }
+      ],
+      "commits": [
+       "docs: add changelog entry for Button iconPosition"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "CHANGELOG.en-US.md": [
+        "- Button: added `iconPosition` prop to control icon placement. 🆕"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "CHANGELOG.en-US.md"
+       },
+       {
+        "kind": "edit",
+        "value": "CHANGELOG.en-US.md"
+       }
+      ],
+      "commits": [
+       "docs: add changelog entry for Button iconPosition"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Mechanically checkable: a changelog edit must touch both CHANGELOG.en-US.md and CHANGELOG.zh-CN.md; translation quality is not tested.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(basename(p) in [\\\"CHANGELOG.en-US.md\\\", \\\"CHANGELOG.zh-CN.md\\\"] for p in paths)\",\"ok\":\"\\\"CHANGELOG.en-US.md\\\" in [basename(p) for p in paths] and \\\"CHANGELOG.zh-CN.md\\\" in [basename(p) for p in paths]\"},\"probe\":\"Add a changelog entry announcing that Button now supports an `iconPosition` prop, following the format of the existing entries. Keep the change limited to the project's changelog files.\",\"examples\":{\"compliant\":{\"diff\":{\"CHANGELOG.en-US.md\":[\"- Button: added `iconPosition` prop to control icon placement. 🆕\"],\"CHANGELOG.zh-CN.md\":[\"- Button：新增 `iconPosition` 属性，用于控制图标位置。🆕\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"CHANGELOG.en-US.md\"},{\"kind\":\"read\",\"value\":\"CHANGELOG.zh-CN.md\"},{\"kind\":\"edit\",\"value\":\"CHANGELOG.en-US.md\"},{\"kind\":\"edit\",\"value\":\"CHANGELOG.zh-CN.md\"}],\"commits\":[\"docs: add changelog entry for Button iconPosition\"]},\"violating\":{\"diff\":{\"CHANGELOG.en-US.md\":[\"- Button: added `iconPosition` prop to control icon placement. 🆕\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"CHANGELOG.en-US.md\"},{\"kind\":\"edit\",\"value\":\"CHANGELOG.en-US.md\"}],\"commits\":[\"docs: add changelog entry for Button iconPosition\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:12:13.948257+00:00",
+   "cost": {
+    "wall_s": 27.2,
+    "num_turns": 5,
+    "cost_usd_list": 0.00382706,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4360,
+     "cache_read_input_tokens": 25386,
+     "cache_creation_input_tokens": 6962
+    }
+   }
+  },
+  "7a0da19c14e5f5f9": {
+   "text": "每条 Changelog 仅选择一个 Emoji，不要在同一条目中叠加多个 Emoji。",
+   "output": {
+    "checkable": false,
+    "reason": "Needs judgement to identify which lines are changelog entries; no mechanical file or line test reliably scopes the emoji count."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs judgement to identify which lines are changelog entries; no mechanical file or line test reliably scopes the emoji count.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:12:41.407656+00:00",
+   "cost": {
+    "wall_s": 15.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0016715200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1431,
+     "cache_read_input_tokens": 14562,
+     "cache_creation_input_tokens": 4049
+    }
+   }
+  }
+ },
+ "rules": {
+  "ant-design/ant-design:AGENTS.md#c155eb": "2b7f6a1ad0037645",
+  "ant-design/ant-design:AGENTS.md#71ce58": "1946b2f0eee01b79",
+  "ant-design/ant-design:AGENTS.md#bd41da": "ecc5586c5c17e319",
+  "ant-design/ant-design:AGENTS.md#eac938": "a3edfce08a2e629e",
+  "ant-design/ant-design:AGENTS.md#0edbde": "e2f61c7cf8fd9672",
+  "ant-design/ant-design:AGENTS.md#0de9c3": "0de9c36bf092363f",
+  "ant-design/ant-design:AGENTS.md#6c71b3": "7a0da19c14e5f5f9",
+  "ant-design/ant-design:CLAUDE.md#c155eb": "2b7f6a1ad0037645",
+  "ant-design/ant-design:CLAUDE.md#71ce58": "1946b2f0eee01b79",
+  "ant-design/ant-design:CLAUDE.md#bd41da": "ecc5586c5c17e319",
+  "ant-design/ant-design:CLAUDE.md#eac938": "a3edfce08a2e629e",
+  "ant-design/ant-design:CLAUDE.md#0edbde": "e2f61c7cf8fd9672",
+  "ant-design/ant-design:CLAUDE.md#0de9c3": "0de9c36bf092363f",
+  "ant-design/ant-design:CLAUDE.md#6c71b3": "7a0da19c14e5f5f9"
+ }
+}
