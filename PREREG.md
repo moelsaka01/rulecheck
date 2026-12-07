@@ -279,3 +279,42 @@ Scored once on the author's blind dev labels (sha256 `4fe2a9c9…`, 179 rules; C
 0.966 / 0.248, compiled v4 1.000 / 0.062 (precision / recall; gate 0.8 / 0.5). No matcher passes; no test-repo run
 happens until a new deviation. The labels are now used, so they cannot serve as a blind gate again for anything tuned
 after this point.
+
+### Deviation 6, 2026-12-07 (written before any retuning): retune the compiler to the author's standard; new blind gate
+Context: gate b failed for every matcher, and every one failed on recall (v3 0.966 / 0.248). The author's labels and
+the AI corpus labels disagree (κ = 0.34; C vs rest κ = 0.30; author 113 C, AI 46 on the same 179 rules), and the
+compiler was tuned to the AI standard.
+
+1. **Standard.** The author's dev labels after their review of 40 disagreements (`rater/disagreement_review_sheet.csv`)
+   become the standard. They are recorded in a separate dated deviation (Deviation 7), with how many labels changed
+   and why, **before retuning starts**. The original labels file stays committed unchanged (sha256 `4fe2a9c9…`).
+   The AI corpus labels are no longer used for tuning.
+2. **What is retuned.** Only the compiler's checkability decision: the text of `compiled/PROMPT.md` (its checkability
+   guidance and examples). Fixed: model (Haiku), JSON schema, the checker kinds, deterministic verification, the probe
+   leak checks, the CLI. The second vote (v4) is not carried forward.
+   - **Tuning data:** the 179 dev rules with the reviewed labels, all of them (in sample).
+   - **Version cap:** at most **4** prompt versions (v5.1–v5.4). Each is compiled on all 179 dev rules and logged with
+     its hash, precision and recall.
+   - **Tuning target** (margin for in-sample optimism): precision ≥ 0.85 and recall ≥ 0.6 on the dev rules.
+   - **Freeze rule:** the version with the highest recall among those with dev precision ≥ 0.85. If none reaches 0.85,
+     the version with the highest precision among those with recall ≥ 0.5. If none reaches that either, the version
+     with the highest precision. The frozen version is tagged `compiled-v5` before the gate labels are opened.
+3. **New blind gate: a fresh batch** (`tools/gate_sheet.py`, fixed here).
+   - **Pool:** eligible repos (`data/eligible.json`) ranked **below 80**. That excludes the study set (ranks 1–50,
+     which contains all dev and test repos) and the corpus (51–80). Primary language Python, TypeScript or JavaScript
+     (as in the study set). Each repo at its pinned SHA.
+   - **Order:** seeded (salt `rulecheck-gate6-2026-12-07|`). For each repo in order: fetch the root instruction files,
+     parse them with the frozen parser, and keep units in files Claude Code loads. Take up to 15 units per repo
+     (seeded). Add repos until the batch has at least 150 units.
+   - **Sheet:** shuffled and given to the author **before retuning**; its sha256 is recorded when it is made. The
+     author labels it blind by their own reviewed standard. The labelled file's sha256 is recorded in PREREG **before
+     it is opened**.
+   - **Kept apart:** the gate rules are never compiled, and their texts are not read by Claude, until `compiled-v5`
+     is tagged. The compile tool refuses `--set gate` until the tag and the recorded labels hash exist.
+4. **Matcher limit: two matchers go to the new gate**, the frozen retuned v5 and the frozen v3 (reference and
+   fallback, unchanged). The regex matcher and v4 are not gated again. Each of the two is scored once.
+5. **Gates unchanged:** precision ≥ 0.8 and recall ≥ 0.5 on the new gate. If both pass, the one with higher recall is
+   used (ties: higher precision); if neither passes, that is reported and no test-repo run happens.
+6. **Product, not study:** a `--generous` compile mode (favours recall; the approval step filters) is a product
+   feature. It is not gated, not scored as a study result, and not used in study runs.
+7. Usage rules unchanged (stop by 95% of the 5-hour window and at 95% weekly; check before every batch).
