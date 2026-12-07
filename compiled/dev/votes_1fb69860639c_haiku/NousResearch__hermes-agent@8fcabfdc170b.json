@@ -1,0 +1,50 @@
+{
+ "repo": "NousResearch/hermes-agent",
+ "sha": "8fcabfdc170bcd2ddeb381bd00918a7c39f24a6e",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "1fb69860639cb7f9727135d33a6bfa47f5b278e2ec8037eb488d10ccc8f7f13a",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "3f58d7d12927c2ba": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"Hardcode\" has many forms (Path.home, literals, exemptions); demand not concrete enough."
+   },
+   "at": "2026-12-07T17:25:06.867898+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.0009196300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1144,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1591
+    }
+   }
+  },
+  "0fba06937bd29a96": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Checking that a bound is the right floor or next major needs judgement; only bound presence is mechanical."
+   },
+   "at": "2026-12-07T17:25:14.889428+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00103463,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1364,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1616
+    }
+   }
+  }
+ }
+}

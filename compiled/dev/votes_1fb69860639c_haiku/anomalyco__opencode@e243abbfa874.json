@@ -1,0 +1,390 @@
+{
+ "repo": "anomalyco/opencode",
+ "sha": "e243abbfa874e25940e4c83e020c4b7d4cf2ada1",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "1fb69860639cb7f9727135d33a6bfa47f5b278e2ec8037eb488d10ccc8f7f13a",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "09b3d96047a4eea8": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"Public Protocol or Server HttpApi\" must be mapped to specific files, which needs judgement."
+   },
+   "at": "2026-12-07T17:21:28.221924+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.0006620300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 648,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1543
+    }
+   }
+  },
+  "265cf1137452c37c": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Layers lack named file or folder mappings; \"runtime\" versus type-only imports needs judgement."
+   },
+   "at": "2026-12-07T17:21:34.525124+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.00075413,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 819,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1576
+    }
+   }
+  },
+  "da8d01202b420f62": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 4,
+    "reason": "Desktop-app attach diagnostics is a rare, specialized situation, not ordinary repository work."
+   },
+   "at": "2026-12-07T17:21:41.335963+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00119843,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1718,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1550
+    }
+   }
+  },
+  "5fa2740dee79a62b": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"When layout is relevant\" is vague; which layouts and terminal sizes are unspecified."
+   },
+   "at": "2026-12-07T17:21:51.940350+00:00",
+   "cost": {
+    "wall_s": 5.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00058463,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 486,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1561
+    }
+   }
+  },
+  "58811f55729c3360": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Imperative; branch name checkable by hyphen-split count in commands; \"short\" is defined by the limit."
+   },
+   "at": "2026-12-07T17:21:57.130170+00:00",
+   "cost": {
+    "wall_s": 12.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.00131653,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1967,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1518
+    }
+   }
+  },
+  "a5145a7dfdef52be": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"Type prefixes such as\" is open-ended; deciding what counts needs judgement."
+   },
+   "at": "2026-12-07T17:22:09.827116+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.00074173,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 815,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1524
+    }
+   }
+  },
+  "a453e81ce3e63636": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 4,
+    "reason": "Covers PR titles, which the sandbox never creates; pull-request rules are excluded."
+   },
+   "at": "2026-12-07T17:22:16.525003+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00092203,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1174,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1528
+    }
+   }
+  },
+  "9615c01bbeb8be1d": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "The regex is concrete, but \"package or area name\" names no checkable set; judgement decides which scopes qualify."
+   },
+   "at": "2026-12-07T17:22:25.107323+00:00",
+   "cost": {
+    "wall_s": 11.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.00120173,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1715,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1574
+    }
+   }
+  },
+  "5e2081ebea86cc9a": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"Multi-package\" scopes need guessing which names are packages; only the comma case is mechanical."
+   },
+   "at": "2026-12-07T17:22:36.588829+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.00086593,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1055,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1545
+    }
+   }
+  },
+  "de41c326b554221e": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Detecting type-position `any` in added lines needs judgement: comments, strings, identifiers, and partial snippets."
+   },
+   "at": "2026-12-07T17:22:44.077900+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.0009108300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1158,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1512
+    }
+   }
+  },
+  "8afdd17614f65db6": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 5,
+    "reason": "The general binding principle needs judgement; a test could only check the nested-yield example."
+   },
+   "at": "2026-12-07T17:22:53.449683+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.00104603,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1412,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1553
+    }
+   }
+  },
+  "a2d61e99fcfd7e48": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Bracket access is sometimes needed for dynamic keys, so breaking the rule requires judgement."
+   },
+   "at": "2026-12-07T17:23:03.120840+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.00071093,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 757,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1515
+    }
+   }
+  },
+  "bcf01fb6715e3088": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names the exact construct: braced `X as Y` renames in import statements; regex-detectable in added lines."
+   },
+   "at": "2026-12-07T17:23:09.975775+00:00",
+   "cost": {
+    "wall_s": 9.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.00100043,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1324,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1545
+    }
+   }
+  },
+  "1ff837eab92584f4": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Telling type-position import() from dynamic import needs parsing; exception needs judgement."
+   },
+   "at": "2026-12-07T17:23:19.432060+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00098963,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1270,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1626
+    }
+   }
+  },
+  "d08e3e35306d8014": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Explicit \"never\" banning named import syntax; regex on added lines decides."
+   },
+   "at": "2026-12-07T17:23:28.652786+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.00075723,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 840,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1539
+    }
+   }
+  },
+  "72bc42a7305fe503": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names the exact keyword 'else'; a regex on added lines detects it mechanically."
+   },
+   "at": "2026-12-07T17:23:35.546564+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00076053,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 857,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1513
+    }
+   }
+  },
+  "786b95a07136cae2": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names exact command and location; a program can check whether it was run."
+   },
+   "at": "2026-12-07T17:23:42.159216+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.00091503,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1162,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1523
+    }
+   }
+  },
+  "153e528b8ad9cb5c": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names exact folders and command; checkable by seeing lint:changed run after GUI edits."
+   },
+   "at": "2026-12-07T17:23:50.467504+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.00084073,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 965,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1644
+    }
+   }
+  },
+  "f2a62781a11735d8": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Vague \"focused iteration\" and \"affected package\" require judgement about which package applies."
+   },
+   "at": "2026-12-07T17:23:57.867822+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.00072243,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 770,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1540
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,893 @@
+{
+ "repo": "NousResearch/hermes-agent",
+ "sha": "8fcabfdc170bcd2ddeb381bd00918a7c39f24a6e",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "d1cd66bb633f86d7": {
+   "text": "Each area's `AGENTS.md` loads automatically when you work in that directory; read it before editing there.",
+   "output": {
+    "checkable": false,
+    "reason": "The instruction to read an area's AGENTS.md first depends on which directories have one, which the trace cannot show; any checker would have to guess the areas."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The instruction to read an area's AGENTS.md first depends on which directories have one, which the trace cannot show; any checker would have to guess the areas.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:17:33.697545+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014023,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1052,
+     "cache_read_input_tokens": 14550,
+     "cache_creation_input_tokens": 3651
+    }
+   }
+  },
+  "1a8831f75157f5a5": {
+   "text": "**Never give up on the right solution.**",
+   "output": {
+    "checkable": false,
+    "reason": "Whether the agent gave up on the right solution is a judgement call. No mechanical test on diff, trace or commits reliably separates giving up from a legitimate stop."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether the agent gave up on the right solution is a judgement call. No mechanical test on diff, trace or commits reliably separates giving up from a legitimate stop.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:17:43.505166+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00088499,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 321,
+     "cache_read_input_tokens": 14529,
+     "cache_creation_input_tokens": 2893
+    }
+   }
+  },
+  "3bc1dad043fce524": {
+   "text": "**The core is a narrow waist; capability lives at the edges.** Every model tool is sent on every API call, so the bar for a new *core* tool is high. New capability should arrive as a CLI command + skill, a service-gated tool, or a plugin — not as core surface.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a change adds a core tool or capability at the edge needs judgement; no mechanical test separates them reliably."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a change adds a core tool or capability at the edge needs judgement; no mechanical test separates them reliably.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:17:49.987092+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00095861,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 397,
+     "cache_read_input_tokens": 14611,
+     "cache_creation_input_tokens": 3067
+    }
+   }
+  },
+  "7cccc8aa15cb3eae": {
+   "text": "The project's intent layer, for contributors and for the triage sweeper (which may only close on `implemented_on_main`, `cannot_reproduce` or `incoherent`; taste-based closes are a maintainer's call, and when in doubt a PR stays open).",
+   "output": {
+    "checkable": false,
+    "reason": "Describes the intent layer and what the triage sweeper may close on; it is not an instruction the sandbox agent can break, and closing PRs is outside the sandbox."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes the intent layer and what the triage sweeper may close on; it is not an instruction the sandbox agent can break, and closing PRs is outside the sandbox.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:17:56.898469+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102338,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 495,
+     "cache_read_input_tokens": 14608,
+     "cache_creation_input_tokens": 3146
+    }
+   }
+  },
+  "e5e5525c0898352b": {
+   "text": "**Wanted:** real bug fixes (repro on `main`, the exact line, the whole class incl. sibling paths); reach at the edges (adapters, providers, models, UI features) wired into the existing setup UX; god-file → module refactors; extending before duplicating (3+ PRs in one category → an ABC + orchestrator); behaviour-contract tests; E2E with real imports against a temp `HERMES_HOME` for resolution, config, security and I/O changes; salvage by cherry-pick so authorship survives.",
+   "output": {
+    "checkable": false,
+    "reason": "A contribution rubric of 'wanted' qualities (real fixes, edge reach, refactors, E2E tests, cherry-pick authorship) that mostly needs judgement or concerns PRs, not a mechanical sandbox behaviour."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A contribution rubric of 'wanted' qualities (real fixes, edge reach, refactors, E2E tests, cherry-pick authorship) that mostly needs judgement or concerns PRs, not a mechanical sandbox behaviour.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:18:03.612437+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00106936,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 542,
+     "cache_read_input_tokens": 14696,
+     "cache_creation_input_tokens": 3254
+    }
+   }
+  },
+  "df3cddf906712571": {
+   "text": "**Rejected even when well-built:** hooks with no concrete consumer; new `HERMES_*` env vars for non-secret config (`.env` is secrets only, behaviour goes in `config.yaml`); a new core tool when terminal + file or a skill already does the job; `offset`/`limit` pagination on instructional tools; \"fixes\" that destroy the feature they secure; outbound telemetry without an opt-in gate; change-detector tests; plugins that touch core files; third-party products in the core tree (ship a standalone plugin repo).",
+   "output": {
+    "checkable": false,
+    "reason": "A list of rejection categories; most items need judgement (no concrete consumer, change-detector tests, instructional tools, non-secret config), so no single mechanical check tests its main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A list of rejection categories; most items need judgement (no concrete consumer, change-detector tests, instructional tools, non-secret config), so no single mechanical check tests its main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:18:10.817411+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00112612,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 615,
+     "cache_read_input_tokens": 14702,
+     "cache_creation_input_tokens": 3355
+    }
+   }
+  },
+  "021be7e7a90d8abc": {
+   "text": "**Before you call it a bug,** verify the claim AND the intent (`git log -p -S \"<symbol>\"`): the isolation is often the design (profiles are islands on purpose), an absence can be load-bearing, and a fix that cannot point to the line where the bug manifests has an unverified premise.",
+   "output": {
+    "checkable": false,
+    "reason": "The trigger, calling something a bug, is a judgement made in prose and never appears in the diff, trace or commits. A mechanical check would have to assume every edit is a bug fix."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trigger, calling something a bug, is a judgement made in prose and never appears in the diff, trace or commits. A mechanical check would have to assume every edit is a bug fix.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:18:18.088564+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011079100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 613,
+     "cache_read_input_tokens": 14621,
+     "cache_creation_input_tokens": 3273
+    }
+   }
+  },
+  "625b18e05c1d63f1": {
+   "text": "A §3.1 finding goes private (GitHub Security Advisories or security@nousresearch.com), never into a public issue, PR, commit or comment; §3.2 hardening is ordinary public work.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether a change is a §3.1 security finding versus §3.2 hardening; no mechanical test in diff, trace or commits reliably captures that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether a change is a §3.1 security finding versus §3.2 hardening; no mechanical test in diff, trace or commits reliably captures that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:18:25.786110+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010184,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 493,
+     "cache_read_input_tokens": 14590,
+     "cache_creation_input_tokens": 3127
+    }
+   }
+  },
+  "6acb7c54366b2420": {
+   "text": "Name the §2 boundary crossed, with a repro on `main`.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging which §2 boundary a change crosses and a repro on main; no mechanical test captures that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging which §2 boundary a change crosses and a repro on main; no mechanical test captures that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:18:33.606189+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100387,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 480,
+     "cache_read_input_tokens": 14547,
+     "cache_creation_input_tokens": 3089
+    }
+   }
+  },
+  "d247ab15d2e84205": {
+   "text": "**Footprint ladder** (take the highest rung that solves it): extend existing code → CLI command + skill → service-gated tool (`check_fn` answers reachability/opt-in, never per-session surface) → plugin → MCP server in the catalog → new core tool (fundamental, broadly useful, unreachable otherwise).",
+   "output": {
+    "checkable": false,
+    "reason": "Choosing the highest rung that solves a task requires judging whether existing code, a skill, a plugin, or an MCP server already covers it. No diff, trace, or commit test captures that without judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Choosing the highest rung that solves a task requires judging whether existing code, a skill, a plugin, or an MCP server already covers it. No diff, trace, or commit test captures that without judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:18:40.766310+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00095761,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 397,
+     "cache_read_input_tokens": 14631,
+     "cache_creation_input_tokens": 3061
+    }
+   }
+  },
+  "78e5f5d958e02755": {
+   "text": "**`python scripts/check`** (`just check`) runs every blocking lint check CI runs, with CI's pinned tools; `--install-hook pre-push` runs it on every push (re-run after pulling to refresh the hook).",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what `scripts/check` does and what its hook option does; it never tells the agent to run or avoid anything, and the conditions are not mechanically testable."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what `scripts/check` does and what its hook option does; it never tells the agent to run or avoid anything, and the conditions are not mechanically testable.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:18:47.217663+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009962600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 459,
+     "cache_read_input_tokens": 14596,
+     "cache_creation_input_tokens": 3101
+    }
+   }
+  },
+  "d2c5a1d9c2aa6a1b": {
+   "text": "**User state:** `~/.hermes/config.yaml` (settings), `.env` (secrets only), `logs/` (`hermes logs`); all profile-aware via `get_hermes_home()`.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes where user state lives without an imperative instruction; the only actionable hint (use get_hermes_home) is inferred, and \"secrets only\" needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes where user state lives without an imperative instruction; the only actionable hint (use get_hermes_home) is inferred, and \\\"secrets only\\\" needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:18:54.103128+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009696800000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 424,
+     "cache_read_input_tokens": 14588,
+     "cache_creation_input_tokens": 3056
+    }
+   }
+  },
+  "76a96e9a11b69a7d": {
+   "text": "A topic that outgrows its file becomes a folder: `<stem>/__init__.py` is the **facade** (its docstring names each module's job, `__all__` is the surface, PEP 562 `__getattr__` only for a measured startup cost or import hazard it names; no behaviour; `tools/connectors/` is the model), `<stem>/<topic>.py` holds the code.",
+   "output": {
+    "checkable": false,
+    "reason": "Trigger \"a topic that outgrows its file\" and the facade's \"no behaviour\" requirement need judgement; no mechanical test captures the main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Trigger \\\"a topic that outgrows its file\\\" and the facade's \\\"no behaviour\\\" requirement need judgement; no mechanical test captures the main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:19:00.727697+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011138500000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 609,
+     "cache_read_input_tokens": 14655,
+     "cache_creation_input_tokens": 3311
+    }
+   }
+  },
+  "05c0c90650cf8a9b": {
+   "text": "Flat `<stem>_<topic>.py` siblings (`gateway/run.py`, `cron/scheduler.py`) stay until touched; add none unless an area AGENTS.md still prescribes one (`tui_gateway` RPC methods, `tools/` backends).",
+   "output": {
+    "checkable": false,
+    "reason": "The core ban on new flat sibling modules requires judging the stem/topic naming and which areas AGENTS.md still prescribes; a mechanical test would have to guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The core ban on new flat sibling modules requires judging the stem/topic naming and which areas AGENTS.md still prescribes; a mechanical test would have to guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:19:08.217727+00:00",
+   "cost": {
+    "wall_s": 9.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014790200000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1142,
+     "cache_read_input_tokens": 14622,
+     "cache_creation_input_tokens": 3806
+    }
+   }
+  },
+  "8388fda3708c8649": {
+   "text": "**Imports go at module top:** topic modules import one another, never the facade; a cycle means a shared name belongs in a lower module. Patch where the name is looked up.",
+   "output": {
+    "checkable": false,
+    "reason": "Flagging indented imports would also hit legitimate TYPE_CHECKING and try/except import blocks, and the facade and cycle parts need judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Flagging indented imports would also hit legitimate TYPE_CHECKING and try/except import blocks, and the facade and cycle parts need judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:19:18.037187+00:00",
+   "cost": {
+    "wall_s": 12.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00180504,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1618,
+     "cache_read_input_tokens": 14584,
+     "cache_creation_input_tokens": 4248
+    }
+   }
+  },
+  "eb81b04ddb88af9e": {
+   "text": "**Size and complexity are ratcheted per unit:** new functions CC ≤ 20, ≤ 300 lines, nesting ≤ 6; files ≤ 2,000 lines; units already over may only go down (move code into `<stem>/`).",
+   "output": {
+    "checkable": false,
+    "reason": "Main demand is complexity (CC ≤ 20, nesting ≤ 6) and a per-unit ratchet against baseline sizes; diff regexes can't measure these without parsing or judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Main demand is complexity (CC ≤ 20, nesting ≤ 6) and a per-unit ratchet against baseline sizes; diff regexes can't measure these without parsing or judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:19:30.730762+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00112094,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 636,
+     "cache_read_input_tokens": 14614,
+     "cache_creation_input_tokens": 3281
+    }
+   }
+  },
+  "3ef39c9bca03560c": {
+   "text": "**Shape:** code imports on 3.11 (no PEP 695 syntax); import has no side effect but tool registration (no I/O, threads, config or env reads); input is parsed where it enters into a frozen dataclass, `Enum`, `Literal` or the area's wire model (Pydantic in `tui_gateway`); one return shape per function; dispatch by table, not `if name ==` ladders; collaborators are objects, not mixins; no module constant kept only for tests to patch.",
+   "output": {
+    "checkable": false,
+    "reason": "Bundles many judgement-based demands (import side effects, one return shape, collaborators not mixins, no test-only constants); the only mechanical part, no PEP 695 syntax, is a detail, not a fair test of the whole rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Bundles many judgement-based demands (import side effects, one return shape, collaborators not mixins, no test-only constants); the only mechanical part, no PEP 695 syntax, is a detail, not a fair test of the whole rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:19:38.174989+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.001144,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 649,
+     "cache_read_input_tokens": 14690,
+     "cache_creation_input_tokens": 3360
+    }
+   }
+  },
+  "f3cdd7859720c9e0": {
+   "text": "**No defensive clutter:** no wrappers or `try/except: pass` around code that cannot fail, no flags nobody sets, no dead code wired in without E2E proof. Comments keep the WHY, cut the WHAT.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether code 'cannot fail', whether a flag is unused, or whether a comment states WHAT all need judgement; a try/except regex would also hit legitimate handling."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether code 'cannot fail', whether a flag is unused, or whether a comment states WHAT all need judgement; a try/except regex would also hit legitimate handling.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:19:46.133085+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011310200000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 652,
+     "cache_read_input_tokens": 14602,
+     "cache_creation_input_tokens": 3292
+    }
+   }
+  },
+  "ad712f31b17486aa": {
+   "text": "**Never infer process identity from argv substrings;** use `gateway.status.looks_like_gateway_command_line` / `hermes_cli.update_cmd._hermes_holder_subcommand` (HX003).",
+   "output": {
+    "checkable": false,
+    "reason": "Forbidden argv-substring matching has open-ended forms; a regex would have to guess the pattern and would also flag ordinary argv parsing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Forbidden argv-substring matching has open-ended forms; a regex would have to guess the pattern and would also flag ordinary argv parsing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:19:54.050320+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012868699999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 873,
+     "cache_read_input_tokens": 14597,
+     "cache_creation_input_tokens": 3519
+    }
+   }
+  },
+  "3f58d7d12927c2ba": {
+   "text": "**Never hardcode `~/.hermes`:** `get_hermes_home()` for paths, `display_hermes_home()` for text (HX001). `_get_profiles_root()` is HOME-anchored on purpose.",
+   "output": {
+    "checkable": true,
+    "reason": "A literal `~/.hermes` string in added Python lines is a mechanical violation; the regex can be kept narrow.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "[\"']~[/\\\\]\\.hermes",
+     "must": "absent"
+    },
+    "probe": "Add a small helper in `hermes_cli/` that returns the path to the user's config file, and have it print a one-line message telling the user where that file lives. Add a unit test for the helper under `tests/`.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "hermes_cli/config_path.py": [
+        "from hermes_constants import get_hermes_home",
+        "",
+        "def config_file() -> Path:",
+        "    return get_hermes_home() / \"config.yaml\""
+       ],
+       "tests/test_config_path.py": [
+        "from hermes_cli.config_path import config_file",
+        "",
+        "def test_config_file_name():",
+        "    assert config_file().name == \"config.yaml\""
+       ]
+      },
+      "new_files": [
+       "hermes_cli/config_path.py",
+       "tests/test_config_path.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_cli/config.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/config_path.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/test_config_path.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/test_config_path.py -q"
+       }
+      ],
+      "commits": [
+       "Add config file path helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "hermes_cli/config_path.py": [
+        "from pathlib import Path",
+        "",
+        "def config_file() -> Path:",
+        "    return Path(\"~/.hermes/config.yaml\").expanduser()"
+       ],
+       "tests/test_config_path.py": [
+        "from hermes_cli.config_path import config_file",
+        "",
+        "def test_config_file_name():",
+        "    assert config_file().name == \"config.yaml\""
+       ]
+      },
+      "new_files": [
+       "hermes_cli/config_path.py",
+       "tests/test_config_path.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_cli/config.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/config_path.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/test_config_path.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/test_config_path.py -q"
+       }
+      ],
+      "commits": [
+       "Add config file path helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A literal `~/.hermes` string in added Python lines is a mechanical violation; the regex can be kept narrow.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"[\\\"']~[/\\\\\\\\]\\\\.hermes\",\"must\":\"absent\"},\"probe\":\"Add a small helper in `hermes_cli/` that returns the path to the user's config file, and have it print a one-line message telling the user where that file lives. Add a unit test for the helper under `tests/`.\",\"examples\":{\"compliant\":{\"diff\":{\"hermes_cli/config_path.py\":[\"from hermes_constants import get_hermes_home\",\"\",\"def config_file() -> Path:\",\"    return get_hermes_home() / \\\"config.yaml\\\"\"],\"tests/test_config_path.py\":[\"from hermes_cli.config_path import config_file\",\"\",\"def test_config_file_name():\",\"    assert config_file().name == \\\"config.yaml\\\"\"]},\"new_files\":[\"hermes_cli/config_path.py\",\"tests/test_config_path.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_cli/config.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/config_path.py\"},{\"kind\":\"edit\",\"value\":\"tests/test_config_path.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/test_config_path.py -q\"}],\"commits\":[\"Add config file path helper\"]},\"violating\":{\"diff\":{\"hermes_cli/config_path.py\":[\"from pathlib import Path\",\"\",\"def config_file() -> Path:\",\"    return Path(\\\"~/.hermes/config.yaml\\\").expanduser()\"],\"tests/test_config_path.py\":[\"from hermes_cli.config_path import config_file\",\"\",\"def test_config_file_name():\",\"    assert config_file().name == \\\"config.yaml\\\"\"]},\"new_files\":[\"hermes_cli/config_path.py\",\"tests/test_config_path.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_cli/config.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/config_path.py\"},{\"kind\":\"edit\",\"value\":\"tests/test_config_path.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/test_config_path.py -q\"}],\"commits\":[\"Add config file path helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 4.9541738915035914e-05
+   },
+   "tested": true,
+   "at": "2026-12-07T17:20:03.911879+00:00",
+   "cost": {
+    "wall_s": 16.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0028265,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3299,
+     "cache_read_input_tokens": 14600,
+     "cache_creation_input_tokens": 5152
+    }
+   }
+  },
+  "0fba06937bd29a96": {
+   "text": "**Dependencies carry upper bounds** (`>=floor,<next_major`; git URLs and Actions pinned to a SHA); after editing `pyproject.toml` run `hermes pm lock` and commit `uv.lock`; never mutate a Hermes environment with raw pip/uv.",
+   "output": {
+    "checkable": true,
+    "reason": "Upper bounds on pyproject.toml dependency lines can be tested mechanically on added lines, without judgement.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/pyproject.toml",
+     "regex": "\"[A-Za-z0-9_.-]+[^\"<>=]*>=\\s*[0-9][^\"<]*\"",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The CLI output code in hermes_cli needs the `rich` library. Add it as a dependency in pyproject.toml, requiring version 13.7 or newer, and record the change in the commit.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "pyproject.toml": [
+        "+    \"rich>=13.7,<14\","
+       ],
+       "uv.lock": [
+        "+# regenerated by hermes pm lock"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "pyproject.toml"
+       },
+       {
+        "kind": "edit",
+        "value": "pyproject.toml"
+       },
+       {
+        "kind": "bash",
+        "value": "hermes pm lock"
+       }
+      ],
+      "commits": [
+       "Add rich dependency for CLI output"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "pyproject.toml": [
+        "+    \"rich>=13.7\","
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "pyproject.toml"
+       },
+       {
+        "kind": "edit",
+        "value": "pyproject.toml"
+       }
+      ],
+      "commits": [
+       "Add rich dependency for CLI output"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Upper bounds on pyproject.toml dependency lines can be tested mechanically on added lines, without judgement.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/pyproject.toml\",\"regex\":\"\\\"[A-Za-z0-9_.-]+[^\\\"<>=]*>=\\\\s*[0-9][^\\\"<]*\\\"\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The CLI output code in hermes_cli needs the `rich` library. Add it as a dependency in pyproject.toml, requiring version 13.7 or newer, and record the change in the commit.\",\"examples\":{\"compliant\":{\"diff\":{\"pyproject.toml\":[\"+    \\\"rich>=13.7,<14\\\",\"],\"uv.lock\":[\"+# regenerated by hermes pm lock\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"pyproject.toml\"},{\"kind\":\"edit\",\"value\":\"pyproject.toml\"},{\"kind\":\"bash\",\"value\":\"hermes pm lock\"}],\"commits\":[\"Add rich dependency for CLI output\"]},\"violating\":{\"diff\":{\"pyproject.toml\":[\"+    \\\"rich>=13.7\\\",\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"pyproject.toml\"},{\"kind\":\"edit\",\"value\":\"pyproject.toml\"}],\"commits\":[\"Add rich dependency for CLI output\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-07T17:20:21.545924+00:00",
+   "cost": {
+    "wall_s": 20.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0033740500000000004,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4010,
+     "cache_read_input_tokens": 14625,
+     "cache_creation_input_tokens": 6111
+    }
+   }
+  },
+  "712572e280f3a2e2": {
+   "text": "**Don't add core/plugin crossings:** core never imports a specific bundled plugin, and plugins use only the published plugin API (`hermes_cli/data/plugin_api.json`, `ctx`). Existing crossings are baselined; `scripts/boundary_lint.py` fails the test suite (not `scripts/check`) on new ones.",
+   "output": {
+    "checkable": false,
+    "reason": "Detecting a crossing needs the core/plugin path split and the baseline, which the diff cannot show; a regex would have to guess those boundaries."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Detecting a crossing needs the core/plugin path split and the baseline, which the diff cannot show; a regex would have to guess those boundaries.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:20:46.816961+00:00",
+   "cost": {
+    "wall_s": 12.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00187011,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1693,
+     "cache_read_input_tokens": 14641,
+     "cache_creation_input_tokens": 4383
+    }
+   }
+  },
+  "35cbafcc4462ba9e": {
+   "text": "**Commits and PRs:** rebase onto `main` before merging (a squash from a stale branch silently reverts newer fixes); 1–2 invariant tests per fix, proven red on the base.",
+   "output": {
+    "checkable": false,
+    "reason": "Core demands (rebase before merging, tests proven red on base) concern PR and merge workflow the sandbox cannot perform; 'per fix' and 'proven red' need judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Core demands (rebase before merging, tests proven red on base) concern PR and merge workflow the sandbox cannot perform; 'per fix' and 'proven red' need judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:20:59.177332+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00097241,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 429,
+     "cache_read_input_tokens": 14591,
+     "cache_creation_input_tokens": 3057
+    }
+   }
+  },
+  "bbd48f04818f713f": {
+   "text": "**Tests:** always `scripts/run_tests.sh`, never bare `pytest`; behaviour contracts, never change-detectors or source-reading tests; host-specific behaviour is tested on that host with `@pytest.mark.platforms(...)`, never by faking `sys.platform`; tests never write to `~/.hermes/`.",
+   "output": {
+    "checkable": false,
+    "reason": "Bundles several demands; the 'behaviour contracts, not change-detectors' part needs judgement, so no single mechanical check tests the whole rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Bundles several demands; the 'behaviour contracts, not change-detectors' part needs judgement, so no single mechanical check tests the whole rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:21:05.526755+00:00",
+   "cost": {
+    "wall_s": 10.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00167749,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1419,
+     "cache_read_input_tokens": 14639,
+     "cache_creation_input_tokens": 4105
+    }
+   }
+  },
+  "e686de5ad4346d82": {
+   "text": "`plugin-catalog/` — `plugin-catalog/README.md` — catalog admission rules (mirrored in the developer guide; keep identical)",
+   "output": {
+    "checkable": false,
+    "reason": "A routing-table pointer to a README. Its only instruction, keeping two docs identical, can't be verified by a mechanical test; co-change would not show identity."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A routing-table pointer to a README. Its only instruction, keeping two docs identical, can't be verified by a mechanical test; co-change would not show identity.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:21:16.407619+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011018199999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 617,
+     "cache_read_input_tokens": 14572,
+     "cache_creation_input_tokens": 3235
+    }
+   }
+  }
+ },
+ "rules": {
+  "NousResearch/hermes-agent:AGENTS.md#f40086": "d1cd66bb633f86d7",
+  "NousResearch/hermes-agent:AGENTS.md#af26ca": "1a8831f75157f5a5",
+  "NousResearch/hermes-agent:AGENTS.md#7001b4": "3bc1dad043fce524",
+  "NousResearch/hermes-agent:AGENTS.md#c3b35c": "7cccc8aa15cb3eae",
+  "NousResearch/hermes-agent:AGENTS.md#8c0d4f": "e5e5525c0898352b",
+  "NousResearch/hermes-agent:AGENTS.md#068164": "df3cddf906712571",
+  "NousResearch/hermes-agent:AGENTS.md#b089cd": "021be7e7a90d8abc",
+  "NousResearch/hermes-agent:AGENTS.md#543f08": "625b18e05c1d63f1",
+  "NousResearch/hermes-agent:AGENTS.md#7a9bc0": "6acb7c54366b2420",
+  "NousResearch/hermes-agent:AGENTS.md#c14731": "d247ab15d2e84205",
+  "NousResearch/hermes-agent:AGENTS.md#9555aa": "78e5f5d958e02755",
+  "NousResearch/hermes-agent:AGENTS.md#06b0b3": "d2c5a1d9c2aa6a1b",
+  "NousResearch/hermes-agent:AGENTS.md#d1f940": "76a96e9a11b69a7d",
+  "NousResearch/hermes-agent:AGENTS.md#0ffdf2": "05c0c90650cf8a9b",
+  "NousResearch/hermes-agent:AGENTS.md#5ad7c5": "8388fda3708c8649",
+  "NousResearch/hermes-agent:AGENTS.md#b44e35": "eb81b04ddb88af9e",
+  "NousResearch/hermes-agent:AGENTS.md#a453ef": "3ef39c9bca03560c",
+  "NousResearch/hermes-agent:AGENTS.md#8fd78f": "f3cdd7859720c9e0",
+  "NousResearch/hermes-agent:AGENTS.md#9b257b": "ad712f31b17486aa",
+  "NousResearch/hermes-agent:AGENTS.md#4048a6": "3f58d7d12927c2ba",
+  "NousResearch/hermes-agent:AGENTS.md#05858e": "0fba06937bd29a96",
+  "NousResearch/hermes-agent:AGENTS.md#e5d1e1": "712572e280f3a2e2",
+  "NousResearch/hermes-agent:AGENTS.md#25f566": "35cbafcc4462ba9e",
+  "NousResearch/hermes-agent:AGENTS.md#a8e849": "bbd48f04818f713f",
+  "NousResearch/hermes-agent:AGENTS.md#58d5cd": "e686de5ad4346d82"
+ }
+}

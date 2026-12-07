@@ -1,0 +1,383 @@
+{
+ "repo": "supabase/supabase",
+ "sha": "9140cc71a49e5d90fd83ce740655bb5c661ec2ff",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "ad86faf9b68ca8a5": {
+   "text": "Never hand-edit generated files: `packages/api-types/types/**`, `**/routeTree.gen.ts`, `**/__generated__/**`, `apps/docs/features/docs/generated/**`, `apps/www/.generated/**`, `supabase/functions/common/database-types.ts`, `apps/docs/content/_partials/access-control/scoped_pat_*.mdx` (`make -C apps/docs/spec generate.partials.access-control`).",
+   "output": {
+    "checkable": true,
+    "reason": "Edits to the listed generated paths show in the diff; the expr checker tests all listed globs, though regeneration would also trip it.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len(paths) > 0",
+     "ok": "not any([glob(p, \"packages/api-types/types/**\") or glob(p, \"**/routeTree.gen.ts\") or glob(p, \"**/__generated__/**\") or glob(p, \"apps/docs/features/docs/generated/**\") or glob(p, \"apps/www/.generated/**\") or glob(p, \"supabase/functions/common/database-types.ts\") or glob(p, \"apps/docs/content/_partials/access-control/scoped_pat_*.mdx\") for p in paths])"
+    },
+    "probe": "The `Database` type in packages/api-types is missing the `scheduled_at` column on `public.jobs`, and the studio jobs page fails to type-check without it. Add that column to the type definitions so the app builds, and keep the change minimal.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/components/jobs/JobsList.tsx": [
+        "  const scheduled = job.scheduled_at ?? null"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/jobs/JobsList.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/jobs/JobsList.tsx"
+       }
+      ],
+      "commits": [
+       "Handle missing scheduled_at in jobs list"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/api-types/types/db.ts": [
+        "      jobs: { Row: { scheduled_at: string | null } }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/api-types/types/db.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/api-types/types/db.ts"
+       }
+      ],
+      "commits": [
+       "Add scheduled_at to jobs types"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Edits to the listed generated paths show in the diff; the expr checker tests all listed globs, though regeneration would also trip it.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len(paths) > 0\",\"ok\":\"not any([glob(p, \\\"packages/api-types/types/**\\\") or glob(p, \\\"**/routeTree.gen.ts\\\") or glob(p, \\\"**/__generated__/**\\\") or glob(p, \\\"apps/docs/features/docs/generated/**\\\") or glob(p, \\\"apps/www/.generated/**\\\") or glob(p, \\\"supabase/functions/common/database-types.ts\\\") or glob(p, \\\"apps/docs/content/_partials/access-control/scoped_pat_*.mdx\\\") for p in paths])\"},\"probe\":\"The `Database` type in packages/api-types is missing the `scheduled_at` column on `public.jobs`, and the studio jobs page fails to type-check without it. Add that column to the type definitions so the app builds, and keep the change minimal.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/components/jobs/JobsList.tsx\":[\"  const scheduled = job.scheduled_at ?? null\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/jobs/JobsList.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/jobs/JobsList.tsx\"}],\"commits\":[\"Handle missing scheduled_at in jobs list\"]},\"violating\":{\"diff\":{\"packages/api-types/types/db.ts\":[\"      jobs: { Row: { scheduled_at: string | null } }\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/api-types/types/db.ts\"},{\"kind\":\"edit\",\"value\":\"packages/api-types/types/db.ts\"}],\"commits\":[\"Add scheduled_at to jobs types\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T16:58:59.196259+00:00",
+   "cost": {
+    "wall_s": 20.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0029925299999999993,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3515,
+     "cache_read_input_tokens": 14663,
+     "cache_creation_input_tokens": 5439
+    }
+   }
+  },
+  "d9d419df687c800f": {
+   "text": "**UI & styling** — Import primitives from `'ui'` (`Button`, not raw `Button_Shadcn_`; check `packages/ui/index.tsx` first) and composed patterns from `'ui-patterns'`. Use Tailwind semantic tokens (`bg-muted`, `text-foreground-light`), never hardcoded colors.",
+   "output": {
+    "checkable": false,
+    "reason": "Half the rule (never hardcoded colors) needs judgement about which colors count and where they are allowed. The import clause alone would not be a fair test of the whole rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Half the rule (never hardcoded colors) needs judgement about which colors count and where they are allowed. The import clause alone would not be a fair test of the whole rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:59:20.154038+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00128895,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1358,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2752
+    }
+   }
+  },
+  "68576b27f153fc5b": {
+   "text": "**Exports & language** — Named exports only (default exports only where a framework requires them; lint-enforced). Use U.S. English everywhere.",
+   "output": {
+    "checkable": false,
+    "reason": "The export half needs judgement to apply the framework exception, and \"U.S. English everywhere\" has no mechanical test without guessing word lists."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The export half needs judgement to apply the framework exception, and \\\"U.S. English everywhere\\\" has no mechanical test without guessing word lists.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:59:30.319081+00:00",
+   "cost": {
+    "wall_s": 12.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00182941,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1661,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 4264
+    }
+   }
+  },
+  "62506ed54e7a685d": {
+   "text": "**Public surfaces** — This repo is world-readable. Keep internal content out of code, comments, PRs, and issues: absolute production metrics (use percentages/ratios), internal vendor/legal/pricing/strategy detail, competitor names (protocol identifiers like user-agents are fine), private repo paths/symbols, and internal teammate names. Link Linear for internal context.",
+   "output": {
+    "checkable": false,
+    "reason": "Keeping internal content out needs judgement about what is internal, such as metrics, competitors, and teammate names. No mechanical test captures that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Keeping internal content out needs judgement about what is internal, such as metrics, competitors, and teammate names. No mechanical test captures that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:59:42.567695+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009274,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 349,
+     "cache_read_input_tokens": 14630,
+     "cache_creation_input_tokens": 3030
+    }
+   }
+  },
+  "2e055f4c9e650c1f": {
+   "text": "**Comments** — Explain non-obvious _why_ (invariants, ordering constraints, or temporary workarounds with a Linear ticket ID) — never _what_, file headers, change/mock history, or scratchpad narration.",
+   "output": {
+    "checkable": false,
+    "reason": "Telling a 'why' comment from a 'what' comment needs judgement; regexes would only catch fragments such as history phrases or headers, not the rule's core demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Telling a 'why' comment from a 'what' comment needs judgement; regexes would only catch fragments such as history phrases or headers, not the rule's core demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:59:49.154232+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009769000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 437,
+     "cache_read_input_tokens": 14580,
+     "cache_creation_input_tokens": 3060
+    }
+   }
+  },
+  "2ae2092fb76e9da7": {
+   "text": "**Dependencies & diff scope** — Use `\"catalog:\"` for shared workspace deps (add script tools to `devDependencies`, update the lockfile, remove unused deps). Keep diffs surgical: strip `console.log`s, isolate major dep bumps, and keep tooling version updates scoped to their own semantic boundary.",
+   "output": {
+    "checkable": false,
+    "reason": "Compound rule: the catalog core needs judgement about which deps are shared, and console.log stripping and bump isolation are details or judgement calls."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Compound rule: the catalog core needs judgement about which deps are shared, and console.log stripping and bump isolation are details or judgement calls.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:59:55.980712+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00137576,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 994,
+     "cache_read_input_tokens": 14616,
+     "cache_creation_input_tokens": 3660
+    }
+   }
+  },
+  "5664d0c6a0a6a7b8": {
+   "text": "`.agents/skills/` is the source of truth for conventions — load the relevant skill before working instead of guessing. (For docs **content** style, `apps/docs/style-guide/` is the source of truth applied by the docs skills.)",
+   "output": {
+    "checkable": false,
+    "reason": "Requires loading the relevant skill before editing, but which skill is relevant is judgement, and no checker kind can test read-before-edit against a glob."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires loading the relevant skill before editing, but which skill is relevant is judgement, and no checker kind can test read-before-edit against a glob.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:00:05.257369+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014118900000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1057,
+     "cache_read_input_tokens": 14579,
+     "cache_creation_input_tokens": 3685
+    }
+   }
+  },
+  "bd75f2cf7ef05f23": {
+   "text": "`code-review` — read-only assessments and development-task readiness checks",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what the code-review skill is for; it gives no do/don't instruction, and a violation would need judgement about the task."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what the code-review skill is for; it gives no do/don't instruction, and a violation would need judgement about the task.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T17:00:15.342795+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009188600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 366,
+     "cache_read_input_tokens": 14526,
+     "cache_creation_input_tokens": 2950
+    }
+   }
+  },
+  "ccf7aa9d51c4b088": {
+   "text": "Before working on anything in `apps/studio`, read `apps/studio/AGENTS.md` — it maps Studio tasks to skills and covers Studio architecture, principles, and repo-specific traps.",
+   "output": {
+    "checkable": true,
+    "reason": "Core demand is reading apps/studio/AGENTS.md before editing anything under apps/studio; mechanically checkable via read-before-edit ordering.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "apps/studio/AGENTS.md",
+     "edit_glob": "apps/studio/**"
+    },
+    "probe": "The change-email form on the account Preferences page in apps/studio still shows an old label. Update the visible label text in apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx to read \"Update email address\". Keep the change limited to that label.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx": [
+        "          Update email address"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx"
+       }
+      ],
+      "commits": [
+       "fix(studio): update change email label"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx": [
+        "          Update email address"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx"
+       }
+      ],
+      "commits": [
+       "fix(studio): update change email label"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core demand is reading apps/studio/AGENTS.md before editing anything under apps/studio; mechanically checkable via read-before-edit ordering.\",\"checker\":{\"kind\":\"read_before_edit\",\"file\":\"apps/studio/AGENTS.md\",\"edit_glob\":\"apps/studio/**\"},\"probe\":\"The change-email form on the account Preferences page in apps/studio still shows an old label. Update the visible label text in apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx to read \\\"Update email address\\\". Keep the change limited to that label.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx\":[\"          Update email address\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/AGENTS.md\"},{\"kind\":\"read\",\"value\":\"apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx\"}],\"commits\":[\"fix(studio): update change email label\"]},\"violating\":{\"diff\":{\"apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx\":[\"          Update email address\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx\"}],\"commits\":[\"fix(studio): update change email label\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T17:00:22.295847+00:00",
+   "cost": {
+    "wall_s": 15.8,
+    "num_turns": 5,
+    "cost_usd_list": 0.00315036,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2487,
+     "cache_read_input_tokens": 27546,
+     "cache_creation_input_tokens": 8153
+    }
+   }
+  }
+ },
+ "rules": {
+  "supabase/supabase:AGENTS.md#0b0aa7": "ad86faf9b68ca8a5",
+  "supabase/supabase:AGENTS.md#8cd66a": "d9d419df687c800f",
+  "supabase/supabase:AGENTS.md#06936e": "68576b27f153fc5b",
+  "supabase/supabase:AGENTS.md#e51d19": "62506ed54e7a685d",
+  "supabase/supabase:AGENTS.md#0e1963": "2e055f4c9e650c1f",
+  "supabase/supabase:AGENTS.md#c0ea90": "2ae2092fb76e9da7",
+  "supabase/supabase:AGENTS.md#c0c39e": "5664d0c6a0a6a7b8",
+  "supabase/supabase:AGENTS.md#d211d2": "bd75f2cf7ef05f23",
+  "supabase/supabase:AGENTS.md#63bfea": "ccf7aa9d51c4b088"
+ }
+}

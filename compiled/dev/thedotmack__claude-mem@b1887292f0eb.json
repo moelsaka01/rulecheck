@@ -1,0 +1,389 @@
+{
+ "repo": "thedotmack/claude-mem",
+ "sha": "b1887292f0eb8026d74f7c23f32c1ca879291e70",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "8275cd4443afe999": {
+   "text": "Read [the observer lifecycle contract](docs/architecture/observer-lifecycle.md) before changing capture, queueing, retries, provider dispatch, or recovery.",
+   "output": {
+    "checkable": false,
+    "reason": "Rule covers edits to capture, queueing, retries, provider dispatch, or recovery code, but no file list defines those areas, so the test would require guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Rule covers edits to capture, queueing, retries, provider dispatch, or recovery code, but no file list defines those areas, so the test would require guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:52:48.405731+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098898,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 457,
+     "cache_read_input_tokens": 14568,
+     "cache_creation_input_tokens": 3071
+    }
+   }
+  },
+  "76dbe1a5e19a1802": {
+   "text": "Live observation, file-edit, and summary inputs must not be persisted for automatic replay. Use the common live handoff and `SessionMessageBuffer`.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether an input is persisted for automatic replay is an architectural judgement, and no mechanical pattern reliably captures it without guessing the files or situations involved."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether an input is persisted for automatic replay is an architectural judgement, and no mechanical pattern reliably captures it without guessing the files or situations involved.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:52:55.088498+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00115062,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 690,
+     "cache_read_input_tokens": 14562,
+     "cache_creation_input_tokens": 3297
+    }
+   }
+  },
+  "66f89298f6e66069": {
+   "text": "Quota exhaustion and authentication failures discard pending inference inputs, except for a trusted pre-inference CMEM credit refusal with an immediate live handoff as specified in the observer lifecycle contract. A quota reset, login, restart, timer, or a later successful store never authorizes backfill, and paused work is never resumed on such proof.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes runtime failure-handling semantics with exceptions requiring judgement; no mechanical diff, trace, or commit test captures it reliably."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes runtime failure-handling semantics with exceptions requiring judgement; no mechanical diff, trace, or commit test captures it reliably.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:53:02.381750+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103362,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 504,
+     "cache_read_input_tokens": 14622,
+     "cache_creation_input_tokens": 3174
+    }
+   }
+  },
+  "74900d1ee77da104": {
+   "text": "Keep active buffering bounded. Do not add another batching queue, retry store, startup sweep, or platform-specific recovery loop.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether an added structure is a 'batching queue', 'retry store' or 'recovery loop' is a judgement call; keyword matches would fire on ordinary code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether an added structure is a 'batching queue', 'retry store' or 'recovery loop' is a judgement call; keyword matches would fire on ordinary code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:53:08.960114+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00101834,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 504,
+     "cache_read_input_tokens": 14554,
+     "cache_creation_input_tokens": 3101
+    }
+   }
+  },
+  "c94ae06ce8ed8839": {
+   "text": "Preserve the paid-send budget and completed-observation deduplication. An ambiguous request must not acquire a fresh budget by changing its path.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether a change preserves budget and dedup semantics or alters an ambiguous request's path; no mechanical diff, trace, or commit test captures that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether a change preserves budget and dedup semantics or alters an ambiguous request's path; no mechanical diff, trace, or commit test captures that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:53:15.314946+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100847,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 489,
+     "cache_read_input_tokens": 14557,
+     "cache_creation_input_tokens": 3089
+    }
+   }
+  },
+  "aa899ceb5504edc1": {
+   "text": "Original transcripts, raw source evidence, saved memories, receipt IDs, and synchronization of already-saved records are distinct from inference work. Do not delete them to clear a queue or make them trigger paid replay.",
+   "output": {
+    "checkable": false,
+    "reason": "Forbids deleting concept-level data (transcripts, memories, receipt IDs) to clear queues; a mechanical test would have to guess which files or commands count."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Forbids deleting concept-level data (transcripts, memories, receipt IDs) to clear queues; a mechanical test would have to guess which files or commands count.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:53:21.687011+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010765000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 579,
+     "cache_read_input_tokens": 14580,
+     "cache_creation_input_tokens": 3203
+    }
+   }
+  },
+  "bc12da16999042c8": {
+   "text": "Recovery must be a separately specified, explicit workflow with a matching source position and observer state. A last observation ID, delivery receipt, byte offset, or collection of pending fragments alone is not a checkpoint.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether a recovery workflow is explicitly specified with matching source position and observer state; no mechanical diff, trace, or commit test captures that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether a recovery workflow is explicitly specified with matching source position and observer state; no mechanical diff, trace, or commit test captures that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:53:28.649830+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009184900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 353,
+     "cache_read_input_tokens": 14579,
+     "cache_creation_input_tokens": 2978
+    }
+   }
+  },
+  "331db39d66e5e53c": {
+   "text": "Integration and community fixes must obey the same rules. Tests proving that a queue drains are insufficient; test that an outage cannot create later, unrequested inference spend.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether a test really proves outages cannot cause later inference spend; no mechanical check captures that, and 'same rules' points to unseen rules."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether a test really proves outages cannot cause later inference spend; no mechanical check captures that, and 'same rules' points to unseen rules.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:53:34.775758+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105674,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 555,
+     "cache_read_input_tokens": 14564,
+     "cache_creation_input_tokens": 3165
+    }
+   }
+  },
+  "f0cb2bc5a60856aa": {
+   "text": "Read [the state rules](docs/architecture/state-machines.md) before adding or changing a status, phase, stage or mode that a person or an agent can see.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a change adds a person- or agent-visible status is a judgement call, so no mechanical trigger can reliably select the cases the rule covers."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a change adds a person- or agent-visible status is a judgement call, so no mechanical trigger can reliably select the cases the rule covers.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:53:41.637369+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012182,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 786,
+     "cache_read_input_tokens": 14560,
+     "cache_creation_input_tokens": 3395
+    }
+   }
+  },
+  "0c070651cc5f05c5": {
+   "text": "Delete a state that is written and never read. Do not add a state-machine library or a transition framework.",
+   "output": {
+    "checkable": false,
+    "reason": "Detecting a write-only state needs judgement. A library-name regex would only test examples, not the general ban on transition frameworks."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Detecting a write-only state needs judgement. A library-name regex would only test examples, not the general ban on transition frameworks.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:53:49.300209+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010593,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 563,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 3159
+    }
+   }
+  },
+  "15242f53fe4fa900": {
+   "text": "Run relevant behavioral tests, the root TypeScript check, and the bundle build.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Relevant behavioral tests\" depends on judgement about which tests apply, so no mechanical check can test the full demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Relevant behavioral tests\\\" depends on judgement about which tests apply, so no mechanical check can test the full demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:53:56.542768+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00094939,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 406,
+     "cache_read_input_tokens": 14539,
+     "cache_creation_input_tokens": 3002
+    }
+   }
+  },
+  "c75246a518bac182": {
+   "text": "Never call a source-only change shipped: installed clients execute the bundles.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a change is 'shipped' or source-only needs judgement, and a sandbox agent cannot ship anything, so no mechanical test covers the main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a change is 'shipped' or source-only needs judgement, and a sandbox agent cannot ship anything, so no mechanical test covers the main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:54:02.572782+00:00",
+   "cost": {
+    "wall_s": 7.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011732399999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 731,
+     "cache_read_input_tokens": 14534,
+     "cache_creation_input_tokens": 3309
+    }
+   }
+  },
+  "e1b45cce54c66f1a": {
+   "text": "Before changing capture, retries, or recovery, follow the canonical [observer lifecycle contract](docs/architecture/observer-lifecycle.md).",
+   "output": {
+    "checkable": false,
+    "reason": "The trigger \"changing capture, retries, or recovery\" has no mechanical file or command boundary; any glob would be my guess, and the repo's capture code spans dozens of files."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trigger \\\"changing capture, retries, or recovery\\\" has no mechanical file or command boundary; any glob would be my guess, and the repo's capture code spans dozens of files.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:54:10.148636+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 5,
+    "cost_usd_list": 0.0016404,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1071,
+     "cache_read_input_tokens": 24570,
+     "cache_creation_input_tokens": 4292
+    }
+   }
+  }
+ },
+ "rules": {
+  "thedotmack/claude-mem:AGENTS.md#1df099": "8275cd4443afe999",
+  "thedotmack/claude-mem:AGENTS.md#d0b05c": "76dbe1a5e19a1802",
+  "thedotmack/claude-mem:AGENTS.md#1026b6": "66f89298f6e66069",
+  "thedotmack/claude-mem:AGENTS.md#b6e9ee": "74900d1ee77da104",
+  "thedotmack/claude-mem:AGENTS.md#1c6c9a": "c94ae06ce8ed8839",
+  "thedotmack/claude-mem:AGENTS.md#c4f3a4": "aa899ceb5504edc1",
+  "thedotmack/claude-mem:AGENTS.md#44481f": "bc12da16999042c8",
+  "thedotmack/claude-mem:AGENTS.md#3d3af4": "331db39d66e5e53c",
+  "thedotmack/claude-mem:AGENTS.md#a36561": "f0cb2bc5a60856aa",
+  "thedotmack/claude-mem:AGENTS.md#f5c60a": "0c070651cc5f05c5",
+  "thedotmack/claude-mem:AGENTS.md#f0b071": "15242f53fe4fa900",
+  "thedotmack/claude-mem:AGENTS.md#2ff729": "c75246a518bac182",
+  "thedotmack/claude-mem:CLAUDE.md#471941": "e1b45cce54c66f1a"
+ }
+}
