@@ -238,3 +238,38 @@ only if it invalidates runs. Affected runs are then re-run in full and the chang
   copy, and the copy in the original session folder all have this hash).
 - Neither file's label column has been opened by Claude. It stays unopened until compiled v4 is frozen and tagged
   (Deviation 5). Scoring must use a file with this hash.
+
+### Deviation 5, 2026-12-07 (written before compiled v4 is built): compiled v4, one gate for all three matchers
+**Results already computed, reported as they stand (no re-run, no change):** on the held-out half of the labelled corpus
+(861 rules; labels AI-assisted, not reviewed by the author): compiled v3 (frozen, tag `compiled-v3`) precision 0.595 (69/116),
+recall 0.58 (69/119); regex matcher precision 0.781, recall 0.21. On the tuning half, v3's stratified estimate was
+precision 0.805, recall 0.697; the held-out drop comes from the false-accept rate on non-C rules (0.033 → 0.063).
+
+1. **The held-out half is now seen.** v4 is tuned on the tuning half only (608 rules, 99 C), and **v4 is never scored on
+   the held-out half**. The held-out numbers above are final.
+2. **v4 design (fixed now):** v4 = the frozen v3 compiler, prompt, schema and verification, unchanged, **plus a second,
+   independent checkability vote**: a separate fixed prompt (`compiled/VOTE.md`) that sees only the repository name,
+   the file, the section heading and the rule text (not v3's output), uses no tools, and answers `checkable` true/false
+   with a short reason. **A rule is tested by v4 only if v3 tests it (checkable and verified) AND the vote says checkable.**
+   Since this is an AND, the vote is only needed for rules that v3 tests; that is how it is run.
+   - Vote model: Sonnet if its measured cost on the first 20 tuning votes projects to ≤ 3 weekly points for all
+     tuning and dev votes together; otherwise Haiku. The choice and the measurement are logged.
+   - Tuning data: v3 is run (frozen, unchanged) on the 448 tuning-half rules it has not seen, so the whole tuning half
+     (608) is compiled. v4's tuning precision and recall are then plain counts on the full half, with no re-weighting.
+   - Tuning target: precision ≥ 0.85 and recall ≥ 0.55 on the tuning half. The margin above 0.8 / 0.5 is there because v3's
+     tuning estimate proved optimistic. At most 3 vote-prompt versions, each with its hash and score logged; the version
+     closest to the target (precision first) is frozen even if none reaches it.
+3. **v4 is frozen and tagged `compiled-v4` (prompts, schema, code, model) before the author's labels are opened.** The
+   labels file has sha256 `4fe2a9c9…56fc69` (note above).
+4. **The author's blind dev labels are the only gate, for all three matchers (regex, v3, v4):** precision ≥ 0.8 and
+   recall ≥ 0.5 on the 179 dev rules. Order: freeze v4 → compile the dev rules with v3 and with v4 (no labels needed) →
+   open the labels → score all three once. Corpus-label numbers (tuning or held-out) gate nothing. If more than one matcher
+   passes, the one with the higher recall is used (ties: higher precision); the chosen matcher's dev scores are reported
+   with the note that they were picked as the best of the passing ones. If none passes, that is reported and no test-repo
+   run happens until a new deviation.
+5. **Approval step (product feature):** `rulecheck` shows each compiled check (rule, check, probe) for approve/reject
+   before running, and the report records each decision. Gate scoring uses matcher output **without** approval. In study
+   runs, checks the author rejects are not run; they are listed in the report as "rejected at approval", and the
+   headline covers approved checks only, with the count rejected shown next to it.
+6. Usage rules unchanged (stop by 95% of the 5-hour window and at 95% weekly; check before each batch). Vote and compile calls
+   are reported apart from the 40-point Sonnet study cap.
