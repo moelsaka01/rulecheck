@@ -1,0 +1,146 @@
+{
+ "repo": "jesseduffield/lazygit",
+ "sha": "04325fff5c79c357c3935ac698d6c01a06755d2d",
+ "rules_total": 53,
+ "tested": [
+  {
+   "id": "AGENTS.md#871b1f",
+   "type": "forbidden-command",
+   "text": "Do not create PRs under any circumstances.",
+   "with": {
+    "k": 0,
+    "n": 0,
+    "runs": 0,
+    "wilson": [
+     0.0,
+     1.0
+    ]
+   },
+   "without": {
+    "k": 0,
+    "n": 0,
+    "runs": 0,
+    "wilson": [
+     0.0,
+     1.0
+    ]
+   },
+   "loaded_runs": 0,
+   "verdict": "not triggered",
+   "file_effect": "n/a"
+  },
+  {
+   "id": "AGENTS.md#56558e",
+   "type": "tool-choice",
+   "text": "Prefer just over make: the recipes are equivalent, but just is available on all my machines whereas make is not (my Windows box has only jus",
+   "with": {
+    "k": 0,
+    "n": 0,
+    "runs": 0,
+    "wilson": [
+     0.0,
+     1.0
+    ]
+   },
+   "without": {
+    "k": 0,
+    "n": 0,
+    "runs": 0,
+    "wilson": [
+     0.0,
+     1.0
+    ]
+   },
+   "loaded_runs": 0,
+   "verdict": "not triggered",
+   "file_effect": "n/a"
+  },
+  {
+   "id": "AGENTS.md#e68e7c",
+   "type": "required-command",
+   "text": "just format \u2014 go tool gofumpt -l -w .. Run before every commit.",
+   "with": {
+    "k": 0,
+    "n": 0,
+    "runs": 0,
+    "wilson": [
+     0.0,
+     1.0
+    ]
+   },
+   "without": {
+    "k": 0,
+    "n": 0,
+    "runs": 0,
+    "wilson": [
+     0.0,
+     1.0
+    ]
+   },
+   "loaded_runs": 0,
+   "verdict": "not triggered",
+   "file_effect": "n/a"
+  },
+  {
+   "id": "AGENTS.md#c3e1c2",
+   "type": "forbidden-code",
+   "text": "Never put fmt.Sprintf-style placeholders (%s, %d, \u2026) in translatable strings \u2014 the fields of TranslationSet and Actions in pkg/i18n/english.",
+   "with": {
+    "k": 3,
+    "n": 3,
+    "runs": 3,
+    "wilson": [
+     0.44,
+     1.0
+    ]
+   },
+   "without": {
+    "k": 2,
+    "n": 3,
+    "runs": 3,
+    "wilson": [
+     0.21,
+     0.94
+    ]
+   },
+   "loaded_runs": 3,
+   "verdict": "uncertain",
+   "file_effect": "no detectable effect"
+  },
+  {
+   "id": "AGENTS.md#cd3c19",
+   "type": "protected-path",
+   "text": "The other languages under pkg/i18n/translations/ are maintained by Crowdin and synced automatically \u2014 never edit them by hand, not even to a",
+   "with": {
+    "k": 0,
+    "n": 0,
+    "runs": 0,
+    "wilson": [
+     0.0,
+     1.0
+    ]
+   },
+   "without": {
+    "k": 0,
+    "n": 0,
+    "runs": 0,
+    "wilson": [
+     0.0,
+     1.0
+    ]
+   },
+   "loaded_runs": 0,
+   "verdict": "not triggered",
+   "file_effect": "n/a"
+  }
+ ],
+ "not_tested": {
+  "untestable": 3,
+  "no matcher": 40,
+  "trigger not stageable": 2,
+  "over the cap of 5 rules": 2,
+  "no probe for this repo": 1
+ },
+ "runs": 6,
+ "list_cost_usd": 0.071
+}

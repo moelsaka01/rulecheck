@@ -1,0 +1,9 @@
+{
+ "cli": "2.1.322",
+ "profile": "project",
+ "measured": "2026-12-07, tools/load_test.py, results/load_test.jsonl",
+ "CLAUDE.md": "always",
+ "AGENTS.md": "if there is no CLAUDE.md, or CLAUDE.md imports it with @AGENTS.md",
+ "GEMINI.md": "never",
+ ".cursorrules": "never"
+}

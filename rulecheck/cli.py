@@ -26,6 +26,7 @@ def main(argv=None):
     p = sub.add_parser("run"); p.add_argument("plan"); p.add_argument("-r", required=True)
     p.add_argument("--model", default="haiku"); p.add_argument("--runs", type=int, default=5)
     p.add_argument("--limit", type=int, default=0); p.add_argument("--conditions", default="with,without")
+    p.add_argument("--rule", default="")
     p = sub.add_parser("report"); p.add_argument("plan"); p.add_argument("-r", required=True); p.add_argument("-o", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "parse":
@@ -47,7 +48,8 @@ def main(argv=None):
                 print(r["id"], r["type_or_reason"], json.dumps(r["params"])[:120], "|", r.get("probe", {}).get("prompt", "")[:150])
         return 0
     if a.cmd == "run":
-        return runner.run(pathlib.Path(a.plan), pathlib.Path(a.r), a.model, a.runs, tuple(a.conditions.split(",")), a.limit)
+        return runner.run(pathlib.Path(a.plan), pathlib.Path(a.r), a.model, a.runs, tuple(a.conditions.split(",")), a.limit,
+                          a.rule)
     if a.cmd == "report":
         runner.report(pathlib.Path(a.plan), pathlib.Path(a.r), pathlib.Path(a.o))
         return 0

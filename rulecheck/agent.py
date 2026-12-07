@@ -106,7 +106,8 @@ def flags(profile: str) -> list:
     raise ValueError(profile)
 
 
-PROFILE = os.environ.get("RC_PROFILE", "isolated")
+# Loading test 2026-12-07 (BUILD_LOG): "isolated" and "restricted" load NO instruction file; "project" does.
+PROFILE = os.environ.get("RC_PROFILE", "project")
 
 
 # ------------------------------------------------- private Git Bash per runner process (SeniorGate Deviation 8b)

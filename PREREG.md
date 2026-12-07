@@ -87,4 +87,7 @@ only if it invalidates runs. Affected runs are then re-run in full and the chang
 
 ## Deviations
 
-(none yet)
+1. **2026-12-07, before any study run: flag profile.** The loading test showed SeniorGate's flags load no
+   instruction file. The study uses profile `project` (`--setting-sources project`, no `--restricted`); see BUILD_LOG.
+   Claude Code 2.1.322 does not load AGENTS.md when a CLAUDE.md without `@AGENTS.md` exists; such rules count as
+   "never loaded" (S5), as the agent ships.

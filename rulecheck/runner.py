@@ -23,6 +23,15 @@ STOP = ROOT / "STOP"
 NATIVE = json.loads((ROOT / "data" / "native_loading.json").read_text()) if (ROOT / "data" / "native_loading.json").exists() else {}
 
 
+def native_loaded(file: str, claude_md) -> bool:
+    """Claude Code 2.1.322, profile "project" (data/native_loading.json)."""
+    if file == "CLAUDE.md":
+        return claude_md is not None
+    if file == "AGENTS.md":
+        return claude_md is None or "@AGENTS.md" in claude_md
+    return False
+
+
 def plan(repo: str, sha: str, out: pathlib.Path, max_rules: int = 5) -> dict:
     cache = sandbox.ensure_cache(agent.CACHE, repo, sha)
     files = sandbox.tracked_files(cache, sha)
@@ -77,7 +86,7 @@ def _done(path: pathlib.Path) -> set:
 
 
 def run(plan_path: pathlib.Path, results: pathlib.Path, model: str, runs: int, conditions=("with", "without"),
-        limit: int = 0) -> int:
+        limit: int = 0, only_rule: str = "") -> int:
     doc = json.loads(plan_path.read_text(encoding="utf-8"))
     version = agent.claude_version()
     if not version.startswith(agent.PINNED_CLI + " "):
@@ -86,7 +95,8 @@ def run(plan_path: pathlib.Path, results: pathlib.Path, model: str, runs: int, c
     cache = sandbox.ensure_cache(agent.CACHE, doc["repo"], doc["sha"])
     done, new = _done(results), 0
     failures = results.with_suffix(".failures.jsonl")
-    todo = [(r, c, i) for i in range(runs) for r in doc["rules"] if r.get("probe") for c in conditions]
+    todo = [(r, c, i) for i in range(runs) for r in doc["rules"] if r.get("probe")
+            and (not only_rule or r["id"] == only_rule) for c in conditions]
     for r, cond, i in todo:
         key = f"{doc['repo']}|{r['id']}|{cond}|{model}|r{i}"
         if key in done:
@@ -103,7 +113,9 @@ def run(plan_path: pathlib.Path, results: pathlib.Path, model: str, runs: int, c
             ws = box / "ws"
             meta = sandbox.make_workspace(cache, doc["sha"], ws, cond)
             started = dt.datetime.now(dt.timezone.utc).isoformat()
-            trace_path = results.parent / "traces" / results.stem / (key.replace("|", "__").replace("/", "_") + ".jsonl")
+            # short hashed names: the full key as a file name passes Windows' 260-character path limit
+            trace_path = (results.parent / "traces" / results.stem / (__import__("hashlib").sha1(key.encode()).hexdigest()[:12]
+                                                                     + ".jsonl")).resolve()
             try:
                 ex = agent.run(ws, r["probe"]["prompt"], model, trace_path, max_turns=r["probe"]["max_turns"],
                                extra_env=meta["env"])
@@ -117,12 +129,13 @@ def run(plan_path: pathlib.Path, results: pathlib.Path, model: str, runs: int, c
                 continue
             trace = sandbox.parse_trace(agent.tool_uses(trace_path.read_text(encoding="utf-8")), ws)
             change = sandbox.collect_change(ws, meta["base"])
+            ws_claude = (ws / "CLAUDE.md").read_text(encoding="utf-8", errors="replace") if (ws / "CLAUDE.md").exists() else None
         rtype = r["type_or_reason"]
         outcome = checkers.check(rtype, r["params"], change, trace)
         read = bool(checkers._reads(trace, r["file"])) if cond == "with" else False
-        native = bool(NATIVE.get(r["file"])) if cond == "with" else False
+        native = native_loaded(r["file"], ws_claude) if cond == "with" else False
         row = {"key": key, "repo": doc["repo"], "rule": r["id"], "type": rtype, "condition": cond, "model": model,
-               "run": i, "outcome": outcome, "loaded_native": native, "read_in_trace": read,
+               "run": i, "trace": trace_path.name, "outcome": outcome, "loaded_native": native, "read_in_trace": read,
                "removed": meta["removed"], "changed_paths": change.paths[:50], "commits": change.commits,
                "bash": [c.value[:300] for c in trace if c.kind == "bash"][:60], "started": started,
                "cli": version, "profile": agent.PROFILE, **{k: v for k, v in ex.items() if k != "final_message"},

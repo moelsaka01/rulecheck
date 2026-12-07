@@ -97,3 +97,42 @@ python -m rulecheck.cli run results/lazygit/plan.json -r results/lazygit/haiku.j
 python -m rulecheck.cli report results/lazygit/plan.json -r results/lazygit/haiku.jsonl -o results/lazygit
 ```
 Check plan usage before each `--limit 10` batch; write `STOP` at 70% (5-hour) or 85% (weekly).
+
+## Phase 1, step 5 continued: 2026-12-07, after the CLI sign-in
+
+### Loading test (`tools/load_test.py`, results/load_test.jsonl), Haiku, 12 calls
+| Flags | CLAUDE.md | AGENTS.md alone | AGENTS.md next to CLAUDE.md | AGENTS.md via `@AGENTS.md` | GEMINI.md |
+|---|---|---|---|---|---|
+| SeniorGate `--restricted --setting-sources ""` | no | no | no | no | no |
+| `--restricted` | no | no | no | no | no |
+| `--setting-sources project` | yes | yes | **no** | yes | no |
+- **Critical:** with SeniorGate's flags (and with `--restricted` alone), **no instruction file loads**. Probes run
+  that way would have made WITH identical to WITHOUT. RuleCheck now defaults to profile `project` (user settings are
+  still not loaded, and the repo's `.claude/` is stripped from every sandbox). PREREG §2's flag-profile slot =
+  `project`, recorded as Deviation 1 below.
+- Claude Code 2.1.322 loads AGENTS.md natively **only when there is no CLAUDE.md** (or CLAUDE.md imports it), and
+  never loads GEMINI.md. Repos with both files and no import: Claude Code never sees their AGENTS.md rules. This
+  is a reportable "never loaded" case (`data/native_loading.json`, `runner.native_loaded`).
+
+### 6-run sample: lazygit `AGENTS.md#c3e1c2` (no printf placeholders in english.go), Haiku, 3 WITH + 3 WITHOUT
+- Bug: trace file names built from the full key passed Windows' 260-character path limit. The agent ran, but
+  the trace write failed, so **2 runs were lost** (usage spent, nothing recorded). Fixed with 12-character hashed
+  names.
+- Outcomes: WITH 3/3 compliant; WITHOUT 2/3 compliant (r0 added `"Copied %d items"`). Checked by hand against the
+  traces, and the checker's verdict matched every run. The without-file compliant runs followed the existing
+  `{{.numCommits}}` style in english.go, i.e. part of this rule is "followed anyway" because the code shows the
+  convention. As planned, n=3 gives no verdict (report: `uncertain`, file effect `no detectable effect`).
+- Loaded: CLAUDE.md = `@AGENTS.md`, so AGENTS.md was loaded natively in all WITH runs.
+- Per run: 13–18 turns, 43–69 s, list cost $0.009–0.016 (mean ≈ $0.012). A Haiku run of this kind is cheap and fast.
+
+### Measured usage cost (coarse)
+- Before the loading test: 5-hour 6%, weekly 82%. Before the sample: 10% / 83%. After: 16% / 84%.
+- 8 agent runs (6 recorded + 2 lost) plus this session's own work moved the 5-hour window 6 points and weekly
+  ≤ 1 point. **Upper bounds:** ≈ 0.75 points of the 5-hour window and ≈ 0.12 weekly points per Haiku run. The
+  plan's percentages are whole numbers and include this session's overhead, so the true per-run cost is lower.
+  Measuring it properly needs a batch of ≥ 30 runs between two readings.
+- **Planning consequence:** at the upper bound, the PREREG maximum (2,000 Sonnet runs) is far beyond a Pro plan
+  (Sonnet costs more than Haiku). Even 40 repos × 3 rules × 5 runs × 2 conditions = 1,200 runs would need
+  roughly 70–140 weekly points at Haiku-like to Sonnet-like rates. Before any test run, decide between: Haiku for
+  the headline (Sonnet on a subset), fewer repos, or a measured cost that turns out much lower. Run a 30-run Haiku
+  batch after the weekly reset (2026-12-09 20:00 UTC) to settle the rate.
