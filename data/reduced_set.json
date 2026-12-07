@@ -1,0 +1,225 @@
+{
+ "rule": "PREREG Deviation 2: the reduced Sonnet study set (5 dev + 15 test), from data/eligible.json + data/study_split.json.\n\nRule: keep the 50 study repos whose GitHub primary language is Python, JavaScript or TypeScript; order each split by the\npre-registered hash sha256(salt + repo). Dev = the first Python dev repo plus the first 4 JavaScript/TypeScript dev\nrepos (so both language families are covered in dev). Test = the first 15 qualifying test repos. No other input.",
+ "source": [
+  "data/eligible.json",
+  "data/study_split.json"
+ ],
+ "dev": [
+  {
+   "rank": 8,
+   "repo": "anomalyco/opencode",
+   "language": "TypeScript",
+   "sha": "e243abbfa874e25940e4c83e020c4b7d4cf2ada1",
+   "files": {
+    "AGENTS.md": 19591
+   },
+   "order_hash": "0283c6cd9572"
+  },
+  {
+   "rank": 38,
+   "repo": "thedotmack/claude-mem",
+   "language": "TypeScript",
+   "sha": "b1887292f0eb8026d74f7c23f32c1ca879291e70",
+   "files": {
+    "AGENTS.md": 2398,
+    "CLAUDE.md": 178
+   },
+   "order_hash": "070a6c7a18dc"
+  },
+  {
+   "rank": 41,
+   "repo": "supabase/supabase",
+   "language": "TypeScript",
+   "sha": "9140cc71a49e5d90fd83ce740655bb5c661ec2ff",
+   "files": {
+    "AGENTS.md": 6814,
+    "CLAUDE.md": 11,
+    ".github/copilot-instructions.md": 7144
+   },
+   "order_hash": "1d3a39264d06"
+  },
+  {
+   "rank": 6,
+   "repo": "deepseek-ai/deepseek-harness",
+   "language": "TypeScript",
+   "sha": "da0d9842537f4ce472691d53ad9467eaa5a0b0a8",
+   "files": {
+    "AGENTS.md": 19705,
+    "CLAUDE.md": 9
+   },
+   "order_hash": "2689c551c6ce"
+  },
+  {
+   "rank": 7,
+   "repo": "NousResearch/hermes-agent",
+   "language": "Python",
+   "sha": "8fcabfdc170bcd2ddeb381bd00918a7c39f24a6e",
+   "files": {
+    "AGENTS.md": 11913
+   },
+   "order_hash": "2e16b319827f"
+  }
+ ],
+ "test": [
+  {
+   "rank": 5,
+   "repo": "affaan-m/ECC",
+   "language": "JavaScript",
+   "sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+   "files": {
+    "AGENTS.md": 13278,
+    "CLAUDE.md": 4421,
+    ".github/copilot-instructions.md": 4592
+   },
+   "order_hash": "367bb5143e08"
+  },
+  {
+   "rank": 46,
+   "repo": "axios/axios",
+   "language": "JavaScript",
+   "sha": "1ac7a189c416c7ce37a3d876e3c04c20dcc79627",
+   "files": {
+    "AGENTS.md": 15633,
+    ".github/copilot-instructions.md": 6444
+   },
+   "order_hash": "497849788e09"
+  },
+  {
+   "rank": 21,
+   "repo": "langchain-ai/langchain",
+   "language": "Python",
+   "sha": "92755211c7b991226b0ff42dfdfffce1b5c7968f",
+   "files": {
+    "AGENTS.md": 22070
+   },
+   "order_hash": "57a4d7835792"
+  },
+  {
+   "rank": 40,
+   "repo": "paperclipai/paperclip",
+   "language": "TypeScript",
+   "sha": "52a1dfb5982abb6451527c31d6e476e8e2ef93e6",
+   "files": {
+    "AGENTS.md": 10945
+   },
+   "order_hash": "68b4057083bf"
+  },
+  {
+   "rank": 50,
+   "repo": "tt-a1i/archify",
+   "language": "JavaScript",
+   "sha": "fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f",
+   "files": {
+    "AGENTS.md": 2621,
+    "CLAUDE.md": 71
+   },
+   "order_hash": "69e051581f7b"
+  },
+  {
+   "rank": 18,
+   "repo": "Graphify-Labs/graphify",
+   "language": "Python",
+   "sha": "da1245e367935c31d41d6ec99d9d9b6f6f213134",
+   "files": {
+    "AGENTS.md": 563,
+    "GEMINI.md": 1587
+   },
+   "order_hash": "787727652c17"
+  },
+  {
+   "rank": 19,
+   "repo": "langflow-ai/langflow",
+   "language": "Python",
+   "sha": "effd1a5dd0e4db1aca3f97599be9b1ca18dacf58",
+   "files": {
+    "AGENTS.md": 11859,
+    "CLAUDE.md": 427
+   },
+   "order_hash": "79cd9a227b0e"
+  },
+  {
+   "rank": 22,
+   "repo": "vercel/next.js",
+   "language": "JavaScript",
+   "sha": "fd00e804dee64f1c8c32fe6bf5db688a5a965fdb",
+   "files": {
+    "AGENTS.md": 30556
+   },
+   "order_hash": "7a177075afd8"
+  },
+  {
+   "rank": 15,
+   "repo": "huggingface/transformers",
+   "language": "Python",
+   "sha": "fbdb715c41eba47b8e507e3688f55a375be27b0e",
+   "files": {
+    "AGENTS.md": 7189,
+    "CLAUDE.md": 11,
+    "GEMINI.md": 11
+   },
+   "order_hash": "7a4f56b52d47"
+  },
+  {
+   "rank": 23,
+   "repo": "yangshun/tech-interview-handbook",
+   "language": "TypeScript",
+   "sha": "e1d28e8886c0b6ff3e50da991ce0e895134ddc59",
+   "files": {
+    "AGENTS.md": 4153
+   },
+   "order_hash": "7e201ac37b7e"
+  },
+  {
+   "rank": 45,
+   "repo": "google-gemini/gemini-cli",
+   "language": "TypeScript",
+   "sha": "8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6",
+   "files": {
+    "GEMINI.md": 4610
+   },
+   "order_hash": "80612443c19a"
+  },
+  {
+   "rank": 16,
+   "repo": "stablyai/orca",
+   "language": "TypeScript",
+   "sha": "abace578531207681d58f8cb8c856806be1db0aa",
+   "files": {
+    "AGENTS.md": 3860
+   },
+   "order_hash": "8cd954a0e13e"
+  },
+  {
+   "rank": 14,
+   "repo": "twbs/bootstrap",
+   "language": "JavaScript",
+   "sha": "36e9d48b0acabf91ed1415e9c669631b8d3e428c",
+   "files": {
+    "AGENTS.md": 8042
+   },
+   "order_hash": "a77b1c163b55"
+  },
+  {
+   "rank": 20,
+   "repo": "github/spec-kit",
+   "language": "Python",
+   "sha": "be0c8d65066b576ddf734ea7a58db0b45c0e0b0f",
+   "files": {
+    "AGENTS.md": 3747
+   },
+   "order_hash": "b48c42220d99"
+  },
+  {
+   "rank": 27,
+   "repo": "excalidraw/excalidraw",
+   "language": "TypeScript",
+   "sha": "4ad1c828a43f06a0526ac9c72d8a07031bce9891",
+   "files": {
+    "AGENTS.md": 2191,
+    "CLAUDE.md": 1589,
+    ".github/copilot-instructions.md": 1638
+   },
+   "order_hash": "cb3cf2bc9bd2"
+  }
+ ]
+}

@@ -91,3 +91,76 @@ only if it invalidates runs. Affected runs are then re-run in full and the chang
    instruction file. The study uses profile `project` (`--setting-sources project`, no `--restricted`); see BUILD_LOG.
    Claude Code 2.1.322 does not load AGENTS.md when a CLAUDE.md without `@AGENTS.md` exists; such rules count as
    "never loaded" (S5), as the agent ships.
+
+2. **2026-12-07, before any study run: reduced Sonnet study (owner's decision after the Phase 1 cost measurement).**
+   The measured cost (BUILD_LOG) rules out ~2,000 Sonnet runs on a Pro plan. This deviation **replaces** §1's study
+   set, §2's runs, §3's primary metrics and §7's budget. It also overrides §7's "n=5 and the conditions do not
+   change": n is lowered here, before any run, not after. Everything else above stands.
+   - **Model.** Sonnet 5.5 (`claude-sonnet-5-5`) is the **only headline model**. Haiku 5.5 runs are optional, cheap
+     breadth only. They are run only after the Sonnet test run is complete, are reported separately, and never
+     enter P1, P2 or the headline.
+   - **Repos: 20 (5 dev, 15 test), Python and JavaScript/TypeScript only.** No Go, `make`, Rust or C/C++ toolchains
+     are installed on this machine, so probes in other languages could not build or test. Rule
+     (`tools/select_reduced.py`): of the 50 study repos, keep those whose GitHub primary language (as recorded in
+     `data/eligible.json`) is Python, JavaScript or TypeScript. Order each split by the hash already registered in
+     §1. Dev = the first Python dev repo plus the first 4 JS/TS dev repos (dev must cover both language families).
+     Test = the first 15 qualifying test repos. The list is published in `data/reduced_set.json`
+     (sha256 `627b98b9ed92610cb97f96cd64a555d697c6695c6299df6df7c2736f2a74b23e`), each repo at its pinned SHA:
+     - **dev:** anomalyco/opencode, thedotmack/claude-mem, supabase/supabase, deepseek-ai/deepseek-harness,
+       NousResearch/hermes-agent;
+     - **test:** affaan-m/ECC, axios/axios, langchain-ai/langchain, paperclipai/paperclip, tt-a1i/archify,
+       Graphify-Labs/graphify, langflow-ai/langflow, vercel/next.js, huggingface/transformers,
+       yangshun/tech-interview-handbook, google-gemini/gemini-cli, stablyai/orca, twbs/bootstrap, github/spec-kit,
+       excalidraw/excalidraw.
+
+     No replacements: a test repo with 0 rules tested stays in and is reported as such.
+   - **Rules and runs.** Up to **5** checkable rules per repo (round-robin over types, as in §2, with the hand review
+     before the test run). Each rule runs **WITH and WITHOUT the file, 3 runs each**. A rule in a file that Claude
+     Code never loads (below) is **not run**. It is reported as "never loaded", and the 5-rule cap is filled from
+     rules in loaded files (`runner.plan`). Run order on the test split: **repo by repo** in hash order; within a
+     repo, run index outermost, then rule, then condition alternating. That way a budget stop leaves only complete
+     repos. The run-validity rule in §2 is unchanged.
+   - **Main claims are aggregate (test split, Sonnet).** A rule with at least 2 applicable runs in a condition gets
+     a **descriptive** label: `followed` (all applicable runs compliant), `ignored` (none compliant) or `uncertain`
+     (mixed). Fewer than 2 applicable runs = `not triggered`. These per-rule labels are descriptive only. With n=3 no
+     single rule's label is a statistical verdict, and none is reported as one.
+     - **P1, ignored share:** the share of tested rules labelled `ignored` WITH the file, over rules with a WITH label.
+       95% CI from the cluster bootstrap over repos in §3 (10,000 resamples, seed 20261207).
+     - **P2, file effect:** the mean over rules of (WITH compliance rate − WITHOUT compliance rate), same CI.
+     - **Secondary:** the mean WITH compliance rate (the old P1), S1–S5 from §3 (S2 becomes WITHOUT = 3/3 of
+       applicable runs), and the weak-probe flag from §4.
+     - **Headline sentence:** "Across N checkable rules in 15 popular Python and JS/TS repos, Claude Code
+       (Sonnet 5.5) ignored X% [CI] of the rules it was tested on, with the instruction file present. The file
+       changed compliance by D points [CI]." Filled in whatever the numbers are. §4 applies unchanged.
+   - **"Never loaded" analysis, all 50 study repos, no agent runs.** It is computed from the file structure at each
+     pinned SHA (`git ls-tree` of the root instruction files, symlinks resolved as on Linux/macOS) with
+     `rulecheck/loading.py`. The rules are the Claude Code 2.1.322 behaviour measured in the loading test:
+     - CLAUDE.md is loaded;
+     - AGENTS.md is loaded only without a CLAUDE.md, or when CLAUDE.md imports it (`@AGENTS.md`) or is a symlink to it;
+     - GEMINI.md, .cursorrules and .cursor/rules are never loaded.
+
+     Reported:
+     - the share of repos with at least one agent instruction file that Claude Code never loads;
+     - the number of rules in those files (`parse_repo`, frozen tag), by file name;
+     - separately, the "AGENTS.md next to a CLAUDE.md that does not import it" case.
+
+     These files may be written for other agents, so the result is framed as "not seen by Claude Code", not as
+     "ignored". `.github/copilot-instructions.md` is outside the study's file set (§1) and is not counted.
+   - **Budget cap: 40 weekly points**, counting every Sonnet run of the study: the cost batch, dev and test.
+     Haiku runs count too. The per-batch usage rules of §7 (STOP at 70% of the 5-hour window, hard max 90%, 85%
+     weekly) still apply on top. The cost batch (about 30 Sonnet runs on dev repos, which double as dev runs)
+     runs after the weekly reset of 2026-12-09 20:00 UTC. **Before any test run**, projected cost = measured
+     points per Sonnet run × planned remaining runs. If that exceeds the remaining budget, the plan shrinks in this
+     fixed order until it fits:
+     1. the per-repo cap goes 5 → 3 on test repos;
+     2. test repos are dropped from the end of the hash order, down to a minimum of 10;
+     3. if it still does not fit, no test run happens and that is reported.
+
+     If the cap is reached during the test run anyway, the run stops. Only complete repos are analysed, and the
+     incomplete repo is reported as lost.
+   - **Gates (§5) unchanged.** Gate b now covers the 5 dev repos, plus matcher precision ≥ 0.8 on the labelled
+     corpus set.
+   - Harness change made with this deviation (no runs affected; none had happened): plans read the root instruction
+     files' git modes, so a CLAUDE.md symlinked to AGENTS.md counts as loaded. Before this, the planner read such a
+     link as the text "AGENTS.md", and the runner would have marked deepseek-harness's rules "never loaded" by
+     mistake.
