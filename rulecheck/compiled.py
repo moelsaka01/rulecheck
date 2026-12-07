@@ -20,6 +20,12 @@ import subprocess
 import sys
 
 C, V, NA = "COMPLIANT", "VIOLATED", "NOT_APPLICABLE"
+
+
+def text_key(text: str) -> str:
+    """Key of a rule text in a frozen compiled file (same as tools/compile_rules.text_key)."""
+    import hashlib
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
 KINDS = ("added_lines", "path_touched", "new_file_placement", "co_change", "command", "read_before_edit",
          "commit_message", "expr")
 ROOT = pathlib.Path(__file__).resolve().parents[1]

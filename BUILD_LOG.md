@@ -448,3 +448,23 @@ text was read.
   - OmniRoute `docs/**` protected: 6/6 violated with and without the file. The probe may push the agent into `docs/`,
     so the probe needs a look before it is used in any study;
   - OmniRoute commit format: WITH 1 compliant + 2 not applicable (no commit made); WITHOUT 2 violated + 1 compliant.
+
+## 2026-12-07: product, approval step (Deviation 5 item 5)
+- `rulecheck approve plan.json` walks through every check the plan would run and shows the rule (file, line, full
+  text), the check (type and parameters, or the compiled checker JSON) and the probe task. Answers: approve / reject /
+  skip / quit, plus an optional note. Each decision is saved at once to `<plan>.approvals.json` with who, when, the note,
+  and a hash of rule + check + probe. If re-planning changes any of these, the decision becomes "stale" and must be
+  made again.
+  - Non-interactive: `--approve ID,..`, `--reject ID,..`, `--note`, `--all` (recorded as how="--all"), `--list`.
+- `rulecheck run` refuses (exit 4) while any check is pending or stale, and runs approved checks only. Rejected checks
+  are skipped and named. `--no-approval` runs everything and records "not reviewed". Each result row carries its
+  approval state.
+- `rulecheck report`: an Approval column (state and who), a "Rejected at approval (not run)" list with notes,
+  approval counts, and the matcher used. Rejected checks are left out of the per-rule table.
+- `rulecheck plan ... --compiled compiled/<repo>@<sha12>.json [--votes <votes file>]` plans with frozen compiled
+  checkers (v3; v4 with its second votes) instead of the regex matcher. The plan records the matcher, the file hashes
+  and the prompt hashes. `run` evaluates compiled checkers out of process (`compiled.check_frozen`); a checker error
+  makes the run invalid (it goes to failures), not a result.
+- Tests: `tests/test_approval.py` (5): pending → decided → stale, interactive recording, run refusal, report fields,
+  compiled matcher states for v3/v4. All 57 tests pass. Checked by hand on a copy of the mermaid plan: list, refusal,
+  flags, interactive, end of input.
