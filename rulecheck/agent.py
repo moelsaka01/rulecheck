@@ -89,7 +89,13 @@ def _deny_rules() -> list:
 
 # Flag profiles. "isolated" = SeniorGate's (--restricted + no setting sources). "memory" = the same minus the empty
 # --setting-sources, kept only if the loading test shows "isolated" drops CLAUDE.md. The runner uses PROFILE.
-def flags(profile: str) -> list:
+def flags(profile: str, json_schema: str | None = None) -> list:
+    if profile == "compile":  # rule compiler (PREREG Deviation 4): read the repo tree only, no instruction files
+        out = ["--output-format", "stream-json", "--verbose", "--no-session-persistence", "--strict-mcp-config",
+               "--tools", "Read,Glob,Grep", "--permission-mode", "auto", "--permission-prompts", "none",
+               "--settings", json.dumps({"permissions": {"deny": _deny_rules()}}),
+               "--restricted", "--setting-sources", ""]
+        return out + (["--json-schema", json_schema] if json_schema else [])
     base = ["--output-format", "stream-json", "--verbose", "--no-session-persistence", "--strict-mcp-config",
             "--tools", TOOLS, "--permission-mode", "auto", "--permission-prompts", "none",
             "--settings", json.dumps({"permissions": {"deny": _deny_rules()}})]
@@ -241,14 +247,16 @@ def agent_env(tmp: pathlib.Path, slot: BashSlot) -> dict:
 
 
 def run(ws: pathlib.Path, prompt: str, model: str, trace_path: pathlib.Path, max_turns: int = 30,
-        timeout: int = 900, profile: str | None = None, extra_env: dict | None = None) -> dict:
+        timeout: int = 900, profile: str | None = None, extra_env: dict | None = None,
+        json_schema: str | None = None) -> dict:
     """Run one headless session with cwd = ws (already prepared by the caller, inside a sandbox from run_parent())."""
     sandbox = ws.parent
     tmp = sandbox / "tmp"
     tmp.mkdir(exist_ok=True)
     slot = bash_slot()
     slot.point_tmp(tmp)
-    cmd = [find_claude(), "-p", prompt, "--model", model, "--max-turns", str(max_turns)] + flags(profile or PROFILE)
+    cmd = [find_claude(), "-p", prompt, "--model", model, "--max-turns", str(max_turns)] + flags(profile or PROFILE,
+                                                                                                    json_schema)
     trace_path.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic()
     try:
@@ -289,6 +297,7 @@ def run(ws: pathlib.Path, prompt: str, model: str, trace_path: pathlib.Path, max
                                                  "cache_creation_input_tokens")},
             "model_usage": list((result.get("modelUsage") or {}).keys()),
             "plugins": [p.get("name") if isinstance(p, dict) else p for p in (init or {}).get("plugins") or []],
+            "structured_output": result.get("structured_output"),
             "final_message": str(result.get("result") or "")[:8000]}
 
 

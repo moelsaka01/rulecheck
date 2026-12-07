@@ -264,3 +264,84 @@ labels → `results/gate_b.json`.
 Covers: headline worded "of the rules RuleCheck can test", with recall shown next to it; the tested-type mix per repo;
 "no testable rules" repos reported by name; the author as the gate-b rater (or "AI-assisted, reviewed by the author"
 if a model does it); corpus labels marked AI-assisted (also in TAXONOMY.md).
+
+## 2026-12-07: compiled-checks matcher (PREREG Deviation 4, commit 30414a5): built and tested offline, no model calls yet
+
+Deviation 4 was committed before any of this was written. Nothing here has called a model. The rater sheet and the
+dev rules' regex-matcher output were not touched.
+
+### Pieces
+- **Harness profile `compile`** (`rulecheck/agent.py`): `--tools Read,Glob,Grep --restricted --setting-sources ""`
+  (read the repo only; no Bash, edits or web; no instruction files loaded), the same deny rules and read guard as
+  probe runs, and optional `--json-schema` (`structured_output` is taken from the result event when present).
+- **Fixed prompt** `compiled/PROMPT.md` (sha256 `f9e044cc712b…`) and **output schema** `compiled/schema.json`
+  (`7c1602371dcc…`). Both hashes are written into every frozen file. The prompt gives the same conservative
+  definition of "checkable" as the labelling protocol, the closed list of checker kinds, the probe constraints, and
+  the example format.
+- **Checker kinds** (`rulecheck/compiled.py`):
+  - `added_lines` (regex absent/present, optional `when_regex`, comment stripping);
+  - `path_touched`;
+  - `new_file_placement`;
+  - `co_change`;
+  - `command` (absent, or present after the last edit or before the commit);
+  - `read_before_edit`;
+  - `commit_message`;
+  - `expr`: a restricted expression language. It is parsed with `ast` and accepted only if every node is in a
+    whitelist: comparisons, boolean operators, `in`, `+`/`-`, comprehensions, subscripts, string/int constants,
+    names from a fixed set (`paths`, `new`, `added`, `commits`, `bash`, `reads`, `edits`, `lines`) and calls to 15
+    pure functions (`re_search`, `glob`, `any`, …). Attribute access, lambdas, imports, f-strings, walrus,
+    keywords and multiplication are all rejected. It is evaluated with empty builtins.
+- **Isolation:** every evaluation of a compiled checker runs in a fresh `python -I` process with a minimal env and a
+  timeout (10 s per case set, 60 s for the repo scan). The language has no I/O, so it cannot reach the network or
+  files; the process and timeout also bound catastrophic regexes. A runtime error gives `ERROR: …`, which fails
+  verification, and makes a study run invalid rather than silently not-applicable.
+- **Verification** (`compiled.verify`):
+  - static shape, and the regexes compile;
+  - compliant example → COMPLIANT;
+  - violating example → VIOLATED;
+  - an empty change/trace must not give VIOLATED;
+  - a forbidden added-lines regex must match ≤ 5% of the repo's existing lines in its glob (≤ 300 files, 60k lines);
+  - the probe must not: share a 6-word sequence with the rule, match the checker's regex, or name a code-like
+    literal from it (e.g. `console.log` from `\bconsole\.log\(`).
+
+  Anything failing is "not tested", with the reasons stored.
+- **Runner** `tools/compile_rules.py`:
+  - one call per unique rule text per repo (57 duplicates in the corpus are compiled once);
+  - max 10 turns, 300 s;
+  - each repo is exported once at its pinned SHA to `C:\rcbx\_compile\…`;
+  - resumable; stops on `STOP`, a usage-limit error or low disk; `--limit` per batch;
+  - frozen output in `compiled/<owner>__<name>@<sha>.json` (model, CLI, prompt and schema hashes; raw response;
+    parsed output; verification; cost per call). It refuses to mix outputs from a different prompt, schema or model
+    in one file;
+  - `--out compiled/iter/<prompt hash>` keeps prompt-development outputs apart;
+  - **`--set dev` refuses to run until `rater/dev_rules_labelled.csv` exists.**
+- **Scorer** `tools/compiled_precision.py tune|hold [folder]`: precision/recall against the AI-assisted labels. Rules
+  not yet compiled are reported as coverage, never counted as misses.
+
+### Tests (51/51 pass, no model calls)
+`tests/test_compiled.py` (17 cases, hand-written compiler outputs) covers:
+- a good checker passes;
+- a violating example that doesn't fail is rejected;
+- an always-firing checker is rejected on the untouched repo;
+- a leaky probe is rejected;
+- an over-broad regex (`;`) is rejected on a temp repo;
+- a regex that doesn't compile is rejected;
+- a catastrophic regex `^(a+)+$` times out in the child process and is rejected;
+- each kind's semantics, and globs;
+- 8 escape attempts in the expression language (`__import__`, `''.join`, lambda, `open`, dunder walk, `eval`,
+  f-string, walrus);
+- output parsing;
+- the tune/hold split being identical to the regex matcher's.
+
+A test caught that a probe naming `console.log` passed the regex-leak check (the regex needed a `(`). The
+literal-name check was added for that.
+
+### Scale of the compile runs
+| Set | Rules | Unique texts = calls |
+|---|---|---|
+| tuning half | 608 | 552 |
+| held-out half | 861 | 860 |
+| dev (after the author's labels) | 179 | 179 |
+
+The cost per call is unknown until the first batch. Compile calls should be cheaper than probe runs (≤ 10 turns,
+read-only, short output), but there are ~1,600 of them, plus prompt iterations on a 40-rule tuning sample.

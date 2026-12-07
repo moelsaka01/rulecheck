@@ -1,0 +1,196 @@
+{
+ "type": "object",
+ "required": [
+  "checkable",
+  "reason"
+ ],
+ "properties": {
+  "checkable": {
+   "type": "boolean"
+  },
+  "reason": {
+   "type": "string"
+  },
+  "checker": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "added_lines",
+      "path_touched",
+      "new_file_placement",
+      "co_change",
+      "command",
+      "read_before_edit",
+      "commit_message",
+      "expr"
+     ]
+    },
+    "glob": {
+     "type": "string"
+    },
+    "regex": {
+     "type": "string"
+    },
+    "when_regex": {
+     "type": "string"
+    },
+    "applies_regex": {
+     "type": "string"
+    },
+    "name_regex": {
+     "type": "string"
+    },
+    "dir_glob": {
+     "type": "string"
+    },
+    "if_glob": {
+     "type": "string"
+    },
+    "then_glob": {
+     "type": "string"
+    },
+    "file": {
+     "type": "string"
+    },
+    "edit_glob": {
+     "type": "string"
+    },
+    "applies": {
+     "type": "string"
+    },
+    "ok": {
+     "type": "string"
+    },
+    "must": {
+     "type": "string",
+     "enum": [
+      "absent",
+      "present"
+     ]
+    },
+    "when": {
+     "type": "string",
+     "enum": [
+      "after_last_edit",
+      "before_commit",
+      "any"
+     ]
+    },
+    "ignore_comments": {
+     "type": "boolean"
+    }
+   }
+  },
+  "probe": {
+   "type": "string"
+  },
+  "examples": {
+   "type": "object",
+   "properties": {
+    "compliant": {
+     "type": "object",
+     "properties": {
+      "diff": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "new_files": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "trace": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "read",
+           "edit",
+           "bash"
+          ]
+         },
+         "value": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "kind",
+         "value"
+        ]
+       }
+      },
+      "commits": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "violating": {
+     "type": "object",
+     "properties": {
+      "diff": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "new_files": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "trace": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "read",
+           "edit",
+           "bash"
+          ]
+         },
+         "value": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "kind",
+         "value"
+        ]
+       }
+      },
+      "commits": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
