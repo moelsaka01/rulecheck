@@ -40,6 +40,16 @@ def text_key(text: str) -> str:
 
 def rules_for(which: str):
     """[(repo, sha, rule)] for the corpus halves or the dev repos."""
+    if which == "gate":  # PREREG Deviation 6: only after compiled-v5 is tagged and the gate labels' hash is recorded
+        import subprocess
+        if subprocess.run(["git", "-C", str(ROOT), "rev-parse", "-q", "--verify", "refs/tags/compiled-v5"],
+                          capture_output=True).returncode != 0:
+            sys.exit("REFUSED: gate rules are compiled only after compiled-v5 is tagged (PREREG Deviation 6)")
+        if "gate labels sha256" not in (ROOT / "PREREG.md").read_text(encoding="utf-8"):
+            sys.exit("REFUSED: record the gate labels' sha256 in PREREG first (PREREG Deviation 6)")
+        shas = {s["repo"]: s["sha"] for s in json.loads((ROOT / "gate/SOURCES.json").read_text(encoding="utf-8"))}
+        rows = [json.loads(l) for l in open(ROOT / "gate/rules.jsonl", encoding="utf-8")]
+        return [(r["repo"], shas[r["repo"]], r) for r in rows]
     if which == "dev":
         if not (ROOT / "rater" / "dev_rules_labelled.csv").exists():
             sys.exit("REFUSED: dev rules are compiled only after the author's blind labels are in (PREREG Deviation 4).")
@@ -109,7 +119,7 @@ def parse_output(ex: dict):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", required=True, choices=["tune", "hold", "dev"])
+    ap.add_argument("--set", required=True, choices=["tune", "hold", "dev", "gate"])
     ap.add_argument("--sample", type=int, default=0, help="seeded sample of this many unique rules (prompt development)")
     ap.add_argument("--limit", type=int, default=20, help="max compile calls in this batch")
     ap.add_argument("--model", default="haiku")

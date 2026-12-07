@@ -300,7 +300,7 @@ compiler was tuned to the AI standard.
      the version with the highest precision among those with recall ≥ 0.5. If none reaches that either, the version
      with the highest precision. The frozen version is tagged `compiled-v5` before the gate labels are opened.
 3. **New blind gate: a fresh batch** (`tools/gate_sheet.py`, fixed here).
-   - **Pool:** eligible repos (`data/eligible.json`) ranked **below 80**. That excludes the study set (ranks 1–50,
+   - **Pool:** eligible repos (`data/eligible.json`) with rank number **> 80**. That excludes the study set (ranks 1–50,
      which contains all dev and test repos) and the corpus (51–80). Primary language Python, TypeScript or JavaScript
      (as in the study set). Each repo at its pinned SHA.
    - **Order:** seeded (salt `rulecheck-gate6-2026-12-07|`). For each repo in order: fetch the root instruction files,
@@ -318,3 +318,9 @@ compiler was tuned to the AI standard.
 6. **Product, not study:** a `--generous` compile mode (favours recall; the approval step filters) is a product
    feature. It is not gated, not scored as a study result, and not used in study runs.
 7. Usage rules unchanged (stop by 95% of the 5-hour window and at 95% weekly; check before every batch).
+
+### Note, 2026-12-07: fresh gate sheet made (Deviation 6 item 3)
+`tools/gate_sheet.py` produced **162 units from 12 repos** (ranks 89–542; Python/TypeScript/JavaScript; up to 15 each):
+`rater/gate_rules_sheet.csv`, **sha256 `02612705482a05393ba7cd5d55edf2cc3aa899bf0c0290540ee6755fcb11c2af`**. Sources
+are in `gate/SOURCES.json`. Only counts were printed; Claude has not read the rule texts. The author labels a copy,
+`rater/gate_rules_labelled.csv` (`rater/GATE_INSTRUCTIONS.md`).
