@@ -229,3 +229,12 @@ only if it invalidates runs. Affected runs are then re-run in full and the chang
    - **Usage rules (replace those in §7 and Deviation 2 for all runs from now on):** STOP by 95% of the 5-hour
      window and at 95% weekly, checked before every batch. The 40-weekly-point cap of Deviation 2 still covers
      the Sonnet study runs. Compile calls are counted and reported separately.
+
+### Note, 2026-12-07: the author's blind dev labels are in (hash recorded before any use)
+- The author labelled the gate-b sheet in place, in `rater/dev_rules_sheet.csv` (the blank sheet committed in 311c95a
+  has sha256 `384aabb19901a10bdb67697bc9eadd54ae6dd5dfa8f58f1786999464a94e392d`). It was copied byte for byte to
+  `rater/dev_rules_labelled.csv`, the file the scoring tools read.
+- **sha256 of the labelled file: `4fe2a9c9344d717e411b8bf4aeac36ba1c829fff4d4d46b79dae103aee56fc69`** (the sheet, its
+  copy, and the copy in the original session folder all have this hash).
+- Neither file's label column has been opened by Claude. It stays unopened until compiled v4 is frozen and tagged
+  (Deviation 5). Scoring must use a file with this hash.
