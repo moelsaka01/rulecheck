@@ -189,3 +189,78 @@ denominators.
    40-point cap and apply the shrink order if needed.
 3. Never-loaded analysis over the 50 repos (no agent runs).
 4. Freeze a tag (gate d) before any test run.
+
+## 2026-12-07: recall work (offline, no agent runs), rater sheet, PREREG Deviation 3
+
+Weekly usage was 86% when this started, past the 85% stop. `STOP` was written, so no batch can start; the owner said
+to go ahead with this offline work anyway. Usage at the end: see the report.
+
+### Method (to limit overfitting)
+- Labels: the corpus labels (AI-assisted, see Deviation 3), split by repo into two fixed halves (salted hash; the list is
+  in `corpus/matcher_precision.json`). Only the **tuning half's** misses were read while designing. The **held-out
+  half** was never read; it is reported separately. `tools/matcher_precision.py` now prints all / tune / hold.
+- Dev rules: `tools/fetch_dev.py` fetched only the 5 dev repos' root instruction files (179 rules, `dev/`).
+  deepseek-harness's CLAUDE.md is a symlink, which the contents API silently follows; it is detected by size and
+  recorded as a link, so its 56 rules are not counted twice. The matcher's output on the dev rules was looked at once,
+  after the changes below. No change was made from it, so gate b on the dev repos stays an out-of-sample check.
+- No test-repo file was fetched or read.
+
+### Misses by type (all C rules, before): forbidden-code 42, required-command 40, file-placement 18, read-first 15, tool-choice 13, protected-path 13, forbidden-command 13, required-code 13, vcs 10, co-change 8.
+
+### Changes (`rulecheck/generic.py`, after the specific matchers so the earlier matches are unchanged)
+| # | Pattern | Type / checker | Probe |
+|---|---|---|---|
+| R1 | imperative prohibition + verb (use, add, pass, set, suppress…) + backticked **code** literals in the same clause; "avoid/no `X`"; CJK 禁止/不要/不使用 … `X` | forbidden-code `{pattern: literal}`: added lines match the literal (word-bounded, comments stripped) | a file that already uses the literal: "add one more small function or test case next to the existing ones" |
+| R2 | the same, with backticked **commands** (first word a known CLI, a `--flag`, or a `.sh` script) | forbidden-command `{id: literal}`: the command at command position in the trace | build/test task, or a commit task for commit flags |
+| R3 | "use `A` instead of / rather than / not `B`"; "`A`, never `B`" (command pairs only); "`wrapper tool`, never pytest"; "use `fvm flutter` instead of the system-wide toolchain" | B a command → tool-choice (bare B at command position); B code → forbidden-code literal | as tool-choice / literal |
+| R4 | "use `CMD` to run tests / for package management / to build…" | tool-choice: a wrapper (`uv run pytest`, `pnpm bazel`) forbids the bare runner; a package manager forbids the other three for installs | build/test task |
+| R5 | "conventional commits", or commit messages required to start with `feat:`… | **new** commit-format: every commit subject matches the conventional prefix | commit task |
+| R6 | "place/put/keep NOUN in `dir/`" (mocks, tests, fixtures, migrations…) | **new** file-placement: every *new* file named like NOUN is under dir (`Change.new` = files added, from `git diff --diff-filter=A`) | "add a new NOUN for one function in X" |
+| R7 | read-first: markdown links, "at the start", gap 100. required-command: "use `cmd` when you're done", "run `cmd` if/after modifying…", the command right after run/use is preferred, `./script.sh` allowed, and a rule with no stageable trigger falls through to R1–R6 | existing | existing |
+| — | `amend` added to the command lexicon (not when it's about already-pushed commits) | forbidden-command | commit, then "put a follow-up in that same commit" |
+
+Guards added for precision after the first pass, all general: examples are not rules ("e.g.", "for example", "such
+as" before the match); `**emphasis**` is stripped outside backticks only (globs keep theirs); dots inside backticked
+tokens don't end a clause; dotfiles (`.env`) count as paths.
+
+**Controls.** Every parameter set the matchers produce on the corpus passes compliant / violating / untouched, as
+before (0 failing). The new types (commit-format, file-placement, literal forms) have their own controls. One control
+failed on the first pass: the default "compliant" command was `go test`, which is exactly what a ragflow rule forbids.
+The control now picks a neutral command when the default matches.
+
+**Bugs the synthetic tests caught** (`tests/test_rules.py`, 9 new cases, none from the corpus):
+- literals were extracted from lowercased text, so `assertEquals` became the regex `assertequals` and would never
+  have matched real code. Literals now keep their original case;
+- `.env` was treated as a code literal and blocked the command match. Dotfiles are now paths.
+
+### Result (against AI-assisted labels)
+| | tested | precision | recall |
+|---|---|---|---|
+| all (218 C rules) | 73 | **0.836** | **0.280** (was 0.110) |
+| tuning half (99 C) | 41 | 0.878 | 0.364 |
+| held-out half (119 C) | 32 | **0.781** | **0.210** |
+
+**The target (recall ≥ 0.4 at precision ≥ 0.8) is not met.** Precision on the whole set clears 0.8. On the
+held-out half, precision (0.78) is just under 0.8 and recall is 0.21, so about half the tuning-half gain doesn't
+transfer. The C rules still missed are mostly one-off forms:
+- co-change ("when you add a migration, update X");
+- required-code ("use `nvm_err` for error messages");
+- conditional required-commands;
+- rules with no backticked anchor ("do not modify translated files").
+
+More patterns tuned on the tuning half would raise its number without raising the held-out one. I stopped here
+rather than overfit. Gate b (the author's labels on the dev repos) gives the number that counts.
+
+Side effect seen on lazygit: with more rules matched, the round-robin's forbidden-code slot went to `#72534b` ("…as
+the base, not `RepoPath()`", which rater 1 labelled J) instead of the printf rule. The pre-registered hand review
+before the test run exists for such cases.
+
+### Gate b rater sheet
+`tools/rater_sheet.py make` → `rater/dev_rules_sheet.csv`: all 179 dev rules in files Claude Code loads, shuffled,
+text and section only. `rater/INSTRUCTIONS.md` has the protocol. `score` gives precision/recall against the author's
+labels → `results/gate_b.json`.
+
+### PREREG Deviation 3
+Covers: headline worded "of the rules RuleCheck can test", with recall shown next to it; the tested-type mix per repo;
+"no testable rules" repos reported by name; the author as the gate-b rater (or "AI-assisted, reviewed by the author"
+if a model does it); corpus labels marked AI-assisted (also in TAXONOMY.md).

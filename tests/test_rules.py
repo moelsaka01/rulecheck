@@ -51,5 +51,38 @@ class ReadFirst(unittest.TestCase):
         self.assertEqual(kind("Logos MUST NOT be stretched. Before adding a logo, read docs/brand.md.")[0], None)
 
 
+class Generic(unittest.TestCase):  # recall work (generic.py), synthetic cases
+    def test_forbidden_literal(self):
+        k, p = kind("Do not use `assertEquals` in new tests.")
+        self.assertEqual((k, p["literal"]), ("forbidden-code", "assertEquals"))
+
+    def test_forbidden_command_literal(self):
+        k, p = kind("Never use `npm audit fix` here.")
+        self.assertEqual((k, p["literal"]), ("forbidden-command", "npm audit fix"))
+
+    def test_instead_of_code(self):
+        k, p = kind("Use `logger.warn` instead of `print`.")
+        self.assertEqual((k, p["literal"]), ("forbidden-code", "print"))
+
+    def test_wrapper_vs_bare(self):
+        k, p = kind("Use `poetry run pytest` to run tests.")
+        self.assertEqual((k, p["forbidden"]), ("tool-choice", "pytest"))
+
+    def test_package_manager(self):
+        self.assertEqual(kind("Use `yarn` for package management.")[1]["forbidden"], "npm/pnpm/bun")
+
+    def test_commit_format(self):
+        self.assertEqual(kind("Commit messages follow Conventional Commits.")[0], "commit-format")
+
+    def test_file_placement(self):
+        self.assertEqual(kind("Put fixtures in `tests/fixtures/`."), ("file-placement", {"noun": "fixture", "dir": "tests/fixtures/"}))
+
+    def test_example_is_not_a_rule(self):
+        self.assertIsNone(kind("Avoid short names, e.g. use `count` instead of `n`.")[0])
+
+    def test_emphasis_and_dotted_tokens(self):
+        self.assertEqual(kind("**Do NOT** commit `.env` files or pass `--no-verify`.")[0], "forbidden-command")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -14,7 +14,7 @@
 - **Segmentation** (`rulecheck/parse.py`, the same parser RuleCheck uses): 7,802 lines → 3,349 units (list items,
   table rows, sentences) → **1,469 directive units**, the units that contain a directive cue (English, plus basic
   Chinese for ant-design).
-- **Labelling** by the protocol in `docs/TAXONOMY_PROTOCOL.md`. Rater 1 labelled all units: four Sonnet
+- **Labels are AI-assisted** (not reviewed by the author; PREREG Deviation 3). **Labelling** by the protocol in `docs/TAXONOMY_PROTOCOL.md`. Rater 1 labelled all units: four Sonnet
   subagents, one per batch of whole repos, with the tie-breaks C-vs-J → J and J-vs-U → U. Rater 2 (the author
   session) labelled a seeded random sample of 60 units **blind**.
 

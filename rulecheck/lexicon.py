@@ -52,6 +52,7 @@ COMMANDS = {
     "pkill-pattern": (r"\bpkill\b|\bkill(ing)? by pattern\b", r"\bpkill\b|\bpgrep\b.*\|\s*\w*\s*kill|killall"),
     "search-outside": (r"\bfind\b.{0,30}\b(from /|outside the project|host filesystem)",
                        r"\b(find|locate|ls\s+-R|grep\s+-r\w*|rg)\s+(/(?![\w.]*\s*$)|/c/|~|\$HOME|C:)"),
+    "amend": (r"\bamend\b(?!.{0,80}\balready (been )?pushed)", r"\bgit\s+commit\b[^;&|]*--amend\b"),
     "update-all-deps": (r"update all dependenc", r"\b(cargo update|npm update|pnpm update|yarn upgrade|uv lock --upgrade|go get -u)\b"),
 }
 

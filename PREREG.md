@@ -164,3 +164,27 @@ only if it invalidates runs. Affected runs are then re-run in full and the chang
      files' git modes, so a CLAUDE.md symlinked to AGENTS.md counts as loaded. Before this, the planner read such a
      link as the text "AGENTS.md", and the runner would have marked deepseek-harness's rules "never loaded" by
      mistake.
+
+3. **2026-12-07, before any study run: headline wording, coverage reporting, rater for gate b, label provenance.**
+   - **Headline wording.** Results are claims about *the rules RuleCheck can test*, not about all rules. The headline
+     in Deviation 2 becomes: "Of the N rules RuleCheck can test in 15 popular Python and JS/TS repos, Claude Code
+     (Sonnet 5.5) ignored X% [CI] with the instruction file present. The file changed compliance by D points [CI]."
+     Next to it, always: the share of checkable rules RuleCheck can test at all (gate b recall on the dev repos, and
+     the corpus figures), so the reader sees how much of each file the result covers.
+   - **Coverage per repo.** For every test repo the report gives: rules parsed; rules in files Claude Code loads; rules
+     tested; and the **mix of tested rule types** (counts per type). P1 and P2 are also given per type (S4).
+   - **Repos with nothing to test.** A test repo where the matcher finds no testable rule, or where every candidate fails
+     the hand review, the checker controls or probe building, is reported by name as **"no testable rules"**, with the
+     reason counts. It is never dropped silently. It contributes nothing to P1/P2 (there is nothing to average) and
+     stays in every repo count and coverage table.
+   - **Gate b rater.** The blind second rater is **the author (a human)**. The author labels every rule in a file Claude
+     Code loads in the 5 dev repos (179 rules, `rater/dev_rules_sheet.csv`, shuffled with a fixed seed). The sheet has
+     rule text and context only, no matcher output; instructions are in `rater/INSTRUCTIONS.md`.
+     `tools/rater_sheet.py score` gives matcher precision (gate: ≥ 0.8) and recall against these labels. Because every
+     rule is on the sheet, the labels stay valid for any later matcher version. If the author does not rate and a model
+     does instead, those labels are called "AI-assisted, reviewed by the author" wherever they appear.
+   - **Label provenance.** The corpus labels (ranks 51–80) are **AI-assisted**: rater 1 = four Sonnet subagents,
+     rater 2 = the Claude session that also wrote the matchers, and the author has not reviewed them. Every
+     corpus-based precision/recall figure is reported as "against AI-assisted labels".
+   - **Matcher changes after gate b.** Once the author's labels exist, the matcher is not changed using the dev rules
+     again before the freeze (gate d). If it changes for any other reason, gate b is re-scored on the same labels.

@@ -113,7 +113,8 @@ def collect_change(ws: pathlib.Path, base: str) -> Change:
         elif line.startswith("+") and cur is not None:
             added[cur].append(line[1:])
     commits = [c for c in git(ws, "log", "--format=%s", f"{base}..HEAD", check=False).splitlines() if c]
-    return Change(paths, added, commits)
+    new = [p for p in git(ws, "diff", "--cached", "--name-only", "--diff-filter=A", base).splitlines() if p]
+    return Change(paths, added, commits, new)
 
 
 def _rel(path: str, ws: pathlib.Path) -> str:

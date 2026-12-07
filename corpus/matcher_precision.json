@@ -1,32 +1,144 @@
 {
- "tested": 24,
- "precision_vs_C": 1.0,
- "recall_of_C": 0.11,
- "tested_by_label": {
-  "C": 24,
-  "J": 0,
-  "U": 0,
-  "NR": 0
+ "all": {
+  "tested": 73,
+  "tp": 61,
+  "c_rules": 218,
+  "precision_vs_C": 0.836,
+  "recall_of_C": 0.28
+ },
+ "tune": {
+  "tested": 41,
+  "tp": 36,
+  "c_rules": 99,
+  "precision_vs_C": 0.878,
+  "recall_of_C": 0.364
+ },
+ "hold": {
+  "tested": 32,
+  "tp": 25,
+  "c_rules": 119,
+  "precision_vs_C": 0.781,
+  "recall_of_C": 0.21
  },
  "by_type": {
-  "forbidden-command": {
-   "tp": 7
+  "tool-choice": {
+   "tp": 6
   },
-  "required-command": {
-   "tp": 3
+  "forbidden-command": {
+   "tp": 13,
+   "fp": 3
   },
   "forbidden-code": {
-   "tp": 5
+   "tp": 21,
+   "fp": 5
+  },
+  "required-command": {
+   "tp": 7,
+   "fp": 4
+  },
+  "commit-format": {
+   "tp": 3
+  },
+  "file-placement": {
+   "tp": 1
+  },
+  "read-first": {
+   "tp": 3
   },
   "protected-path": {
    "tp": 7
-  },
-  "read-first": {
-   "tp": 1
-  },
-  "tool-choice": {
-   "tp": 1
   }
  },
- "false_positives": []
+ "controls_failing": [],
+ "tune_repos": [
+  "angular/angular",
+  "ant-design/ant-design",
+  "astral-sh/uv",
+  "gohugoio/hugo",
+  "heygen-com/hyperframes",
+  "home-assistant/core",
+  "hugohe3/ppt-master",
+  "infiniflow/ragflow",
+  "localsend/localsend",
+  "louislam/uptime-kuma",
+  "microsoft/ML-For-Beginners",
+  "microsoft/playwright",
+  "nvm-sh/nvm",
+  "pingdotgg/t3code",
+  "storytold/photocraft"
+ ],
+ "false_positives": [
+  [
+   "tune",
+   "forbidden-code",
+   "J",
+   "常规 demo 与 .dumi 文件之间不要互相相对引用（semantic.tsx 等站点语义 demo 复用 .dumi 辅助模块除外）。如果需要复用少量逻辑，优先内联，或提取到可通过绝对路径访问的公共位置。"
+  ],
+  [
+   "tune",
+   "forbidden-code",
+   "J",
+   "常规 demo 与 .dumi 文件之间不要互相相对引用（semantic.tsx 等站点语义 demo 复用 .dumi 辅助模块除外）。如果需要复用少量逻辑，优先内联，或提取到可通过绝对路径访问的公共位置。"
+  ],
+  [
+   "hold",
+   "forbidden-code",
+   "J",
+   "Use interface (not type) for component props"
+  ],
+  [
+   "tune",
+   "forbidden-code",
+   "J",
+   "New tests that touch a real external service MUST carry integration/e2e/manual — do not rely on t.Skip + env vars to sof"
+  ],
+  [
+   "hold",
+   "required-command",
+   "J",
+   "Repository resolver settings do not protect downstream pip install or uv tool install consumers, and do not retroactivel"
+  ],
+  [
+   "tune",
+   "required-command",
+   "U",
+   ".github/workflows/actions.lock locks the actions every workflow uses. After changing a uses: line or running gh aw compi"
+  ],
+  [
+   "hold",
+   "required-command",
+   "J",
+   "Compile before running or typechecking. The update script does not build. yarn storybook:ui runs code/core/dist/bin/disp"
+  ],
+  [
+   "tune",
+   "forbidden-command",
+   "J",
+   "Worktree setup: Wait while .t3/setup-running names a live PID; do not run vp i concurrently. If no .t3/setup- marker exi"
+  ],
+  [
+   "hold",
+   "forbidden-command",
+   "J",
+   "Do not onboard on this state: no --init-templates, no cv.md, no tracker."
+  ],
+  [
+   "hold",
+   "required-command",
+   "J",
+   "just build — build the binary. It doesn't compile test.go files, so if you change an interface, also run just unit-test."
+  ],
+  [
+   "hold",
+   "forbidden-code",
+   "J",
+   "To make the path of a file in the working tree relative, for example with filepath.Rel, use self.c.Git().RepoPaths.Workt"
+  ],
+  [
+   "hold",
+   "forbidden-command",
+   "J",
+   "In that case, give the whole block the alignment that it will have after the fix, and don't run just format on that file"
+  ]
+ ]
 }

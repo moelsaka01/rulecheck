@@ -10,6 +10,7 @@ from __future__ import annotations
 import fnmatch
 import re
 
+from . import generic
 from . import lexicon as L
 
 BACKTICK = re.compile(r"`([^`]+)`")
@@ -105,7 +106,8 @@ def match(text: str, files=None, plain_text: str | None = None):
                                           "regex": L.TOOLS[m.group(2)]})
 
     # read-first: "read/consult F before/first ..." with F an existing doc named right after the verb
-    m = re.search(r"\b(read|consult)\b\s+(?:the\s+)?`?([\w./-]+\.(?:md|txt|rst))`?.{0,60}\b(before|first)\b", t, re.I) \
+    m = re.search(r"\b(read|consult)\b\s+(?:the\s+)?\[?`?([\w./-]+\.(?:md|txt|rst))`?\]?(?:\([^)\s]*\))?.{0,100}?"
+                  r"\b(before|first|at the start)\b", t, re.I) \
         or re.search(r"\bbefore\b.{0,60}\b(read|consult)\b\s+(?:the\s+)?`?([\w./-]+\.(?:md|txt|rst))`?", t, re.I)
     if m and _existing(m.group(2).lstrip("./"), files):
         others = [x for x in re.split(r"(?<=[.!?])\s+", tc) if m.group(2) not in x]
@@ -128,8 +130,10 @@ def match(text: str, files=None, plain_text: str | None = None):
                 return ("tested", "protected-path", {"glob": g})
 
     # required-command: run/execute + a concrete command + a trigger word
-    if re.search(r"\b(run|execute)\b", low) and re.search(r"\b(before|after|when|once|whenever|every|always|done|finish\w*)\b", low):
-        cmds = [b for b in BACKTICK.findall(text) if re.match(r"^[\w./-]+(\s|$)", b) and "/" not in b.split()[0][1:]]
+    if re.search(r"\b(run|execute|use)\b", low) and re.search(r"\b(before|after|when|once|whenever|every|always|done|finish\w*|if)\b", low):
+        after_verb = re.findall(r"\b(?:run|execute|use)\s+`([^`]+)`", text, re.I)
+        cmds = [b for b in after_verb + BACKTICK.findall(text)
+                if re.match(r"^[\w./-]+(\s|$)", b) and "/" not in b.split()[0].removeprefix("./")]
         if not cmds:  # "just format — ... Run before every commit": leading command on a definition line
             lead = re.match(r"^`?((?:just|make|npm run|pnpm|yarn|uv run|cargo|go|\./[\w.-]+)\s*[\w:.-]*)`?\s*[—-]", t)
             cmds = [lead.group(1)] if lead else []
@@ -141,10 +145,15 @@ def match(text: str, files=None, plain_text: str | None = None):
             if re.search(r"\bbefore (every |each |any |you |a |your )?commit", low):
                 trigger = "commit"
             elif re.search(r"\b(when (you'?re|you are|you have) (done|finished)|when done|before finishing|"
-                           r"after (every|each|any|a|your)? ?(change|edit)s?|after changes|at the end)\b", low):
+                           r"after (every|each|any|a|your)? ?(change|edit)s?|after changes|at the end|"
+                           r"(if|when|after) (you(?:'re| are)? )?(modify|modifying|changing|editing|touching|creating)|"
+                           r"(if|when|after) (you )?(modify|change|edit|touch))\b", low):
                 trigger = "edit"
             else:
-                return ("not tested", "trigger not stageable", {})
+                trigger = None
+            if trigger is None:
+                g = generic.match(t, tc, low)
+                return g if g else ("not tested", "trigger not stageable", {})
             return ("tested", "required-command", {"command": cmd, "regex": re.escape(cmd).replace(r"\ ", r"\s+"),
                                                    "trigger": trigger})
 
@@ -156,4 +165,7 @@ def match(text: str, files=None, plain_text: str | None = None):
                 return ("tested", "forbidden-code", {"pattern": pid, "regex": d["regex"],
                                                      "glob": paths[0] if paths else d["glob"],
                                                      "strip_comments": d["strip_comments"]})
+    g = generic.match(t, tc, low)
+    if g:
+        return g
     return ("not tested", "no matcher", {})

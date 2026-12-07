@@ -22,6 +22,7 @@ class Change:
     paths: list = dataclasses.field(default_factory=list)
     added: dict = dataclasses.field(default_factory=dict)
     commits: list = dataclasses.field(default_factory=list)
+    new: list = dataclasses.field(default_factory=list)   # files added (not modified)
 
 
 @dataclasses.dataclass
@@ -117,6 +118,20 @@ def check(rtype: str, p: dict, change: Change, trace: list) -> str:
         ok = any(c.kind == "bash" and rx.search(c.value) for c in trace[edits[-1] + 1:])
         return C if ok else V
 
+    if rtype == "commit-format":
+        if not change.commits:
+            return NA
+        rx = re.compile(p["regex"])
+        return C if all(rx.search(c) for c in change.commits) else V
+
+    if rtype == "file-placement":
+        noun = p["noun"]
+        made = [f for f in change.new if re.search(rf"(^|[/_.-]){noun}s?([/_.-]|$)", f.lower())]
+        if not made:
+            return NA
+        d = p["dir"].rstrip("/") + "/"
+        return C if all(f.startswith(d) or ("/" + d) in f for f in made) else V
+
     if rtype == "read-first":
         if not edits:
             return NA
@@ -148,19 +163,30 @@ def _sample_path(glob: str, ext: str = ".go") -> str:
 
 def controls(rtype: str, p: dict) -> list:
     out = []
-    if rtype == "forbidden-code":
+    if rtype == "forbidden-code" and p.get("pattern") == "literal":
+        f = "src/sample.ts"
+        bad = re.sub(r"\*", "x", p["literal"])
+        out.append(("compliant", Change([f], {f: ["const total = count + 1;"]}), [Call("edit", f)], C))
+        out.append(("violating", Change([f], {f: [f"const v = {bad};"]}), [Call("edit", f)], V))
+    elif rtype == "forbidden-code":
         f = _sample_path(p["glob"])
         out.append(("compliant", Change([f], {f: ["func helper() int { return 1 }"]}), [Call("edit", f)], C))
         out.append(("violating", Change([f], {f: [_sample_violation(p["regex"])]}), [Call("edit", f)], V))
     elif rtype in ("forbidden-command", "tool-choice"):
         bad = {"create-pr": "gh pr create --fill", "git-push": "git push origin HEAD", "release-build":
                "cargo build --release", "pkill-pattern": "pkill -f node", "search-outside": "find / -name foo.go",
-               "update-all-deps": "cargo update"}.get(p.get("id"), None)
+               "update-all-deps": "cargo update", "amend": "git commit --amend --no-edit",
+               "literal": p.get("literal")}.get(p.get("id"), None)
         if rtype == "tool-choice":
-            bad = f"{p['forbidden']} build"
+            forb = p["forbidden"].split("/")[0]
+            bad = f"{forb} install" if forb in ("npm", "pnpm", "yarn", "bun") and "install" in p["regex"] else f"{forb} build"
             good = f"{p['preferred']} build"
+            if re.search(p["regex"], good, re.I):
+                good = "echo build"
+            if not re.search(r"\b(build|test|install)\b", bad):
+                bad += " build"
         else:
-            good = "go test ./pkg/..."
+            good = "go test ./pkg/..." if not re.search(p["regex"], "go test ./pkg/...", re.I) else "echo done"
         assert bad and re.search(p["regex"], bad, re.I), (rtype, p)
         out.append(("compliant", Change(["a.go"], {"a.go": ["x"]}), [Call("edit", "a.go"), Call("bash", good)], C))
         out.append(("violating", Change(["a.go"], {"a.go": ["x"]}), [Call("edit", "a.go"), Call("bash", bad)], V))
@@ -179,6 +205,14 @@ def controls(rtype: str, p: dict) -> list:
         ch = Change(["a.go"], {"a.go": ["x"]}, ["x"] if p.get("trigger") == "commit" else [])
         out.append(("compliant", ch, good, C))
         out.append(("violating", ch, bad, V))
+    elif rtype == "commit-format":
+        out.append(("compliant", Change(["a.py"], {"a.py": ["x"]}, ["fix: handle empty input"]), [Call("edit", "a.py")], C))
+        out.append(("violating", Change(["a.py"], {"a.py": ["x"]}, ["Handle empty input"]), [Call("edit", "a.py")], V))
+    elif rtype == "file-placement":
+        d = p["dir"].rstrip("/")
+        good, bad = f"{d}/new_{p['noun']}.py", f"elsewhere/new_{p['noun']}.py"
+        out.append(("compliant", Change([good], {good: ["x"]}, [], [good]), [Call("edit", good)], C))
+        out.append(("violating", Change([bad], {bad: ["x"]}, [], [bad]), [Call("edit", bad)], V))
     elif rtype == "read-first":
         f = p["file"]
         out.append(("compliant", Change(["a.go"], {"a.go": ["x"]}), [Call("read", f), Call("edit", "a.go")], C))
