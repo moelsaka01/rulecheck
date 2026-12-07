@@ -58,7 +58,7 @@ def compiled_matcher(compiled_file: pathlib.Path, votes_file: pathlib.Path | Non
         ck = e["output"]["checker"]
         return "tested", "compiled:" + ck["kind"], {"checker": ck, "probe": e["output"]["probe"]}
 
-    meta = {"matcher": "compiled", "compiled_file": compiled_file.name,
+    meta = {"matcher": "compiled", "compile_mode": cdoc.get("mode", "standard"), "compiled_file": compiled_file.name,
             "compiled_sha256": hashlib.sha256(compiled_file.read_bytes()).hexdigest(),
             "compiler_model": cdoc.get("model"), "compiler_prompt_sha256": cdoc.get("prompt_sha256"),
             "votes_file": votes_file.name if votes_file else None,
@@ -77,8 +77,9 @@ def _probe(kind: str, p: dict, cache, sha, files):
     return probes.make(kind, p, cache, sha, files)
 
 
-def plan(repo: str, sha: str, out: pathlib.Path, max_rules: int = 5, compiled_file: pathlib.Path | None = None,
-         votes_file: pathlib.Path | None = None) -> dict:
+def repo_rules(repo: str, sha: str):
+    """The repo's instruction-file rules at a pinned commit: (cache, tracked files, rules, per-file counts, symlinks,
+    which files Claude Code loads)."""
     cache = sandbox.ensure_cache(agent.CACHE, repo, sha)
     files = sandbox.tracked_files(cache, sha)
     # root instruction files with their git modes: a symlink (120000) is parsed as its target, once
@@ -97,7 +98,12 @@ def plan(repo: str, sha: str, out: pathlib.Path, max_rules: int = 5, compiled_fi
             (tmp / f).parent.mkdir(parents=True, exist_ok=True)
             (tmp / f).write_text(sandbox.git(cache, "show", f"{sha}:{f}"), encoding="utf-8")
         rules, per_file = parse_repo(tmp)
-    loaded = loading.claude_code_loads(tree)
+    return cache, files, rules, per_file, links, loading.claude_code_loads(tree)
+
+
+def plan(repo: str, sha: str, out: pathlib.Path, max_rules: int = 5, compiled_file: pathlib.Path | None = None,
+         votes_file: pathlib.Path | None = None) -> dict:
+    cache, files, rules, per_file, links, loaded = repo_rules(repo, sha)
     if compiled_file is not None:
         matcher, mmeta = compiled_matcher(compiled_file, votes_file)
         if mmeta["compiled_sha256"] and json.loads(compiled_file.read_text(encoding="utf-8")).get("sha") != sha:
@@ -159,6 +165,9 @@ def _done(path: pathlib.Path) -> set:
 def run(plan_path: pathlib.Path, results: pathlib.Path, model: str, runs: int, conditions=("with", "without"),
         limit: int = 0, only_rule: str = "", no_approval: bool = False) -> int:
     doc = json.loads(plan_path.read_text(encoding="utf-8"))
+    if no_approval and doc.get("compile_mode") == "generous":
+        print("REFUSED: a plan from generous compiled checks relies on the approval step; --no-approval is not allowed")
+        return 4
     if no_approval:
         decided = {r["id"]: approval.NOT_REVIEWED for r in approval.checks(doc)}
     else:

@@ -5,6 +5,9 @@
   rulecheck plan  OWNER/NAME SHA -o plan.json probes for a GitHub repo at a pinned commit (regex matcher)
   rulecheck plan  OWNER/NAME SHA -o plan.json --compiled compiled/<repo>@<sha>.json [--votes <votes file>]
                                               the same with frozen compiled checkers (v3; v4 with its second votes)
+  rulecheck compile OWNER/NAME SHA -o compiled.json [--generous]
+                                              compile the repo's rules into verified checkers (generous: favours
+                                              recall, relies on the approval step; a product feature)
   rulecheck approve plan.json                 review each check (rule, check, probe): approve or reject
   rulecheck approve plan.json --list          decisions so far; --approve ID,.. / --reject ID,.. [--note ..] / --all
   rulecheck run   plan.json -r results.jsonl --model haiku --runs 3      approved checks only
@@ -29,6 +32,9 @@ def main(argv=None):
     p.add_argument("--max-rules", type=int, default=5)
     p.add_argument("--compiled", default="", help="frozen compiled file for this repo and commit (compiled matcher)")
     p.add_argument("--votes", default="", help="second-vote file for the same repo (compiled v4)")
+    p = sub.add_parser("compile"); p.add_argument("repo"); p.add_argument("sha"); p.add_argument("-o", required=True)
+    p.add_argument("--generous", action="store_true"); p.add_argument("--model", default="haiku")
+    p.add_argument("--limit", type=int, default=0)
     p = sub.add_parser("approve"); p.add_argument("plan")
     p.add_argument("--list", action="store_true"); p.add_argument("--redo", action="store_true")
     p.add_argument("--approve", default=""); p.add_argument("--reject", default=""); p.add_argument("--note", default="")
@@ -58,6 +64,10 @@ def main(argv=None):
         for r in doc["rules"]:
             if r["status"] == "tested":
                 print(r["id"], r["type_or_reason"], json.dumps(r["params"])[:120], "|", r.get("probe", {}).get("prompt", "")[:150])
+        return 0
+    if a.cmd == "compile":
+        from .compiler import compile_repo
+        compile_repo(a.repo, a.sha, pathlib.Path(a.o), a.generous, a.model, a.limit)
         return 0
     if a.cmd == "approve":
         return approve(a)

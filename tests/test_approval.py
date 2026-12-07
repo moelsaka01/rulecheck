@@ -104,3 +104,28 @@ class CompiledMatcher(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Generous(unittest.TestCase):
+    def test_generous_plan_cannot_skip_approval(self):
+        with tempfile.TemporaryDirectory() as td:
+            k = compiled.text_key
+            cf = pathlib.Path(td) / "c.json"
+            cf.write_text(json.dumps({"sha": "c" * 40, "mode": "generous", "model": "haiku", "prompt_sha256": "g",
+                                      "by_text": {k("Use pnpm."): {"tested": True, "output": {"checkable": True,
+                                      "checker": {"kind": "command", "regex": "npm", "must": "absent"}, "probe": "Add x."}}}}))
+            _, meta = runner.compiled_matcher(cf)
+            self.assertEqual(meta["compile_mode"], "generous")
+            plan = plan_doc()
+            plan["compile_mode"] = "generous"
+            pp = pathlib.Path(td) / "plan.json"
+            pp.write_text(json.dumps(plan))
+            self.assertEqual(runner.run(pp, pathlib.Path(td) / "r.jsonl", "haiku", 1, no_approval=True), 4)
+
+    def test_generous_prompt_differs_only_in_the_checkability_step(self):
+        root = pathlib.Path(__file__).resolve().parents[1] / "compiled"
+        std = (root / "PROMPT.md").read_text(encoding="utf-8")
+        gen = (root / "PROMPT_GENEROUS.md").read_text(encoding="utf-8")
+        cut = lambda s: (s[:s.index("1. Decide whether")], s[s.index("2. If checkable"):])
+        self.assertEqual(cut(std), cut(gen))
+        self.assertIn("Generous mode", gen)

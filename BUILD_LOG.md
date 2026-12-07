@@ -541,3 +541,20 @@ text was read.
   author-C / AI-not-C (J 24, U 5, NR 5, in proportion), 6 are other disagreements. Columns: rule text, the author's
   label, the AI label; no matcher output. Instructions in `rater/REVIEW_INSTRUCTIONS.md`. The author's original labels
   file is unchanged (sha256 `4fe2a9c9…`).
+
+## 2026-12-07: product, `rulecheck compile` and `--generous` mode (Deviation 6 item 6: a product feature, not a study result)
+- `rulecheck compile OWNER/NAME SHA -o compiled.json [--generous]` (`rulecheck/compiler.py`): one headless Haiku call
+  per rule text in the files Claude Code loads, then the study's deterministic verification. The output has the
+  frozen-file format that `plan --compiled` reads. Resumable; refuses to mix modes, models, prompts or commits in one
+  file. Rules in never-loaded files are listed, not compiled. `runner.repo_rules` now serves both `plan` and `compile`.
+- **Standard mode** uses `compiled/PROMPT.md`, the study's compiler prompt. **Generous mode** uses
+  `compiled/PROMPT_GENEROUS.md`: identical except step 1, which writes a check whenever the rule names something
+  concrete (tool, command, path, construct, name pattern, commit format, order), tests the concrete core of rules with
+  fuzzy edges, and says in `reason` what the check leaves out. It still refuses pure descriptions, pure judgement, and
+  rules about humans/PRs/CI/deploys. Verification is unchanged. A test checks that the two prompts differ only in step 1.
+- **Approval is required:** plans from a generous compile record `compile_mode: generous`, and `run --no-approval` is
+  refused for them. The report shows the matcher; the plan records the mode and hashes.
+- Tried on mermaid (6 calls, product check only): 5 checkable, 4 verified, 1 rejected by verification (missing
+  example). One verified check keys on a commit hash in an `expr`: exactly the kind of check the approval step is for.
+- Not gated, not scored as a study result, not used in study runs.
+- Tests: 59 pass.
