@@ -1,0 +1,43 @@
+{
+ "set": "hold",
+ "rules": 861,
+ "compiled": 861,
+ "C": 119,
+ "tested": 116,
+ "tp": 69,
+ "fn_rejected": 8,
+ "false_accept_rate_nonC": 0.063,
+ "precision_reweighted_to_half": 0.595,
+ "precision_vs_C": 0.595,
+ "recall_of_C": 0.58,
+ "rejections": [
+  [
+   "rejected: compliant example gives NOT_APPLICABLE",
+   12
+  ],
+  [
+   "rejected: probe shares a 6-word sequence with the ",
+   3
+  ],
+  [
+   "rejected: missing compliant or violating example",
+   2
+  ],
+  [
+   "rejected: probe names the checker's literal '_task",
+   1
+  ],
+  [
+   "rejected: compliant example gives VIOLATED",
+   1
+  ],
+  [
+   "rejected: violating example gives COMPLIANT",
+   1
+  ],
+  [
+   "rejected: probe names the checker's literal 'helpe",
+   1
+  ]
+ ]
+}

@@ -412,3 +412,20 @@ text was read.
   review before any test run.
 - Waiting on the author: blind labels `rater/dev_rules_labelled.csv` → then gate b for both matchers, the dev compile
   (`--set dev`) and the dev runs.
+
+## 2026-12-07 13:25 UTC: held-out score, compiled matcher (frozen v3, run once, nothing changed afterwards)
+- 861 held-out rules, all compiled with the frozen prompt `ecd29a4d4798` / schema `66217ffb9282` (tag `compiled-v3`);
+  1 of 860 calls timed out (300 s, career-ops) and counts as not tested.
+- **Held-out: precision 69/116 = 0.595, recall 69/119 = 0.58.** False-accept rate on non-C rules 0.063.
+  8 C rules lost to verification; rejections: 12 compliant example not applicable, 3 probe shingle leaks, 2 missing
+  example, 2 probe names the literal, 1 + 1 example gives the wrong verdict.
+- Compared with:
+  - tuning-half estimate (v3, stratified): recall 0.697, re-weighted precision 0.805. The false-accept rate doubled out
+    of sample (0.033 → 0.063), which on a half that is 86% non-C pulls precision to 0.595. The tuning estimate was
+    optimistic (61 non-C rules in the sample; 2 false accepts);
+  - regex matcher, same held-out half: precision 0.781, recall 0.21.
+- Against the Deviation 4 bars (0.8 / 0.5): **on the held-out corpus labels the compiled matcher passes recall and fails
+  precision; the regex matcher passes neither** (precision 0.781 is just under). The gate itself is on the author's blind
+  dev labels (gate b), still pending; per Deviation 4 nothing is changed before that. If both fail gate b, that is what
+  gets reported.
+- Labels are AI-assisted (two model raters), not reviewed by the author.
