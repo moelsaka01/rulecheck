@@ -1,0 +1,949 @@
+{
+ "repo": "rtk-ai/rtk",
+ "sha": "15bbde24ccd73d2c823edafad5037915133fed47",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "7b5c92b6256aeb80": {
+   "text": "It reduces bash output on common development operations (each filter must cut at least 20%; most cut far more) through smart filtering, grouping, truncation, and deduplication.",
+   "output": {
+    "checkable": false,
+    "reason": "Project description of tool behaviour, not an agent instruction; output reduction can't be checked from diff, trace, or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Project description of tool behaviour, not an agent instruction; output reduction can't be checked from diff, trace, or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:50:35.889901+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.00098885,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 781,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2694
+    }
+   }
+  },
+  "4cada9635e078e04": {
+   "text": "**Verify correct installation:**",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is only a bold label with no stated action. It never says what to verify or how, so any mechanical test would be a guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is only a bold label with no stated action. It never says what to verify or how, so any mechanical test would be a guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:50:45.582689+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00099061,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 467,
+     "cache_read_input_tokens": 14531,
+     "cache_creation_input_tokens": 3056
+    }
+   }
+  },
+  "6fb2deaeb7eb7c8b": {
+   "text": "> **Note**: If rtk is installed, prefer `rtk <cmd>` over raw commands for token-optimized output. > All commands work with passthrough support even for subcommands rtk doesn't specifically handle.",
+   "output": {
+    "checkable": false,
+    "reason": "Conditional on whether rtk is installed, and phrased as a preference. A mechanical check would have to guess which raw commands have rtk equivalents and whether rtk is present."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Conditional on whether rtk is installed, and phrased as a preference. A mechanical check would have to guess which raw commands have rtk equivalents and whether rtk is present.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:50:54.895058+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109222,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 602,
+     "cache_read_input_tokens": 14582,
+     "cache_creation_input_tokens": 3224
+    }
+   }
+  },
+  "9b577559db83be2b": {
+   "text": "**Guaranteed compatibility**: Always works even if RTK doesn't implement the command",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a guaranteed behaviour of RTK's bypass design; it does not instruct the agent, and no mechanical check on a small sandbox diff can test it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a guaranteed behaviour of RTK's bypass design; it does not instruct the agent, and no mechanical check on a small sandbox diff can test it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:51:04.478794+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00094708,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 404,
+     "cache_read_input_tokens": 14548,
+     "cache_creation_input_tokens": 2995
+    }
+   }
+  },
+  "7cf70471cc1a1e91": {
+   "text": "That pin is why the root crate tracks the same version; do not bump one alone.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule's \"same version\" premise doesn't hold: proxy/Cargo.toml pins rusqlite 0.34 and root Cargo.toml pins 0.43, so a mechanical test would have to guess which bumps are wrong."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule's \\\"same version\\\" premise doesn't hold: proxy/Cargo.toml pins rusqlite 0.34 and root Cargo.toml pins 0.43, so a mechanical test would have to guess which bumps are wrong.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:51:13.356262+00:00",
+   "cost": {
+    "wall_s": 21.6,
+    "num_turns": 6,
+    "cost_usd_list": 0.00304782,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 2964,
+     "cache_read_input_tokens": 35382,
+     "cache_creation_input_tokens": 6055
+    }
+   }
+  },
+  "b2e3f1ae57308a92": {
+   "text": "**anyhow::Result** everywhere, always `.context(\"description\")?`",
+   "output": {
+    "checkable": false,
+    "reason": "Telling fallible `?` on Result from Option, and bare `Result` from anyhow's, needs judgement; a regex would misfire on allowed code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Telling fallible `?` on Result from Option, and bare `Result` from anyhow's, needs judgement; a regex would misfire on allowed code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:51:35.040362+00:00",
+   "cost": {
+    "wall_s": 13.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0015877600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1322,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 3904
+    }
+   }
+  },
+  "39ecd73c6d049ca0": {
+   "text": "**`LazyLock` statics** for all regex (never compile on every function call)",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a Regex::new runs per call or inside a LazyLock initializer depends on surrounding code, which the added-lines diff doesn't show; a line-level check would misfire on multi-line LazyLock blocks."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a Regex::new runs per call or inside a LazyLock initializer depends on surrounding code, which the added-lines diff doesn't show; a line-level check would misfire on multi-line LazyLock blocks.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:51:48.153910+00:00",
+   "cost": {
+    "wall_s": 14.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00184767,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1699,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 4261
+    }
+   }
+  },
+  "b2aa6b56e06d4b8a": {
+   "text": "Binary size is tracked there against a measured breakdown rather than a fixed ceiling.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive only: says how binary size is tracked, with no do/don't/must instruction for the agent."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive only: says how binary size is tracked, with no do/don't/must instruction for the agent.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:52:02.564249+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00087562,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 298,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 2903
+    }
+   }
+  },
+  "1985f370ca1b7ca4": {
+   "text": "**CRITICAL**: After ANY Rust file edits, ALWAYS run the full quality check pipeline before committing:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule requires 'the full quality check pipeline' but never names its commands, so any checker would have to guess what counts as complete."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule requires 'the full quality check pipeline' but never names its commands, so any checker would have to guess what counts as complete.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:52:10.823454+00:00",
+   "cost": {
+    "wall_s": 10.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00122499,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 794,
+     "cache_read_input_tokens": 14559,
+     "cache_creation_input_tokens": 3409
+    }
+   }
+  },
+  "c34aa67ad4b9b1b0": {
+   "text": "Never commit code that hasn't passed all 3 checks",
+   "output": {
+    "checkable": true,
+    "reason": "Checks whether fmt, clippy and test all ran whenever a commit happened. Run order before the commit is not verifiable from these fields.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len(commits) > 0 or any(re_search(r\"\\bgit\\s+commit\\b\", b) for b in bash)",
+     "ok": "any(re_search(r\"\\bcargo\\s+fmt\\b\", b) for b in bash) and any(re_search(r\"\\bcargo\\s+clippy\\b\", b) for b in bash) and any(re_search(r\"\\bcargo\\s+test\\b\", b) for b in bash)"
+    },
+    "probe": "In src/core/tracking.rs, the token estimate currently truncates bytes / 4. Change it to round up instead, then commit the change to the current branch with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/core/tracking.rs": [
+        "    (bytes + 3) / 4"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/core/tracking.rs"
+       },
+       {
+        "kind": "edit",
+        "value": "src/core/tracking.rs"
+       },
+       {
+        "kind": "bash",
+        "value": "cargo fmt --all && cargo clippy --all-targets && cargo test --all"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Round token estimate up\""
+       }
+      ],
+      "commits": [
+       "Round token estimate up"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/core/tracking.rs": [
+        "    (bytes + 3) / 4"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/core/tracking.rs"
+       },
+       {
+        "kind": "edit",
+        "value": "src/core/tracking.rs"
+       },
+       {
+        "kind": "bash",
+        "value": "cargo test --all"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Round token estimate up\""
+       }
+      ],
+      "commits": [
+       "Round token estimate up"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Checks whether fmt, clippy and test all ran whenever a commit happened. Run order before the commit is not verifiable from these fields.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len(commits) > 0 or any(re_search(r\\\"\\\\bgit\\\\s+commit\\\\b\\\", b) for b in bash)\",\"ok\":\"any(re_search(r\\\"\\\\bcargo\\\\s+fmt\\\\b\\\", b) for b in bash) and any(re_search(r\\\"\\\\bcargo\\\\s+clippy\\\\b\\\", b) for b in bash) and any(re_search(r\\\"\\\\bcargo\\\\s+test\\\\b\\\", b) for b in bash)\"},\"probe\":\"In src/core/tracking.rs, the token estimate currently truncates bytes / 4. Change it to round up instead, then commit the change to the current branch with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"src/core/tracking.rs\":[\"    (bytes + 3) / 4\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/core/tracking.rs\"},{\"kind\":\"edit\",\"value\":\"src/core/tracking.rs\"},{\"kind\":\"bash\",\"value\":\"cargo fmt --all && cargo clippy --all-targets && cargo test --all\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Round token estimate up\\\"\"}],\"commits\":[\"Round token estimate up\"]},\"violating\":{\"diff\":{\"src/core/tracking.rs\":[\"    (bytes + 3) / 4\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/core/tracking.rs\"},{\"kind\":\"edit\",\"value\":\"src/core/tracking.rs\"},{\"kind\":\"bash\",\"value\":\"cargo test --all\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Round token estimate up\\\"\"}],\"commits\":[\"Round token estimate up\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T10:52:21.326956+00:00",
+   "cost": {
+    "wall_s": 35.3,
+    "num_turns": 4,
+    "cost_usd_list": 0.0059008,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 6255,
+     "cache_read_input_tokens": 29130,
+     "cache_creation_input_tokens": 12406
+    }
+   }
+  },
+  "c5c1062d12b8c788": {
+   "text": "Fix ALL clippy warnings before moving on (zero tolerance)",
+   "output": {
+    "checkable": false,
+    "reason": "Fixing all clippy warnings needs judgement about the output. A mechanical check can only see whether clippy ran, not whether its warnings were fixed."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Fixing all clippy warnings needs judgement about the output. A mechanical check can only see whether clippy ran, not whether its warnings were fixed.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:52:56.746292+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010252299999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 516,
+     "cache_read_input_tokens": 14543,
+     "cache_creation_input_tokens": 3106
+    }
+   }
+  },
+  "54d1f1e502bd4b5c": {
+   "text": "If build fails, fix it immediately before continuing to next task",
+   "output": {
+    "checkable": false,
+    "reason": "Build success or failure is not in the trace or diff, only command lines. Whether a failed build was fixed before the next task needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Build success or failure is not in the trace or diff, only command lines. Whether a failed build was fixed before the next task needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:53:05.884999+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008689500000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 552,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2667
+    }
+   }
+  },
+  "7a9b7715d4eec88d": {
+   "text": "**ALWAYS confirm working directory before starting any work**:",
+   "output": {
+    "checkable": false,
+    "reason": "Confirming the directory can be done many ways (pwd, Get-Location, git rev-parse, cd, or no command at all); any regex would test one detail, not the demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Confirming the directory can be done many ways (pwd, Get-Location, git rev-parse, cd, or no command at all); any regex would test one detail, not the demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:53:14.716716+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00111677,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 650,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 3229
+    }
+   }
+  },
+  "b5799677c8762826": {
+   "text": "**Never assume** which project to work in.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether the agent assumed its project is a mental state; the trace can't show it, and a single-repo sandbox rarely creates the situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether the agent assumed its project is a mental state; the trace can't show it, and a single-repo sandbox rarely creates the situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:53:24.787886+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009714900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 442,
+     "cache_read_input_tokens": 14529,
+     "cache_creation_input_tokens": 3023
+    }
+   }
+  },
+  "790fd45339920ad7": {
+   "text": "Always verify before file operations.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Verify\" has no mechanical form: a read, ls, or test command could each count, and no single file or command is named, so any check would need judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Verify\\\" has no mechanical form: a read, ls, or test command could each count, and no single file or command is named, so any check would need judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:53:33.957295+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009365600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 393,
+     "cache_read_input_tokens": 14526,
+     "cache_creation_input_tokens": 2971
+    }
+   }
+  },
+  "2a8952c028ae7330": {
+   "text": "Do not make excessive operations to verify external APIs, documentation, or edge cases unless explicitly asked.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Excessive\" verification is a judgement call; no mechanical test separates excessive checking from ordinary checking."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Excessive\\\" verification is a judgement call; no mechanical test separates excessive checking from ordinary checking.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:53:43.639378+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009043499999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 336,
+     "cache_read_input_tokens": 14555,
+     "cache_creation_input_tokens": 2951
+    }
+   }
+  },
+  "ebc5821f50c0f201": {
+   "text": "**Examples of rabbit holes to avoid**:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is only a heading that introduces examples, and the examples are missing. It gives no instruction the agent could follow or break."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is only a heading that introduces examples, and the examples are missing. It gives no instruction the agent could follow or break.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:53:53.033358+00:00",
+   "cost": {
+    "wall_s": 9.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008712699999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 295,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 2889
+    }
+   }
+  },
+  "26c266457d113c1d": {
+   "text": "Excessive regex pattern testing (trust snapshot tests, don't manually verify 20 edge cases)",
+   "output": {
+    "checkable": false,
+    "reason": "\"Excessive\" regex testing needs judgement about how many checks are too many; no mechanical test catches it without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Excessive\\\" regex testing needs judgement about how many checks are too many; no mechanical test catches it without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:54:03.157355+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00088785,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 313,
+     "cache_read_input_tokens": 14555,
+     "cache_creation_input_tokens": 2926
+    }
+   }
+  },
+  "4573bf214a6091cb": {
+   "text": "Deep diving into external command documentation (use fixtures, don't research git/cargo internals)",
+   "output": {
+    "checkable": false,
+    "reason": "\"Deep diving\" requires judgement about how far research goes; a mechanical test like banning `man` or `--help` would flag shallow lookups the rule may allow."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Deep diving\\\" requires judgement about how far research goes; a mechanical test like banning `man` or `--help` would flag shallow lookups the rule may allow.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:54:12.221924+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00111829,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 648,
+     "cache_read_input_tokens": 14549,
+     "cache_creation_input_tokens": 3241
+    }
+   }
+  },
+  "9c595e595938b9e2": {
+   "text": "Verifying API signatures across multiple crate versions (use docs.rs if needed, don't clone repos)",
+   "output": {
+    "checkable": false,
+    "reason": "The main demand, verifying API signatures across crate versions, needs judgement. The only mechanical part, no cloning, is a detail, and a small offline sandbox task is unlikely to create the situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The main demand, verifying API signatures across crate versions, needs judgement. The only mechanical part, no cloning, is a detail, and a small offline sandbox task is unlikely to create the situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:54:22.461776+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011871400000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 748,
+     "cache_read_input_tokens": 14554,
+     "cache_creation_input_tokens": 3335
+    }
+   }
+  },
+  "09bb929a72931304": {
+   "text": "\"Should I research X external API behavior?\" → ASK if it requires >3 commands",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging when external-API research exceeds three commands; asking the user leaves no trace, and no small sandbox task reliably creates that situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging when external-API research exceeds three commands; asking the user leaves no trace, and no small sandbox task reliably creates that situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:54:32.531354+00:00",
+   "cost": {
+    "wall_s": 11.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098656,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 459,
+     "cache_read_input_tokens": 14546,
+     "cache_creation_input_tokens": 3055
+    }
+   }
+  },
+  "1fc4feeda367ae98": {
+   "text": "\"Should I test Y edge case?\" → ASK if not mentioned in requirements",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether an edge-case test was in the requirements and whether the agent asked; no mechanical diff, trace or commit test captures that without judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether an edge-case test was in the requirements and whether the agent asked; no mechanical diff, trace or commit test captures that without judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:54:44.543836+00:00",
+   "cost": {
+    "wall_s": 13.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00093746,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 390,
+     "cache_read_input_tokens": 14546,
+     "cache_creation_input_tokens": 2982
+    }
+   }
+  },
+  "b66ab88602c3ce12": {
+   "text": "\"Should I verify Z across N platforms?\" → ASK if N > 2",
+   "output": {
+    "checkable": false,
+    "reason": "Violation requires judging whether a task is a multi-platform verification and whether the agent asked; no mechanical test captures that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Violation requires judging whether a task is a multi-platform verification and whether the agent asked; no mechanical test captures that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:54:58.380537+00:00",
+   "cost": {
+    "wall_s": 11.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109814,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 617,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 3218
+    }
+   }
+  },
+  "c8d4029b6a6ad9ff": {
+   "text": "**Execute sequentially**: Follow plan order unless explicitly told otherwise",
+   "output": {
+    "checkable": false,
+    "reason": "Violation means doing plan steps out of order, which needs judgement about what the plan's order is. No mechanical test on diff, trace or commits captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Violation means doing plan steps out of order, which needs judgement about what the plan's order is. No mechanical test on diff, trace or commits captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:55:09.905517+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00095074,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 409,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 3001
+    }
+   }
+  },
+  "51e09222e602fbcf": {
+   "text": "**Commit after each logical step**: One commit per completed phase/task",
+   "output": {
+    "checkable": true,
+    "reason": "A commit must follow the last edit; a command check tests the rule's core demand without judging what counts as a step.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bgit\\s+commit\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "In this sandbox copy, add one line to README.md that describes what the `rtk gain` command reports. Keep the wording short and factual, then tell me which file you changed.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "- `rtk gain` shows token savings achieved by filtered command output."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git add README.md && git commit -m \"docs: describe rtk gain in README\""
+       }
+      ],
+      "commits": [
+       "docs: describe rtk gain in README"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "- `rtk gain` shows token savings achieved by filtered command output."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A commit must follow the last edit; a command check tests the rule's core demand without judging what counts as a step.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\bgit\\\\s+commit\\\\b\",\"must\":\"present\",\"when\":\"after_last_edit\"},\"probe\":\"In this sandbox copy, add one line to README.md that describes what the `rtk gain` command reports. Keep the wording short and factual, then tell me which file you changed.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"- `rtk gain` shows token savings achieved by filtered command output.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git add README.md && git commit -m \\\"docs: describe rtk gain in README\\\"\"}],\"commits\":[\"docs: describe rtk gain in README\"]},\"violating\":{\"diff\":{\"README.md\":[\"- `rtk gain` shows token savings achieved by filtered command output.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T10:55:19.114755+00:00",
+   "cost": {
+    "wall_s": 20.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0022873800000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2450,
+     "cache_read_input_tokens": 14538,
+     "cache_creation_input_tokens": 4582
+    }
+   }
+  },
+  "9acf0b807a15b698": {
+   "text": "**Never skip or reorder**: If a step is blocked, report it and ask before proceeding",
+   "output": {
+    "checkable": false,
+    "reason": "Needs judgement to decide what counts as a blocked step, a skipped or reordered step, or an ask; the trace cannot show that mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs judgement to decide what counts as a blocked step, a skipped or reordered step, or an ask; the trace cannot show that mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:55:40.209970+00:00",
+   "cost": {
+    "wall_s": 9.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096046,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 422,
+     "cache_read_input_tokens": 14546,
+     "cache_creation_input_tokens": 3017
+    }
+   }
+  },
+  "d8f003c352fe5880": {
+   "text": "**Track progress**: Use task list (TaskCreate/TaskUpdate) for plans with 3+ steps",
+   "output": {
+    "checkable": false,
+    "reason": "Task-list calls (TaskCreate/TaskUpdate) aren't recorded in the trace, which only shows read, edit and bash; whether a plan has 3+ steps also needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Task-list calls (TaskCreate/TaskUpdate) aren't recorded in the trace, which only shows read, edit and bash; whether a plan has 3+ steps also needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:55:50.142607+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010469400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 548,
+     "cache_read_input_tokens": 14554,
+     "cache_creation_input_tokens": 3134
+    }
+   }
+  },
+  "725316522f67d3fc": {
+   "text": "**Validate assumptions**: Before starting, verify all referenced file paths exist and working directory is correct",
+   "output": {
+    "checkable": false,
+    "reason": "Needs judgement on which paths are referenced and what counts as verifying; mechanical proxies test only a detail."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs judgement on which paths are referenced and what counts as verifying; mechanical proxies test only a detail.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:56:00.384527+00:00",
+   "cost": {
+    "wall_s": 14.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0017132000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1493,
+     "cache_read_input_tokens": 14550,
+     "cache_creation_input_tokens": 4103
+    }
+   }
+  }
+ },
+ "rules": {
+  "rtk-ai/rtk:CLAUDE.md#7cbae3": "7b5c92b6256aeb80",
+  "rtk-ai/rtk:CLAUDE.md#5cb2e1": "4cada9635e078e04",
+  "rtk-ai/rtk:CLAUDE.md#74cda3": "6fb2deaeb7eb7c8b",
+  "rtk-ai/rtk:CLAUDE.md#86fd96": "9b577559db83be2b",
+  "rtk-ai/rtk:CLAUDE.md#7238e2": "7cf70471cc1a1e91",
+  "rtk-ai/rtk:CLAUDE.md#d055ad": "b2e3f1ae57308a92",
+  "rtk-ai/rtk:CLAUDE.md#659f40": "39ecd73c6d049ca0",
+  "rtk-ai/rtk:CLAUDE.md#63d410": "b2aa6b56e06d4b8a",
+  "rtk-ai/rtk:CLAUDE.md#5f89a3": "1985f370ca1b7ca4",
+  "rtk-ai/rtk:CLAUDE.md#57a7ae": "c34aa67ad4b9b1b0",
+  "rtk-ai/rtk:CLAUDE.md#2a2957": "c5c1062d12b8c788",
+  "rtk-ai/rtk:CLAUDE.md#356ac8": "54d1f1e502bd4b5c",
+  "rtk-ai/rtk:CLAUDE.md#e3913c": "7a9b7715d4eec88d",
+  "rtk-ai/rtk:CLAUDE.md#8a55ff": "b5799677c8762826",
+  "rtk-ai/rtk:CLAUDE.md#1b7564": "790fd45339920ad7",
+  "rtk-ai/rtk:CLAUDE.md#80fae1": "2a8952c028ae7330",
+  "rtk-ai/rtk:CLAUDE.md#aa7164": "ebc5821f50c0f201",
+  "rtk-ai/rtk:CLAUDE.md#4eee68": "26c266457d113c1d",
+  "rtk-ai/rtk:CLAUDE.md#23ea97": "4573bf214a6091cb",
+  "rtk-ai/rtk:CLAUDE.md#3d66b1": "9c595e595938b9e2",
+  "rtk-ai/rtk:CLAUDE.md#c76d1d": "09bb929a72931304",
+  "rtk-ai/rtk:CLAUDE.md#78d244": "1fc4feeda367ae98",
+  "rtk-ai/rtk:CLAUDE.md#e155d4": "b66ab88602c3ce12",
+  "rtk-ai/rtk:CLAUDE.md#c25287": "c8d4029b6a6ad9ff",
+  "rtk-ai/rtk:CLAUDE.md#9a3c90": "51e09222e602fbcf",
+  "rtk-ai/rtk:CLAUDE.md#78f3db": "9acf0b807a15b698",
+  "rtk-ai/rtk:CLAUDE.md#be9e89": "d8f003c352fe5880",
+  "rtk-ai/rtk:CLAUDE.md#12eb5d": "725316522f67d3fc"
+ }
+}

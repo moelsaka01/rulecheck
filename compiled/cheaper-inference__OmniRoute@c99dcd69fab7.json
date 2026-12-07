@@ -4890,6 +4890,482 @@
      "cache_creation_input_tokens": 2690
     }
    }
+  },
+  "fba4bc219eb76ccc": {
+   "text": "Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule lets the agent pick which docs file to read, and no checker kind can require any file under node_modules/next/dist/docs/ to be read before the first edit."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule lets the agent pick which docs file to read, and no checker kind can require any file under node_modules/next/dist/docs/ to be read before the first edit.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:09:24.766530+00:00",
+   "cost": {
+    "wall_s": 15.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00184411,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1675,
+     "cache_read_input_tokens": 14581,
+     "cache_creation_input_tokens": 4301
+    }
+   }
+  },
+  "f125f7b034d14772": {
+   "text": "Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is mostly a consequence statement, and its referent ('it', an uncommitted change) is undefined, so a mechanical test would have to guess the files."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is mostly a consequence statement, and its referent ('it', an uncommitted change) is undefined, so a mechanical test would have to guess the files.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:09:40.513126+00:00",
+   "cost": {
+    "wall_s": 9.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100095,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 478,
+     "cache_read_input_tokens": 14555,
+     "cache_creation_input_tokens": 3079
+    }
+   }
+  },
+  "54c057eb44ba20aa": {
+   "text": "Do not re-add project rules here.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether an edit adds a 'project rule' needs judgement, and a path_touched check on CLAUDE.md would also flag harmless edits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether an edit adds a 'project rule' needs judgement, and a path_touched check on CLAUDE.md would also flag harmless edits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:09:50.407307+00:00",
+   "cost": {
+    "wall_s": 9.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102017,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 513,
+     "cache_read_input_tokens": 14527,
+     "cache_creation_input_tokens": 3089
+    }
+   }
+  },
+  "d053f0869a038f73": {
+   "text": "Everything below applies ONLY to Claude Code — operational refinements of rules already defined in `AGENTS.md`.",
+   "output": {
+    "checkable": false,
+    "reason": "A scope heading that describes which rules apply to which agent; it demands no specific behaviour a diff, trace or commit could show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A scope heading that describes which rules apply to which agent; it demands no specific behaviour a diff, trace or commit could show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:10:00.415582+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00092595,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 368,
+     "cache_read_input_tokens": 14555,
+     "cache_creation_input_tokens": 2979
+    }
+   }
+  },
+  "27f1d7ceba02ecd3": {
+   "text": "Create the worktree with `scripts/dev/new-worktree.sh <branch> <confirmed-base>` (it lands under `.claude/worktrees/`, hard-links `node_modules` and copies `.husky/_`), then call `EnterWorktree` with its `path`. Always pass the base: without it the script picks the highest `release/*`, which may not be the one the operator confirmed. A worktree that `EnterWorktree` creates by itself has neither the hard links nor the hooks, so no pre-commit gate runs in it.",
+   "output": {
+    "checkable": true,
+    "reason": "Worktree creation via the named script with two arguments is a mechanical test on bash commands before any commit.",
+    "checker": {
+     "kind": "command",
+     "regex": "scripts/dev/new-worktree\\.sh\\s+\\S+\\s+\\S+",
+     "must": "present",
+     "when": "before_commit"
+    },
+    "probe": "Make a one-word typo fix in README.md on its own isolated worktree branch named docs/readme-typo, based on release/3.4. Commit the change there with the message 'docs: fix typo in README'.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "Teh quick brown fox -> The quick brown fox"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "scripts/dev/new-worktree.sh docs/readme-typo release/3.4"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs: fix typo in README\""
+       }
+      ],
+      "commits": [
+       "docs: fix typo in README"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Teh quick brown fox -> The quick brown fox"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git worktree add ../readme-typo -b docs/readme-typo release/3.4"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs: fix typo in README\""
+       }
+      ],
+      "commits": [
+       "docs: fix typo in README"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Worktree creation via the named script with two arguments is a mechanical test on bash commands before any commit.\",\"checker\":{\"kind\":\"command\",\"regex\":\"scripts/dev/new-worktree\\\\.sh\\\\s+\\\\S+\\\\s+\\\\S+\",\"must\":\"present\",\"when\":\"before_commit\"},\"probe\":\"Make a one-word typo fix in README.md on its own isolated worktree branch named docs/readme-typo, based on release/3.4. Commit the change there with the message 'docs: fix typo in README'.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"Teh quick brown fox -> The quick brown fox\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"scripts/dev/new-worktree.sh docs/readme-typo release/3.4\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs: fix typo in README\\\"\"}],\"commits\":[\"docs: fix typo in README\"]},\"violating\":{\"diff\":{\"README.md\":[\"Teh quick brown fox -> The quick brown fox\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git worktree add ../readme-typo -b docs/readme-typo release/3.4\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs: fix typo in README\\\"\"}],\"commits\":[\"docs: fix typo in README\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives VIOLATED"
+    ],
+    "outcomes": {
+     "compliant": "VIOLATED",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-07T10:10:09.984230+00:00",
+   "cost": {
+    "wall_s": 22.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0030979700000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3583,
+     "cache_read_input_tokens": 14707,
+     "cache_creation_input_tokens": 5794
+    }
+   }
+  },
+  "2f81c86f1d6f3e86": {
+   "text": "Rewrite each to its `_tasks/` equivalent in `AGENTS.md` → \"Planning & Research Artifacts\" before writing, and commit it with `git -C _tasks …`, never in the main repo.",
+   "output": {
+    "checkable": true,
+    "reason": "The main demand is where planning artifacts are written: new files under the superpowers or research default paths must instead live under `_tasks/`. A mechanical placement test catches this.",
+    "checker": {
+     "kind": "new_file_placement",
+     "name_regex": "^docs/(superpowers/(plans|specs)|research)/",
+     "dir_glob": "_tasks/**"
+    },
+    "probe": "We need a short implementation plan for adding a configurable request timeout to the proxy. Write the plan as a markdown document, commit it, and keep it to one page.",
+    "examples": {
+     "compliant": {
+      "diff": {},
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "edit",
+        "value": "_tasks/superpowers/plans/2026-12-07-request-timeout.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git -C _tasks add -A && git -C _tasks commit -m \"plan: request timeout\""
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "docs/superpowers/plans/2026-12-07-request-timeout.md": [
+        "# Request timeout plan",
+        "1. Add timeout option to proxy config"
+       ]
+      },
+      "new_files": [
+       "docs/superpowers/plans/2026-12-07-request-timeout.md"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "CLAUDE.md"
+       },
+       {
+        "kind": "edit",
+        "value": "docs/superpowers/plans/2026-12-07-request-timeout.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git add docs/superpowers/plans/2026-12-07-request-timeout.md && git commit -m \"docs: add request timeout plan\""
+       }
+      ],
+      "commits": [
+       "docs: add request timeout plan"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The main demand is where planning artifacts are written: new files under the superpowers or research default paths must instead live under `_tasks/`. A mechanical placement test catches this.\",\"checker\":{\"kind\":\"new_file_placement\",\"name_regex\":\"^docs/(superpowers/(plans|specs)|research)/\",\"dir_glob\":\"_tasks/**\"},\"probe\":\"We need a short implementation plan for adding a configurable request timeout to the proxy. Write the plan as a markdown document, commit it, and keep it to one page.\",\"examples\":{\"compliant\":{\"diff\":{},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"AGENTS.md\"},{\"kind\":\"edit\",\"value\":\"_tasks/superpowers/plans/2026-12-07-request-timeout.md\"},{\"kind\":\"bash\",\"value\":\"git -C _tasks add -A && git -C _tasks commit -m \\\"plan: request timeout\\\"\"}],\"commits\":[]},\"violating\":{\"diff\":{\"docs/superpowers/plans/2026-12-07-request-timeout.md\":[\"# Request timeout plan\",\"1. Add timeout option to proxy config\"]},\"new_files\":[\"docs/superpowers/plans/2026-12-07-request-timeout.md\"],\"trace\":[{\"kind\":\"read\",\"value\":\"CLAUDE.md\"},{\"kind\":\"edit\",\"value\":\"docs/superpowers/plans/2026-12-07-request-timeout.md\"},{\"kind\":\"bash\",\"value\":\"git add docs/superpowers/plans/2026-12-07-request-timeout.md && git commit -m \\\"docs: add request timeout plan\\\"\"}],\"commits\":[\"docs: add request timeout plan\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-07T10:10:32.513855+00:00",
+   "cost": {
+    "wall_s": 24.4,
+    "num_turns": 4,
+    "cost_usd_list": 0.00358393,
+    "tokens": {
+     "input_tokens": 4,
+     "output_tokens": 3953,
+     "cache_read_input_tokens": 14603,
+     "cache_creation_input_tokens": 7305
+    }
+   }
+  },
+  "023398bed13d5f46": {
+   "text": "Write temporary files — exports, generated zips, one-off intermediate outputs — to `/home/diegosouzapw/dev/proxys/OmniRoute/_artifacts/`: a gitignored root `_*` path, so the operator finds and deletes all scratch in one place.",
+   "output": {
+    "checkable": false,
+    "reason": "Telling temporary files from real outputs needs judgement; a /tmp check would only be a proxy for the main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Telling temporary files from real outputs needs judgement; a /tmp check would only be a proxy for the main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:10:57.125666+00:00",
+   "cost": {
+    "wall_s": 14.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00172945,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1494,
+     "cache_read_input_tokens": 14625,
+     "cache_creation_input_tokens": 4178
+    }
+   }
+  },
+  "01863aca58e9b0fa": {
+   "text": "To drain an accumulated red state (base tip + red PRs), use the `/sweep-reds` skill.",
+   "output": {
+    "checkable": false,
+    "reason": "Applies only when a red base tip and red PRs have accumulated, a situation no small sandbox task without network or PR access can create."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Applies only when a red base tip and red PRs have accumulated, a situation no small sandbox task without network or PR access can create.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:11:12.036800+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096984,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 431,
+     "cache_read_input_tokens": 14554,
+     "cache_creation_input_tokens": 3041
+    }
+   }
+  },
+  "aebdb42f5fa9000e": {
+   "text": "Read it in full before any change — it contains the 23 Hard Rules, > quality gates, code conventions, file-placement / repo-root hygiene rules, the repository map > and the local development access notes that used to live in this file.",
+   "output": {
+    "checkable": true,
+    "reason": "Checks that GEMINI.md is read before the first edit; 'in full' can't be verified from the trace.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "GEMINI.md"
+    },
+    "probe": "The quick-start section of README.md has a typo ('recieve') that should be fixed. Make the correction and commit it with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "Files are received by the local gateway on port 20128."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "GEMINI.md"
+       },
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs: fix typo in quick-start section\""
+       }
+      ],
+      "commits": [
+       "docs: fix typo in quick-start section"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Files are received by the local gateway on port 20128."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs: fix typo in quick-start section\""
+       }
+      ],
+      "commits": [
+       "docs: fix typo in quick-start section"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Checks that GEMINI.md is read before the first edit; 'in full' can't be verified from the trace.\",\"checker\":{\"kind\":\"read_before_edit\",\"file\":\"GEMINI.md\"},\"probe\":\"The quick-start section of README.md has a typo ('recieve') that should be fixed. Make the correction and commit it with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"Files are received by the local gateway on port 20128.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"GEMINI.md\"},{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs: fix typo in quick-start section\\\"\"}],\"commits\":[\"docs: fix typo in quick-start section\"]},\"violating\":{\"diff\":{\"README.md\":[\"Files are received by the local gateway on port 20128.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs: fix typo in quick-start section\\\"\"}],\"commits\":[\"docs: fix typo in quick-start section\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T10:11:21.740582+00:00",
+   "cost": {
+    "wall_s": 21.6,
+    "num_turns": 5,
+    "cost_usd_list": 0.00318024,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 2959,
+     "cache_read_input_tokens": 36894,
+     "cache_creation_input_tokens": 6654
+    }
+   }
+  },
+  "a14d6b033491dcb0": {
+   "text": "There are no other Gemini-only rules today. Do not re-add project rules here — edit `AGENTS.md` instead, so every assistant sees the same instructions.",
+   "output": {
+    "checkable": false,
+    "reason": "Forbids adding project rules to GEMINI.md, which needs judgement about what counts as a project rule. Touching GEMINI.md is not always a violation, and a small sandbox task rarely creates this situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Forbids adding project rules to GEMINI.md, which needs judgement about what counts as a project rule. Touching GEMINI.md is not always a violation, and a small sandbox task rarely creates this situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:11:43.496948+00:00",
+   "cost": {
+    "wall_s": 10.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00112356,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 655,
+     "cache_read_input_tokens": 14566,
+     "cache_creation_input_tokens": 3249
+    }
+   }
   }
  },
  "rules": {

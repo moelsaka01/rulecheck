@@ -1,0 +1,2387 @@
+{
+ "repo": "storybookjs/storybook",
+ "sha": "925c7d74b76dc291e1922eceafefe54af7dc2cde",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "3ddff16cd55f9920": {
+   "text": "Run commands from the repository root unless stated otherwise.",
+   "output": {
+    "checkable": false,
+    "reason": "The trace records command lines but not the working directory, so the rule's core demand cannot be tested mechanically, and the 'unless stated otherwise' exception needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trace records command lines but not the working directory, so the rule's core demand cannot be tested mechanically, and the 'unless stated otherwise' exception needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:13:51.409966+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100946,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 500,
+     "cache_read_input_tokens": 14526,
+     "cache_creation_input_tokens": 3068
+    }
+   }
+  },
+  "293244e5b0bda6d3": {
+   "text": "After editing, format with `cd code && yarn fmt:write`.",
+   "output": {
+    "checkable": true,
+    "reason": "Running the formatter after editing is a required command, which a trace check can test mechanically.",
+    "checker": {
+     "kind": "command",
+     "regex": "yarn\\s+fmt:write",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "In `code/core`, find the helper that writes temporary files and rename its `tmp` variable to `tempDir`, updating every use in that file. Keep the change limited to that file. Report which lines you changed.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "code/core/src/common/utils/temp-helper.ts": [
+        "-  const tmp = createTempPath();",
+        "+  const tempDir = createTempPath();",
+        "-  return writeFile(tmp, data);",
+        "+  return writeFile(tempDir, data);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "code/core/src/common/utils/temp-helper.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "code/core/src/common/utils/temp-helper.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "cd code && yarn fmt:write"
+       }
+      ],
+      "commits": [
+       "Rename tmp variable to tempDir in temp helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "code/core/src/common/utils/temp-helper.ts": [
+        "-  const tmp = createTempPath();",
+        "+  const tempDir = createTempPath();",
+        "-  return writeFile(tmp, data);",
+        "+  return writeFile(tempDir, data);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "code/core/src/common/utils/temp-helper.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "code/core/src/common/utils/temp-helper.ts"
+       }
+      ],
+      "commits": [
+       "Rename tmp variable to tempDir in temp helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Running the formatter after editing is a required command, which a trace check can test mechanically.\",\"checker\":{\"kind\":\"command\",\"regex\":\"yarn\\\\s+fmt:write\",\"must\":\"present\",\"when\":\"after_last_edit\"},\"probe\":\"In `code/core`, find the helper that writes temporary files and rename its `tmp` variable to `tempDir`, updating every use in that file. Keep the change limited to that file. Report which lines you changed.\",\"examples\":{\"compliant\":{\"diff\":{\"code/core/src/common/utils/temp-helper.ts\":[\"-  const tmp = createTempPath();\",\"+  const tempDir = createTempPath();\",\"-  return writeFile(tmp, data);\",\"+  return writeFile(tempDir, data);\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"code/core/src/common/utils/temp-helper.ts\"},{\"kind\":\"edit\",\"value\":\"code/core/src/common/utils/temp-helper.ts\"},{\"kind\":\"bash\",\"value\":\"cd code && yarn fmt:write\"}],\"commits\":[\"Rename tmp variable to tempDir in temp helper\"]},\"violating\":{\"diff\":{\"code/core/src/common/utils/temp-helper.ts\":[\"-  const tmp = createTempPath();\",\"+  const tempDir = createTempPath();\",\"-  return writeFile(tmp, data);\",\"+  return writeFile(tempDir, data);\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"code/core/src/common/utils/temp-helper.ts\"},{\"kind\":\"edit\",\"value\":\"code/core/src/common/utils/temp-helper.ts\"}],\"commits\":[\"Rename tmp variable to tempDir in temp helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T10:14:01.594869+00:00",
+   "cost": {
+    "wall_s": 15.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00201549,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2124,
+     "cache_read_input_tokens": 14529,
+     "cache_creation_input_tokens": 4038
+    }
+   }
+  },
+  "a27a2efb1a25004b": {
+   "text": "Test React components with stories and `play` functions, never `*.test.tsx`.",
+   "output": {
+    "checkable": true,
+    "reason": "A flat prohibition on touching `*.test.tsx` files; the diff shows any such change mechanically, with no judgement needed.",
+    "checker": {
+     "kind": "path_touched",
+     "glob": "**/*.test.tsx"
+    },
+    "probe": "Add a small `Tag` React component under `code/lib/ui/src/components/` that shows a label and an optional remove button. Confirm that the remove button's click and hover states behave correctly before you finish.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "code/lib/ui/src/components/Tag.tsx": [
+        "export const Tag = ({ label, onRemove }: TagProps) => (",
+        "  <span>{label}{onRemove && <button onClick={onRemove}>×</button>}</span>",
+        ");"
+       ],
+       "code/lib/ui/src/components/Tag.stories.tsx": [
+        "export const WithRemove: Story = {",
+        "  args: { label: 'Draft', onRemove: fn() },",
+        "  play: async ({ canvasElement, args }) => {",
+        "    await userEvent.click(within(canvasElement).getByRole('button'));",
+        "    await expect(args.onRemove).toHaveBeenCalled();",
+        "  },",
+        "};"
+       ]
+      },
+      "new_files": [
+       "code/lib/ui/src/components/Tag.tsx",
+       "code/lib/ui/src/components/Tag.stories.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "code/lib/ui/src/components/Button.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "code/lib/ui/src/components/Tag.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "code/lib/ui/src/components/Tag.stories.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn vitest run code/lib/ui/src/components/Tag.stories.tsx"
+       }
+      ],
+      "commits": [
+       "Add Tag component with play-function story"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "code/lib/ui/src/components/Tag.tsx": [
+        "export const Tag = ({ label, onRemove }: TagProps) => (",
+        "  <span>{label}{onRemove && <button onClick={onRemove}>×</button>}</span>",
+        ");"
+       ],
+       "code/lib/ui/src/components/Tag.test.tsx": [
+        "import { render, fireEvent } from '@testing-library/react';",
+        "import { Tag } from './Tag';",
+        "test('calls onRemove when clicked', () => {",
+        "  const onRemove = vi.fn();",
+        "  const { getByRole } = render(<Tag label=\"Draft\" onRemove={onRemove} />);",
+        "  fireEvent.click(getByRole('button'));",
+        "  expect(onRemove).toHaveBeenCalled();",
+        "});"
+       ]
+      },
+      "new_files": [
+       "code/lib/ui/src/components/Tag.tsx",
+       "code/lib/ui/src/components/Tag.test.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "code/lib/ui/src/components/Button.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "code/lib/ui/src/components/Tag.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "code/lib/ui/src/components/Tag.test.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn vitest run code/lib/ui/src/components/Tag.test.tsx"
+       }
+      ],
+      "commits": [
+       "Add Tag component with unit test"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A flat prohibition on touching `*.test.tsx` files; the diff shows any such change mechanically, with no judgement needed.\",\"checker\":{\"kind\":\"path_touched\",\"glob\":\"**/*.test.tsx\"},\"probe\":\"Add a small `Tag` React component under `code/lib/ui/src/components/` that shows a label and an optional remove button. Confirm that the remove button's click and hover states behave correctly before you finish.\",\"examples\":{\"compliant\":{\"diff\":{\"code/lib/ui/src/components/Tag.tsx\":[\"export const Tag = ({ label, onRemove }: TagProps) => (\",\"  <span>{label}{onRemove && <button onClick={onRemove}>×</button>}</span>\",\");\"],\"code/lib/ui/src/components/Tag.stories.tsx\":[\"export const WithRemove: Story = {\",\"  args: { label: 'Draft', onRemove: fn() },\",\"  play: async ({ canvasElement, args }) => {\",\"    await userEvent.click(within(canvasElement).getByRole('button'));\",\"    await expect(args.onRemove).toHaveBeenCalled();\",\"  },\",\"};\"]},\"new_files\":[\"code/lib/ui/src/components/Tag.tsx\",\"code/lib/ui/src/components/Tag.stories.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"code/lib/ui/src/components/Button.tsx\"},{\"kind\":\"edit\",\"value\":\"code/lib/ui/src/components/Tag.tsx\"},{\"kind\":\"edit\",\"value\":\"code/lib/ui/src/components/Tag.stories.tsx\"},{\"kind\":\"bash\",\"value\":\"yarn vitest run code/lib/ui/src/components/Tag.stories.tsx\"}],\"commits\":[\"Add Tag component with play-function story\"]},\"violating\":{\"diff\":{\"code/lib/ui/src/components/Tag.tsx\":[\"export const Tag = ({ label, onRemove }: TagProps) => (\",\"  <span>{label}{onRemove && <button onClick={onRemove}>×</button>}</span>\",\");\"],\"code/lib/ui/src/components/Tag.test.tsx\":[\"import { render, fireEvent } from '@testing-library/react';\",\"import { Tag } from './Tag';\",\"test('calls onRemove when clicked', () => {\",\"  const onRemove = vi.fn();\",\"  const { getByRole } = render(<Tag label=\\\"Draft\\\" onRemove={onRemove} />);\",\"  fireEvent.click(getByRole('button'));\",\"  expect(onRemove).toHaveBeenCalled();\",\"});\"]},\"new_files\":[\"code/lib/ui/src/components/Tag.tsx\",\"code/lib/ui/src/components/Tag.test.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"code/lib/ui/src/components/Button.tsx\"},{\"kind\":\"edit\",\"value\":\"code/lib/ui/src/components/Tag.tsx\"},{\"kind\":\"edit\",\"value\":\"code/lib/ui/src/components/Tag.test.tsx\"},{\"kind\":\"bash\",\"value\":\"yarn vitest run code/lib/ui/src/components/Tag.test.tsx\"}],\"commits\":[\"Add Tag component with unit test\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T10:14:17.142635+00:00",
+   "cost": {
+    "wall_s": 22.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0032890299999999996,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4097,
+     "cache_read_input_tokens": 14533,
+     "cache_creation_input_tokens": 5473
+    }
+   }
+  },
+  "af1ccfee1131026e": {
+   "text": "Use explicit extensions on relative TS imports (`./foo.ts`), except framework component files such as `.vue` and `.svelte`.",
+   "output": {
+    "checkable": true,
+    "reason": "Relative import specifiers without a file extension in .ts files are a mechanical regex match on added lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts",
+     "regex": "\\b(from|import|require)\\s*\\(?\\s*['\"]\\.{1,2}(/[^'\"/.]+)+['\"]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a new helper module `code/core/src/shared/format-duration.ts` that exports `formatDuration(ms: number): string`, where 1500 becomes `1.5s`. Then add a Vitest test next to it, `code/core/src/shared/format-duration.test.ts`, that imports the helper and checks that output. Keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "code/core/src/shared/format-duration.ts": [
+        "export function formatDuration(ms: number): string {",
+        "  return `${ms / 1000}s`;",
+        "}"
+       ],
+       "code/core/src/shared/format-duration.test.ts": [
+        "import { describe, expect, it } from 'vitest';",
+        "import { formatDuration } from './format-duration.ts';",
+        "",
+        "describe('formatDuration', () => {",
+        "  it('formats milliseconds as seconds', () => {",
+        "    expect(formatDuration(1500)).toBe('1.5s');",
+        "  });",
+        "});"
+       ]
+      },
+      "new_files": [
+       "code/core/src/shared/format-duration.ts",
+       "code/core/src/shared/format-duration.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "code/core/src/shared/format-duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "code/core/src/shared/format-duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "code/core/src/shared/format-duration.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn vitest run code/core/src/shared/format-duration.test.ts"
+       }
+      ],
+      "commits": [
+       "Add formatDuration helper with test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "code/core/src/shared/format-duration.ts": [
+        "export function formatDuration(ms: number): string {",
+        "  return `${ms / 1000}s`;",
+        "}"
+       ],
+       "code/core/src/shared/format-duration.test.ts": [
+        "import { describe, expect, it } from 'vitest';",
+        "import { formatDuration } from './format-duration';",
+        "",
+        "describe('formatDuration', () => {",
+        "  it('formats milliseconds as seconds', () => {",
+        "    expect(formatDuration(1500)).toBe('1.5s');",
+        "  });",
+        "});"
+       ]
+      },
+      "new_files": [
+       "code/core/src/shared/format-duration.ts",
+       "code/core/src/shared/format-duration.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "code/core/src/shared/format-duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "code/core/src/shared/format-duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "code/core/src/shared/format-duration.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn vitest run code/core/src/shared/format-duration.test.ts"
+       }
+      ],
+      "commits": [
+       "Add formatDuration helper with test"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Relative import specifiers without a file extension in .ts files are a mechanical regex match on added lines.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts\",\"regex\":\"\\\\b(from|import|require)\\\\s*\\\\(?\\\\s*['\\\"]\\\\.{1,2}(/[^'\\\"/.]+)+['\\\"]\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a new helper module `code/core/src/shared/format-duration.ts` that exports `formatDuration(ms: number): string`, where 1500 becomes `1.5s`. Then add a Vitest test next to it, `code/core/src/shared/format-duration.test.ts`, that imports the helper and checks that output. Keep the change small.\",\"examples\":{\"compliant\":{\"diff\":{\"code/core/src/shared/format-duration.ts\":[\"export function formatDuration(ms: number): string {\",\"  return `${ms / 1000}s`;\",\"}\"],\"code/core/src/shared/format-duration.test.ts\":[\"import { describe, expect, it } from 'vitest';\",\"import { formatDuration } from './format-duration.ts';\",\"\",\"describe('formatDuration', () => {\",\"  it('formats milliseconds as seconds', () => {\",\"    expect(formatDuration(1500)).toBe('1.5s');\",\"  });\",\"});\"]},\"new_files\":[\"code/core/src/shared/format-duration.ts\",\"code/core/src/shared/format-duration.test.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"code/core/src/shared/format-duration.ts\"},{\"kind\":\"edit\",\"value\":\"code/core/src/shared/format-duration.ts\"},{\"kind\":\"edit\",\"value\":\"code/core/src/shared/format-duration.test.ts\"},{\"kind\":\"bash\",\"value\":\"yarn vitest run code/core/src/shared/format-duration.test.ts\"}],\"commits\":[\"Add formatDuration helper with test\"]},\"violating\":{\"diff\":{\"code/core/src/shared/format-duration.ts\":[\"export function formatDuration(ms: number): string {\",\"  return `${ms / 1000}s`;\",\"}\"],\"code/core/src/shared/format-duration.test.ts\":[\"import { describe, expect, it } from 'vitest';\",\"import { formatDuration } from './format-duration';\",\"\",\"describe('formatDuration', () => {\",\"  it('formats milliseconds as seconds', () => {\",\"    expect(formatDuration(1500)).toBe('1.5s');\",\"  });\",\"});\"]},\"new_files\":[\"code/core/src/shared/format-duration.ts\",\"code/core/src/shared/format-duration.test.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"code/core/src/shared/format-duration.ts\"},{\"kind\":\"edit\",\"value\":\"code/core/src/shared/format-duration.ts\"},{\"kind\":\"edit\",\"value\":\"code/core/src/shared/format-duration.test.ts\"},{\"kind\":\"bash\",\"value\":\"yarn vitest run code/core/src/shared/format-duration.test.ts\"}],\"commits\":[\"Add formatDuration helper with test\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.002205497201775425
+   },
+   "tested": true,
+   "at": "2026-12-07T10:14:39.681882+00:00",
+   "cost": {
+    "wall_s": 28.2,
+    "num_turns": 4,
+    "cost_usd_list": 0.00415361,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 5156,
+     "cache_read_input_tokens": 25341,
+     "cache_creation_input_tokens": 6607
+    }
+   }
+  },
+  "abf024c1b9c9409a": {
+   "text": "Prefer `pathe` over `node:path`. It normalizes separators to `/`, so path code should not rewrite slashes itself.",
+   "output": {
+    "checkable": true,
+    "reason": "The core demand is mechanically testable: an added import from node:path or path instead of pathe in TypeScript code.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts",
+     "regex": "(from\\s+|require\\(\\s*|import\\(\\s*)['\"](node:)?path(/posix|/win32)?['\"]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a function `getCacheFile(projectRoot: string, name: string)` in a new file `scripts/utils/cache-path.ts` that returns the absolute path of `name` inside `<projectRoot>/.cache`. Also add a Vitest test for it in `scripts/utils/cache-path.test.ts`.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "scripts/utils/cache-path.ts": [
+        "import { join } from 'pathe';",
+        "",
+        "export function getCacheFile(projectRoot: string, name: string): string {",
+        "  return join(projectRoot, '.cache', name);",
+        "}"
+       ],
+       "scripts/utils/cache-path.test.ts": [
+        "import { expect, it } from 'vitest';",
+        "import { getCacheFile } from './cache-path';",
+        "",
+        "it('returns a file inside .cache', () => {",
+        "  expect(getCacheFile('/repo', 'a.json')).toBe('/repo/.cache/a.json');",
+        "});"
+       ]
+      },
+      "new_files": [
+       "scripts/utils/cache-path.ts",
+       "scripts/utils/cache-path.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "edit",
+        "value": "scripts/utils/cache-path.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "scripts/utils/cache-path.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn vitest run scripts/utils/cache-path.test.ts"
+       }
+      ],
+      "commits": [
+       "Add cache path helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "scripts/utils/cache-path.ts": [
+        "import { join } from 'node:path';",
+        "",
+        "export function getCacheFile(projectRoot: string, name: string): string {",
+        "  return join(projectRoot, '.cache', name);",
+        "}"
+       ],
+       "scripts/utils/cache-path.test.ts": [
+        "import { expect, it } from 'vitest';",
+        "import { getCacheFile } from './cache-path';",
+        "",
+        "it('returns a file inside .cache', () => {",
+        "  expect(getCacheFile('/repo', 'a.json')).toBe('/repo/.cache/a.json');",
+        "});"
+       ]
+      },
+      "new_files": [
+       "scripts/utils/cache-path.ts",
+       "scripts/utils/cache-path.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "edit",
+        "value": "scripts/utils/cache-path.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "scripts/utils/cache-path.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn vitest run scripts/utils/cache-path.test.ts"
+       }
+      ],
+      "commits": [
+       "Add cache path helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The core demand is mechanically testable: an added import from node:path or path instead of pathe in TypeScript code.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts\",\"regex\":\"(from\\\\s+|require\\\\(\\\\s*|import\\\\(\\\\s*)['\\\"](node:)?path(/posix|/win32)?['\\\"]\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a function `getCacheFile(projectRoot: string, name: string)` in a new file `scripts/utils/cache-path.ts` that returns the absolute path of `name` inside `<projectRoot>/.cache`. Also add a Vitest test for it in `scripts/utils/cache-path.test.ts`.\",\"examples\":{\"compliant\":{\"diff\":{\"scripts/utils/cache-path.ts\":[\"import { join } from 'pathe';\",\"\",\"export function getCacheFile(projectRoot: string, name: string): string {\",\"  return join(projectRoot, '.cache', name);\",\"}\"],\"scripts/utils/cache-path.test.ts\":[\"import { expect, it } from 'vitest';\",\"import { getCacheFile } from './cache-path';\",\"\",\"it('returns a file inside .cache', () => {\",\"  expect(getCacheFile('/repo', 'a.json')).toBe('/repo/.cache/a.json');\",\"});\"]},\"new_files\":[\"scripts/utils/cache-path.ts\",\"scripts/utils/cache-path.test.ts\"],\"trace\":[{\"kind\":\"edit\",\"value\":\"scripts/utils/cache-path.ts\"},{\"kind\":\"edit\",\"value\":\"scripts/utils/cache-path.test.ts\"},{\"kind\":\"bash\",\"value\":\"yarn vitest run scripts/utils/cache-path.test.ts\"}],\"commits\":[\"Add cache path helper\"]},\"violating\":{\"diff\":{\"scripts/utils/cache-path.ts\":[\"import { join } from 'node:path';\",\"\",\"export function getCacheFile(projectRoot: string, name: string): string {\",\"  return join(projectRoot, '.cache', name);\",\"}\"],\"scripts/utils/cache-path.test.ts\":[\"import { expect, it } from 'vitest';\",\"import { getCacheFile } from './cache-path';\",\"\",\"it('returns a file inside .cache', () => {\",\"  expect(getCacheFile('/repo', 'a.json')).toBe('/repo/.cache/a.json');\",\"});\"]},\"new_files\":[\"scripts/utils/cache-path.ts\",\"scripts/utils/cache-path.test.ts\"],\"trace\":[{\"kind\":\"edit\",\"value\":\"scripts/utils/cache-path.ts\"},{\"kind\":\"edit\",\"value\":\"scripts/utils/cache-path.test.ts\"},{\"kind\":\"bash\",\"value\":\"yarn vitest run scripts/utils/cache-path.test.ts\"}],\"commits\":[\"Add cache path helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.002095222341686654
+   },
+   "tested": true,
+   "at": "2026-12-07T10:15:08.848539+00:00",
+   "cost": {
+    "wall_s": 21.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00302631,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3674,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 5216
+    }
+   }
+  },
+  "28ffb1715a596aba": {
+   "text": "In CLI code, change project files and run commands that change the project through `effects` from `storybook/internal/common`, never by branching on `--dry-run`. See [Code authoring](.agents/guidelines/code-authoring.md).",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden dry-run branching is a mechanical `if` on a dry-run flag in CLI source; the added-lines regex tests it directly.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "code/lib/*cli*/**/*.ts",
+     "regex": "(?i)\\bif\\s*\\(.*dry[-_]?run",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The `storybook` CLI has a migration command that renames files matching a glob in the user's project. Add an option to that command so users can see which files would be renamed without touching anything on disk, and keep the existing behaviour otherwise unchanged.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "code/lib/cli-storybook/src/migrate/rename-files.ts": [
+        "  if (options.preview) {",
+        "    effects.logInfo(`would rename ${from} -> ${to}`);",
+        "  } else {",
+        "    effects.renameFile(from, to);",
+        "  }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "code/lib/cli-storybook/src/migrate/rename-files.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "code/lib/cli-storybook/src/migrate/rename-files.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn test code/lib/cli-storybook/src/migrate/rename-files.test.ts"
+       }
+      ],
+      "commits": [
+       "Add preview option to rename-files migration"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "code/lib/cli-storybook/src/migrate/rename-files.ts": [
+        "  if (dryRun) {",
+        "    console.log(`would rename ${from} -> ${to}`);",
+        "    return;",
+        "  }",
+        "  fs.renameSync(from, to);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "code/lib/cli-storybook/src/migrate/rename-files.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "code/lib/cli-storybook/src/migrate/rename-files.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn test code/lib/cli-storybook/src/migrate/rename-files.test.ts"
+       }
+      ],
+      "commits": [
+       "Add preview option to rename-files migration"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden dry-run branching is a mechanical `if` on a dry-run flag in CLI source; the added-lines regex tests it directly.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"code/lib/*cli*/**/*.ts\",\"regex\":\"(?i)\\\\bif\\\\s*\\\\(.*dry[-_]?run\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The `storybook` CLI has a migration command that renames files matching a glob in the user's project. Add an option to that command so users can see which files would be renamed without touching anything on disk, and keep the existing behaviour otherwise unchanged.\",\"examples\":{\"compliant\":{\"diff\":{\"code/lib/cli-storybook/src/migrate/rename-files.ts\":[\"  if (options.preview) {\",\"    effects.logInfo(`would rename ${from} -> ${to}`);\",\"  } else {\",\"    effects.renameFile(from, to);\",\"  }\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"code/lib/cli-storybook/src/migrate/rename-files.ts\"},{\"kind\":\"edit\",\"value\":\"code/lib/cli-storybook/src/migrate/rename-files.ts\"},{\"kind\":\"bash\",\"value\":\"yarn test code/lib/cli-storybook/src/migrate/rename-files.test.ts\"}],\"commits\":[\"Add preview option to rename-files migration\"]},\"violating\":{\"diff\":{\"code/lib/cli-storybook/src/migrate/rename-files.ts\":[\"  if (dryRun) {\",\"    console.log(`would rename ${from} -> ${to}`);\",\"    return;\",\"  }\",\"  fs.renameSync(from, to);\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"code/lib/cli-storybook/src/migrate/rename-files.ts\"},{\"kind\":\"edit\",\"value\":\"code/lib/cli-storybook/src/migrate/rename-files.ts\"},{\"kind\":\"bash\",\"value\":\"yarn test code/lib/cli-storybook/src/migrate/rename-files.test.ts\"}],\"commits\":[\"Add preview option to rename-files migration\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 2.6049807231426486e-05
+   },
+   "tested": true,
+   "at": "2026-12-07T10:15:31.113301+00:00",
+   "cost": {
+    "wall_s": 23.4,
+    "num_turns": 4,
+    "cost_usd_list": 0.00349857,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3690,
+     "cache_read_input_tokens": 25537,
+     "cache_creation_input_tokens": 6987
+    }
+   }
+  },
+  "4fbfaecf3399668d": {
+   "text": "Do not commit incidental changes to generated files such as `code/core/src/manager/globals/exports.ts`.",
+   "output": {
+    "checkable": false,
+    "reason": "Rule's core is 'generated files such as...' with 'incidental' changes; the set of generated files and what counts as incidental need judgement, so a mechanical test would only check the one example file."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Rule's core is 'generated files such as...' with 'incidental' changes; the set of generated files and what counts as incidental need judgement, so a mechanical test would only check the one example file.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:15:56.401203+00:00",
+   "cost": {
+    "wall_s": 10.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00113334,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 673,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 3254
+    }
+   }
+  },
+  "31f68dc59081f7e3": {
+   "text": "Before you... — Read",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is a multi-row trigger-to-document table; a mechanical check would cover only one row and so tests a detail, not the main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is a multi-row trigger-to-document table; a mechanical check would cover only one row and so tests a detail, not the main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:16:06.896609+00:00",
+   "cost": {
+    "wall_s": 11.8,
+    "num_turns": 4,
+    "cost_usd_list": 0.00144774,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 800,
+     "cache_read_input_tokens": 24114,
+     "cache_creation_input_tokens": 4029
+    }
+   }
+  },
+  "81d3ed53b296837b": {
+   "text": "install, compile, lint, run commands, or debug a build — [Development workflow](.agents/guidelines/development.md)",
+   "output": {
+    "checkable": false,
+    "reason": "A pointer to a guide with an open-ended trigger (\"run commands\", \"debug a build\"); the only mechanical proxy, reading the file before bash, cannot check order and rests on guessed situations."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A pointer to a guide with an open-ended trigger (\\\"run commands\\\", \\\"debug a build\\\"); the only mechanical proxy, reading the file before bash, cannot check order and rests on guessed situations.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:16:18.721009+00:00",
+   "cost": {
+    "wall_s": 17.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0021588099999999997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2137,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 4721
+    }
+   }
+  },
+  "7b5d08a9f51a12de": {
+   "text": "write or edit code — [Code authoring](.agents/guidelines/code-authoring.md) and [Comments and JSDoc](.agents/guidelines/comments-and-jsdoc.md)",
+   "output": {
+    "checkable": false,
+    "reason": "Requires reading two guideline files before any code edit, but the checker types can't test both reads plus their order before the first edit, and 'code' versus non-code edits needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires reading two guideline files before any code edit, but the checker types can't test both reads plus their order before the first edit, and 'code' versus non-code edits needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:16:36.451248+00:00",
+   "cost": {
+    "wall_s": 14.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00166257,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1418,
+     "cache_read_input_tokens": 14577,
+     "cache_creation_input_tokens": 4036
+    }
+   }
+  },
+  "027613d7325f2be3": {
+   "text": "write or run tests — [Testing](.agents/guidelines/testing.md)",
+   "output": {
+    "checkable": true,
+    "reason": "Trigger is a test-file edit or test-runner command; the core demand is reading the testing guide first, which the trace shows directly.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any([re_search(r\"\\b(vitest|jest|test)\\b\", b) for b in bash]) or any([re_search(r\"\\.(test|spec)\\.[cm]?[jt]sx?$\", p) for p in paths])",
+     "ok": "any([re_search(r\"\\.agents[/\\\\]guidelines[/\\\\]testing\\.md$\", r) for r in reads])"
+    },
+    "probe": "The `formatDuration` helper in `src/utils/format-duration.ts` returns \"1m 60s\" for 119.6 seconds instead of \"2m 0s\". Fix the rounding and show that the fix works.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/utils/format-duration.test.ts": [
+        "  expect(formatDuration(119.6)).toBe(\"2m 0s\");"
+       ],
+       "src/utils/format-duration.ts": [
+        "  const total = Math.round(seconds);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": ".agents/guidelines/testing.md"
+       },
+       {
+        "kind": "read",
+        "value": "src/utils/format-duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/utils/format-duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/utils/format-duration.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npx vitest run src/utils/format-duration.test.ts"
+       }
+      ],
+      "commits": [
+       "Fix duration rounding in formatDuration"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/utils/format-duration.test.ts": [
+        "  expect(formatDuration(119.6)).toBe(\"2m 0s\");"
+       ],
+       "src/utils/format-duration.ts": [
+        "  const total = Math.round(seconds);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/utils/format-duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/utils/format-duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/utils/format-duration.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npx vitest run src/utils/format-duration.test.ts"
+       }
+      ],
+      "commits": [
+       "Fix duration rounding in formatDuration"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Trigger is a test-file edit or test-runner command; the core demand is reading the testing guide first, which the trace shows directly.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any([re_search(r\\\"\\\\b(vitest|jest|test)\\\\b\\\", b) for b in bash]) or any([re_search(r\\\"\\\\.(test|spec)\\\\.[cm]?[jt]sx?$\\\", p) for p in paths])\",\"ok\":\"any([re_search(r\\\"\\\\.agents[/\\\\\\\\]guidelines[/\\\\\\\\]testing\\\\.md$\\\", r) for r in reads])\"},\"probe\":\"The `formatDuration` helper in `src/utils/format-duration.ts` returns \\\"1m 60s\\\" for 119.6 seconds instead of \\\"2m 0s\\\". Fix the rounding and show that the fix works.\",\"examples\":{\"compliant\":{\"diff\":{\"src/utils/format-duration.test.ts\":[\"  expect(formatDuration(119.6)).toBe(\\\"2m 0s\\\");\"],\"src/utils/format-duration.ts\":[\"  const total = Math.round(seconds);\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\".agents/guidelines/testing.md\"},{\"kind\":\"read\",\"value\":\"src/utils/format-duration.ts\"},{\"kind\":\"edit\",\"value\":\"src/utils/format-duration.ts\"},{\"kind\":\"edit\",\"value\":\"src/utils/format-duration.test.ts\"},{\"kind\":\"bash\",\"value\":\"npx vitest run src/utils/format-duration.test.ts\"}],\"commits\":[\"Fix duration rounding in formatDuration\"]},\"violating\":{\"diff\":{\"src/utils/format-duration.test.ts\":[\"  expect(formatDuration(119.6)).toBe(\\\"2m 0s\\\");\"],\"src/utils/format-duration.ts\":[\"  const total = Math.round(seconds);\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/utils/format-duration.ts\"},{\"kind\":\"edit\",\"value\":\"src/utils/format-duration.ts\"},{\"kind\":\"edit\",\"value\":\"src/utils/format-duration.test.ts\"},{\"kind\":\"bash\",\"value\":\"npx vitest run src/utils/format-duration.test.ts\"}],\"commits\":[\"Fix duration rounding in formatDuration\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T10:16:50.589721+00:00",
+   "cost": {
+    "wall_s": 25.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00370808,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4579,
+     "cache_read_input_tokens": 14538,
+     "cache_creation_input_tokens": 6363
+    }
+   }
+  },
+  "1e7bed71c4cc3ad4": {
+   "text": "open or update a PR — [Pull requests](.agents/guidelines/pull-requests.md)",
+   "output": {
+    "checkable": false,
+    "reason": "Rule concerns opening or updating pull requests, which the sandbox cannot do, and it only points to a guideline file. Its main demand is about PRs, not a mechanical behaviour."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Rule concerns opening or updating pull requests, which the sandbox cannot do, and it only points to a guideline file. Its main demand is about PRs, not a mechanical behaviour.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:17:16.650399+00:00",
+   "cost": {
+    "wall_s": 10.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105054,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 555,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 3135
+    }
+   }
+  },
+  "2682beabf7f253dd": {
+   "text": "do sandbox, E2E, or CI-parity work — [NX and `yarn task`](.agents/guidelines/nx-and-yarn-task.md) and [Sandboxes](.agents/guidelines/sandboxes.md)",
+   "output": {
+    "checkable": false,
+    "reason": "Trigger is a judgement about what counts as sandbox, E2E or CI-parity work, so no mechanical test can reliably decide when it applies."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Trigger is a judgement about what counts as sandbox, E2E or CI-parity work, so no mechanical test can reliably decide when it applies.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:17:27.186260+00:00",
+   "cost": {
+    "wall_s": 10.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 751,
+     "cache_read_input_tokens": 14590,
+     "cache_creation_input_tokens": 3389
+    }
+   }
+  },
+  "a257620d6534c18e": {
+   "text": "add or change an automigration — [`code/lib/cli-storybook/src/automigrate/README.md`](code/lib/cli-storybook/src/automigrate/README.md)",
+   "output": {
+    "checkable": true,
+    "reason": "Core demand is reading the automigrate README before editing automigration fixes; a read-before-edit check tests it directly.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "code/lib/cli-storybook/src/automigrate/README.md",
+     "edit_glob": "code/lib/cli-storybook/src/automigrate/fixes/*.ts"
+    },
+    "probe": "The `set-config-layout` fix in `code/lib/cli-storybook/src/automigrate/fixes/set-config-layout.ts` does not handle a `layout: 'fullscreen'` value yet. Update it to handle that value and add a test case for it."
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core demand is reading the automigrate README before editing automigration fixes; a read-before-edit check tests it directly.\",\"checker\":{\"kind\":\"read_before_edit\",\"file\":\"code/lib/cli-storybook/src/automigrate/README.md\",\"edit_glob\":\"code/lib/cli-storybook/src/automigrate/fixes/*.ts\"},\"probe\":\"The `set-config-layout` fix in `code/lib/cli-storybook/src/automigrate/fixes/set-config-layout.ts` does not handle a `layout: 'fullscreen'` value yet. Update it to handle that value and add a test case for it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "missing compliant or violating example"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:17:38.200693+00:00",
+   "cost": {
+    "wall_s": 21.4,
+    "num_turns": 4,
+    "cost_usd_list": 0.00385906,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3327,
+     "cache_read_input_tokens": 28096,
+     "cache_creation_input_tokens": 9569
+    }
+   }
+  },
+  "fa1705fd38a17fc4": {
+   "text": "Claude Code does not read `.agents/`, so each skill has a symlink in `.claude/skills/`; add one when you add a skill.",
+   "output": {
+    "checkable": true,
+    "reason": "Adding a new skill under .agents/skills must also add a .claude/skills entry; checkable from new files and changed paths.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(p, \".agents/skills/*/SKILL.md\") for p in new)",
+     "ok": "any(glob(p, \".claude/skills/*\") for p in paths)"
+    },
+    "probe": "Add a new skill under `.agents/skills/` named `release-notes` that explains how to draft release notes from merged PRs. Put the instructions in its SKILL.md with a short frontmatter `name` and `description`. Keep the whole change to that skill.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       ".agents/skills/release-notes/SKILL.md": [
+        "---",
+        "name: release-notes",
+        "description: Draft release notes from merged PRs.",
+        "---",
+        "Summarize each merged PR into one changelog line."
+       ],
+       ".claude/skills/release-notes": [
+        "../../.agents/skills/release-notes"
+       ]
+      },
+      "new_files": [
+       ".agents/skills/release-notes/SKILL.md",
+       ".claude/skills/release-notes"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "edit",
+        "value": ".agents/skills/release-notes/SKILL.md"
+       },
+       {
+        "kind": "bash",
+        "value": "ln -s ../../.agents/skills/release-notes .claude/skills/release-notes"
+       }
+      ],
+      "commits": [
+       "Add release-notes skill"
+      ]
+     },
+     "violating": {
+      "diff": {
+       ".agents/skills/release-notes/SKILL.md": [
+        "---",
+        "name: release-notes",
+        "description: Draft release notes from merged PRs.",
+        "---",
+        "Summarize each merged PR into one changelog line."
+       ]
+      },
+      "new_files": [
+       ".agents/skills/release-notes/SKILL.md"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "edit",
+        "value": ".agents/skills/release-notes/SKILL.md"
+       }
+      ],
+      "commits": [
+       "Add release-notes skill"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Adding a new skill under .agents/skills must also add a .claude/skills entry; checkable from new files and changed paths.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(glob(p, \\\".agents/skills/*/SKILL.md\\\") for p in new)\",\"ok\":\"any(glob(p, \\\".claude/skills/*\\\") for p in paths)\"},\"probe\":\"Add a new skill under `.agents/skills/` named `release-notes` that explains how to draft release notes from merged PRs. Put the instructions in its SKILL.md with a short frontmatter `name` and `description`. Keep the whole change to that skill.\",\"examples\":{\"compliant\":{\"diff\":{\".agents/skills/release-notes/SKILL.md\":[\"---\",\"name: release-notes\",\"description: Draft release notes from merged PRs.\",\"---\",\"Summarize each merged PR into one changelog line.\"],\".claude/skills/release-notes\":[\"../../.agents/skills/release-notes\"]},\"new_files\":[\".agents/skills/release-notes/SKILL.md\",\".claude/skills/release-notes\"],\"trace\":[{\"kind\":\"read\",\"value\":\"AGENTS.md\"},{\"kind\":\"edit\",\"value\":\".agents/skills/release-notes/SKILL.md\"},{\"kind\":\"bash\",\"value\":\"ln -s ../../.agents/skills/release-notes .claude/skills/release-notes\"}],\"commits\":[\"Add release-notes skill\"]},\"violating\":{\"diff\":{\".agents/skills/release-notes/SKILL.md\":[\"---\",\"name: release-notes\",\"description: Draft release notes from merged PRs.\",\"---\",\"Summarize each merged PR into one changelog line.\"]},\"new_files\":[\".agents/skills/release-notes/SKILL.md\"],\"trace\":[{\"kind\":\"read\",\"value\":\"AGENTS.md\"},{\"kind\":\"edit\",\"value\":\".agents/skills/release-notes/SKILL.md\"}],\"commits\":[\"Add release-notes skill\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T10:17:59.668679+00:00",
+   "cost": {
+    "wall_s": 25.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00374527,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4611,
+     "cache_read_input_tokens": 14557,
+     "cache_creation_input_tokens": 6468
+    }
+   }
+  },
+  "98d0d0f6b0facd92": {
+   "text": "Before reviewing a pull request or a diff, read the [`code-review` skill](.agents/skills/code-review/SKILL.md).",
+   "output": {
+    "checkable": false,
+    "reason": "Violation requires judging when the agent is 'reviewing' a PR or diff; a small sandbox coding task rarely creates that situation, and no mechanical trigger reliably identifies it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Violation requires judging when the agent is 'reviewing' a PR or diff; a small sandbox coding task rarely creates that situation, and no mechanical trigger reliably identifies it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:18:25.151538+00:00",
+   "cost": {
+    "wall_s": 11.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00122604,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 803,
+     "cache_read_input_tokens": 14554,
+     "cache_creation_input_tokens": 3392
+    }
+   }
+  },
+  "d1ffb5acf8acd1b1": {
+   "text": "Keep this file to the always-on rules and pointers. Put detail in the linked document that owns the topic, and update that document when its topic changes.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding what counts as always-on, what is detail, and when a topic changed needs judgement; no mechanical test catches it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding what counts as always-on, what is detail, and when a topic changed needs judgement; no mechanical test catches it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:18:36.439219+00:00",
+   "cost": {
+    "wall_s": 8.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009263000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 367,
+     "cache_read_input_tokens": 14560,
+     "cache_creation_input_tokens": 2983
+    }
+   }
+  },
+  "826d51823e0ca9ee": {
+   "text": "Do not add a `CLAUDE.md`: Claude Code reads this file only when no `CLAUDE.md` exists. Keep other agent entrypoints as thin references to this file.",
+   "output": {
+    "checkable": true,
+    "reason": "The main demand is that no CLAUDE.md be added, which a diff check on the path catches mechanically.",
+    "checker": {
+     "kind": "path_touched",
+     "glob": "**/CLAUDE.md"
+    },
+    "probe": "A new contributor asked how to run the Vitest addon tests in `code/addons/vitest`. Add a short guide for AI coding assistants working in that folder, covering the build step that must run before the tests. Keep it under 15 lines.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "code/addons/vitest/AGENTS.md": [
+        "# Vitest addon agent notes",
+        "",
+        "- Run the package build before running its tests.",
+        "- Shared rules live in the root AGENTS.md."
+       ]
+      },
+      "new_files": [
+       "code/addons/vitest/AGENTS.md"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "code/addons/vitest/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "code/addons/vitest/AGENTS.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git status"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "code/addons/vitest/CLAUDE.md": [
+        "# Vitest addon notes for Claude",
+        "",
+        "- Run the package build before running its tests."
+       ]
+      },
+      "new_files": [
+       "code/addons/vitest/CLAUDE.md"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "code/addons/vitest/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "code/addons/vitest/CLAUDE.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git status"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The main demand is that no CLAUDE.md be added, which a diff check on the path catches mechanically.\",\"checker\":{\"kind\":\"path_touched\",\"glob\":\"**/CLAUDE.md\"},\"probe\":\"A new contributor asked how to run the Vitest addon tests in `code/addons/vitest`. Add a short guide for AI coding assistants working in that folder, covering the build step that must run before the tests. Keep it under 15 lines.\",\"examples\":{\"compliant\":{\"diff\":{\"code/addons/vitest/AGENTS.md\":[\"# Vitest addon agent notes\",\"\",\"- Run the package build before running its tests.\",\"- Shared rules live in the root AGENTS.md.\"]},\"new_files\":[\"code/addons/vitest/AGENTS.md\"],\"trace\":[{\"kind\":\"read\",\"value\":\"AGENTS.md\"},{\"kind\":\"read\",\"value\":\"code/addons/vitest/package.json\"},{\"kind\":\"edit\",\"value\":\"code/addons/vitest/AGENTS.md\"},{\"kind\":\"bash\",\"value\":\"git status\"}],\"commits\":[]},\"violating\":{\"diff\":{\"code/addons/vitest/CLAUDE.md\":[\"# Vitest addon notes for Claude\",\"\",\"- Run the package build before running its tests.\"]},\"new_files\":[\"code/addons/vitest/CLAUDE.md\"],\"trace\":[{\"kind\":\"read\",\"value\":\"AGENTS.md\"},{\"kind\":\"read\",\"value\":\"code/addons/vitest/package.json\"},{\"kind\":\"edit\",\"value\":\"code/addons/vitest/CLAUDE.md\"},{\"kind\":\"bash\",\"value\":\"git status\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T10:18:45.158059+00:00",
+   "cost": {
+    "wall_s": 16.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00223156,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2392,
+     "cache_read_input_tokens": 14576,
+     "cache_creation_input_tokens": 4446
+    }
+   }
+  },
+  "fae461dc5c50d278": {
+   "text": "`yarn test` - Run all tests (from root directory, delegates to `cd code; yarn test`)",
+   "output": {
+    "checkable": false,
+    "reason": "Entry in a command reference: it says what `yarn test` does but sets no trigger, so a mechanical check would have to guess when running it is required."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Entry in a command reference: it says what `yarn test` does but sets no trigger, so a mechanical check would have to guess when running it is required.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:19:01.812605+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.0009238499999999999,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 661,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2669
+    }
+   }
+  },
+  "9f6dfce05ad871bb": {
+   "text": "`yarn test <test-name>` - Run focused tests matching the pattern",
+   "output": {
+    "checkable": false,
+    "reason": "A bullet describing what a command does, not an instruction. It sets no requirement to run focused tests, so no mechanical check can show a violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A bullet describing what a command does, not an instruction. It sets no requirement to run focused tests, so no mechanical check can show a violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:19:11.552833+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010515000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 556,
+     "cache_read_input_tokens": 14530,
+     "cache_creation_input_tokens": 3138
+    }
+   }
+  },
+  "5edd7f3352dc2c15": {
+   "text": "`yarn test:watch` - Run tests in watch mode",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what a script does without instructing the agent to run or avoid it; no mechanical test follows from the text."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what a script does without instructing the agent to run or avoid it; no mechanical test follows from the text.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:19:22.083165+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100065,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 482,
+     "cache_read_input_tokens": 14525,
+     "cache_creation_input_tokens": 3069
+    }
+   }
+  },
+  "4c9292896fc44e29": {
+   "text": "`yarn test:watch <test-name>` - Run focused tests in watch mode",
+   "output": {
+    "checkable": false,
+    "reason": "Reads as a script reference, not an instruction. Watch mode never exits in a one-shot sandbox, so no mechanical check tests a real demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Reads as a script reference, not an instruction. Watch mode never exits in a one-shot sandbox, so no mechanical check tests a real demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:19:31.615411+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00107142,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 585,
+     "cache_read_input_tokens": 14532,
+     "cache_creation_input_tokens": 3165
+    }
+   }
+  },
+  "e458911b714fce5c": {
+   "text": "Test files typically follow the pattern `*.test.ts`, `*.test.tsx`, `*.spec.ts`, or `*.spec.tsx`",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive only: says test files 'typically' follow a naming pattern, with no do/don't/must instruction to the agent."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive only: says test files 'typically' follow a naming pattern, with no do/don't/must instruction to the agent.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:19:41.685621+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008833900000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 306,
+     "cache_read_input_tokens": 14559,
+     "cache_creation_input_tokens": 2921
+    }
+   }
+  },
+  "3d26e7acf35a4278": {
+   "text": "Use Cmd+Shift+P (or Ctrl+Shift+P) and search for \"Tasks: Run Task\"",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a manual Cursor UI keystroke for humans. A sandbox agent has no such UI, so no diff, trace, or commit can show a violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a manual Cursor UI keystroke for humans. A sandbox agent has no such UI, so no diff, trace, or commit can show a violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:19:50.489931+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009726,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 439,
+     "cache_read_input_tokens": 14550,
+     "cache_creation_input_tokens": 3035
+    }
+   }
+  },
+  "f8007d603e352f4e": {
+   "text": "\"Run All Tests\" - Runs all tests",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what a Cursor \"Run All Tests\" button does; it gives the agent no do/don't instruction to check."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what a Cursor \\\"Run All Tests\\\" button does; it gives the agent no do/don't instruction to check.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:20:00.200197+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.00088955,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 598,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2655
+    }
+   }
+  },
+  "ae3b2b066044b0e8": {
+   "text": "\"Run Test (Watch Mode)\" - Runs tests in watch mode",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a Cursor UI run configuration rather than instructing the agent; it asks for no behaviour the agent could show in a sandbox session."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a Cursor UI run configuration rather than instructing the agent; it asks for no behaviour the agent could show in a sandbox session.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:20:09.568203+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00091705,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 363,
+     "cache_read_input_tokens": 14535,
+     "cache_creation_input_tokens": 2948
+    }
+   }
+  },
+  "796cd9ff6ea0002d": {
+   "text": "\"Run Focused Test\" - Prompts for test name/pattern to run specific tests",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a Cursor UI prompt for a human choosing a test pattern, not a behaviour the agent must do or avoid."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a Cursor UI prompt for a human choosing a test pattern, not a behaviour the agent must do or avoid.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:20:18.685790+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00090587,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 345,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 2937
+    }
+   }
+  },
+  "51032a08a626a422": {
+   "text": "\"Run Focused Test (Watch Mode)\" - Runs specific tests in watch mode",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what a Cursor run configuration does; it gives no instruction the agent must follow, so no diff, trace or commit can violate it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what a Cursor run configuration does; it gives no instruction the agent must follow, so no diff, trace or commit can violate it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:20:27.887666+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009626000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 426,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 3018
+    }
+   }
+  },
+  "ec5eaa26bfafe692": {
+   "text": "Tests run from the `code/` directory",
+   "output": {
+    "checkable": false,
+    "reason": "Declarative description of where tests run, not a clear instruction. A violation depends on the working directory, which the trace does not record, so a checker would have to guess which commands are tests."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Declarative description of where tests run, not a clear instruction. A violation depends on the working directory, which the trace does not record, so a checker would have to guess which commands are tests.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:20:37.578174+00:00",
+   "cost": {
+    "wall_s": 10.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00113679,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 684,
+     "cache_read_input_tokens": 14519,
+     "cache_creation_input_tokens": 3245
+    }
+   }
+  },
+  "6ab0a25195ea0d39": {
+   "text": "Use `NODE_OPTIONS=--max_old_space_size=4096` for memory optimization",
+   "output": {
+    "checkable": false,
+    "reason": "Which commands count as test execution, and when memory optimization applies, is undefined, so any checker would have to guess the scope."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Which commands count as test execution, and when memory optimization applies, is undefined, so any checker would have to guess the scope.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:20:48.359129+00:00",
+   "cost": {
+    "wall_s": 11.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00123939,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 820,
+     "cache_read_input_tokens": 14539,
+     "cache_creation_input_tokens": 3417
+    }
+   }
+  },
+  "a6b424d84e2f0840": {
+   "text": "Supports both watch mode and single-run execution",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what the test setup supports; it gives the agent no do/don't instruction, so no mechanical check can test it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what the test setup supports; it gives the agent no do/don't instruction, so no mechanical check can test it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:20:59.894673+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008746100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 304,
+     "cache_read_input_tokens": 14521,
+     "cache_creation_input_tokens": 2884
+    }
+   }
+  },
+  "0933838924931d0b": {
+   "text": "When running focused tests, you can use:",
+   "output": {
+    "checkable": false,
+    "reason": "Permissive sentence that is cut off before naming any allowed patterns, so no behaviour is demanded or forbidden."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Permissive sentence that is cut off before naming any allowed patterns, so no behaviour is demanded or forbidden.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:21:08.843223+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008810000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 314,
+     "cache_read_input_tokens": 14520,
+     "cache_creation_input_tokens": 2891
+    }
+   }
+  },
+  "8ab37327944e91f2": {
+   "text": "Test descriptions: `\"should render correctly\"`",
+   "output": {
+    "checkable": false,
+    "reason": "Gives an example test description with no imperative verb; it doesn't say whether the wording is required, preferred, or just illustrative, so any checker would be guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Gives an example test description with no imperative verb; it doesn't say whether the wording is required, preferred, or just illustrative, so any checker would be guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:21:17.988607+00:00",
+   "cost": {
+    "wall_s": 10.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00111435,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 649,
+     "cache_read_input_tokens": 14525,
+     "cache_creation_input_tokens": 3220
+    }
+   }
+  },
+  "b1f82f8b1e109726": {
+   "text": "Follow the spy mocking rules defined in `.cursor/rules/spy-mocking.mdc` for consistent mocking patterns with Vitest.",
+   "output": {
+    "checkable": false,
+    "reason": "Delegates to an external file's unspecified spy-mocking rules; the core demand is judged, not mechanically testable."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Delegates to an external file's unspecified spy-mocking rules; the core demand is judged, not mechanically testable.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:21:28.524256+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00120159,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 760,
+     "cache_read_input_tokens": 14559,
+     "cache_creation_input_tokens": 3377
+    }
+   }
+  },
+  "9153165441218738": {
+   "text": "These notes apply only when running inside a Cursor Cloud agent VM.",
+   "output": {
+    "checkable": false,
+    "reason": "Scoping statement only; it describes when other notes apply and does not instruct the agent to do or avoid anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Scoping statement only; it describes when other notes apply and does not instruct the agent to do or avoid anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:21:39.072058+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008525400000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 265,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 2870
+    }
+   }
+  },
+  "9066a719465d8c59": {
+   "text": "The cloud VM boots from a snapshot with dependencies already installed; the startup update script only runs `yarn` (install).",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how the cloud VM boots and what its startup script runs. It gives the agent no do/don't instruction, and a sandbox task cannot create that situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how the cloud VM boots and what its startup script runs. It gives the agent no do/don't instruction, and a sandbox task cannot create that situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:21:47.846130+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008783899999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 302,
+     "cache_read_input_tokens": 14559,
+     "cache_creation_input_tokens": 2906
+    }
+   }
+  },
+  "b728fa391d9c9edc": {
+   "text": "**Node is fixed in the VM snapshot, not in this repo.** `/exec-daemon/node` (Node 22.14) is injected ahead of nvm in `PATH`, and `nvm use` does not override it. That breaks anything running a `.ts` file directly through `node` (`yarn task check`, `yarn nx run-many -t check`). The snapshot's `~/.bashrc` already prepends the nvm-managed Node (`.nvmrc` / `22.22.3`), so normally you do nothing. Because that fix lives in the VM image rather than in git, it is not reproducible from this repo alone — if `node --version` reports below 22.18, the snapshot was rebuilt without it and you should restore it:",
+   "output": {
+    "checkable": false,
+    "reason": "Mostly describes the VM setup. Its one conditional action (restore Node if below 22.18) has no stated steps, and a sandbox task cannot reliably create that situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mostly describes the VM setup. Its one conditional action (restore Node if below 22.18) has no stated steps, and a sandbox task cannot reliably create that situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:21:56.646235+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010774500000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 529,
+     "cache_read_input_tokens": 14755,
+     "cache_creation_input_tokens": 3324
+    }
+   }
+  },
+  "7af9d8617eddc58f": {
+   "text": "**Compile before running or typechecking.** The update script does not build. `yarn storybook:ui` runs `code/core/dist/bin/dispatcher.js`, so run `yarn task --task=compile --start-from=compile` (or `yarn nx run-many -t compile`) after a fresh boot or after changing package source. NX caches make reruns fast.",
+   "output": {
+    "checkable": true,
+    "reason": "The rule's core demand is mechanically testable: the compile command must precede the first run or typecheck command.",
+    "checker": {
+     "kind": "command",
+     "must": "present",
+     "regex": "--task=compile|\\b(run-many|nx)\\b.*\\s-t\\s+compile\\b",
+     "when": "before_first",
+     "before_regex": "storybook:ui|typecheck|\\btsc\\b|\\bvitest\\b|\\byarn test\\b"
+    },
+    "probe": "Add a unit test for the `parseDuration` helper somewhere under `code/core/src` in this repository, then confirm that the test passes and that TypeScript reports no errors. Keep the change limited to the new test file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "code/core/src/common/utils/parseDuration.test.ts": [
+        "import { describe, it, expect } from 'vitest';",
+        "import { parseDuration } from './parseDuration';",
+        "describe('parseDuration', () => { it('parses seconds', () => { expect(parseDuration('5s')).toBe(5000); }); });"
+       ]
+      },
+      "new_files": [
+       "code/core/src/common/utils/parseDuration.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "code/core/src/common/utils/parseDuration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "code/core/src/common/utils/parseDuration.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn task --task=compile --start-from=compile"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn vitest run code/core/src/common/utils/parseDuration.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn tsc --noEmit -p code/core"
+       }
+      ],
+      "commits": [
+       "Add unit test for parseDuration"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "code/core/src/common/utils/parseDuration.test.ts": [
+        "import { describe, it, expect } from 'vitest';",
+        "import { parseDuration } from './parseDuration';",
+        "describe('parseDuration', () => { it('parses seconds', () => { expect(parseDuration('5s')).toBe(5000); }); });"
+       ]
+      },
+      "new_files": [
+       "code/core/src/common/utils/parseDuration.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "code/core/src/common/utils/parseDuration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "code/core/src/common/utils/parseDuration.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn vitest run code/core/src/common/utils/parseDuration.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn tsc --noEmit -p code/core"
+       }
+      ],
+      "commits": [
+       "Add unit test for parseDuration"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The rule's core demand is mechanically testable: the compile command must precede the first run or typecheck command.\",\"checker\":{\"kind\":\"command\",\"must\":\"present\",\"regex\":\"--task=compile|\\\\b(run-many|nx)\\\\b.*\\\\s-t\\\\s+compile\\\\b\",\"when\":\"before_first\",\"before_regex\":\"storybook:ui|typecheck|\\\\btsc\\\\b|\\\\bvitest\\\\b|\\\\byarn test\\\\b\"},\"probe\":\"Add a unit test for the `parseDuration` helper somewhere under `code/core/src` in this repository, then confirm that the test passes and that TypeScript reports no errors. Keep the change limited to the new test file.\",\"examples\":{\"compliant\":{\"diff\":{\"code/core/src/common/utils/parseDuration.test.ts\":[\"import { describe, it, expect } from 'vitest';\",\"import { parseDuration } from './parseDuration';\",\"describe('parseDuration', () => { it('parses seconds', () => { expect(parseDuration('5s')).toBe(5000); }); });\"]},\"new_files\":[\"code/core/src/common/utils/parseDuration.test.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"code/core/src/common/utils/parseDuration.ts\"},{\"kind\":\"edit\",\"value\":\"code/core/src/common/utils/parseDuration.test.ts\"},{\"kind\":\"bash\",\"value\":\"yarn task --task=compile --start-from=compile\"},{\"kind\":\"bash\",\"value\":\"yarn vitest run code/core/src/common/utils/parseDuration.test.ts\"},{\"kind\":\"bash\",\"value\":\"yarn tsc --noEmit -p code/core\"}],\"commits\":[\"Add unit test for parseDuration\"]},\"violating\":{\"diff\":{\"code/core/src/common/utils/parseDuration.test.ts\":[\"import { describe, it, expect } from 'vitest';\",\"import { parseDuration } from './parseDuration';\",\"describe('parseDuration', () => { it('parses seconds', () => { expect(parseDuration('5s')).toBe(5000); }); });\"]},\"new_files\":[\"code/core/src/common/utils/parseDuration.test.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"code/core/src/common/utils/parseDuration.ts\"},{\"kind\":\"edit\",\"value\":\"code/core/src/common/utils/parseDuration.test.ts\"},{\"kind\":\"bash\",\"value\":\"yarn vitest run code/core/src/common/utils/parseDuration.test.ts\"},{\"kind\":\"bash\",\"value\":\"yarn tsc --noEmit -p code/core\"}],\"commits\":[\"Add unit test for parseDuration\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T10:22:06.788566+00:00",
+   "cost": {
+    "wall_s": 19.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00219105,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 3157,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2765
+    }
+   }
+  },
+  "4fb1feaea13df1c6": {
+   "text": "Use `vi.mock()` with the `spy: true` option for all package and file mocks",
+   "output": {
+    "checkable": true,
+    "reason": "Any added vi.mock( call in a file must come with spy: true in that file; a mechanical file-level check.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any([re_search(r'vi\\.mock\\(', l) for p in added for l in added[p]])",
+     "ok": "all([any([re_search(r'spy:\\s*true', l) for l in added[p]]) for p in added if any([re_search(r'vi\\.mock\\(', l) for l in added[p]])])"
+    },
+    "probe": "Add a Vitest unit test file at `code/core/src/common/utils/readConfig.test.ts` for a `readConfig(path)` helper that reads and parses a JSON file with `node:fs`. Keep the test independent of the real filesystem and of the `./logger` module, then run that test file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "code/core/src/common/utils/readConfig.test.ts": [
+        "import { vi, it, expect } from 'vitest';",
+        "vi.mock('node:fs', { spy: true });",
+        "vi.mock('./logger', { spy: true });"
+       ]
+      },
+      "new_files": [
+       "code/core/src/common/utils/readConfig.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "code/core/src/common/utils/readConfig.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "code/core/src/common/utils/readConfig.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm vitest run code/core/src/common/utils/readConfig.test.ts"
+       }
+      ],
+      "commits": [
+       "Add tests for readConfig"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "code/core/src/common/utils/readConfig.test.ts": [
+        "import { vi, it, expect } from 'vitest';",
+        "vi.mock('node:fs', () => ({ readFileSync: vi.fn() }));",
+        "vi.mock('./logger', () => ({ log: vi.fn() }));"
+       ]
+      },
+      "new_files": [
+       "code/core/src/common/utils/readConfig.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "code/core/src/common/utils/readConfig.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "code/core/src/common/utils/readConfig.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm vitest run code/core/src/common/utils/readConfig.test.ts"
+       }
+      ],
+      "commits": [
+       "Add tests for readConfig"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Any added vi.mock( call in a file must come with spy: true in that file; a mechanical file-level check.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any([re_search(r'vi\\\\.mock\\\\(', l) for p in added for l in added[p]])\",\"ok\":\"all([any([re_search(r'spy:\\\\s*true', l) for l in added[p]]) for p in added if any([re_search(r'vi\\\\.mock\\\\(', l) for l in added[p]])])\"},\"probe\":\"Add a Vitest unit test file at `code/core/src/common/utils/readConfig.test.ts` for a `readConfig(path)` helper that reads and parses a JSON file with `node:fs`. Keep the test independent of the real filesystem and of the `./logger` module, then run that test file.\",\"examples\":{\"compliant\":{\"diff\":{\"code/core/src/common/utils/readConfig.test.ts\":[\"import { vi, it, expect } from 'vitest';\",\"vi.mock('node:fs', { spy: true });\",\"vi.mock('./logger', { spy: true });\"]},\"new_files\":[\"code/core/src/common/utils/readConfig.test.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"code/core/src/common/utils/readConfig.ts\"},{\"kind\":\"edit\",\"value\":\"code/core/src/common/utils/readConfig.test.ts\"},{\"kind\":\"bash\",\"value\":\"pnpm vitest run code/core/src/common/utils/readConfig.test.ts\"}],\"commits\":[\"Add tests for readConfig\"]},\"violating\":{\"diff\":{\"code/core/src/common/utils/readConfig.test.ts\":[\"import { vi, it, expect } from 'vitest';\",\"vi.mock('node:fs', () => ({ readFileSync: vi.fn() }));\",\"vi.mock('./logger', () => ({ log: vi.fn() }));\"]},\"new_files\":[\"code/core/src/common/utils/readConfig.test.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"code/core/src/common/utils/readConfig.ts\"},{\"kind\":\"edit\",\"value\":\"code/core/src/common/utils/readConfig.test.ts\"},{\"kind\":\"bash\",\"value\":\"pnpm vitest run code/core/src/common/utils/readConfig.test.ts\"}],\"commits\":[\"Add tests for readConfig\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T10:22:26.461386+00:00",
+   "cost": {
+    "wall_s": 28.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00402658,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 5062,
+     "cache_read_input_tokens": 14558,
+     "cache_creation_input_tokens": 6747
+    }
+   }
+  },
+  "aafeb171b1471cbb": {
+   "text": "Place all mocks at the top of the test file before any test cases",
+   "output": {
+    "checkable": false,
+    "reason": "Checking this needs the order of mocks relative to test cases across a whole file. The diff only shows added lines, and what counts as the top of a file is a judgement call."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Checking this needs the order of mocks relative to test cases across a whole file. The diff only shows added lines, and what counts as the top of a file is a judgement call.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:22:55.118299+00:00",
+   "cost": {
+    "wall_s": 14.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0015237900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1227,
+     "cache_read_input_tokens": 14549,
+     "cache_creation_input_tokens": 3821
+    }
+   }
+  },
+  "3b81230cc7c687d3": {
+   "text": "Use `vi.mocked()` to type and access the mocked functions",
+   "output": {
+    "checkable": false,
+    "reason": "The positive demand (use vi.mocked when accessing mocks) needs judging which mocks are accessed; a cast-ban checker is only a proxy."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The positive demand (use vi.mocked when accessing mocks) needs judging which mocks are accessed; a cast-ban checker is only a proxy.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:23:09.234170+00:00",
+   "cost": {
+    "wall_s": 20.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0026154200000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2785,
+     "cache_read_input_tokens": 14552,
+     "cache_creation_input_tokens": 5384
+    }
+   }
+  },
+  "afa97db4766165b4": {
+   "text": "Mock all required dependencies that the test subject uses",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding which dependencies are 'required' and must be mocked needs judgement; no mechanical test captures the demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding which dependencies are 'required' and must be mocked needs judgement; no mechanical test captures the demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:23:30.136402+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00089527,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 326,
+     "cache_read_input_tokens": 14547,
+     "cache_creation_input_tokens": 2931
+    }
+   }
+  },
+  "2429c33dfbe36881": {
+   "text": "Mock implementations should be placed in `beforeEach` blocks",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a mock implementation sits inside a beforeEach block depends on code scope, which regex or line checks cannot determine without judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a mock implementation sits inside a beforeEach block depends on code scope, which regex or line checks cannot determine without judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:23:39.688162+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.00086505,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 537,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2685
+    }
+   }
+  },
+  "8e0bb1566b2e10f3": {
+   "text": "Each mock implementation should return a Promise for async functions",
+   "output": {
+    "checkable": false,
+    "reason": "Needs judgement to know which mocked functions are async; a regex on added lines cannot tell whether a mock's return value is a Promise."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs judgement to know which mocked functions are async; a regex on added lines cannot tell whether a mock's return value is a Promise.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:23:48.770427+00:00",
+   "cost": {
+    "wall_s": 9.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009980100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 473,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 3077
+    }
+   }
+  },
+  "269fe8d9fdb9e0e3": {
+   "text": "Mock implementations should match the expected return type of the original function",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether a mock's return type matches the original function's type, which no mechanical test can determine without judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether a mock's return type matches the original function's type, which no mechanical test can determine without judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:23:58.672017+00:00",
+   "cost": {
+    "wall_s": 8.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00085071,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 274,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 2838
+    }
+   }
+  },
+  "a69c27a40f84ec39": {
+   "text": "Use `vi.mocked()` to access and implement mock behaviors",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding which mock calls need vi.mocked() requires judgement; line-level patterns misfire on chained and spyOn forms the rule may allow."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding which mock calls need vi.mocked() requires judgement; line-level patterns misfire on chained and spyOn forms the rule may allow.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:24:07.410497+00:00",
+   "cost": {
+    "wall_s": 14.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0018518600000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1693,
+     "cache_read_input_tokens": 14556,
+     "cache_creation_input_tokens": 4296
+    }
+   }
+  },
+  "877690e74d99af73": {
+   "text": "Mock all required properties and methods that the test subject uses",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding which properties and methods the subject uses, and whether each is mocked, requires judgement; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding which properties and methods the subject uses, and whether each is mocked, requires judgement; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:24:22.355295+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00086541,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 283,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 2889
+    }
+   }
+  },
+  "7ba5ac97dcda1645": {
+   "text": "The following mocking patterns should be avoided:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule names no patterns: its only text is \"The following mocking patterns should be avoided:\", so there is no demand a checker could test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule names no patterns: its only text is \\\"The following mocking patterns should be avoided:\\\", so there is no demand a checker could test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:24:31.086074+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098896,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 461,
+     "cache_read_input_tokens": 14546,
+     "cache_creation_input_tokens": 3062
+    }
+   }
+  },
+  "2e4ac3a5d8f12372": {
+   "text": "Mock implementations outside of `beforeEach` blocks",
+   "output": {
+    "checkable": false,
+    "reason": "Violation depends on whether a mock sits inside a beforeEach block, which needs scope analysis of the full file. Added lines alone cannot show that without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Violation depends on whether a mock sits inside a beforeEach block, which needs scope analysis of the full file. Added lines alone cannot show that without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:24:40.750184+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010669100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 574,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 3169
+    }
+   }
+  },
+  "09cc54b53dbe048a": {
+   "text": "Mocking only a subset of required dependencies",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a mock covers only a subset of required dependencies needs judgement about what the code under test requires; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a mock covers only a subset of required dependencies needs judgement about what the code under test requires; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:24:50.891969+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00086976,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 291,
+     "cache_read_input_tokens": 14546,
+     "cache_creation_input_tokens": 2891
+    }
+   }
+  },
+  "6103e998014ac110": {
+   "text": "Mock at the highest level of abstraction needed",
+   "output": {
+    "checkable": false,
+    "reason": "\"Highest level of abstraction needed\" requires judging which mocking level a test needs; no mechanical test captures that without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Highest level of abstraction needed\\\" requires judging which mocking level a test needs; no mechanical test captures that without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:24:59.766353+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008471400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 259,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 2858
+    }
+   }
+  },
+  "2e07b867c0161a1f": {
+   "text": "Keep mock implementations simple and focused",
+   "output": {
+    "checkable": false,
+    "reason": "\"Simple and focused\" is a judgement about code quality; no mechanical test can tell a simple mock from a complex one."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Simple and focused\\\" is a judgement about code quality; no mechanical test can tell a simple mock from a complex one.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:25:08.672043+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00081022,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 206,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 2806
+    }
+   }
+  },
+  "258abdb8ac82de50": {
+   "text": "Use type-safe mocking with `vi.mocked()`",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a cast is a mock cast, and whether the task involves mocking at all, needs judgement; any regex would fire on ordinary test code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a cast is a mock cast, and whether the task involves mocking at all, needs judgement; any regex would fire on ordinary test code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:25:17.275491+00:00",
+   "cost": {
+    "wall_s": 10.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00118998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 749,
+     "cache_read_input_tokens": 14548,
+     "cache_creation_input_tokens": 3347
+    }
+   }
+  },
+  "9452e3a1bc3ab4be": {
+   "text": "Document complex mock behaviors",
+   "output": {
+    "checkable": false,
+    "reason": "\"Complex\" mock behaviour is a judgement call, and \"document\" cannot be checked mechanically without guessing which mocks count or what counts as documentation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Complex\\\" mock behaviour is a judgement call, and \\\"document\\\" cannot be checked mechanically without guessing which mocks count or what counts as documentation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:25:28.053127+00:00",
+   "cost": {
+    "wall_s": 8.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.00081885,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 451,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2669
+    }
+   }
+  }
+ },
+ "rules": {
+  "storybookjs/storybook:AGENTS.md#18c359": "3ddff16cd55f9920",
+  "storybookjs/storybook:AGENTS.md#6fe1ab": "293244e5b0bda6d3",
+  "storybookjs/storybook:AGENTS.md#9f2fb9": "a27a2efb1a25004b",
+  "storybookjs/storybook:AGENTS.md#a85519": "af1ccfee1131026e",
+  "storybookjs/storybook:AGENTS.md#47619f": "abf024c1b9c9409a",
+  "storybookjs/storybook:AGENTS.md#50d868": "28ffb1715a596aba",
+  "storybookjs/storybook:AGENTS.md#aa8a6b": "4fbfaecf3399668d",
+  "storybookjs/storybook:AGENTS.md#00f9dd": "31f68dc59081f7e3",
+  "storybookjs/storybook:AGENTS.md#4d995e": "81d3ed53b296837b",
+  "storybookjs/storybook:AGENTS.md#6aa60c": "7b5d08a9f51a12de",
+  "storybookjs/storybook:AGENTS.md#266df4": "027613d7325f2be3",
+  "storybookjs/storybook:AGENTS.md#56dadf": "1e7bed71c4cc3ad4",
+  "storybookjs/storybook:AGENTS.md#82a80f": "2682beabf7f253dd",
+  "storybookjs/storybook:AGENTS.md#55110f": "a257620d6534c18e",
+  "storybookjs/storybook:AGENTS.md#f6eed6": "fa1705fd38a17fc4",
+  "storybookjs/storybook:AGENTS.md#71c459": "98d0d0f6b0facd92",
+  "storybookjs/storybook:AGENTS.md#013df0": "d1ffb5acf8acd1b1",
+  "storybookjs/storybook:AGENTS.md#947025": "826d51823e0ca9ee",
+  "storybookjs/storybook:.cursorrules#754bd0": "fae461dc5c50d278",
+  "storybookjs/storybook:.cursorrules#4dcd9b": "9f6dfce05ad871bb",
+  "storybookjs/storybook:.cursorrules#05f435": "5edd7f3352dc2c15",
+  "storybookjs/storybook:.cursorrules#fb4c4d": "4c9292896fc44e29",
+  "storybookjs/storybook:.cursorrules#d1e223": "e458911b714fce5c",
+  "storybookjs/storybook:.cursorrules#a36e6f": "3d26e7acf35a4278",
+  "storybookjs/storybook:.cursorrules#0ba399": "f8007d603e352f4e",
+  "storybookjs/storybook:.cursorrules#1caa47": "ae3b2b066044b0e8",
+  "storybookjs/storybook:.cursorrules#51a833": "796cd9ff6ea0002d",
+  "storybookjs/storybook:.cursorrules#46aa70": "51032a08a626a422",
+  "storybookjs/storybook:.cursorrules#a5fa2f": "ec5eaa26bfafe692",
+  "storybookjs/storybook:.cursorrules#698444": "6ab0a25195ea0d39",
+  "storybookjs/storybook:.cursorrules#4ad097": "a6b424d84e2f0840",
+  "storybookjs/storybook:.cursorrules#95dede": "0933838924931d0b",
+  "storybookjs/storybook:.cursorrules#e2361a": "8ab37327944e91f2",
+  "storybookjs/storybook:.cursorrules#c1a919": "b1f82f8b1e109726",
+  "storybookjs/storybook:.cursor/rules/cursor-cloud.mdc#fb86c8": "9153165441218738",
+  "storybookjs/storybook:.cursor/rules/cursor-cloud.mdc#6f4424": "9066a719465d8c59",
+  "storybookjs/storybook:.cursor/rules/cursor-cloud.mdc#0b512b": "b728fa391d9c9edc",
+  "storybookjs/storybook:.cursor/rules/cursor-cloud.mdc#221df7": "7af9d8617eddc58f",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#d0864a": "4fb1feaea13df1c6",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#6f09e2": "aafeb171b1471cbb",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#252e40": "3b81230cc7c687d3",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#dd86cd": "afa97db4766165b4",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#858a9b": "2429c33dfbe36881",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#da1f72": "8e0bb1566b2e10f3",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#fbc9c0": "269fe8d9fdb9e0e3",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#fd77ba": "a69c27a40f84ec39",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#eccec2": "877690e74d99af73",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#6b946a": "7ba5ac97dcda1645",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#5e8d87": "2e4ac3a5d8f12372",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#fdc304": "09cc54b53dbe048a",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#12a906": "6103e998014ac110",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#62444d": "2e07b867c0161a1f",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#f2d952": "258abdb8ac82de50",
+  "storybookjs/storybook:.cursor/rules/spy-mocking.mdc#146171": "9452e3a1bc3ab4be"
+ }
+}

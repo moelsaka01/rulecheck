@@ -374,3 +374,21 @@ Owner raised the usage stops to 95% / 95%. Usage before the first compile call: 
 **Frozen at v3** (tag `compiled-v3`): prompt `ecd29a4d4798…`, schema `66217ffb9282…`, verifier and checker language
 as of this commit. The held-out half is compiled with exactly this, once. Nothing changes after seeing it. It will
 likely need more than the weekly budget left before the 95% stop, so it runs in resumable batches and stops at 95%.
+
+## 2026-12-07: "never loaded" analysis, all 50 study repos (PREREG Deviation 2; file structure only, no agent runs)
+`tools/never_loaded.py` → `results/never_loaded.json`. Root instruction files at each pinned SHA come from the
+GitHub trees API, with git modes, so symlinks are resolved. Loading follows Claude Code 2.1.322's measured rules
+(`rulecheck/loading.py`), and rules are counted by the frozen parser. Only counts were looked at; no test-repo rule
+text was read.
+- **17 of 50 repos** have at least one agent instruction file that Claude Code never loads automatically.
+- **10 of 50** have an AGENTS.md next to a CLAUDE.md that does not import it: **267 rules** Claude Code never sees
+  automatically.
+  - In 4 of the 10 (gstack, llama.cpp, impeccable, browser-use), CLAUDE.md mentions AGENTS.md in prose, so the agent
+    may open it itself.
+  - In browser-use (12 rules), ponytail (14) and impeccable (5), the same rule text also appears in a loaded file.
+- GEMINI.md: 5 repos, 27 rules. .cursor/rules: 2 repos, 33 rules. 1 repo (gemini-cli) has only files Claude Code
+  never loads.
+- In total, **327 of 2,334 rules (14%)** sit in files Claude Code doesn't load automatically. 31 of those also appear
+  word for word in a loaded file, which leaves **296 (12.7%) unseen** unless the agent opens the file itself.
+- Framing (Deviation 2): GEMINI.md and Cursor files are written for other agents, so this is "not seen by Claude
+  Code", not "ignored". The AGENTS.md-next-to-CLAUDE.md case is the one a repo owner would likely not expect.

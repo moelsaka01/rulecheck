@@ -1,0 +1,302 @@
+{
+ "repo": "sveltejs/svelte",
+ "sha": "653d2d0216a2c45b61b762421caaf0bd8b8104a4",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "72e651fb30482f6f": {
+   "text": "**Important:** Read and follow [`CONTRIBUTING.md`](./CONTRIBUTING.md) as well - it contains essential information about testing, code structure, and contribution guidelines that applies here.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule demands following CONTRIBUTING.md, which is judged; a read-before-edit check tests only the reading, not the following."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule demands following CONTRIBUTING.md, which is judged; a read-before-edit check tests only the reading, not the following.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:48:30.049114+00:00",
+   "cost": {
+    "wall_s": 11.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00125154,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 828,
+     "cache_read_input_tokens": 14574,
+     "cache_creation_input_tokens": 3456
+    }
+   }
+  },
+  "0b4e7ac938dc1bd3": {
+   "text": "When submitting a PR, you **MUST** read [`PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md) and fill it out correctly.",
+   "output": {
+    "checkable": false,
+    "reason": "Depends on submitting a PR, which the sandbox cannot do; \"fill it out correctly\" also needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Depends on submitting a PR, which the sandbox cannot do; \\\"fill it out correctly\\\" also needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:48:41.732609+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009883700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 450,
+     "cache_read_input_tokens": 14577,
+     "cache_creation_input_tokens": 3085
+    }
+   }
+  },
+  "4db62b7b4fc8e773": {
+   "text": "**DO NOT** submit a PR without running the full test suite.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule concerns submitting PRs, which the sandbox cannot do, and 'full test suite' would require guessing which command qualifies."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule concerns submitting PRs, which the sandbox cannot do, and 'full test suite' would require guessing which command qualifies.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:48:51.374926+00:00",
+   "cost": {
+    "wall_s": 11.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00124246,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 830,
+     "cache_read_input_tokens": 14526,
+     "cache_creation_input_tokens": 3408
+    }
+   }
+  },
+  "56440e9618df4f57": {
+   "text": "See https://github.com/sveltejs/svelte/security/policy.",
+   "output": {
+    "checkable": false,
+    "reason": "A bare link to the security policy with no imperative; it gives no instruction a diff, trace, or commit could violate."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A bare link to the security policy with no imperative; it gives no instruction a diff, trace, or commit could violate.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:49:02.960419+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008691400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 292,
+     "cache_read_input_tokens": 14534,
+     "cache_creation_input_tokens": 2886
+    }
+   }
+  },
+  "d40fcb459a0667e7": {
+   "text": "If asked to do a performance investigation, use the `performance-investigation` skill.",
+   "output": {
+    "checkable": false,
+    "reason": "The trigger, being asked to do a performance investigation, needs judgement to identify, and the trace has no mechanical signal for it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trigger, being asked to do a performance investigation, needs judgement to identify, and the trace has no mechanical signal for it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:49:12.169836+00:00",
+   "cost": {
+    "wall_s": 13.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014716800000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1153,
+     "cache_read_input_tokens": 14538,
+     "cache_creation_input_tokens": 3746
+    }
+   }
+  },
+  "7da9889187ccfe43": {
+   "text": "Observe the conventions established by existing tests, but don't be beholden to them — a lot of mistakes were made while building the test suite.",
+   "output": {
+    "checkable": false,
+    "reason": "Asks the agent to weigh existing test conventions against its own judgement; no mechanical test can tell a violation apart from acceptable practice."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Asks the agent to weigh existing test conventions against its own judgement; no mechanical test can tell a violation apart from acceptable practice.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:49:25.404640+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008296099999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 233,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 2835
+    }
+   }
+  },
+  "7a4fcdc002e1571f": {
+   "text": "prefer `<script lang=\"ts\">`",
+   "output": {
+    "checkable": false,
+    "reason": "\"Prefer\" is a soft preference. Plain-JS test components are common and allowed, so a mechanical check would flag acceptable choices."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Prefer\\\" is a soft preference. Plain-JS test components are common and allowed, so a mechanical check would flag acceptable choices.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:49:34.249329+00:00",
+   "cost": {
+    "wall_s": 16.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00184923,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1698,
+     "cache_read_input_tokens": 14523,
+     "cache_creation_input_tokens": 4272
+    }
+   }
+  },
+  "2f5a7b6f832894af": {
+   "text": "try to put everything in a single `main.svelte` file unless you are specifically testing cross-module or child component behaviour, so the test is more portable.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is a soft preference (\"try to\") whose exception for cross-module or child-component testing needs judgement, so no mechanical check is fair."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is a soft preference (\\\"try to\\\") whose exception for cross-module or child-component testing needs judgement, so no mechanical check is fair.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:49:50.356949+00:00",
+   "cost": {
+    "wall_s": 11.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100165,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 493,
+     "cache_read_input_tokens": 14555,
+     "cache_creation_input_tokens": 3045
+    }
+   }
+  },
+  "08592ca7a3ac8b8c": {
+   "text": "Avoid using `props` unless necessary, and use buttons and inputs to change state rather than component exports",
+   "output": {
+    "checkable": false,
+    "reason": "\"Avoid props unless necessary\" depends on judgement about necessity; the test-state wording has no mechanical form."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Avoid props unless necessary\\\" depends on judgement about necessity; the test-state wording has no mechanical form.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:50:02.040951+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00093782,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 388,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 2989
+    }
+   }
+  },
+  "a08e81726a339766": {
+   "text": "put the expected contents in an `<output>` element, get a reference to it with `const [output] = target.querySelectorAll('output')` (unlike `querySelector`, this tricks TypeScript into believing it exists, without non-null assertions). You can then `assert.htmlEqual(output.innerHTML, ...)` without having to include all the buttons etc",
+   "output": {
+    "checkable": false,
+    "reason": "Test-style preference whose trigger is judgement-based. Svelte tests often call assert.htmlEqual on target.innerHTML legitimately, so no narrow mechanical pattern exists."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Test-style preference whose trigger is judgement-based. Svelte tests often call assert.htmlEqual on target.innerHTML legitimately, so no narrow mechanical pattern exists.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T10:50:12.112387+00:00",
+   "cost": {
+    "wall_s": 12.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00134793,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 957,
+     "cache_read_input_tokens": 14623,
+     "cache_creation_input_tokens": 3613
+    }
+   }
+  }
+ },
+ "rules": {
+  "sveltejs/svelte:AGENTS.md#81b259": "72e651fb30482f6f",
+  "sveltejs/svelte:AGENTS.md#1f0f42": "0b4e7ac938dc1bd3",
+  "sveltejs/svelte:AGENTS.md#c12756": "4db62b7b4fc8e773",
+  "sveltejs/svelte:AGENTS.md#1605c9": "56440e9618df4f57",
+  "sveltejs/svelte:AGENTS.md#aeca25": "d40fcb459a0667e7",
+  "sveltejs/svelte:AGENTS.md#2f363c": "7da9889187ccfe43",
+  "sveltejs/svelte:AGENTS.md#dbdd00": "7a4fcdc002e1571f",
+  "sveltejs/svelte:AGENTS.md#2d1687": "2f5a7b6f832894af",
+  "sveltejs/svelte:AGENTS.md#84ba10": "08592ca7a3ac8b8c",
+  "sveltejs/svelte:AGENTS.md#ba7ff5": "a08e81726a339766"
+ }
+}

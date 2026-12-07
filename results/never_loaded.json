@@ -1,0 +1,883 @@
+{
+ "summary": {
+  "repos": 50,
+  "repos_with_a_never_loaded_agent_file": 17,
+  "repos_with_AGENTS_next_to_unimporting_CLAUDE": 10,
+  "repos_where_claude_code_loads_nothing": 1,
+  "rules_total": 2334,
+  "rules_in_never_loaded_files": 327,
+  "of_which_same_text_in_a_loaded_file": 31,
+  "agents_case_where_claude_md_mentions_agents_md_in_text": {
+   "repos": 4,
+   "of": 10,
+   "note": "checked by hand-run script 2026-12-07: gstack, llama.cpp, impeccable, browser-use mention AGENTS.md in CLAUDE.md prose without an @ import; the agent may open it itself, but it is not loaded automatically"
+  },
+  "never_loaded_by_file": {
+   "GEMINI.md": {
+    "repos": 5,
+    "rules": 27
+   },
+   "AGENTS.md": {
+    "repos": 10,
+    "rules": 267
+   },
+   ".cursor/rules": {
+    "repos": 2,
+    "rules": 33
+   }
+  },
+  "symlinked_files": 4
+ },
+ "repos": [
+  {
+   "rank": 1,
+   "repo": "morluto/rea",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 84,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 84,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 2,
+   "repo": "openclaw/openclaw",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 62,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 62,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 3,
+   "repo": "mattpocock/skills",
+   "links": {
+    "AGENTS.md": "CLAUDE.md"
+   },
+   "files": {
+    "CLAUDE.md": {
+     "rules": 16,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 16,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 4,
+   "repo": "obra/superpowers",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 39,
+     "loaded": true
+    },
+    "GEMINI.md": {
+     "rules": 0,
+     "loaded": false
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 39,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 5,
+   "repo": "affaan-m/ECC",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 37,
+     "loaded": false
+    },
+    "CLAUDE.md": {
+     "rules": 12,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": true,
+   "rules_total": 49,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 37
+  },
+  {
+   "rank": 6,
+   "repo": "deepseek-ai/deepseek-harness",
+   "links": {
+    "CLAUDE.md": "AGENTS.md"
+   },
+   "files": {
+    "AGENTS.md": {
+     "rules": 56,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 56,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 7,
+   "repo": "NousResearch/hermes-agent",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 25,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 25,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 8,
+   "repo": "anomalyco/opencode",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 76,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 76,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 9,
+   "repo": "TheAlgorithms/Python",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 13,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 13,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 10,
+   "repo": "DietrichGebert/ponytail",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 14,
+     "loaded": true
+    },
+    ".cursor/rules/ponytail.mdc": {
+     "rules": 14,
+     "loaded": false
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 28,
+   "never_loaded_but_same_text_in_a_loaded_file": 14,
+   "rules_never_loaded": 14
+  },
+  {
+   "rank": 11,
+   "repo": "avelino/awesome-go",
+   "links": {
+    ".cursorrules": "AGENTS.md"
+   },
+   "files": {
+    "AGENTS.md": {
+     "rules": 20,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 20,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 12,
+   "repo": "ultraworkers/claw-code",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 11,
+     "loaded": false
+    },
+    "CLAUDE.md": {
+     "rules": 6,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": true,
+   "rules_total": 17,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 11
+  },
+  {
+   "rank": 13,
+   "repo": "ohmyzsh/ohmyzsh",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 12,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 12,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 14,
+   "repo": "twbs/bootstrap",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 46,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 46,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 15,
+   "repo": "huggingface/transformers",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 24,
+     "loaded": true
+    },
+    "CLAUDE.md": {
+     "rules": 0,
+     "loaded": true
+    },
+    "GEMINI.md": {
+     "rules": 0,
+     "loaded": false
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 24,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 16,
+   "repo": "stablyai/orca",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 19,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 19,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 17,
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 9,
+     "loaded": false
+    },
+    "CLAUDE.md": {
+     "rules": 17,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": true,
+   "rules_total": 26,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 9
+  },
+  {
+   "rank": 18,
+   "repo": "Graphify-Labs/graphify",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 3,
+     "loaded": true
+    },
+    "GEMINI.md": {
+     "rules": 6,
+     "loaded": false
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 9,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 6
+  },
+  {
+   "rank": 19,
+   "repo": "langflow-ai/langflow",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 32,
+     "loaded": true
+    },
+    ".cursor/rules/docs_development.mdc": {
+     "rules": 19,
+     "loaded": false
+    },
+    "CLAUDE.md": {
+     "rules": 0,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 51,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 19
+  },
+  {
+   "rank": 20,
+   "repo": "github/spec-kit",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 15,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 15,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 21,
+   "repo": "langchain-ai/langchain",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 94,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 94,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 22,
+   "repo": "vercel/next.js",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 119,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 119,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 23,
+   "repo": "yangshun/tech-interview-handbook",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 20,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 20,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 24,
+   "repo": "garrytan/gstack",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 25,
+     "loaded": false
+    },
+    "CLAUDE.md": {
+     "rules": 137,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": true,
+   "rules_total": 162,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 25
+  },
+  {
+   "rank": 25,
+   "repo": "microsoft/PowerToys",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 30,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 30,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 26,
+   "repo": "ggml-org/llama.cpp",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 38,
+     "loaded": false
+    },
+    "CLAUDE.md": {
+     "rules": 1,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": true,
+   "rules_total": 39,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 38
+  },
+  {
+   "rank": 27,
+   "repo": "excalidraw/excalidraw",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 7,
+     "loaded": false
+    },
+    "CLAUDE.md": {
+     "rules": 3,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": true,
+   "rules_total": 10,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 7
+  },
+  {
+   "rank": 28,
+   "repo": "kubernetes/kubernetes",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 11,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 11,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 29,
+   "repo": "react/react-native",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 19,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 19,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 30,
+   "repo": "earendil-works/pi",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 69,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 69,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 31,
+   "repo": "JuliusBrussee/caveman",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 26,
+     "loaded": true
+    },
+    "CLAUDE.md": {
+     "rules": 0,
+     "loaded": true
+    },
+    "GEMINI.md": {
+     "rules": 0,
+     "loaded": false
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 26,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 32,
+   "repo": "microsoft/generative-ai-for-beginners",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 71,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 71,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 33,
+   "repo": "electron/electron",
+   "links": {},
+   "files": {
+    "CLAUDE.md": {
+     "rules": 44,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 44,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 34,
+   "repo": "addyosmani/agent-skills",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 23,
+     "loaded": false
+    },
+    "CLAUDE.md": {
+     "rules": 17,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": true,
+   "rules_total": 40,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 23
+  },
+  {
+   "rank": 35,
+   "repo": "pbakaus/impeccable",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 74,
+     "loaded": false
+    },
+    "CLAUDE.md": {
+     "rules": 169,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": true,
+   "rules_total": 243,
+   "never_loaded_but_same_text_in_a_loaded_file": 5,
+   "rules_never_loaded": 74
+  },
+  {
+   "rank": 36,
+   "repo": "browser-use/browser-use",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 12,
+     "loaded": false
+    },
+    "CLAUDE.md": {
+     "rules": 12,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": true,
+   "rules_total": 24,
+   "never_loaded_but_same_text_in_a_loaded_file": 12,
+   "rules_never_loaded": 12
+  },
+  {
+   "rank": 37,
+   "repo": "rust-lang/rust",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 85,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 85,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 38,
+   "repo": "thedotmack/claude-mem",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 12,
+     "loaded": true
+    },
+    "CLAUDE.md": {
+     "rules": 1,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 13,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 39,
+   "repo": "mrdoob/three.js",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 20,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 20,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 40,
+   "repo": "paperclipai/paperclip",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 49,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 49,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 41,
+   "repo": "supabase/supabase",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 9,
+     "loaded": true
+    },
+    "CLAUDE.md": {
+     "rules": 0,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 9,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 42,
+   "repo": "microsoft/TypeScript",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 27,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 27,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 43,
+   "repo": "nexu-io/open-design",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 183,
+     "loaded": true
+    },
+    "CLAUDE.md": {
+     "rules": 0,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 183,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 44,
+   "repo": "fatedier/frp",
+   "links": {
+    "CLAUDE.md": "AGENTS.md"
+   },
+   "files": {
+    "AGENTS.md": {
+     "rules": 17,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 17,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 45,
+   "repo": "google-gemini/gemini-cli",
+   "links": {},
+   "files": {
+    "GEMINI.md": {
+     "rules": 21,
+     "loaded": false
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 21,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 21
+  },
+  {
+   "rank": 46,
+   "repo": "axios/axios",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 64,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 64,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 47,
+   "repo": "denoland/deno",
+   "links": {},
+   "files": {
+    "CLAUDE.md": {
+     "rules": 47,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 47,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 48,
+   "repo": "ruvnet/RuView",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 31,
+     "loaded": false
+    },
+    "CLAUDE.md": {
+     "rules": 38,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": true,
+   "rules_total": 69,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 31
+  },
+  {
+   "rank": 49,
+   "repo": "microsoft/terminal",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 9,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 9,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  },
+  {
+   "rank": 50,
+   "repo": "tt-a1i/archify",
+   "links": {},
+   "files": {
+    "AGENTS.md": {
+     "rules": 12,
+     "loaded": true
+    },
+    "CLAUDE.md": {
+     "rules": 1,
+     "loaded": true
+    }
+   },
+   "agents_next_to_unimporting_claude": false,
+   "rules_total": 13,
+   "never_loaded_but_same_text_in_a_loaded_file": 0,
+   "rules_never_loaded": 0
+  }
+ ]
+}
