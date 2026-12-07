@@ -188,3 +188,44 @@ only if it invalidates runs. Affected runs are then re-run in full and the chang
      corpus-based precision/recall figure is reported as "against AI-assisted labels".
    - **Matcher changes after gate b.** Once the author's labels exist, the matcher is not changed using the dev rules
      again before the freeze (gate d). If it changes for any other reason, gate b is re-scored on the same labels.
+
+4. **2026-12-07, before any study run and before the compiled matcher is built: a second matcher ("compiled checks").**
+   The regex matcher's held-out recall (0.21, BUILD_LOG) is too low. A second matcher is built alongside it, and the
+   two are compared under fixed gates.
+   - **Compiled matcher.** For each rule there is one headless Haiku 5.5 call (`claude -p`, CLI 2.1.322), with no
+     tools beyond reading the repo tree at the pinned commit. The prompt is fixed and committed
+     (`compiled/PROMPT.md`), and its sha256 is recorded with every output. The call returns JSON:
+     - checkable yes/no;
+     - a checker from a closed set: added-lines regex, path touched, new-file placement, co-change, command
+       present/absent in the trace, read-before-edit, commit-message regex, or a small expression in a restricted
+       language (whitelisted syntax and functions only, no imports, attributes, I/O or arbitrary code);
+     - a probe task;
+     - one compliant and one violating example.
+   - **Deterministic verification.** Each checker must:
+     - pass its own compliant example (COMPLIANT);
+     - fail its own violating example (VIOLATED);
+     - not fire on the untouched repo (an empty change and trace must not give VIOLATED, and a "forbidden in added
+       lines" regex must not match more than 5% of the repo's existing lines in its glob);
+     - have a probe that does not reveal the rule (it must not match the checker's pattern and shares no 6-word
+       sequence with the rule text).
+
+     Anything that fails is rejected and counts as "not tested". Checkers are evaluated in a separate Python process
+     with a timeout and an empty environment; the restricted language has no I/O, so it cannot reach the network.
+   - **Freezing.** Outputs are stored in `compiled/<owner>__<name>@<sha>.json` with the model, the CLI version, the
+     prompt hash, the raw response and the verification result, so every checker can be reproduced and audited.
+     A rule is "tested" by the compiled matcher only if its frozen checker passed verification.
+   - **Development discipline.** The prompt, the checker language and the verifier are built and tuned on the
+     **tuning half** of the labelled corpus only (the repo split in `tools/matcher_precision.py`). Then they are
+     frozen (git tag), and the compiled matcher is run **once** on the **held-out half**. Its precision and recall
+     there (against the AI-assisted labels) are reported, and nothing is changed after seeing them. It is then run
+     on the 5 dev repos and scored against the author's blind labels (`tools/rater_sheet.py`).
+   - **Gates (on the author's blind dev labels).** Precision ≥ 0.8 **and** recall ≥ 0.5. Both matchers are scored on
+     the same labels:
+     - whichever passes is frozen before any test-repo run;
+     - if both pass, the compiled matcher is used (it is the one built to reach the recall gate);
+     - if neither passes, that is reported, and no test-repo run happens until a new dated deviation.
+
+     The regex matcher stays in the repo as the fallback and the comparison, and is not changed further.
+   - **Usage rules (replace those in §7 and Deviation 2 for all runs from now on):** STOP by 95% of the 5-hour
+     window and at 95% weekly, checked before every batch. The 40-weekly-point cap of Deviation 2 still covers
+     the Sonnet study runs. Compile calls are counted and reported separately.
