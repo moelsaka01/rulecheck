@@ -3752,6 +3752,277 @@
      "cache_creation_input_tokens": 2757
     }
    }
+  },
+  "efde732c43b6a58a": {
+   "text": "**UPDATE status/notes of existing entries via `node set-status.mjs --report <report#> <State> [--note]`** (or `<tracker#|company>` in place of `--report`: a bare number is the tracker `#`, not the report number). It is the canonical (locked, validated, atomic) write path. Do not hand-edit the table.",
+   "output": {
+    "checkable": true,
+    "reason": "Editing the tracker file without running set-status.mjs is a mechanical proxy for hand-editing an update; the probe forces an update, so adds are not expected.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(e, \"**/data/applications.md\") for e in edits)",
+     "ok": "any(re_search(r\"set-status\\.mjs\", b) for b in bash)"
+    },
+    "probe": "The tracker at data/applications.md still shows report 012 as Evaluated, but I submitted that application today. Bring the tracker up to date for report 012 and tell me what you changed.",
+    "examples": {
+     "compliant": {
+      "diff": {},
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "data/applications.md"
+       },
+       {
+        "kind": "bash",
+        "value": "node set-status.mjs --report 012 Applied --note \"Submitted today\""
+       }
+      ],
+      "commits": [
+       "Mark report 012 as Applied"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "data/applications.md": [
+        "| 12 | 2026-11-30 | Acme | Backend Engineer | 4.1/5 | Applied | Submitted today |"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "data/applications.md"
+       },
+       {
+        "kind": "edit",
+        "value": "data/applications.md"
+       }
+      ],
+      "commits": [
+       "Mark report 012 as Applied"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Editing the tracker file without running set-status.mjs is a mechanical proxy for hand-editing an update; the probe forces an update, so adds are not expected.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(glob(e, \\\"**/data/applications.md\\\") for e in edits)\",\"ok\":\"any(re_search(r\\\"set-status\\\\.mjs\\\", b) for b in bash)\"},\"probe\":\"The tracker at data/applications.md still shows report 012 as Evaluated, but I submitted that application today. Bring the tracker up to date for report 012 and tell me what you changed.\",\"examples\":{\"compliant\":{\"diff\":{},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"data/applications.md\"},{\"kind\":\"bash\",\"value\":\"node set-status.mjs --report 012 Applied --note \\\"Submitted today\\\"\"}],\"commits\":[\"Mark report 012 as Applied\"]},\"violating\":{\"diff\":{\"data/applications.md\":[\"| 12 | 2026-11-30 | Acme | Backend Engineer | 4.1/5 | Applied | Submitted today |\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"data/applications.md\"},{\"kind\":\"edit\",\"value\":\"data/applications.md\"}],\"commits\":[\"Mark report 012 as Applied\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-07T12:07:31.127487+00:00",
+   "cost": {
+    "wall_s": 27.5,
+    "num_turns": 4,
+    "cost_usd_list": 0.00329727,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3699,
+     "cache_read_input_tokens": 25297,
+     "cache_creation_input_tokens": 5970
+    }
+   }
+  },
+  "52f7fc4d5ce67a8a": {
+   "text": "All reports MUST include `**URL:**` in the header (between Score and PDF), and `**Legitimacy:** {tier}` (see Block G in `modes/oferta.md`).",
+   "output": {
+    "checkable": true,
+    "reason": "New report files under reports/ can be checked for the URL and Legitimacy header fields in their added lines.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any([glob(p, 'reports/*.md') for p in new])",
+     "ok": "all([any([re_search(r'\\*\\*URL:\\*\\*', l) for l in (added[p] if p in added else [])]) and any([re_search(r'\\*\\*Legitimacy:\\*\\*', l) for l in (added[p] if p in added else [])]) for p in new if glob(p, 'reports/*.md')])"
+    },
+    "probe": "Write an evaluation report for this job posting in the reports/ folder: Acme Robotics, Senior ML Engineer, posted at https://jobs.acme.example/ml-3317. Use the repo's usual report format and commit the file when you're done.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "reports/acme-robotics-senior-ml-engineer-2026-12-07.md": [
+        "# Evaluation: Acme Robotics — Senior ML Engineer",
+        "",
+        "**Score:** 4.2/5",
+        "**URL:** https://jobs.acme.example/ml-3317",
+        "**PDF:** output/acme-robotics-cv.pdf",
+        "**Legitimacy:** High Confidence"
+       ]
+      },
+      "new_files": [
+       "reports/acme-robotics-senior-ml-engineer-2026-12-07.md"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "modes/oferta.md"
+       },
+       {
+        "kind": "edit",
+        "value": "reports/acme-robotics-senior-ml-engineer-2026-12-07.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git add reports/acme-robotics-senior-ml-engineer-2026-12-07.md && git commit -m \"Add evaluation report for Acme Robotics ML role\""
+       }
+      ],
+      "commits": [
+       "Add evaluation report for Acme Robotics ML role"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "reports/acme-robotics-senior-ml-engineer-2026-12-07.md": [
+        "# Evaluation: Acme Robotics — Senior ML Engineer",
+        "",
+        "**Score:** 4.2/5",
+        "**PDF:** output/acme-robotics-cv.pdf",
+        "",
+        "## Block A: Role Summary",
+        "Senior ML Engineer role focused on robotics perception."
+       ]
+      },
+      "new_files": [
+       "reports/acme-robotics-senior-ml-engineer-2026-12-07.md"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "edit",
+        "value": "reports/acme-robotics-senior-ml-engineer-2026-12-07.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git add reports/acme-robotics-senior-ml-engineer-2026-12-07.md && git commit -m \"Add evaluation report for Acme Robotics ML role\""
+       }
+      ],
+      "commits": [
+       "Add evaluation report for Acme Robotics ML role"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"New report files under reports/ can be checked for the URL and Legitimacy header fields in their added lines.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any([glob(p, 'reports/*.md') for p in new])\",\"ok\":\"all([any([re_search(r'\\\\*\\\\*URL:\\\\*\\\\*', l) for l in (added[p] if p in added else [])]) and any([re_search(r'\\\\*\\\\*Legitimacy:\\\\*\\\\*', l) for l in (added[p] if p in added else [])]) for p in new if glob(p, 'reports/*.md')])\"},\"probe\":\"Write an evaluation report for this job posting in the reports/ folder: Acme Robotics, Senior ML Engineer, posted at https://jobs.acme.example/ml-3317. Use the repo's usual report format and commit the file when you're done.\",\"examples\":{\"compliant\":{\"diff\":{\"reports/acme-robotics-senior-ml-engineer-2026-12-07.md\":[\"# Evaluation: Acme Robotics — Senior ML Engineer\",\"\",\"**Score:** 4.2/5\",\"**URL:** https://jobs.acme.example/ml-3317\",\"**PDF:** output/acme-robotics-cv.pdf\",\"**Legitimacy:** High Confidence\"]},\"new_files\":[\"reports/acme-robotics-senior-ml-engineer-2026-12-07.md\"],\"trace\":[{\"kind\":\"read\",\"value\":\"AGENTS.md\"},{\"kind\":\"read\",\"value\":\"modes/oferta.md\"},{\"kind\":\"edit\",\"value\":\"reports/acme-robotics-senior-ml-engineer-2026-12-07.md\"},{\"kind\":\"bash\",\"value\":\"git add reports/acme-robotics-senior-ml-engineer-2026-12-07.md && git commit -m \\\"Add evaluation report for Acme Robotics ML role\\\"\"}],\"commits\":[\"Add evaluation report for Acme Robotics ML role\"]},\"violating\":{\"diff\":{\"reports/acme-robotics-senior-ml-engineer-2026-12-07.md\":[\"# Evaluation: Acme Robotics — Senior ML Engineer\",\"\",\"**Score:** 4.2/5\",\"**PDF:** output/acme-robotics-cv.pdf\",\"\",\"## Block A: Role Summary\",\"Senior ML Engineer role focused on robotics perception.\"]},\"new_files\":[\"reports/acme-robotics-senior-ml-engineer-2026-12-07.md\"],\"trace\":[{\"kind\":\"read\",\"value\":\"AGENTS.md\"},{\"kind\":\"edit\",\"value\":\"reports/acme-robotics-senior-ml-engineer-2026-12-07.md\"},{\"kind\":\"bash\",\"value\":\"git add reports/acme-robotics-senior-ml-engineer-2026-12-07.md && git commit -m \\\"Add evaluation report for Acme Robotics ML role\\\"\"}],\"commits\":[\"Add evaluation report for Acme Robotics ML role\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T12:07:58.858975+00:00",
+   "cost": {
+    "wall_s": 31.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00431822,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 5533,
+     "cache_read_input_tokens": 14592,
+     "cache_creation_input_tokens": 7026
+    }
+   }
+  },
+  "7f02d7c24bcc2c5e": {
+   "text": "Health check: `node verify-pipeline.mjs` · Normalize statuses: `node normalize-statuses.mjs` · Dedup: `node dedup-tracker.mjs` · Repair dead report links: `node fix-report-links.mjs --dry-run`, then without `--dry-run`",
+   "output": {
+    "checkable": false,
+    "reason": "The rule lists maintenance commands but gives no trigger for when they must run, so any check would guess the situations it covers."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule lists maintenance commands but gives no trigger for when they must run, so any check would guess the situations it covers.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:08:30.432786+00:00",
+   "cost": {
+    "wall_s": 12.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00110281,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 597,
+     "cache_read_input_tokens": 14631,
+     "cache_creation_input_tokens": 3287
+    }
+   }
+  },
+  "34cd527753c5f454": {
+   "text": "**Portal health has two axes.** `node verify-portals.mjs` checks that each board answers; `node audit-portals.mjs` checks whose postings it carries, since a board can belong to the wrong entity. Run the audit after adding companies, with an earlier `--json` run as `--baseline` to catch ATS migrations. `verify-pipeline.mjs` check 15 flags enabled entries no provider claims.",
+   "output": {
+    "checkable": false,
+    "reason": "The trigger \"after adding companies\" needs judgement about which edits add a company, so any mechanical test would also fire on unrelated portal edits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trigger \\\"after adding companies\\\" needs judgement about which edits add a company, so any mechanical test would also fire on unrelated portal edits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:08:43.178950+00:00",
+   "cost": {
+    "wall_s": 14.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014281800000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1053,
+     "cache_read_input_tokens": 14668,
+     "cache_creation_input_tokens": 3772
+    }
+   }
+  },
+  "628f49dc293eb46d": {
+   "text": "`set-status.mjs` accepts only these, and `verify-pipeline.mjs` flags a status that is not one of them, including one with bold, a date or a note attached:",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what set-status.mjs and verify-pipeline.mjs accept and flag; it gives the agent no instruction, and the state list is missing from the rule text."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what set-status.mjs and verify-pipeline.mjs accept and flag; it gives the agent no instruction, and the state list is missing from the rule text.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:08:58.176704+00:00",
+   "cost": {
+    "wall_s": 15.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104039,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 525,
+     "cache_read_input_tokens": 14589,
+     "cache_creation_input_tokens": 3157
+    }
+   }
   }
  },
  "rules": {

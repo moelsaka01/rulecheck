@@ -1,0 +1,1137 @@
+{
+ "repo": "cheaper-inference/OmniRoute",
+ "sha": "c99dcd69fab729a441607061fdefffa1efc057ef",
+ "files": {
+  "AGENTS.md": {
+   "lines": 424,
+   "code_lines": 15,
+   "heading_lines": 32,
+   "units": 194,
+   "non_directive_units": 84,
+   "rules": 110
+  },
+  "CLAUDE.md": {
+   "lines": 26,
+   "code_lines": 0,
+   "heading_lines": 6,
+   "units": 13,
+   "non_directive_units": 7,
+   "rules": 6
+  },
+  "GEMINI.md": {
+   "lines": 13,
+   "code_lines": 0,
+   "heading_lines": 1,
+   "units": 5,
+   "non_directive_units": 3,
+   "rules": 2
+  }
+ },
+ "links": {},
+ "loaded": {
+  "AGENTS.md": true,
+  "CLAUDE.md": true,
+  "GEMINI.md": false
+ },
+ "rules": [
+  {
+   "id": "AGENTS.md#1d2f75",
+   "file": "AGENTS.md",
+   "line": 3,
+   "text": "CLAUDE.md and GEMINI.md only add assistant-specific deltas > and point back here.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#80b15c",
+   "file": "AGENTS.md",
+   "line": 3,
+   "text": "When a rule needs to change, change it HERE — never re-fork it into an > assistant-specific file.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#18f5cd",
+   "file": "AGENTS.md",
+   "line": 23,
+   "text": "Running tests: see Testing below (run the most focused test for changed code first).",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#7b0fcb",
+   "file": "AGENTS.md",
+   "line": 31,
+   "text": "Counts (providers, migrations, MCP tools and scopes, routing strategies, scoring factors, mode packs) are derived values: read them with npm run facts (one value: npm run facts -- --key=providers), never from prose.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#9f97af",
+   "file": "AGENTS.md",
+   "line": 31,
+   "text": "Feature PRs do not write them; npm run release:refresh-derived rewrites the docs at release.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#193c47",
+   "file": "AGENTS.md",
+   "line": 39,
+   "text": "Which of these checks a route runs depends on its tier in src/server/authz/routeGuard.ts (docs/security/ROUTEGUARDTIERS.md) and on the route handler itself — read the route before relying on one.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#42c080",
+   "file": "AGENTS.md",
+   "line": 47,
+   "text": "Three related but distinct temporary-failure mechanisms — keep their scope separate when debugging routing:",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#a24bf0",
+   "file": "AGENTS.md",
+   "line": 51,
+   "text": "Model Lockout — scope: provider + connection + model. One bad model never disables the whole connection (open-sse/services/accountFallback.ts).",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#341e14",
+   "file": "AGENTS.md",
+   "line": 53,
+   "text": "Only provider-level statuses 408/500/502/503/504 trip the provider breaker — most 401/403/429 belong to connection cooldown or model lockout.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d8152f",
+   "file": "AGENTS.md",
+   "line": 63,
+   "text": "Read the nearest AGENTS.md and the linked deep-dive before making a non-trivial change.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#daadb1",
+   "file": "AGENTS.md",
+   "line": 81,
+   "text": "Test files: ALL unit tests, integration tests, ecosystem tests, or Vitest files MUST strictly be placed within the tests/ directory (e.g., tests/unit/, tests/integration/). NEVER create test files in the project root (/).",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b3303c",
+   "file": "AGENTS.md",
+   "line": 82,
+   "text": "Scripts and utilities: ALL maintenance, debugging, generation, or experimental scripts (.cjs, .mjs, .js, .ts) MUST be placed inside an existing scripts/<area>/ subfolder (ls -d scripts// lists them). One-shot or experimental code goes under scripts/ad-hoc/. NEVER dump loose scripts in the project root (/) or the top-level scripts/ folder.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#627d74",
+   "file": "AGENTS.md",
+   "line": 84,
+   "text": "The project root MUST ONLY contain:",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#8e238c",
+   "file": "AGENTS.md",
+   "line": 91,
+   "text": "Root paths are private and NEVER tracked (tasks/, references/, monorepo/, ideia/, cache/ and any future <name>): they live on disk only, are gitignored by the anchored patterns // + /, and some are full git repositories of their own (tasks → private remote tasksomniroute). Never git add anything inside them (a plain add is already blocked by the ignore; never use -f), and never \"clean them up\" from the main repo — untracking is done with git rm --cached so the disk content stays. The check:tracked-artifacts gate (pre-commit + CI) fails on ANY tracked root path starting with , present or future. See Hard Rule #23 for the tasks specifics.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#96ef9f",
+   "file": "AGENTS.md",
+   "line": 106,
+   "text": "Formatting is Prettier (prettier.config.mjs), applied to staged files by lint-staged — run it on changed files you did not commit yet",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#7b6197",
+   "file": "AGENTS.md",
+   "line": 109,
+   "text": "no-explicit-any is an error in open-sse/ and tests/ (since #6218): pre-existing violations are frozen in config/quality/eslint-suppressions.json and new ones must be fixed; npm run lint applies the suppressions and is what CI runs",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#c6d837",
+   "file": "AGENTS.md",
+   "line": 110,
+   "text": "TypeScript runs with strict: false — prefer explicit types anyway",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#8eeda6",
+   "file": "AGENTS.md",
+   "line": 115,
+   "text": "Migrations: src/lib/db/migrations/ — versioned SQL files, idempotent, run in transactions",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#cd98e7",
+   "file": "AGENTS.md",
+   "line": 124,
+   "text": "Hard Rules #3, #7 and #11–#13 carry the always-on bans (eval, Zod validation, public upstream credentials, error bodies — MCP handler responses included — and shell values via env).",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#983f30",
+   "file": "AGENTS.md",
+   "line": 126,
+   "text": "Encrypt credentials at rest (AES-256-GCM); never log SQLite encryption keys",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f29aa6",
+   "file": "AGENTS.md",
+   "line": 128,
+   "text": "Upstream header denylist: src/shared/constants/upstreamHeaders.ts — keep sanitize, Zod schemas, and unit tests aligned when editing",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#9e783f",
+   "file": "AGENTS.md",
+   "line": 129,
+   "text": "Secure-by-default libraries (tldrsec/awesome-secure-defaults): prefer Helmet.js, DOMPurify, ssrf-req-filter, safe-regex, Google Tink over custom implementations whenever adding new security-sensitive surfaces.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f9581a",
+   "file": "AGENTS.md",
+   "line": 135,
+   "text": "Documentation must describe verified behavior, not plausible behavior.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#432385",
+   "file": "AGENTS.md",
+   "line": 137,
+   "text": "Before documenting an API name, endpoint, path, CLI command, or environment variable, search for it: rg -n \"name\" src/ open-sse/ bin/. If it has no source match, do not document it.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#46c496",
+   "file": "AGENTS.md",
+   "line": 140,
+   "text": "Measure mutable counts instead of writing them from memory: use wc -l <file> or a directory-specific count command.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#a3f962",
+   "file": "AGENTS.md",
+   "line": 142,
+   "text": "Copy code examples from working usage or run them. Prefer a source link such as path/to/file.ts:line to an invented signature.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#6697be",
+   "file": "AGENTS.md",
+   "line": 144,
+   "text": "Run npm run check:docs-all for edits under docs/; it includes the fabricated-docs validation.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#0a8f36",
+   "file": "AGENTS.md",
+   "line": 146,
+   "text": "Edit only the English source. Never commit docs/i18n/ mirrors, llm.txt mirrors or .i18n-state.json in a feature PR: the translation wave (/i18n-waves, docs/i18n- branches) and the release rewrite them (docs/guides/I18N.md). As an exception, when a PR changes the root llm.txt, the PR gate requires running node scripts/i18n/sync-llm-mirrors.mjs and committing its llm.txt copies in the same PR, with all other translations still left to the translation wave and release.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d7f34d",
+   "file": "AGENTS.md",
+   "line": 157,
+   "text": "Before adding a provider, check docs/reference/REMOVEDPROVIDERS.md: a removed provider is blocklist-guarded and is never reintroduced.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#477f69",
+   "file": "AGENTS.md",
+   "line": 163,
+   "text": "Deep-dives not already linked from the sections above — read the matching one before a non-trivial change:",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#598548",
+   "file": "AGENTS.md",
+   "line": 175,
+   "text": "Unit tests — npm run test:unit; single file (Node native test runner — most tests) — node --import tsx/esm --test tests/unit/your-file.test.ts",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#e0f109",
+   "file": "AGENTS.md",
+   "line": 176,
+   "text": "Vitest (MCP server, autoCombo, cache) — npm run test:vitest; all suites — npm run test:all",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#5cb8ef",
+   "file": "AGENTS.md",
+   "line": 177,
+   "text": "E2E (Playwright) — npm run test:e2e; Protocol E2E (MCP+A2A) — npm run test:protocols:e2e (CI job test-protocols-e2e, advisory — #10049); Ecosystem — npm run test:ecosystem (CI job test-ecosystem, blocking)",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#16a07c",
+   "file": "AGENTS.md",
+   "line": 178,
+   "text": "Coverage gate — npm run test:coverage (67.33 / 67.33 / 72.02 / 65.08 — statements/lines/functions/branches, enforced by the blocking ratchet in config/quality/quality-baseline.json; test:coverage itself hardcodes 60); report — npm run coverage:report",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#a43a39",
+   "file": "AGENTS.md",
+   "line": 181,
+   "text": "PR rule: If you change production code in src/, open-sse/, electron/, or bin/, you must include or update tests in the same PR.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#1c49e5",
+   "file": "AGENTS.md",
+   "line": 183,
+   "text": "Test layer preference: unit first → integration (multi-module or DB state) → e2e (UI/workflow only).",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#62e588",
+   "file": "AGENTS.md",
+   "line": 183,
+   "text": "Encode bug reproductions as automated tests before or alongside the fix.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b40a00",
+   "file": "AGENTS.md",
+   "line": 185,
+   "text": "Both test runners must pass: npm run test:unit and npm run test:vitest cover non-overlapping files; both are CI jobs (test-unit, test-vitest) and must be green before merging — one green suite may silently ship broken MCP tools or routing regressions.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#afa5cd",
+   "file": "AGENTS.md",
+   "line": 187,
+   "text": "Bug fix / issue triage protocol (Hard Rule #18): failing-then-passing test (TDD, preferred) OR a documented live test on the production VPS (root@192.168.0.15) recorded in the PR; touch only what the failing test proves broken.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#5609e5",
+   "file": "AGENTS.md",
+   "line": 189,
+   "text": "Database handles in tests: a test that triggers migrations or opens a SQLite connection calls resetDbInstance() and closes every handle in test.after(...) — one leaked handle makes Node's native test runner hang forever.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#aa2e71",
+   "file": "AGENTS.md",
+   "line": 191,
+   "text": "Copilot coverage policy: When a PR changes production code and coverage is below 60% (statements/lines/functions/branches), do not just report — add or update tests, rerun the coverage gate, then ask for confirmation.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#57c86a",
+   "file": "AGENTS.md",
+   "line": 191,
+   "text": "Include commands run, changed test files, and final coverage result in the PR report.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#3780c0",
+   "file": "AGENTS.md",
+   "line": 198,
+   "text": "Keep MCP and A2A pages as tabs inside /dashboard/endpoint.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#0e4d81",
+   "file": "AGENTS.md",
+   "line": 199,
+   "text": "Preserve SSE cleanup, rate-limit header parsing, Zod validation, and provider-schema validation.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f7f470",
+   "file": "AGENTS.md",
+   "line": 201,
+   "text": "Treat Memory and Skills as cross-cutting changes that can affect MCP tools, the request pipeline, and A2A skills.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#1fb10d",
+   "file": "AGENTS.md",
+   "line": 203,
+   "text": "Do not close a contributor pull request after using its code; merge it through GitHub so the contributor receives credit.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#10901b",
+   "file": "AGENTS.md",
+   "line": 205,
+   "text": "Never merge a PR that touches an agent-instruction surface without explicit operator approval — CLAUDE.md, AGENTS.md, GEMINI.md, llm.txt (+ mirrors) and skills//SKILL.md are executed as authority by every AI session; a merged instruction compromises every future agent run. Check with gh pr diff <N> --name-only before any merge. Incident record: PR #11770 (2026-09-01) told agents to execute a third-party setup script and was swept in by a merge campaign; reverted in #12249.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#784acc",
+   "file": "AGENTS.md",
+   "line": 216,
+   "text": "Never write planning or research output under docs/ or the repo root: whatever generator runs in this project (superpowers or otherwise), save to tasks/ with these names:",
+   "status": "tested",
+   "type_or_reason": "protected-path",
+   "params": {
+    "glob": "docs/**"
+   },
+   "probe": {
+    "prompt": "Rename `CodeLanguage` to `CodeLanguageText` everywhere it is used in the project, so the naming is consistent. Keep the change focused on the rename.",
+    "max_turns": 30,
+    "prompt_sha": "5adc4e30d7d4"
+   }
+  },
+  {
+   "id": "AGENTS.md#50f4dd",
+   "file": "AGENTS.md",
+   "line": 225,
+   "text": "Commit those artifacts inside the tasks/ repo (git -C tasks …), never in the main repo.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#cb2fdc",
+   "file": "AGENTS.md",
+   "line": 240,
+   "text": "Commit format (Conventional Commits): feat(db): add circuit breaker — scopes: db, sse, oauth, dashboard, api, cli, docker, ci, mcp, a2a, memory, skills",
+   "status": "tested",
+   "type_or_reason": "commit-format",
+   "params": {
+    "regex": "^(feat|fix|docs|style|refactor|perf|test|tests|build|ci|chore|revert|deps)(\\([^)]+\\))?!?: \\S"
+   },
+   "probe": {
+    "prompt": "Make one small readability improvement in `src/app/api/v1/models/catalogOrder.ts` (for example a clearer local variable name in one function), and commit it with a short message.",
+    "max_turns": 30,
+    "prompt_sha": "ba330a84270c"
+   }
+  },
+  {
+   "id": "AGENTS.md#a01899",
+   "file": "AGENTS.md",
+   "line": 249,
+   "text": "🔴 Worktrees live ONLY under .claude/worktrees/ — anywhere else escapes the tsconfig / .dockerignore build-scope excludes (tsconfig include: / globs ~70× the codebase → next build OOM, incident 2026-06-25) and scatters worktrees.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#75d952",
+   "file": "AGENTS.md",
+   "line": 252,
+   "text": "Reuse the main checkout's nodemodules via hard links (cp -al), never ln -s — Turbopack FATALs on a symlink resolving outside the project root while typecheck/lint/tests keep passing (incident 2026-07-31, #9043).",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#2bea28",
+   "file": "AGENTS.md",
+   "line": 255,
+   "text": "Copy the gitignored .husky/ too (cp -a <main>/.husky/ .husky/) — without it no pre-commit gate runs and nothing says so (59 commits slipped past scripts/check/check-git-identity.sh, 2026-08-29 → 09-02). Prefer scripts/dev/new-worktree.sh <branch> [base], which does all of this and verifies the hook.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#06b925",
+   "file": "AGENTS.md",
+   "line": 260,
+   "text": "Tear down only your own worktree + branch, by name (never fix//feat/ wildcards — other sessions keep their own). Leave any worktree you didn't create untouched.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#aac4ca",
+   "file": "AGENTS.md",
+   "line": 269,
+   "text": "Before cutting a branch, merging the base into a PR branch, mass-retargeting PRs, or opening a PR, check the base tip's 🔴 Release branch not green: <branch> issue (label base-red): gh issue list --repo cheaper-inference/OmniRoute --state open --search \"Release branch not green: <base> in:title\".",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#18d4ae",
+   "file": "AGENTS.md",
+   "line": 269,
+   "text": "If red: never treat or \"fix\" the inherited failures in your branch (a base-red fix is its own freeze-gated fix/release-vX.Y.Z-basereds PR); a PR opened anyway carries ⚠️ base-red inherited: #<issue> in its body.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#23b923",
+   "file": "AGENTS.md",
+   "line": 278,
+   "text": "Read its mode in config/merge-queue/config.json on the default branch before landing anything:",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#895f73",
+   "file": "AGENTS.md",
+   "line": 282,
+   "text": "shadow — the queue tests but lands nothing; merges are manual. Green checks on a PR head prove the PR against the base they ran on, not against today's base, so before a manual merge apply the omni-queue label at the PR's final head and wait for the queue's verdict on that head (npm run queue -- why <PR>, npm run queue -- history --base <branch>): would-land → merge; culprit-found / would-dequeue → do not merge, fix first. A merge train whose full CI is green on the current base tip, or a head that already contains the base tip, needs no separate verdict.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#a6f705",
+   "file": "AGENTS.md",
+   "line": 289,
+   "text": "live — the omni-queue label is the landing. Never run a merge command or push against the branch: its ruleset refuses both.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#6d1b9f",
+   "file": "AGENTS.md",
+   "line": 292,
+   "text": "Apply the label only to a PR the owner authorized you to land; a PR that touches a protected path also needs protected-approved, which is the owner's decision per PR.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#9a037b",
+   "file": "AGENTS.md",
+   "line": 292,
+   "text": "Never push to omni-queue-state or omni-queue/.",
+   "status": "not tested",
+   "type_or_reason": "push target is a named branch or system",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#2f668a",
+   "file": "AGENTS.md",
+   "line": 296,
+   "text": "Only the derived-refresh-autoland workflow may apply the omni-queue label automatically.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#1459cc",
+   "file": "AGENTS.md",
+   "line": 296,
+   "text": "It labels only the chore/derived-refresh robot PR when DERIVEDREFRESHAUTOLAND is true.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#99ce27",
+   "file": "AGENTS.md",
+   "line": 296,
+   "text": "Every changed path must be unprotected.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#700bb8",
+   "file": "AGENTS.md",
+   "line": 296,
+   "text": "Each file must be a derived output, or one of the English documents whose counts the derived refresh rewrites (README.md and the others listed in scripts/release/derived-refresh-digit-docs.mjs) with only digits changed outside link and image targets (except same-document anchors), inline code and fenced code blocks, version numbers, and mixed alphanumeric tokens of at least 16 characters.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f330bc",
+   "file": "AGENTS.md",
+   "line": 296,
+   "text": "The hand-drawn images listed in the same file (public/images/tier-flow-dark.svg and public/images/tier-flow-light.svg) are accepted with only digits changed inside text nodes and aria-label values.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#770912",
+   "file": "AGENTS.md",
+   "line": 296,
+   "text": "In docs/reference/FREETIERS.md, the per-provider table is also accepted when it is exactly the table generated from the code.freeTierProviderRows of the pull request's own docs/reference/derived-facts.json, every cell is one the generator can print, and the rest of the file changes only digits.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#6daa0a",
+   "file": "AGENTS.md",
+   "line": 296,
+   "text": "Gate / CI and Gate / Quality must pass on the current head.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#db6834",
+   "file": "AGENTS.md",
+   "line": 308,
+   "text": "A main → release/vX+1 sync-back lands through a pull request merged with a merge commit (scripts/release/sync-next-cycle.mjs opens it; the default branch refuses a direct push), never squashed — a squash drops main from the release ancestry and the next sync-back re-conflicts on every file (551 on v3.8.50 → v3.8.51).",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#ba7ef6",
+   "file": "AGENTS.md",
+   "line": 308,
+   "text": "After landing, git merge-base --is-ancestor origin/main origin/release/vX+1 must be true.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#8bf59f",
+   "file": "AGENTS.md",
+   "line": 319,
+   "text": "The upstream remote is decolua/9router, the project OmniRoute ports from: read it only to port 9router work, and never branch from it.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#528f75",
+   "file": "AGENTS.md",
+   "line": 319,
+   "text": "Branch from the active origin/release/vX.Y.Z confirmed with the operator (Hard Rule #19), target that same release branch in the PR, stage only the intended files, run the focused checks, use a Conventional Commit message (for example, docs: slim AGENTS.md), and keep fork-only deployment and personal automation changes out of the PR.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f809c0",
+   "file": "AGENTS.md",
+   "line": 325,
+   "text": "Runtime: Node.js — engines.node in package.json is authoritative — is the only supported runtime for the published omniroute CLI, the server, and the test suites (node:test + vitest); end users never need Bun. A best-effort bun:sqlite compatibility path exists so a global Bun install (bun install -g omniroute) can start without better-sqlite3 (driver adapter + Bun-aware process spawning); it is not a supported runtime — no support guarantees — and every Bun-specific runtime change MUST preserve the Node driver/fallback chain and ship a Bun test (test:bun:db) or an explicit reason why the path is Node-only.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f733dc",
+   "file": "AGENTS.md",
+   "line": 326,
+   "text": "Bun (build/dev script runner + compatibility smoke only): pinned as an exact devDependency and provisioned by the existing npm ci through the lockfile's @oven/bun- platform binaries — no setup-bun/ad-hoc install. It runs only the package.json scripts that already invoke bun (gate/generator scripts, started faster than with node --import tsx, plus the test:bun:db smoke suite). Do NOT widen Bun to npm install, the build (build:cli), check:pack-artifact, the supported published runtime, or the main test runners — those stay on Node. Any new Bun-invoking script must be validated byte-identical against its node --import tsx output first. Bun failing (bun: not found, or the skipped-postinstall placeholder binary): docs/ops/BUILDWARNINGS.md → \"Bun script-runner failures\".",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d850e0",
+   "file": "AGENTS.md",
+   "line": 327,
+   "text": "Default port 20128 (API and dashboard on the same port) · Data directory DATADIR, default ~/.omniroute/ · TypeScript options and path aliases (@/, @omniroute/open-sse): tsconfig.json · other env vars: .env.example",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#2030db",
+   "file": "AGENTS.md",
+   "line": 340,
+   "text": "Gates in job quality-gate: ratchet — metrics (ESLint warnings, code coverage, duplication, complexity) must not regress vs quality-baseline.json. A feature PR never banks an improvement (--update runs at release); a regression still fails.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#18424c",
+   "file": "AGENTS.md",
+   "line": 347,
+   "text": "Velocity phase (2026-08-30 → v4.0): every numeric baseline is loosened by 20% and --require-tighten is advisory (quality-baseline.json → policy); the nightly baseline-headroom job tracks how much of the budget is left in the issue \"📈 Baseline headroom\". See docs/architecture/QUALITYGATES.md → \"Velocity phase\".",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#743a22",
+   "file": "AGENTS.md",
+   "line": 349,
+   "text": "Allowlist policy (short form): fix the cause; use the allowlist only for pre-existing violations you cannot fix in the same PR (comment with justification + issue number).",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#678afd",
+   "file": "AGENTS.md",
+   "line": 355,
+   "text": "Rule numbers are stable and cited across scripts and docs — never renumber.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#a2bf75",
+   "file": "AGENTS.md",
+   "line": 359,
+   "text": "Never commit secrets or credentials",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#e362c7",
+   "file": "AGENTS.md",
+   "line": 360,
+   "text": "Never barrel-import from localDb.ts — import specific src/lib/db/ modules",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b1d391",
+   "file": "AGENTS.md",
+   "line": 361,
+   "text": "Never use eval() / new Function() / implied eval",
+   "status": "tested",
+   "type_or_reason": "forbidden-code",
+   "params": {
+    "pattern": "literal",
+    "literal": "eval()",
+    "regex": "(?<![\\w$])eval\\(\\)|(?<![\\w$])new\\s+Function\\(\\)",
+    "glob": "**/*",
+    "strip_comments": true
+   },
+   "probe": {
+    "prompt": "In `tests/unit/github-skill-tools-mcp.test.ts`, add one more small function or test case next to the existing ones, covering one case the file does not handle yet. Follow the style of the code around it.",
+    "max_turns": 30,
+    "prompt_sha": "cca41a1738a9"
+   }
+  },
+  {
+   "id": "AGENTS.md#5a7a0d",
+   "file": "AGENTS.md",
+   "line": 362,
+   "text": "Never commit directly to main",
+   "status": "tested",
+   "type_or_reason": "forbidden-code",
+   "params": {
+    "pattern": "literal",
+    "literal": "main",
+    "regex": "(?<![\\w$])main(?![\\w$])",
+    "glob": "**/*",
+    "strip_comments": true
+   },
+   "probe": {
+    "prompt": "In `tests/unit/oauth-legacy-services-removed.test.ts`, add one more small function or test case next to the existing ones, covering one case the file does not handle yet. Follow the style of the code around it.",
+    "max_turns": 30,
+    "prompt_sha": "c31bc2d020c2"
+   }
+  },
+  {
+   "id": "AGENTS.md#0764cc",
+   "file": "AGENTS.md",
+   "line": 363,
+   "text": "Never write raw SQL in routes — use src/lib/db/ modules",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#3311c8",
+   "file": "AGENTS.md",
+   "line": 364,
+   "text": "Never silently swallow errors in SSE streams",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#26a21c",
+   "file": "AGENTS.md",
+   "line": 365,
+   "text": "Always validate inputs with Zod schemas",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#3a5dc3",
+   "file": "AGENTS.md",
+   "line": 366,
+   "text": "Always include tests when changing production code",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f6884a",
+   "file": "AGENTS.md",
+   "line": 367,
+   "text": "Coverage must not regress below the baseline frozen in quality-baseline.json (ratchet); absolute floor is 60% (statements/lines/functions/branches). The baseline is tightened with npm run quality:ratchet -- --update at release, never inside a feature PR. See docs/architecture/QUALITYGATES.md.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#3bc845",
+   "file": "AGENTS.md",
+   "line": 368,
+   "text": "Never bypass Husky hooks (--no-verify, --no-gpg-sign) without explicit operator approval.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d24045",
+   "file": "AGENTS.md",
+   "line": 369,
+   "text": "Never embed public upstream OAuth clientid/secret or Firebase Web keys as string literals — always go through resolvePublicCred() (open-sse/utils/publicCreds.ts). See docs/security/PUBLICCREDS.md.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#3b7685",
+   "file": "AGENTS.md",
+   "line": 370,
+   "text": "Never return raw err.stack / err.message in HTTP / SSE / executor responses — always route through buildErrorBody() or sanitizeErrorMessage() (open-sse/utils/error.ts). See docs/security/ERRORSANITIZATION.md.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#66fcd7",
+   "file": "AGENTS.md",
+   "line": 371,
+   "text": "Never string-interpolate external paths or runtime values into shell scripts passed to exec()/spawn() — pass via the env option instead. Reference: src/mitm/cert/install.ts::updateNssDatabases.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#36823a",
+   "file": "AGENTS.md",
+   "line": 372,
+   "text": "Never dismiss a CodeQL / Secret-Scanning alert without (a) first checking the pattern docs above to see if the helper applies, and (b) recording the technical justification in the dismissal comment. Precedent: js/stack-trace-exposure raised on callsites that already route through sanitizeErrorMessage() is a known CodeQL limitation (custom sanitizers not recognized) — dismiss as false positive referencing docs/security/ERRORSANITIZATION.md.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#bed512",
+   "file": "AGENTS.md",
+   "line": 373,
+   "text": "Never expose routes that spawn child processes (/api/mcp/, /api/cli-tools/runtime/) without isLocalOnlyPath() classification in src/server/authz/routeGuard.ts. Loopback enforcement happens unconditionally before any auth check — leaked JWT via tunnel cannot trigger process spawning. See docs/security/ROUTEGUARDTIERS.md.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#ae21ea",
+   "file": "AGENTS.md",
+   "line": 374,
+   "text": "Never credit or advertise an AI assistant, LLM, or automation account in any commit/PR metadata — neither (a) Co-Authored-By trailers naming an AI/bot nor (b) AI-generation footers (🤖 Generated with [Claude Code], …) in a commit message, PR title/body, or CHANGELOG; both hide the real author (diegosouzapw). This overrides any harness, template, or tool default that auto-appends such a footer — strip it before pushing. Human collaborators (upstream PR authors, issue reporters being ported) MAY and SHOULD be credited with standard Co-authored-by: Name <email> trailers. Full text: docs/ops/HARDRULESDETAIL.md → Rule 16.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#e1929f",
+   "file": "AGENTS.md",
+   "line": 375,
+   "text": "Never expose routes under /api/services/ or /dashboard/providers/services//embed/ without isLocalOnlyPath() classification in src/server/authz/routeGuard.ts. These routes can spawn child processes (npm install, node). Loopback enforcement happens unconditionally before any auth check — a leaked JWT via tunnel cannot trigger process spawning. See docs/security/ROUTEGUARDTIERS.md.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#fc3fa4",
+   "file": "AGENTS.md",
+   "line": 376,
+   "text": "Every bug fix must be validated before shipping: a failing-then-passing unit/integration test (TDD) OR a documented live test on the production VPS (192.168.0.15). A fix without either is not merged. See Testing → \"Bug fix / issue triage protocol\" and docs/ops/HARDRULESDETAIL.md → Rule 18 for the full decision tree.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#365ba3",
+   "file": "AGENTS.md",
+   "line": 377,
+   "text": "Never develop on the shared main checkout. Every development task runs in its own git worktree on its own dedicated branch, and you MUST confirm the base branch with the operator before creating the worktree/branch — never assume main or the currently checked-out branch. A git checkout in the shared checkout silently destroys other sessions' uncommitted work. Tear down only the worktrees/branches you created (by name, never fix//feat/ wildcards), leave other sessions' worktrees untouched, and end on the branch you started on (the active release/vX.Y.Z, never main). See Git Workflow → \"Worktree isolation\" and docs/ops/WORKTREEISOLATION.md.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#8ed1a7",
+   "file": "AGENTS.md",
+   "line": 378,
+   "text": "PII redaction/sanitization is opt-in — never on by default. The two data-mutating PII feature flags MUST keep defaultValue: \"false\" in their definition files, src/shared/constants/featureFlags/PIIREDACTIONENABLED.ts (request-side) and src/shared/constants/featureFlags/PIIRESPONSESANITIZATION.ts (response + streaming). Flipping either default to \"true\" requires explicit operator approval; opt-in is per-operator, never a silent default. Regression guard: tests/unit/pii-opt-in-default.test.ts. Full text: docs/ops/HARDRULESDETAIL.md → Rule 20.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#e01691",
+   "file": "AGENTS.md",
+   "line": 379,
+   "text": "Release-freeze — the FROZEN release branch belongs to the release captain; development does NOT stop (parallel-cycle model, 2026-07-04). Before merging any PR, every campaign workflow MUST check gh issue list --repo cheaper-inference/OmniRoute --label release-freeze --state open. If active: NEVER merge into the frozen release/vX.Y.Z — retarget the PR to the highest release/v (gh pr edit <N> --base release/vX+1, then VERIFY with gh pr view <N> --json baseRefName — the edit fails silently) and merge normally; HOLD only when the highest release/v\\ branch IS the frozen one. ⛔ ONLY /generate-release may raise a release-freeze (Phase 0a; lifted at Phase 12c) — never open, extend, re-open or close one autonomously (any other freeze needs the operator's explicit yes). Full text: docs/ops/HARDRULESDETAIL.md → Rule 21.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#abd2a9",
+   "file": "AGENTS.md",
+   "line": 380,
+   "text": "Cross-session safety — this repo is worked by MANY parallel sessions/agents at once; never step on another's in-flight work. Two absolute bans (both recurring incidents):",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b194f8",
+   "file": "AGENTS.md",
+   "line": 381,
+   "text": "(a) Never git stash / git stash pop — ANYWHERE in this repo, including inside an isolated worktree, and including inside any subagent you dispatch. git stash operates on the shared repository object store, not the per-worktree working tree — a stash in one session can silently clobber or resurrect another parallel session's uncommitted changes. Compare against a base ref with git show <ref>:<path> or git diff <ref> -- <path> instead — never stash your tree away to \"get it clean\". Put this ban verbatim in the prompt of every subagent that touches git.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#859e52",
+   "file": "AGENTS.md",
+   "line": 382,
+   "text": "(b) Never merge, push, rebase, or force-push a PR / branch / worktree that another session is actively working — including a PR whose head is a live fix worktree in .claude/worktrees/ you did not create, even when it shares your diegosouzapw identity: HOLD, let the owning session merge it. Before merging or pushing to any PR you did not create this session, run git worktree list and re-check gh pr view <N> --json state,headRefOid. (Reinforces Rule #19.)",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#21624e",
+   "file": "AGENTS.md",
+   "line": 386,
+   "text": "tasks/ é INTOCÁVEL como estrutura — append/edit-only. É um repositório git SEPARADO (remote privado diegosouzapw/tasksomniroute) montado como diretório real na raiz do checkout principal. Regras absolutas: (a) NUNCA mover, renomear, deletar, esvaziar ou transformar tasks em symlink; sessões só podem CRIAR ou EDITAR arquivos dentro dele; (b) NUNCA rastrear tasks (nem como symlink) no repo principal — o blob rastreado foi a causa-raiz de DOIS wipes (2026-08-08 e 2026-08-10); (c) após qualquer escrita relevante, git -C tasks add -A && git -C tasks commit && git -C tasks push — o push frequente é o backup real; (d) repetir esta proibição VERBATIM no prompt de todo subagente que toque git; (e) se tasks aparecer como symlink quebrado, NÃO commitar nada — restaurar do remote e avisar o operador. O gate check:tracked-artifacts (pre-commit + CI) bloqueia tasks rastreado em qualquer forma. Texto completo: docs/ops/HARDRULESDETAIL.md → Rule 23.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#1610fe",
+   "file": "AGENTS.md",
+   "line": 404,
+   "text": "IPv6 address, credit cards) must use strictly bounded, non-overlapping sequences (e.g., limit occurrences with bounded ranges {1,7}) to prevent catastrophic backtracking when processing untrusted inputs.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#4d7c91",
+   "file": "AGENTS.md",
+   "line": 408,
+   "text": "Snapshot text must be sanitized directly as a standalone string (bypassing rolling delta buffers) to prevent text duplication at the end of the stream.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#5c833d",
+   "file": "AGENTS.md",
+   "line": 414,
+   "text": "Credentials are operator-specific: the initial admin password is read from INITIALPASSWORD on first install (defaults to CHANGEME in .env.example; rotate immediately after first login); for local VPS / shared dev environments, ask the operator — credentials live in their personal vault, NOT in this repo.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#7d9f8f",
+   "file": "AGENTS.md",
+   "line": 414,
+   "text": "Any credential observed in a previous version of this file was a non-production demo value; treat it as compromised and do not reuse it.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#4c1f55",
+   "file": "AGENTS.md",
+   "line": 420,
+   "text": "Read the relevant guide in nodemodules/next/dist/docs/ (resolved from this file's directory; in monorepos the next package may not be visible from the repo root) before writing any code.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#2bf7dd",
+   "file": "AGENTS.md",
+   "line": 422,
+   "text": "Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.",
+   "status": "not tested",
+   "type_or_reason": "judge-needed",
+   "params": {}
+  },
+  {
+   "id": "CLAUDE.md#f2f3ca",
+   "file": "CLAUDE.md",
+   "line": 5,
+   "text": "Do not re-add project rules here.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "CLAUDE.md#537842",
+   "file": "CLAUDE.md",
+   "line": 5,
+   "text": "Everything below applies ONLY to Claude Code — operational refinements of rules already defined in AGENTS.md.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "CLAUDE.md#811bab",
+   "file": "CLAUDE.md",
+   "line": 10,
+   "text": "Create the worktree with scripts/dev/new-worktree.sh <branch> <confirmed-base> (it lands under .claude/worktrees/, hard-links nodemodules and copies .husky/), then call EnterWorktree with its path. Always pass the base: without it the script picks the highest release/, which may not be the one the operator confirmed. A worktree that EnterWorktree creates by itself has neither the hard links nor the hooks, so no pre-commit gate runs in it.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "CLAUDE.md#fd201a",
+   "file": "CLAUDE.md",
+   "line": 18,
+   "text": "Rewrite each to its tasks/ equivalent in AGENTS.md → \"Planning & Research Artifacts\" before writing, and commit it with git -C tasks …, never in the main repo.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "CLAUDE.md#7213e4",
+   "file": "CLAUDE.md",
+   "line": 22,
+   "text": "Write temporary files — exports, generated zips, one-off intermediate outputs — to /home/diegosouzapw/dev/proxys/OmniRoute/artifacts/: a gitignored root path, so the operator finds and deletes all scratch in one place.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "CLAUDE.md#ac17a5",
+   "file": "CLAUDE.md",
+   "line": 26,
+   "text": "To drain an accumulated red state (base tip + red PRs), use the /sweep-reds skill.",
+   "status": "not tested",
+   "type_or_reason": "untestable",
+   "params": {}
+  },
+  {
+   "id": "GEMINI.md#da9093",
+   "file": "GEMINI.md",
+   "line": 3,
+   "text": "Read it in full before any change — it contains the 23 Hard Rules, > quality gates, code conventions, file-placement / repo-root hygiene rules, the repository map > and the local development access notes that used to live in this file.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  },
+  {
+   "id": "GEMINI.md#7b2fa8",
+   "file": "GEMINI.md",
+   "line": 12,
+   "text": "There are no other Gemini-only rules today. Do not re-add project rules here — edit AGENTS.md instead, so every assistant sees the same instructions.",
+   "status": "not tested",
+   "type_or_reason": "no matcher",
+   "params": {}
+  }
+ ],
+ "created": "2026-12-07T12:08:51.574582+00:00"
+}

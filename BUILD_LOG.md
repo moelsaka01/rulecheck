@@ -392,3 +392,23 @@ text was read.
   word for word in a loaded file, which leaves **296 (12.7%) unseen** unless the agent opens the file itself.
 - Framing (Deviation 2): GEMINI.md and Cursor files are written for other agents, so this is "not seen by Claude
   Code", not "ignored". The AGENTS.md-next-to-CLAUDE.md case is the one a repo owner would likely not expect.
+
+## 2026-12-07 ~12:10 UTC: state (the owner reset weekly usage to 1%)
+- **Held-out compile (frozen v3, tag `compiled-v3`)** is running: 580/860 done at 12:10 (batch 2 log in the
+  scratchpad). It is **not scored yet**. When it finishes: commit `compiled/*.json`, then run
+  `python tools/compiled_precision.py hold` **once** and report, changing nothing.
+- **Sonnet cost batch** moved to corpus repos, because planning the dev repos would produce the dev rules' matcher
+  output, which is embargoed until the author's labels are in. Repos: mermaid-js/mermaid (`results/mermaid/plan.json`:
+  `#dc0145` literal `node:`, `#c72826` ts-enum) and cheaper-inference/OmniRoute (`results/omniroute/plan.json`:
+  `#784acc` protected `docs/**`, `#cb2fdc` commit-format). 4 rules × WITH/WITHOUT × 3 runs = 24 Sonnet runs →
+  `results/<repo>/sonnet_cost.jsonl`. Usage before: 5-hour 12%, weekly 2%.
+- **Regex-matcher problems seen on OmniRoute (new data; the matcher is not changed per Deviation 4, evidence for the
+  comparison):**
+  - `#b1d391` "no `eval()`" became the regex `eval\(\)`, which only matches empty parentheses, so `eval(x)` would be
+    missed;
+  - `#5a7a0d` became the forbidden literal `main`, which matches the word main anywhere in code.
+
+  Both would be caught by the compiled matcher's verification (violating example / repo fire rate) or by the hand
+  review before any test run.
+- Waiting on the author: blind labels `rater/dev_rules_labelled.csv` → then gate b for both matchers, the dev compile
+  (`--set dev`) and the dev runs.
