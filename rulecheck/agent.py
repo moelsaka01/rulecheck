@@ -96,6 +96,11 @@ def flags(profile: str, json_schema: str | None = None) -> list:
                "--settings", json.dumps({"permissions": {"deny": _deny_rules()}}),
                "--restricted", "--setting-sources", ""]
         return out + (["--json-schema", json_schema] if json_schema else [])
+    if profile == "vote":  # second checkability vote (PREREG Deviation 5): rule text only, no tools at all
+        out = ["--output-format", "stream-json", "--verbose", "--no-session-persistence", "--strict-mcp-config",
+               "--tools", "", "--permission-mode", "auto", "--permission-prompts", "none",
+               "--restricted", "--setting-sources", ""]
+        return out + (["--json-schema", json_schema] if json_schema else [])
     base = ["--output-format", "stream-json", "--verbose", "--no-session-persistence", "--strict-mcp-config",
             "--tools", TOOLS, "--permission-mode", "auto", "--permission-prompts", "none",
             "--settings", json.dumps({"permissions": {"deny": _deny_rules()}})]
