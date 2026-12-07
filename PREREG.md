@@ -273,3 +273,9 @@ precision 0.805, recall 0.697; the held-out drop comes from the false-accept rat
    headline covers approved checks only, with the count rejected shown next to it.
 6. Usage rules unchanged (stop by 95% of the 5-hour window and at 95% weekly; check before each batch). Vote and compile calls
    are reported apart from the 40-point Sonnet study cap.
+
+### Result note, 2026-12-07: gate b (Deviation 5) failed for all three matchers
+Scored once on the author's blind dev labels (sha256 `4fe2a9c9…`, 179 rules; C 113): regex 0.769 / 0.088, compiled v3
+0.966 / 0.248, compiled v4 1.000 / 0.062 (precision / recall; gate 0.8 / 0.5). No matcher passes; no test-repo run
+happens until a new deviation. The labels are now used, so they cannot serve as a blind gate again for anything tuned
+after this point.

@@ -497,3 +497,24 @@ text was read.
 - Manifest: `compiled/V4.json` (compiler and vote prompt/schema hashes, models, CLI, code hashes, tuning scores). The
   vote tool gained `--prompt` (to vote with a saved version); `compiled/VOTE.md` is v1 again.
 - Cost: 405 compile calls (~$0.9 list); 4 × vote rounds (~180 Haiku votes, ~$0.17 list); 20 Sonnet votes ($0.22 list).
+
+## 2026-12-07 ~17:20 UTC: gate b, scored once against the author's blind dev labels: no matcher passes
+- Order kept: v4 frozen and tagged (774b224, `compiled-v4`) → scorer committed (ea6ae0c) → dev rules compiled with frozen
+  v3 (179 calls, 0 failures; 29 tested) and voted with the frozen v4 vote (29 votes), committed (da41749) → labels opened
+  and scored once (`tools/gate_score.py`, labels sha256 `4fe2a9c9…` checked). Nothing was changed afterwards.
+- Author's labels: C 113, J 51, U 11, NR 4 (179 rules, none unlabelled).
+
+  | Dev rules, author's labels | tested | TP | FP | precision | recall | gate (0.8 / 0.5) |
+  |---|---|---|---|---|---|---|
+  | regex matcher | 13 | 10 | 3 | 0.769 | 0.088 | fail |
+  | compiled v3 | 29 | 28 | 1 | 0.966 | 0.248 | fail (recall) |
+  | compiled v4 (v3 + vote v1) | 7 | 7 | 0 | 1.000 | 0.062 | fail (recall) |
+
+- **Result per Deviation 5: no matcher passes, so no test-repo run until a new deviation.**
+- Diagnosis (after scoring, for the record only):
+  - The author calls 63% of dev rules testable (per repo: claude-mem 13/13, opencode 47/76, hermes-agent 15/25,
+    deepseek-harness 33/56, supabase 5/9). The AI-assisted corpus labels that every matcher was tuned on call ~15%
+    testable (tuning 99/608, held-out 119/861). The two standards differ a lot.
+  - v3 loses the author's testable rules at the compiler's checkability decision (84 of 113 "not checkable"),
+    not in verification (1 of 113). Against the author's standard every matcher is precise but narrow. Against the
+    corpus standard v3 was the reverse (held-out precision 0.595).

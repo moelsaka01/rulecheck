@@ -1,0 +1,46 @@
+{
+ "labels_sha256": "4fe2a9c9344d717e411b8bf4aeac36ba1c829fff4d4d46b79dae103aee56fc69",
+ "label_counts": {
+  "C": 113,
+  "J": 51,
+  "U": 11,
+  "NR": 4
+ },
+ "unlabelled_items": [],
+ "not_compiled_items": [],
+ "gates": {
+  "precision": 0.8,
+  "recall": 0.5
+ },
+ "matchers": {
+  "regex": {
+   "tp": 10,
+   "fp": 3,
+   "fn": 103,
+   "tested": 13,
+   "precision": 0.769,
+   "recall": 0.088,
+   "passes": false
+  },
+  "v3": {
+   "tp": 28,
+   "fp": 1,
+   "fn": 85,
+   "tested": 29,
+   "precision": 0.966,
+   "recall": 0.248,
+   "passes": false
+  },
+  "v4": {
+   "tp": 7,
+   "fp": 0,
+   "fn": 106,
+   "tested": 7,
+   "precision": 1.0,
+   "recall": 0.062,
+   "passes": false
+  }
+ },
+ "chosen": null,
+ "note": ""
+}
