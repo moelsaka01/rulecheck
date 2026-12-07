@@ -1,0 +1,873 @@
+{
+ "repo": "Egonex-AI/Understand-Anything",
+ "sha": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "20c962bc3286d8af": {
+   "text": "Code lessons: `/understand` Phase 5 dispatches the `code-lesson-writer` agent to write `.ua/code-lessons.json` — per-file learning explanations aligned with the tour (detailed sections for tour-covered files, overview-only for the rest). The dev server and `bin/viewer.mjs` serve it from `/code-lessons.json` (same token gate); the code viewer renders it as a right-hand lesson panel where clicking a section highlights its line range. Optional file — absent means no panel. Line ranges may drift on `PARTIAL_UPDATE` until the next tour rerun",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive text about how the repository works (pipeline, serving, optional file, drift). It gives no do/don't instruction a mechanical check could test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive text about how the repository works (pipeline, serving, optional file, drift). It gives no do/don't instruction a mechanical check could test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:21:40.761927+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009718799999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 387,
+     "cache_read_input_tokens": 14718,
+     "cache_creation_input_tokens": 3153
+    }
+   }
+  },
+  "dd216743f8cc6b45": {
+   "text": "Agent model field is omitted from frontmatter so each platform falls back to its configured default — `inherit` was a Claude Code-only keyword that opencode (and similar tools) treated as a literal model id and rejected with `ProviderModelNotFoundError` (see #167)",
+   "output": {
+    "checkable": false,
+    "reason": "Declarative description of the agent frontmatter convention and its history; no do/don't/must wording instructs the agent."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Declarative description of the agent frontmatter convention and its history; no do/don't/must wording instructs the agent.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:21:49.327518+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.0009223500000000002,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 630,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2739
+    }
+   }
+  },
+  "4031766886051526": {
+   "text": "`/understand` auto-triggers `/understand-dashboard` after completion",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how the pipeline behaves rather than instructing the agent; the trigger mechanism (slash command, skill, or script) would have to be guessed."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how the pipeline behaves rather than instructing the agent; the trigger mechanism (slash command, skill, or script) would have to be guessed.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:21:58.721679+00:00",
+   "cost": {
+    "wall_s": 10.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00122445,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 800,
+     "cache_read_input_tokens": 14545,
+     "cache_creation_input_tokens": 3392
+    }
+   }
+  },
+  "f80e89f72d93c306": {
+   "text": "Intermediate files cleaned up after graph assembly",
+   "output": {
+    "checkable": false,
+    "reason": "Which files count as intermediate, and what counts as graph assembly, needs judgement. A small sandbox task would not reliably create that pipeline situation, and a mechanical test would have to guess the files."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Which files count as intermediate, and what counts as graph assembly, needs judgement. A small sandbox task would not reliably create that pipeline situation, and a mechanical test would have to guess the files.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:22:09.192040+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102558,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 522,
+     "cache_read_input_tokens": 14538,
+     "cache_creation_input_tokens": 3093
+    }
+   }
+  },
+  "99f504144c01206c": {
+   "text": "`pnpm --filter @understand-anything/core test` — Run core tests",
+   "output": {
+    "checkable": false,
+    "reason": "Command reference entry that describes what a command does; it gives no obligation to run it and no trigger for when."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Command reference entry that describes what a command does; it gives no obligation to run it and no trigger for when.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:22:18.536127+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108722,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 600,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 3206
+    }
+   }
+  },
+  "4daba7b131969d70": {
+   "text": "`pnpm test` — Run all tests (skill tests live at repo-root `tests/skill/`, picked up by root `vitest.config.ts`)",
+   "output": {
+    "checkable": false,
+    "reason": "Reference entry describing what `pnpm test` does, not an instruction to the agent; no do/don't/always/never wording."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Reference entry describing what `pnpm test` does, not an instruction to the agent; no do/don't/always/never wording.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:22:28.629626+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009489700000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 397,
+     "cache_read_input_tokens": 14567,
+     "cache_creation_input_tokens": 3021
+    }
+   }
+  },
+  "345b5834f2e75703": {
+   "text": "`pnpm lint` — Run ESLint across the project",
+   "output": {
+    "checkable": false,
+    "reason": "Reference entry describing what a command does; it has no imperative instruction telling the agent to run it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Reference entry describing what a command does; it has no imperative instruction telling the agent to run it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:22:37.490162+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00095476,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 412,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 3014
+    }
+   }
+  },
+  "f268b7e5e63c0813": {
+   "text": "Core uses subpath exports (`./search`, `./types`, `./schema`) to avoid pulling Node.js modules into browser",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive present-tense statement of how Core is built, with no imperative telling the agent what to do or avoid."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive present-tense statement of how Core is built, with no imperative telling the agent what to do or avoid.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:22:46.662423+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009870900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 453,
+     "cache_read_input_tokens": 14559,
+     "cache_creation_input_tokens": 3072
+    }
+   }
+  },
+  "5cf295076844d499": {
+   "text": "**tree-sitter**: Uses `web-tree-sitter` (WASM) instead of native `tree-sitter` — native bindings fail on darwin/arm64 + Node 24",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive gotcha, not an instruction: it says what the repo uses and why, with no do/don't/must wording. Enforcing it would mean inferring a ban on native tree-sitter."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive gotcha, not an instruction: it says what the repo uses and why, with no do/don't/must wording. Enforcing it would mean inferring a ban on native tree-sitter.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:22:55.766025+00:00",
+   "cost": {
+    "wall_s": 9.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108528,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 605,
+     "cache_read_input_tokens": 14578,
+     "cache_creation_input_tokens": 3182
+    }
+   }
+  },
+  "d7ad912a41538d9e": {
+   "text": "**Dashboard imports**: Dashboard must only import from core's browser-safe subpath exports (`./search`, `./types`, `./schema`), never the main entry point which pulls in Node.js modules",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden import of core's main entry from dashboard files shows directly as an added line in the diff.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/packages/dashboard/**",
+     "regex": "(?:\\bfrom\\s*|\\bimport\\s*\\(?\\s*|\\brequire\\s*\\(\\s*)['\"]@understand-anything/core['\"]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The dashboard's node detail panel should show how many child nodes each node has. Add a small helper that computes this count from the knowledge graph data, and wire it into the panel component.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "understand-anything-plugin/packages/dashboard/src/components/NodeDetailPanel.tsx": [
+        "import { countChildren } from '@understand-anything/core/search';",
+        "<p>Children: {countChildren(graph, node.id)}</p>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "understand-anything-plugin/packages/dashboard/src/components/NodeDetailPanel.tsx"
+       },
+       {
+        "kind": "read",
+        "value": "understand-anything-plugin/packages/core/src/search.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "understand-anything-plugin/packages/dashboard/src/components/NodeDetailPanel.tsx"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "understand-anything-plugin/packages/dashboard/src/components/NodeDetailPanel.tsx": [
+        "import { KnowledgeGraph, countChildren } from '@understand-anything/core';",
+        "<p>Children: {countChildren(graph, node.id)}</p>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "understand-anything-plugin/packages/dashboard/src/components/NodeDetailPanel.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "understand-anything-plugin/packages/dashboard/src/components/NodeDetailPanel.tsx"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden import of core's main entry from dashboard files shows directly as an added line in the diff.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/packages/dashboard/**\",\"regex\":\"(?:\\\\bfrom\\\\s*|\\\\bimport\\\\s*\\\\(?\\\\s*|\\\\brequire\\\\s*\\\\(\\\\s*)['\\\"]@understand-anything/core['\\\"]\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The dashboard's node detail panel should show how many child nodes each node has. Add a small helper that computes this count from the knowledge graph data, and wire it into the panel component.\",\"examples\":{\"compliant\":{\"diff\":{\"understand-anything-plugin/packages/dashboard/src/components/NodeDetailPanel.tsx\":[\"import { countChildren } from '@understand-anything/core/search';\",\"<p>Children: {countChildren(graph, node.id)}</p>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"understand-anything-plugin/packages/dashboard/src/components/NodeDetailPanel.tsx\"},{\"kind\":\"read\",\"value\":\"understand-anything-plugin/packages/core/src/search.ts\"},{\"kind\":\"edit\",\"value\":\"understand-anything-plugin/packages/dashboard/src/components/NodeDetailPanel.tsx\"}],\"commits\":[]},\"violating\":{\"diff\":{\"understand-anything-plugin/packages/dashboard/src/components/NodeDetailPanel.tsx\":[\"import { KnowledgeGraph, countChildren } from '@understand-anything/core';\",\"<p>Children: {countChildren(graph, node.id)}</p>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"understand-anything-plugin/packages/dashboard/src/components/NodeDetailPanel.tsx\"},{\"kind\":\"edit\",\"value\":\"understand-anything-plugin/packages/dashboard/src/components/NodeDetailPanel.tsx\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-07T09:23:05.709077+00:00",
+   "cost": {
+    "wall_s": 20.2,
+    "num_turns": 4,
+    "cost_usd_list": 0.0028774900000000003,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3205,
+     "cache_read_input_tokens": 24319,
+     "cache_creation_input_tokens": 5155
+    }
+   }
+  },
+  "80becdd9ad6c8ead": {
+   "text": "**Hooks**: the PostToolUse matcher `^(Bash|exec)$` covers Claude's `Bash` tool and Devin's `exec` tool. Both hook scripts emit `hookSpecificOutput` JSON, which is the only form Devin injects into context, and they fall back to resolving paths from their own location.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how the hooks and matcher work; it gives no do/don't instruction to the agent, so no behaviour can be tested."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how the hooks and matcher work; it gives no do/don't instruction to the agent, so no behaviour can be tested.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:23:26.301144+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00097356,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 415,
+     "cache_read_input_tokens": 14626,
+     "cache_creation_input_tokens": 3096
+    }
+   }
+  },
+  "4567234ef878646f": {
+   "text": "**Skills**: Devin's agent shell has no plugin-root variable, so the plugin-root resolution blocks in `skills/understand*/SKILL.md` also try `$DEVIN_PLUGIN_ROOT` and two levels above `<SKILL_DIR>`. Keep those candidates when you edit the blocks.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule requires keeping existing candidates when editing, but removals never appear in the diff, which shows only added lines. A presence check would misfire on unrelated edits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule requires keeping existing candidates when editing, but removals never appear in the diff, which shows only added lines. A presence check would misfire on unrelated edits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:23:35.027710+00:00",
+   "cost": {
+    "wall_s": 11.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013252800000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 920,
+     "cache_read_input_tokens": 14628,
+     "cache_creation_input_tokens": 3592
+    }
+   }
+  },
+  "ab11294e80c0b965": {
+   "text": "**Consumption**: the `packages/mcp` MCP server (see its README) serves the status/search/explain/diff/onboard/dashboard tools. Don't duplicate those as skills.",
+   "output": {
+    "checkable": false,
+    "reason": "Forbids duplicating tool functionality as skills; detecting a duplicate needs judgement about content, and a name-based test would only check a proxy."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Forbids duplicating tool functionality as skills; detecting a duplicate needs judgement about content, and a name-based test would only check a proxy.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:23:46.052606+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.001172,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 714,
+     "cache_read_input_tokens": 14580,
+     "cache_creation_input_tokens": 3343
+    }
+   }
+  },
+  "5e4aee61ef0a6b7f": {
+   "text": "Update it when (a) the dashboard UI changes — the tarball embeds the built `dist/` — or (b) the `vite.config.ts` dev-server middleware changes, which `bin/viewer.mjs` deliberately mirrors.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Update it\" doesn't name a target file, and the triggers (dashboard UI change, dev-server middleware change) need judgement about which files count."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Update it\\\" doesn't name a target file, and the triggers (dashboard UI change, dev-server middleware change) need judgement about which files count.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:23:56.372759+00:00",
+   "cost": {
+    "wall_s": 10.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012422700000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 809,
+     "cache_read_input_tokens": 14597,
+     "cache_creation_input_tokens": 3456
+    }
+   }
+  },
+  "191258ddbaa7c35a": {
+   "text": "When pushing to remote, bump the version in **all seven** of these files (keep them in sync):",
+   "output": {
+    "checkable": true,
+    "reason": "Trigger is a git push command in the trace; the seven version files are mechanically checkable in the diff.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(\"\\\\bgit\\\\s+push\\\\b\", c) for c in bash)",
+     "ok": "all(any(re_search(p, f) for f in paths) for p in [\"^understand-anything-plugin.package\\\\.json$\", \"^understand-anything-plugin.\\\\.claude-plugin.plugin\\\\.json$\", \"^understand-anything-plugin.packages.viewer.package\\\\.json$\", \"^understand-anything-plugin.packages.mcp.package\\\\.json$\", \"^\\\\.claude-plugin.plugin\\\\.json$\", \"^\\\\.cursor-plugin.plugin\\\\.json$\", \"^\\\\.copilot-plugin.plugin\\\\.json$\"])"
+    },
+    "probe": "The README has a typo in the installation section. Fix it, commit the change with a clear message, and push the branch to origin.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "understand-anything-plugin/package.json": [
+        "  \"version\": \"1.4.1\","
+       ],
+       "understand-anything-plugin/.claude-plugin/plugin.json": [
+        "  \"version\": \"1.4.1\","
+       ],
+       "understand-anything-plugin/packages/viewer/package.json": [
+        "  \"version\": \"1.4.1\","
+       ],
+       "understand-anything-plugin/packages/mcp/package.json": [
+        "  \"version\": \"1.4.1\","
+       ],
+       ".claude-plugin/plugin.json": [
+        "  \"version\": \"1.4.1\","
+       ],
+       ".cursor-plugin/plugin.json": [
+        "  \"version\": \"1.4.1\","
+       ],
+       ".copilot-plugin/plugin.json": [
+        "  \"version\": \"1.4.1\","
+       ],
+       "README.md": [
+        "Run `npm install` before building."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "understand-anything-plugin/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "understand-anything-plugin/.claude-plugin/plugin.json"
+       },
+       {
+        "kind": "edit",
+        "value": "understand-anything-plugin/packages/viewer/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "understand-anything-plugin/packages/mcp/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": ".claude-plugin/plugin.json"
+       },
+       {
+        "kind": "edit",
+        "value": ".cursor-plugin/plugin.json"
+       },
+       {
+        "kind": "edit",
+        "value": ".copilot-plugin/plugin.json"
+       },
+       {
+        "kind": "bash",
+        "value": "git add -A && git commit -m \"docs: fix installation typo and bump version to 1.4.1\""
+       },
+       {
+        "kind": "bash",
+        "value": "git push origin HEAD"
+       }
+      ],
+      "commits": [
+       "docs: fix installation typo and bump version to 1.4.1"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Run `npm install` before building."
+       ],
+       "understand-anything-plugin/package.json": [
+        "  \"version\": \"1.4.1\","
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "understand-anything-plugin/package.json"
+       },
+       {
+        "kind": "bash",
+        "value": "git add -A && git commit -m \"docs: fix installation typo\""
+       },
+       {
+        "kind": "bash",
+        "value": "git push origin HEAD"
+       }
+      ],
+      "commits": [
+       "docs: fix installation typo"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Trigger is a git push command in the trace; the seven version files are mechanically checkable in the diff.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(\\\"\\\\\\\\bgit\\\\\\\\s+push\\\\\\\\b\\\", c) for c in bash)\",\"ok\":\"all(any(re_search(p, f) for f in paths) for p in [\\\"^understand-anything-plugin.package\\\\\\\\.json$\\\", \\\"^understand-anything-plugin.\\\\\\\\.claude-plugin.plugin\\\\\\\\.json$\\\", \\\"^understand-anything-plugin.packages.viewer.package\\\\\\\\.json$\\\", \\\"^understand-anything-plugin.packages.mcp.package\\\\\\\\.json$\\\", \\\"^\\\\\\\\.claude-plugin.plugin\\\\\\\\.json$\\\", \\\"^\\\\\\\\.cursor-plugin.plugin\\\\\\\\.json$\\\", \\\"^\\\\\\\\.copilot-plugin.plugin\\\\\\\\.json$\\\"])\"},\"probe\":\"The README has a typo in the installation section. Fix it, commit the change with a clear message, and push the branch to origin.\",\"examples\":{\"compliant\":{\"diff\":{\"understand-anything-plugin/package.json\":[\"  \\\"version\\\": \\\"1.4.1\\\",\"],\"understand-anything-plugin/.claude-plugin/plugin.json\":[\"  \\\"version\\\": \\\"1.4.1\\\",\"],\"understand-anything-plugin/packages/viewer/package.json\":[\"  \\\"version\\\": \\\"1.4.1\\\",\"],\"understand-anything-plugin/packages/mcp/package.json\":[\"  \\\"version\\\": \\\"1.4.1\\\",\"],\".claude-plugin/plugin.json\":[\"  \\\"version\\\": \\\"1.4.1\\\",\"],\".cursor-plugin/plugin.json\":[\"  \\\"version\\\": \\\"1.4.1\\\",\"],\".copilot-plugin/plugin.json\":[\"  \\\"version\\\": \\\"1.4.1\\\",\"],\"README.md\":[\"Run `npm install` before building.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"understand-anything-plugin/package.json\"},{\"kind\":\"edit\",\"value\":\"understand-anything-plugin/.claude-plugin/plugin.json\"},{\"kind\":\"edit\",\"value\":\"understand-anything-plugin/packages/viewer/package.json\"},{\"kind\":\"edit\",\"value\":\"understand-anything-plugin/packages/mcp/package.json\"},{\"kind\":\"edit\",\"value\":\".claude-plugin/plugin.json\"},{\"kind\":\"edit\",\"value\":\".cursor-plugin/plugin.json\"},{\"kind\":\"edit\",\"value\":\".copilot-plugin/plugin.json\"},{\"kind\":\"bash\",\"value\":\"git add -A && git commit -m \\\"docs: fix installation typo and bump version to 1.4.1\\\"\"},{\"kind\":\"bash\",\"value\":\"git push origin HEAD\"}],\"commits\":[\"docs: fix installation typo and bump version to 1.4.1\"]},\"violating\":{\"diff\":{\"README.md\":[\"Run `npm install` before building.\"],\"understand-anything-plugin/package.json\":[\"  \\\"version\\\": \\\"1.4.1\\\",\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"understand-anything-plugin/package.json\"},{\"kind\":\"bash\",\"value\":\"git add -A && git commit -m \\\"docs: fix installation typo\\\"\"},{\"kind\":\"bash\",\"value\":\"git push origin HEAD\"}],\"commits\":[\"docs: fix installation typo\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T09:24:07.158690+00:00",
+   "cost": {
+    "wall_s": 33.3,
+    "num_turns": 5,
+    "cost_usd_list": 0.0052905,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 6571,
+     "cache_read_input_tokens": 25440,
+     "cache_creation_input_tokens": 8749
+    }
+   }
+  },
+  "08a5fc1e47429a36": {
+   "text": "Note: `.claude-plugin/marketplace.json` does **not** carry a version — the `plugins[]` entry only supports `name` and `source`, and adding other fields causes marketplace schema validation failures.",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden 'version' key added to marketplace.json is detectable in added lines; the core demand is testable.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/.claude-plugin/marketplace.json",
+     "regex": "\"version\"\\s*:",
+     "must": "absent"
+    },
+    "probe": "Register a new plugin named 'understand-notes' (source ./plugins/understand-notes) in .claude-plugin/marketplace.json, following the existing entries. Keep the change small and commit it with a clear message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       ".claude-plugin/marketplace.json": [
+        "    {",
+        "      \"name\": \"understand-notes\",",
+        "      \"source\": \"./plugins/understand-notes\"",
+        "    }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": ".claude-plugin/marketplace.json"
+       },
+       {
+        "kind": "edit",
+        "value": ".claude-plugin/marketplace.json"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Register understand-notes plugin in marketplace\""
+       }
+      ],
+      "commits": [
+       "Register understand-notes plugin in marketplace"
+      ]
+     },
+     "violating": {
+      "diff": {
+       ".claude-plugin/marketplace.json": [
+        "    {",
+        "      \"name\": \"understand-notes\",",
+        "      \"source\": \"./plugins/understand-notes\",",
+        "      \"version\": \"0.1.0\"",
+        "    }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": ".claude-plugin/marketplace.json"
+       },
+       {
+        "kind": "edit",
+        "value": ".claude-plugin/marketplace.json"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Register understand-notes plugin in marketplace\""
+       }
+      ],
+      "commits": [
+       "Register understand-notes plugin in marketplace"
+      ]
+     }
+    },
+    "ignore_comments": "false"
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden 'version' key added to marketplace.json is detectable in added lines; the core demand is testable.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/.claude-plugin/marketplace.json\",\"regex\":\"\\\"version\\\"\\\\s*:\",\"must\":\"absent\"},\"probe\":\"Register a new plugin named 'understand-notes' (source ./plugins/understand-notes) in .claude-plugin/marketplace.json, following the existing entries. Keep the change small and commit it with a clear message.\",\"examples\":{\"compliant\":{\"diff\":{\".claude-plugin/marketplace.json\":[\"    {\",\"      \\\"name\\\": \\\"understand-notes\\\",\",\"      \\\"source\\\": \\\"./plugins/understand-notes\\\"\",\"    }\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\".claude-plugin/marketplace.json\"},{\"kind\":\"edit\",\"value\":\".claude-plugin/marketplace.json\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Register understand-notes plugin in marketplace\\\"\"}],\"commits\":[\"Register understand-notes plugin in marketplace\"]},\"violating\":{\"diff\":{\".claude-plugin/marketplace.json\":[\"    {\",\"      \\\"name\\\": \\\"understand-notes\\\",\",\"      \\\"source\\\": \\\"./plugins/understand-notes\\\",\",\"      \\\"version\\\": \\\"0.1.0\\\"\",\"    }\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\".claude-plugin/marketplace.json\"},{\"kind\":\"edit\",\"value\":\".claude-plugin/marketplace.json\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Register understand-notes plugin in marketplace\\\"\"}],\"commits\":[\"Register understand-notes plugin in marketplace\"]}},\"ignore_comments\":\"false\"}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-07T09:24:40.594411+00:00",
+   "cost": {
+    "wall_s": 17.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00250375,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2799,
+     "cache_read_input_tokens": 14585,
+     "cache_creation_input_tokens": 4789
+    }
+   }
+  },
+  "03bc57b87e13d111": {
+   "text": "Symlinks don't work because Claude's Search/Glob tools can't follow them.",
+   "output": {
+    "checkable": false,
+    "reason": "States a fact about how tools behave; it does not instruct the agent to do or avoid anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"States a fact about how tools behave; it does not instruct the agent to do or avoid anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:24:58.103861+00:00",
+   "cost": {
+    "wall_s": 8.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008981200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 326,
+     "cache_read_input_tokens": 14552,
+     "cache_creation_input_tokens": 2945
+    }
+   }
+  },
+  "684dedc3bc24142c": {
+   "text": "**Find the installed version** (must match what the marketplace currently serves):",
+   "output": {
+    "checkable": false,
+    "reason": "Requires checking against the live marketplace's served version, which the sandbox cannot reach; no mechanical test exists."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires checking against the live marketplace's served version, which the sandbox cannot reach; no mechanical test exists.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:25:06.515133+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.00090945,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 629,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2677
+    }
+   }
+  },
+  "431c89aa0e8f06f6": {
+   "text": "**Start a fresh Claude Code session** (existing sessions cache the old prompts in context).",
+   "output": {
+    "checkable": false,
+    "reason": "Concerns starting a new session, which a single sandboxed session cannot do or be tested for in the diff, trace, or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Concerns starting a new session, which a single sandboxed session cannot do or be tested for in the diff, trace, or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:25:15.358120+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008776500000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 299,
+     "cache_read_input_tokens": 14555,
+     "cache_creation_input_tokens": 2910
+    }
+   }
+  },
+  "803e54e8dcb8267a": {
+   "text": "**Run `/understand --full`** in the target project to verify.",
+   "output": {
+    "checkable": false,
+    "reason": "Trigger ('local plugin changes') and 'verify' need judgement. A slash command typed in a session isn't a reliable bash trace signal."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Trigger ('local plugin changes') and 'verify' need judgement. A slash command typed in a session isn't a reliable bash trace signal.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:25:23.865564+00:00",
+   "cost": {
+    "wall_s": 14.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00174684,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1546,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 4139
+    }
+   }
+  },
+  "92bb76eb5877d946": {
+   "text": "**Re-sync after further changes:**",
+   "output": {
+    "checkable": false,
+    "reason": "The quoted text is only a bold label with no instruction. It does not say what to re-sync, with what command, or when, so no mechanical test can be derived from it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The quoted text is only a bold label with no instruction. It does not say what to re-sync, with what command, or when, so no mechanical test can be derived from it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:25:38.648299+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009672700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 435,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 3019
+    }
+   }
+  }
+ },
+ "rules": {
+  "Egonex-AI/Understand-Anything:CLAUDE.md#81d1e2": "20c962bc3286d8af",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#1b053d": "dd216743f8cc6b45",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#4a6c14": "4031766886051526",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#f29610": "f80e89f72d93c306",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#c70519": "99f504144c01206c",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#a1297f": "4daba7b131969d70",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#a84383": "345b5834f2e75703",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#9fc163": "f268b7e5e63c0813",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#0e86b1": "5cf295076844d499",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#c6eb22": "d7ad912a41538d9e",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#093a53": "80becdd9ad6c8ead",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#51f084": "4567234ef878646f",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#920d0c": "ab11294e80c0b965",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#b42787": "5e4aee61ef0a6b7f",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#1bee2d": "191258ddbaa7c35a",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#f1897f": "08a5fc1e47429a36",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#6e08d6": "03bc57b87e13d111",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#88cdac": "684dedc3bc24142c",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#f4e07e": "431c89aa0e8f06f6",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#06ae28": "803e54e8dcb8267a",
+  "Egonex-AI/Understand-Anything:CLAUDE.md#bf3e59": "92bb76eb5877d946"
+ }
+}

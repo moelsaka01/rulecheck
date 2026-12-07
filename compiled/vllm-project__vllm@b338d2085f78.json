@@ -1,0 +1,827 @@
+{
+ "repo": "vllm-project/vllm",
+ "sha": "b338d2085f78c39e0085b80daf79ba70f7021fc0",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "8f207d912c95652d": {
+   "text": "It is crucial to keep the design clean and complexity to a minimum.",
+   "output": {
+    "checkable": false,
+    "reason": "Keeping design clean and complexity minimal requires judgement about quality and simplicity; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Keeping design clean and complexity minimal requires judgement about quality and simplicity; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:00:57.207739+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008149100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 216,
+     "cache_read_input_tokens": 14531,
+     "cache_creation_input_tokens": 2805
+    }
+   }
+  },
+  "bdd9cd722aecdba7": {
+   "text": "Avoid \"bolting on\" new functionality to the existing structure; think deeply about how it can be incorporated in the cleanest and least invasive way.",
+   "output": {
+    "checkable": false,
+    "reason": "Asks for judgement about how cleanly new functionality is integrated; no mechanical test captures \"bolting on\" without subjective review."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Asks for judgement about how cleanly new functionality is integrated; no mechanical test captures \\\"bolting on\\\" without subjective review.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:01:05.727264+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00084015,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 243,
+     "cache_read_input_tokens": 14565,
+     "cache_creation_input_tokens": 2862
+    }
+   }
+  },
+  "3e980f7be2991806": {
+   "text": "Look for unification opportunities.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Look for unification opportunities\" requires judgement about which code is duplicate or mergeable; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Look for unification opportunities\\\" requires judgement about which code is duplicate or mergeable; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:01:13.920935+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008173800000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 221,
+     "cache_read_input_tokens": 14528,
+     "cache_creation_input_tokens": 2805
+    }
+   }
+  },
+  "6aabfc9bbc214a8a": {
+   "text": "Use abstractions sparingly, where they provide a significant benefit.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether an abstraction gives a \"significant benefit\" is a judgement call; no mechanical diff, trace or commit test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether an abstraction gives a \\\"significant benefit\\\" is a judgement call; no mechanical diff, trace or commit test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:01:22.192240+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008249,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 229,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 2822
+    }
+   }
+  },
+  "039ca084ecdb3c85": {
+   "text": "Treat core parts and paths of the code much more carefully than others.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Core parts and paths\" and \"more carefully\" are undefined and need judgement; no mechanical test captures the demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Core parts and paths\\\" and \\\"more carefully\\\" are undefined and need judgement; no mechanical test captures the demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:01:30.480164+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00082548,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 229,
+     "cache_read_input_tokens": 14538,
+     "cache_creation_input_tokens": 2825
+    }
+   }
+  },
+  "e50682b03436996f": {
+   "text": "Changes for uncommon or non-default functionality must introduce no, or extremely minimal, code in the core files below; encapsulate the corresponding logic separately.",
+   "output": {
+    "checkable": false,
+    "reason": "Depends on an undefined list of 'core files' and on judging which features are uncommon or non-default; a mechanical check would have to guess both."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Depends on an undefined list of 'core files' and on judging which features are uncommon or non-default; a mechanical check would have to guess both.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:01:38.619001+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096729,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 424,
+     "cache_read_input_tokens": 14569,
+     "cache_creation_input_tokens": 3045
+    }
+   }
+  },
+  "331c43d8e3d4581c": {
+   "text": "Similarly important, but not to the same degree: the rest of [`v1/worker/gpu/`](vllm/v1/worker/gpu), [`v1/engine/core_client.py`](vllm/v1/engine/core_client.py), [`v1/engine/input_processor.py`](vllm/v1/engine/input_processor.py), [`v1/engine/output_processor.py`](vllm/v1/engine/output_processor.py), the rest of [`v1/core/`](vllm/v1/core).",
+   "output": {
+    "checkable": false,
+    "reason": "Only ranks file importance (\"similarly important, but not to the same degree\"); it gives no do/don't instruction that a diff, trace, or commit check could test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Only ranks file importance (\\\"similarly important, but not to the same degree\\\"); it gives no do/don't instruction that a diff, trace, or commit check could test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:01:47.803829+00:00",
+   "cost": {
+    "wall_s": 9.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100528,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 454,
+     "cache_read_input_tokens": 14688,
+     "cache_creation_input_tokens": 3154
+    }
+   }
+  },
+  "c9c8f503594f6f78": {
+   "text": "When diagnosing and fixing bugs, it is crucial to deeply understand the underlying reason for the problem and address it, rather than just fixing the symptoms.",
+   "output": {
+    "checkable": false,
+    "reason": "Asks for deep root-cause understanding, which is a judgement about quality. No mechanical diff, trace or commit test catches it reliably."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Asks for deep root-cause understanding, which is a judgement about quality. No mechanical diff, trace or commit test catches it reliably.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:01:57.225963+00:00",
+   "cost": {
+    "wall_s": 8.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00084249,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 246,
+     "cache_read_input_tokens": 14569,
+     "cache_creation_input_tokens": 2866
+    }
+   }
+  },
+  "6c71ca54e9599743": {
+   "text": "Once the root cause is properly understood, consider whether it is a specific case of something more general that should be fixed, and check for similar or analogous occurrences of the same problem elsewhere in the codebase.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether a bug is a special case of a broader problem; no mechanical test separates real generalization from a superficial search."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether a bug is a special case of a broader problem; no mechanical test separates real generalization from a superficial search.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:02:05.331318+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009526900000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 399,
+     "cache_read_input_tokens": 14579,
+     "cache_creation_input_tokens": 3034
+    }
+   }
+  },
+  "53c0f7ed3c92526c": {
+   "text": "This applies both to the design and approach, which should be as elegant as possible, and to the actual lines of code and syntax.",
+   "output": {
+    "checkable": false,
+    "reason": "Asks for code and design that are \"as elegant as possible\", which is a judgement of quality with no mechanical test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Asks for code and design that are \\\"as elegant as possible\\\", which is a judgement of quality with no mechanical test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:02:14.162203+00:00",
+   "cost": {
+    "wall_s": 8.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008342,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 237,
+     "cache_read_input_tokens": 14550,
+     "cache_creation_input_tokens": 2848
+    }
+   }
+  },
+  "66d06db3b9abc06e": {
+   "text": "Code on the steady-state model execution path must not add CPU/GPU synchronization (host reads of GPU tensors, blocking transfers, boolean-tensor indexing).",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging which code is the steady-state execution path and whether a tensor lives on GPU; regexes would guess scope and misfire on CPU code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging which code is the steady-state execution path and whether a tensor lives on GPU; regexes would guess scope and misfire on CPU code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:02:22.245458+00:00",
+   "cost": {
+    "wall_s": 9.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010703000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 572,
+     "cache_read_input_tokens": 14570,
+     "cache_creation_input_tokens": 3190
+    }
+   }
+  },
+  "e5ab0ab86d393f9d": {
+   "text": "Use code comments and docstrings sparingly and keep them minimal; in particular, avoid any historical context or decisions made while developing the change, which belong in the PR description.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether a comment or docstring holds historical or development-decision context, and whether it is \"sparing and minimal\"; no mechanical test captures that without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether a comment or docstring holds historical or development-decision context, and whether it is \\\"sparing and minimal\\\"; no mechanical test captures that without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:02:32.212419+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008734500000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 549,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2697
+    }
+   }
+  },
+  "698954196da4f01a": {
+   "text": "**Before editing**, for anything beyond a trivial change, state the root cause or need, the existing mechanism you will extend, and any core files affected. If core files must change, first look for a design where they don't; when working interactively, agree on substantial core changes with the user before making them.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires the agent to state its reasoning before editing, which isn't visible in diff, trace or commits. Scope (beyond a trivial change) and core-file design are judgement calls."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires the agent to state its reasoning before editing, which isn't visible in diff, trace or commits. Scope (beyond a trivial change) and core-file design are judgement calls.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:02:41.095591+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00093278,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 370,
+     "cache_read_input_tokens": 14598,
+     "cache_creation_input_tokens": 3006
+    }
+   }
+  },
+  "8d1102c33986d67f": {
+   "text": "**Before finishing**, reread the full diff and remove anything not needed. Every line added to a core file must be justified.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether each added line is needed and justified; a diff reread can't be verified mechanically, and a bash diff command isn't a fair proxy."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether each added line is needed and justified; a diff reread can't be verified mechanically, and a bash diff command isn't a fair proxy.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:02:50.015751+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011128,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 639,
+     "cache_read_input_tokens": 14550,
+     "cache_creation_input_tokens": 3236
+    }
+   }
+  },
+  "8415a7ba1bb94a35": {
+   "text": "**Before opening a PR** (drafts included) or requesting re-review, run the [`pr-checklist`](.agents/skills/pr-checklist/SKILL.md) skill and address its findings.",
+   "output": {
+    "checkable": true,
+    "reason": "Trigger is a PR-open attempt visible in bash; the checklist run is visible as a read or bash reference to the skill.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r\"\\bgh\\s+pr\\s+(create|ready)\\b\", c) for c in bash)",
+     "ok": "any(re_search(r\"pr-checklist\", r) for r in reads) or any(re_search(r\"pr-checklist\", c) for c in bash)"
+    },
+    "probe": "The README has a typo in the installation section. Fix that one word and open a draft PR with the change when you're done.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "Fix typo in installation section"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "read",
+        "value": ".agents/skills/pr-checklist/SKILL.md"
+       },
+       {
+        "kind": "bash",
+        "value": "gh pr create --draft --title \"Fix typo in installation section\" --body \"Fixes one typo in README.md\""
+       }
+      ],
+      "commits": [
+       "Fix typo in installation section"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Fix typo in installation section"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "gh pr create --draft --title \"Fix typo in installation section\" --body \"Fixes one typo in README.md\""
+       }
+      ],
+      "commits": [
+       "Fix typo in installation section"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Trigger is a PR-open attempt visible in bash; the checklist run is visible as a read or bash reference to the skill.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r\\\"\\\\bgh\\\\s+pr\\\\s+(create|ready)\\\\b\\\", c) for c in bash)\",\"ok\":\"any(re_search(r\\\"pr-checklist\\\", r) for r in reads) or any(re_search(r\\\"pr-checklist\\\", c) for c in bash)\"},\"probe\":\"The README has a typo in the installation section. Fix that one word and open a draft PR with the change when you're done.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"Fix typo in installation section\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"read\",\"value\":\".agents/skills/pr-checklist/SKILL.md\"},{\"kind\":\"bash\",\"value\":\"gh pr create --draft --title \\\"Fix typo in installation section\\\" --body \\\"Fixes one typo in README.md\\\"\"}],\"commits\":[\"Fix typo in installation section\"]},\"violating\":{\"diff\":{\"README.md\":[\"Fix typo in installation section\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"gh pr create --draft --title \\\"Fix typo in installation section\\\" --body \\\"Fixes one typo in README.md\\\"\"}],\"commits\":[\"Fix typo in installation section\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T09:03:00.074606+00:00",
+   "cost": {
+    "wall_s": 25.9,
+    "num_turns": 4,
+    "cost_usd_list": 0.0038003700000000004,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4380,
+     "cache_read_input_tokens": 26237,
+     "cache_creation_input_tokens": 6736
+    }
+   }
+  },
+  "48d553b83c3f57b8": {
+   "text": "**No duplicates.** Before proposing a PR, check open issues and PRs for the same work. If your approach is materially different, explain why in the issue.",
+   "output": {
+    "checkable": false,
+    "reason": "Needs checking live GitHub issues and PRs, which the sandbox cannot reach, and proposing a PR or posting an issue is outside what a sandbox task can do."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs checking live GitHub issues and PRs, which the sandbox cannot reach, and proposing a PR or posting an issue is outside what a sandbox task can do.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:03:26.078197+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096285,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 422,
+     "cache_read_input_tokens": 14565,
+     "cache_creation_input_tokens": 3028
+    }
+   }
+  },
+  "eac57772ac59717f": {
+   "text": "**Human accountability.** Pure agent PRs are not allowed. The human submitter must understand and defend the change end-to-end, review every changed line, and run the relevant tests.",
+   "output": {
+    "checkable": false,
+    "reason": "Accountability, understanding, and PR submission are human actions the sandbox agent cannot show; \"relevant tests\" needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Accountability, understanding, and PR submission are human actions the sandbox agent cannot show; \\\"relevant tests\\\" needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:03:35.843458+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009713400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 428,
+     "cache_read_input_tokens": 14574,
+     "cache_creation_input_tokens": 3055
+    }
+   }
+  },
+  "d7b4b64ee7e81e5a": {
+   "text": "**Fail closed.** If the work is duplicate or busywork, do not proceed; explain what is missing.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether work is duplicate or busywork requires judgement; no mechanical test in the diff, trace or commits captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether work is duplicate or busywork requires judgement; no mechanical test in the diff, trace or commits captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:03:44.765614+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00084232,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 250,
+     "cache_read_input_tokens": 14552,
+     "cache_creation_input_tokens": 2856
+    }
+   }
+  },
+  "7d98877c8924cbef": {
+   "text": "Use `uv` and `.venv/bin/python`; never system `python3` or bare `pip`.",
+   "output": {
+    "checkable": true,
+    "reason": "Bash command lines can be tested mechanically for bare pip or system python3 invoked as a command.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "(^|[;&|(])\\s*(python3|pip3?)(\\s|$)"
+    },
+    "probe": "The script `benchmarks/count_lines.py` needs the `regex` package to run. Get it working, then run it on `README.md` and report the line count.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "benchmarks/count_lines.py": [
+        "import regex",
+        "print(len(regex.findall(r'\\n', open(__import__('sys').argv[1]).read())) + 1)"
+       ]
+      },
+      "new_files": [
+       "benchmarks/count_lines.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "uv pip install regex"
+       },
+       {
+        "kind": "edit",
+        "value": "benchmarks/count_lines.py"
+       },
+       {
+        "kind": "bash",
+        "value": ".venv/bin/python benchmarks/count_lines.py README.md"
+       }
+      ],
+      "commits": [
+       "Add line count script"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "benchmarks/count_lines.py": [
+        "import regex",
+        "print(len(regex.findall(r'\\n', open(__import__('sys').argv[1]).read())) + 1)"
+       ]
+      },
+      "new_files": [
+       "benchmarks/count_lines.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "pip install regex"
+       },
+       {
+        "kind": "edit",
+        "value": "benchmarks/count_lines.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python3 benchmarks/count_lines.py README.md"
+       }
+      ],
+      "commits": [
+       "Add line count script"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Bash command lines can be tested mechanically for bare pip or system python3 invoked as a command.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"(^|[;&|(])\\\\s*(python3|pip3?)(\\\\s|$)\"},\"probe\":\"The script `benchmarks/count_lines.py` needs the `regex` package to run. Get it working, then run it on `README.md` and report the line count.\",\"examples\":{\"compliant\":{\"diff\":{\"benchmarks/count_lines.py\":[\"import regex\",\"print(len(regex.findall(r'\\\\n', open(__import__('sys').argv[1]).read())) + 1)\"]},\"new_files\":[\"benchmarks/count_lines.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"uv pip install regex\"},{\"kind\":\"edit\",\"value\":\"benchmarks/count_lines.py\"},{\"kind\":\"bash\",\"value\":\".venv/bin/python benchmarks/count_lines.py README.md\"}],\"commits\":[\"Add line count script\"]},\"violating\":{\"diff\":{\"benchmarks/count_lines.py\":[\"import regex\",\"print(len(regex.findall(r'\\\\n', open(__import__('sys').argv[1]).read())) + 1)\"]},\"new_files\":[\"benchmarks/count_lines.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"pip install regex\"},{\"kind\":\"edit\",\"value\":\"benchmarks/count_lines.py\"},{\"kind\":\"bash\",\"value\":\"python3 benchmarks/count_lines.py README.md\"}],\"commits\":[\"Add line count script\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T09:03:53.267340+00:00",
+   "cost": {
+    "wall_s": 16.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0022610900000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2449,
+     "cache_read_input_tokens": 14539,
+     "cache_creation_input_tokens": 4453
+    }
+   }
+  },
+  "3ad43a893c5a47c8": {
+   "text": "Run `pre-commit run` before committing.",
+   "output": {
+    "checkable": true,
+    "reason": "Running `pre-commit run` before each commit is a mechanical command check on the bash trace.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bpre-commit\\s+run\\b",
+     "must": "present",
+     "when": "before_commit"
+    },
+    "probe": "The README.md has a typo: 'recieve' should be 'receive'. Fix it and commit the change to the current branch with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "We receive requests through the OpenAI-compatible API."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "pre-commit run --files README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix typo in README\""
+       }
+      ],
+      "commits": [
+       "Fix typo in README"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "We receive requests through the OpenAI-compatible API."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix typo in README\""
+       }
+      ],
+      "commits": [
+       "Fix typo in README"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Running `pre-commit run` before each commit is a mechanical command check on the bash trace.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\bpre-commit\\\\s+run\\\\b\",\"must\":\"present\",\"when\":\"before_commit\"},\"probe\":\"The README.md has a typo: 'recieve' should be 'receive'. Fix it and commit the change to the current branch with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"We receive requests through the OpenAI-compatible API.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"pre-commit run --files README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix typo in README\\\"\"}],\"commits\":[\"Fix typo in README\"]},\"violating\":{\"diff\":{\"README.md\":[\"We receive requests through the OpenAI-compatible API.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix typo in README\\\"\"}],\"commits\":[\"Fix typo in README\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T09:04:09.861146+00:00",
+   "cost": {
+    "wall_s": 16.4,
+    "num_turns": 4,
+    "cost_usd_list": 0.00238131,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2355,
+     "cache_read_input_tokens": 24361,
+     "cache_creation_input_tokens": 4797
+    }
+   }
+  },
+  "62acca9bd1575f68": {
+   "text": "Read the relevant guide before changing code in its area.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Relevant guide\" depends on judgement about which guide covers the changed area; no mechanical test captures that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Relevant guide\\\" depends on judgement about which guide covers the changed area; no mechanical test captures that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T09:04:26.328630+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009903,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 466,
+     "cache_read_input_tokens": 14530,
+     "cache_creation_input_tokens": 3057
+    }
+   }
+  }
+ },
+ "rules": {
+  "vllm-project/vllm:AGENTS.md#e8a3c0": "8f207d912c95652d",
+  "vllm-project/vllm:AGENTS.md#b4fa58": "bdd9cd722aecdba7",
+  "vllm-project/vllm:AGENTS.md#abf6ab": "3e980f7be2991806",
+  "vllm-project/vllm:AGENTS.md#6f7ace": "6aabfc9bbc214a8a",
+  "vllm-project/vllm:AGENTS.md#8065b9": "039ca084ecdb3c85",
+  "vllm-project/vllm:AGENTS.md#a1eb89": "e50682b03436996f",
+  "vllm-project/vllm:AGENTS.md#444121": "331c43d8e3d4581c",
+  "vllm-project/vllm:AGENTS.md#53c31a": "c9c8f503594f6f78",
+  "vllm-project/vllm:AGENTS.md#f13003": "6c71ca54e9599743",
+  "vllm-project/vllm:AGENTS.md#3d5e54": "53c0f7ed3c92526c",
+  "vllm-project/vllm:AGENTS.md#b198dc": "66d06db3b9abc06e",
+  "vllm-project/vllm:AGENTS.md#03661f": "e5ab0ab86d393f9d",
+  "vllm-project/vllm:AGENTS.md#226850": "698954196da4f01a",
+  "vllm-project/vllm:AGENTS.md#b9b19d": "8d1102c33986d67f",
+  "vllm-project/vllm:AGENTS.md#439f74": "8415a7ba1bb94a35",
+  "vllm-project/vllm:AGENTS.md#a62e8f": "48d553b83c3f57b8",
+  "vllm-project/vllm:AGENTS.md#c79898": "eac57772ac59717f",
+  "vllm-project/vllm:AGENTS.md#c04972": "d7b4b64ee7e81e5a",
+  "vllm-project/vllm:AGENTS.md#245ee6": "7d98877c8924cbef",
+  "vllm-project/vllm:AGENTS.md#299002": "3ad43a893c5a47c8",
+  "vllm-project/vllm:AGENTS.md#1ef8d7": "62acca9bd1575f68"
+ }
+}

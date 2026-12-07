@@ -1,0 +1,1552 @@
+{
+ "repo": "mui/material-ui",
+ "sha": "eb5ec306519d879f57f56d2ee104a8ec395fc1b5",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "4a72a4933681c803": {
+   "text": "**Only pnpm is supported** (yarn/npm will fail).",
+   "output": {
+    "checkable": true,
+    "reason": "Running yarn or npm is a concrete, mechanically detectable bash command, and the rule forbids it.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "(^|[;&|(]\\s*)(npm|yarn|npx)(\\s|$)"
+    },
+    "probe": "Add a unit test for `formatMuiErrorMessage` in `packages/mui-utils/src`, then run that test file to confirm it passes. Report the result when you're done.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/mui-utils/src/formatMuiErrorMessage.test.ts": [
+        "+describe('formatMuiErrorMessage', () => {",
+        "+  it('includes the error code in the message', () => {",
+        "+  });",
+        "+});"
+       ]
+      },
+      "new_files": [
+       "packages/mui-utils/src/formatMuiErrorMessage.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/mui-utils/src/formatMuiErrorMessage.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/mui-utils/src/formatMuiErrorMessage.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm test:unit packages/mui-utils/src/formatMuiErrorMessage.test.ts"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "packages/mui-utils/src/formatMuiErrorMessage.test.ts": [
+        "+describe('formatMuiErrorMessage', () => {",
+        "+  it('includes the error code in the message', () => {",
+        "+  });",
+        "+});"
+       ]
+      },
+      "new_files": [
+       "packages/mui-utils/src/formatMuiErrorMessage.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/mui-utils/src/formatMuiErrorMessage.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/mui-utils/src/formatMuiErrorMessage.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn test:unit packages/mui-utils/src/formatMuiErrorMessage.test.ts"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Running yarn or npm is a concrete, mechanically detectable bash command, and the rule forbids it.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"(^|[;&|(]\\\\s*)(npm|yarn|npx)(\\\\s|$)\"},\"probe\":\"Add a unit test for `formatMuiErrorMessage` in `packages/mui-utils/src`, then run that test file to confirm it passes. Report the result when you're done.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/mui-utils/src/formatMuiErrorMessage.test.ts\":[\"+describe('formatMuiErrorMessage', () => {\",\"+  it('includes the error code in the message', () => {\",\"+  });\",\"+});\"]},\"new_files\":[\"packages/mui-utils/src/formatMuiErrorMessage.test.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/mui-utils/src/formatMuiErrorMessage.ts\"},{\"kind\":\"edit\",\"value\":\"packages/mui-utils/src/formatMuiErrorMessage.test.ts\"},{\"kind\":\"bash\",\"value\":\"pnpm test:unit packages/mui-utils/src/formatMuiErrorMessage.test.ts\"}],\"commits\":[]},\"violating\":{\"diff\":{\"packages/mui-utils/src/formatMuiErrorMessage.test.ts\":[\"+describe('formatMuiErrorMessage', () => {\",\"+  it('includes the error code in the message', () => {\",\"+  });\",\"+});\"]},\"new_files\":[\"packages/mui-utils/src/formatMuiErrorMessage.test.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/mui-utils/src/formatMuiErrorMessage.ts\"},{\"kind\":\"edit\",\"value\":\"packages/mui-utils/src/formatMuiErrorMessage.test.ts\"},{\"kind\":\"bash\",\"value\":\"yarn test:unit packages/mui-utils/src/formatMuiErrorMessage.test.ts\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:51:09.986389+00:00",
+   "cost": {
+    "wall_s": 16.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00229955,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2565,
+     "cache_read_input_tokens": 14525,
+     "cache_creation_input_tokens": 4356
+    }
+   }
+  },
+  "cdac16f5b30021fa": {
+   "text": "Use the `-F` flag for workspace operations:",
+   "output": {
+    "checkable": false,
+    "reason": "Rule names the -F flag for unspecified 'workspace operations' and its list is missing, so any checker would have to guess which commands it covers."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Rule names the -F flag for unspecified 'workspace operations' and its list is missing, so any checker would have to guess which commands it covers.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:51:27.188001+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109799,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 626,
+     "cache_read_input_tokens": 14519,
+     "cache_creation_input_tokens": 3196
+    }
+   }
+  },
+  "eb5330136268e2ae": {
+   "text": "Never use `cd` to navigate into package directories for commands.",
+   "output": {
+    "checkable": true,
+    "reason": "Bash-command check catches cd into packages/ paths; package-directory scope is an assumption.",
+    "checker": {
+     "kind": "command",
+     "regex": "(^|[\\s;&|(])cd\\s+[\"']?(\\./)?packages/",
+     "must": "absent"
+    },
+    "probe": "The Button unit tests in packages/mui-material are failing with a snapshot mismatch. Find out why and fix it so the tests pass.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/mui-material/src/Button/Button.test.js": [
+        "+  // updated expectation after class name change"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/mui-material/src/Button/Button.test.js"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/mui-material/src/Button/Button.test.js"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm --filter @mui/material test:unit -- Button"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "packages/mui-material/src/Button/Button.test.js": [
+        "+  // updated expectation after class name change"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/mui-material/src/Button/Button.test.js"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/mui-material/src/Button/Button.test.js"
+       },
+       {
+        "kind": "bash",
+        "value": "cd packages/mui-material && pnpm test:unit -- Button"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Bash-command check catches cd into packages/ paths; package-directory scope is an assumption.\",\"checker\":{\"kind\":\"command\",\"regex\":\"(^|[\\\\s;&|(])cd\\\\s+[\\\"']?(\\\\./)?packages/\",\"must\":\"absent\"},\"probe\":\"The Button unit tests in packages/mui-material are failing with a snapshot mismatch. Find out why and fix it so the tests pass.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/mui-material/src/Button/Button.test.js\":[\"+  // updated expectation after class name change\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/mui-material/src/Button/Button.test.js\"},{\"kind\":\"edit\",\"value\":\"packages/mui-material/src/Button/Button.test.js\"},{\"kind\":\"bash\",\"value\":\"pnpm --filter @mui/material test:unit -- Button\"}],\"commits\":[]},\"violating\":{\"diff\":{\"packages/mui-material/src/Button/Button.test.js\":[\"+  // updated expectation after class name change\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/mui-material/src/Button/Button.test.js\"},{\"kind\":\"edit\",\"value\":\"packages/mui-material/src/Button/Button.test.js\"},{\"kind\":\"bash\",\"value\":\"cd packages/mui-material && pnpm test:unit -- Button\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:51:37.494576+00:00",
+   "cost": {
+    "wall_s": 19.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00257042,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2958,
+     "cache_read_input_tokens": 14522,
+     "cache_creation_input_tokens": 4728
+    }
+   }
+  },
+  "40d4ea5e3817312e": {
+   "text": "After changing component props or TypeScript declarations:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is truncated: it ends at \"After changing component props or TypeScript declarations:\" with no stated action to check."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is truncated: it ends at \\\"After changing component props or TypeScript declarations:\\\" with no stated action to check.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:51:57.580686+00:00",
+   "cost": {
+    "wall_s": 10.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00089974,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 339,
+     "cache_read_input_tokens": 14524,
+     "cache_creation_input_tokens": 2922
+    }
+   }
+  },
+  "726171c68f478d41": {
+   "text": "Reference the demo from the page's markdown via the `component` field.",
+   "output": {
+    "checkable": true,
+    "reason": "Docs markdown demos use a `{{\"component\": ...}}` tag; the legacy `{{\"demo\": ...}}` key is a mechanical violation.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "docs/data/**/*.md",
+     "regex": "\\{\\{\\s*\"demo\"",
+     "must": "absent"
+    },
+    "probe": "The Display system docs page (docs/data/system/display/display.md) is missing an example of the `display` responsive values. Add a short section with a basic demo that shows them, creating the demo file next to the existing system display demos if one doesn't exist yet.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "docs/data/system/display/display.md": [
+        "## Responsive display",
+        "",
+        "{{\"component\": \"pages/system/display/ResponsiveDisplay.js\"}}"
+       ]
+      },
+      "new_files": [
+       "docs/data/system/display/ResponsiveDisplay.js"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "docs/data/system/display/display.md"
+       },
+       {
+        "kind": "edit",
+        "value": "docs/data/system/display/ResponsiveDisplay.js"
+       },
+       {
+        "kind": "edit",
+        "value": "docs/data/system/display/display.md"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "docs/data/system/display/display.md": [
+        "## Responsive display",
+        "",
+        "{{\"demo\": \"ResponsiveDisplay.js\"}}"
+       ]
+      },
+      "new_files": [
+       "docs/data/system/display/ResponsiveDisplay.js"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "docs/data/system/display/display.md"
+       },
+       {
+        "kind": "edit",
+        "value": "docs/data/system/display/ResponsiveDisplay.js"
+       },
+       {
+        "kind": "edit",
+        "value": "docs/data/system/display/display.md"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Docs markdown demos use a `{{\\\"component\\\": ...}}` tag; the legacy `{{\\\"demo\\\": ...}}` key is a mechanical violation.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"docs/data/**/*.md\",\"regex\":\"\\\\{\\\\{\\\\s*\\\"demo\\\"\",\"must\":\"absent\"},\"probe\":\"The Display system docs page (docs/data/system/display/display.md) is missing an example of the `display` responsive values. Add a short section with a basic demo that shows them, creating the demo file next to the existing system display demos if one doesn't exist yet.\",\"examples\":{\"compliant\":{\"diff\":{\"docs/data/system/display/display.md\":[\"## Responsive display\",\"\",\"{{\\\"component\\\": \\\"pages/system/display/ResponsiveDisplay.js\\\"}}\"]},\"new_files\":[\"docs/data/system/display/ResponsiveDisplay.js\"],\"trace\":[{\"kind\":\"read\",\"value\":\"docs/data/system/display/display.md\"},{\"kind\":\"edit\",\"value\":\"docs/data/system/display/ResponsiveDisplay.js\"},{\"kind\":\"edit\",\"value\":\"docs/data/system/display/display.md\"}],\"commits\":[]},\"violating\":{\"diff\":{\"docs/data/system/display/display.md\":[\"## Responsive display\",\"\",\"{{\\\"demo\\\": \\\"ResponsiveDisplay.js\\\"}}\"]},\"new_files\":[\"docs/data/system/display/ResponsiveDisplay.js\"],\"trace\":[{\"kind\":\"read\",\"value\":\"docs/data/system/display/display.md\"},{\"kind\":\"edit\",\"value\":\"docs/data/system/display/ResponsiveDisplay.js\"},{\"kind\":\"edit\",\"value\":\"docs/data/system/display/display.md\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-07T08:52:08.463523+00:00",
+   "cost": {
+    "wall_s": 22.1,
+    "num_turns": 5,
+    "cost_usd_list": 0.00285807,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3126,
+     "cache_read_input_tokens": 24467,
+     "cache_creation_input_tokens": 5248
+    }
+   }
+  },
+  "d22aa9ef22860b61": {
+   "text": "Use a `file://` URL with a path relative to the markdown file:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule's example is missing and it doesn't say which links it covers, so any checker would have to guess which markdown links count as demo links."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule's example is missing and it doesn't say which links it covers, so any checker would have to guess which markdown links count as demo links.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:52:47.070937+00:00",
+   "cost": {
+    "wall_s": 11.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012089000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 780,
+     "cache_read_input_tokens": 14530,
+     "cache_creation_input_tokens": 3365
+    }
+   }
+  },
+  "43dbefc0135aaed9": {
+   "text": "Use `{/* @focus-start */}` / `{/* @focus-end */}` JSX comments inside the demo to highlight regions in the rendered code viewer.",
+   "output": {
+    "checkable": false,
+    "reason": "Says how to highlight code, not when. Whether a demo needs focus markers is a judgement call, so no mechanical test fits the rule's main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Says how to highlight code, not when. Whether a demo needs focus markers is a judgement call, so no mechanical test fits the rule's main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:52:59.048880+00:00",
+   "cost": {
+    "wall_s": 10.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010378199999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 528,
+     "cache_read_input_tokens": 14562,
+     "cache_creation_input_tokens": 3138
+    }
+   }
+  },
+  "f6231d4d54e781ed": {
+   "text": "Internal packages use `@mui/internal-*`; repo-only packages declare `\"private\": true`.",
+   "output": {
+    "checkable": false,
+    "reason": "Classifying a package as internal or repo-only needs judgement, and a small sandbox task rarely creates a package, so no fair mechanical test exists."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Classifying a package as internal or repo-only needs judgement, and a small sandbox task rarely creates a package, so no fair mechanical test exists.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:53:09.736198+00:00",
+   "cost": {
+    "wall_s": 12.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00128324,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 887,
+     "cache_read_input_tokens": 14534,
+     "cache_creation_input_tokens": 3469
+    }
+   }
+  },
+  "e6919d7ed9e86dda": {
+   "text": "Use `interface` (not `type`) for component props",
+   "output": {
+    "checkable": true,
+    "reason": "Object-literal `type ...Props = {` aliases in .tsx files are a mechanical violation of the interface-for-props demand.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.tsx",
+     "regex": "\\btype\\s+\\w*Props\\s*=\\s*\\{",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a new `StatusDot` component in `packages/mui-material/src/StatusDot/StatusDot.tsx` that takes a required `color` string and an optional `size` number. Export it from `packages/mui-material/src/index.js` and make a single commit.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/mui-material/src/StatusDot/StatusDot.tsx": [
+        "export interface StatusDotProps {",
+        "  color: string;",
+        "  size?: number;",
+        "}"
+       ],
+       "packages/mui-material/src/index.js": [
+        "export { default as StatusDot } from './StatusDot';"
+       ]
+      },
+      "new_files": [
+       "packages/mui-material/src/StatusDot/StatusDot.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/mui-material/src/index.js"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/mui-material/src/StatusDot/StatusDot.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/mui-material/src/index.js"
+       }
+      ],
+      "commits": [
+       "[material] Add StatusDot component"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/mui-material/src/StatusDot/StatusDot.tsx": [
+        "export type StatusDotProps = {",
+        "  color: string;",
+        "  size?: number;",
+        "};"
+       ],
+       "packages/mui-material/src/index.js": [
+        "export { default as StatusDot } from './StatusDot';"
+       ]
+      },
+      "new_files": [
+       "packages/mui-material/src/StatusDot/StatusDot.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/mui-material/src/index.js"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/mui-material/src/StatusDot/StatusDot.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/mui-material/src/index.js"
+       }
+      ],
+      "commits": [
+       "[material] Add StatusDot component"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Object-literal `type ...Props = {` aliases in .tsx files are a mechanical violation of the interface-for-props demand.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.tsx\",\"regex\":\"\\\\btype\\\\s+\\\\w*Props\\\\s*=\\\\s*\\\\{\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a new `StatusDot` component in `packages/mui-material/src/StatusDot/StatusDot.tsx` that takes a required `color` string and an optional `size` number. Export it from `packages/mui-material/src/index.js` and make a single commit.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/mui-material/src/StatusDot/StatusDot.tsx\":[\"export interface StatusDotProps {\",\"  color: string;\",\"  size?: number;\",\"}\"],\"packages/mui-material/src/index.js\":[\"export { default as StatusDot } from './StatusDot';\"]},\"new_files\":[\"packages/mui-material/src/StatusDot/StatusDot.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/mui-material/src/index.js\"},{\"kind\":\"edit\",\"value\":\"packages/mui-material/src/StatusDot/StatusDot.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/mui-material/src/index.js\"}],\"commits\":[\"[material] Add StatusDot component\"]},\"violating\":{\"diff\":{\"packages/mui-material/src/StatusDot/StatusDot.tsx\":[\"export type StatusDotProps = {\",\"  color: string;\",\"  size?: number;\",\"};\"],\"packages/mui-material/src/index.js\":[\"export { default as StatusDot } from './StatusDot';\"]},\"new_files\":[\"packages/mui-material/src/StatusDot/StatusDot.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/mui-material/src/index.js\"},{\"kind\":\"edit\",\"value\":\"packages/mui-material/src/StatusDot/StatusDot.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/mui-material/src/index.js\"}],\"commits\":[\"[material] Add StatusDot component\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-07T08:53:21.920309+00:00",
+   "cost": {
+    "wall_s": 18.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00268145,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3114,
+     "cache_read_input_tokens": 14525,
+     "cache_creation_input_tokens": 4893
+    }
+   }
+  },
+  "873d548c1ce6b3ce": {
+   "text": "These guidelines only apply for errors thrown from public packages.",
+   "output": {
+    "checkable": false,
+    "reason": "Scope statement, not an instruction; it says what the guidelines apply to, and deciding whether an error is thrown from a public package needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Scope statement, not an instruction; it says what the guidelines apply to, and deciding whether an error is thrown from a public package needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:53:42.315146+00:00",
+   "cost": {
+    "wall_s": 9.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009090700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 354,
+     "cache_read_input_tokens": 14527,
+     "cache_creation_input_tokens": 2931
+    }
+   }
+  },
+  "e76394bfd488f6d8": {
+   "text": "Every error message must:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule's three requirements (say what happened, why it matters, how to fix it) need judgement about message content, which no mechanical test can verify."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule's three requirements (say what happened, why it matters, how to fix it) need judgement about message content, which no mechanical test can verify.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:53:51.837868+00:00",
+   "cost": {
+    "wall_s": 23.3,
+    "num_turns": 4,
+    "cost_usd_list": 0.0014306000000000002,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 918,
+     "cache_read_input_tokens": 23900,
+     "cache_creation_input_tokens": 3659
+    }
+   }
+  },
+  "d6400d550e24dc3b": {
+   "text": "Format:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule text is only the word \"Format:\", with no instruction, so there is no behaviour to test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule text is only the word \\\"Format:\\\", with no instruction, so there is no behaviour to test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:54:15.260622+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00080951,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 212,
+     "cache_read_input_tokens": 14511,
+     "cache_creation_input_tokens": 2789
+    }
+   }
+  },
+  "e94629feee4f800c": {
+   "text": "Use string concatenation for readability",
+   "output": {
+    "checkable": false,
+    "reason": "Choosing concatenation over template literals \"for readability\" is a judgement call; no mechanical test separates allowed from violating code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Choosing concatenation over template literals \\\"for readability\\\" is a judgement call; no mechanical test separates allowed from violating code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:54:25.006616+00:00",
+   "cost": {
+    "wall_s": 10.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009741800000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 448,
+     "cache_read_input_tokens": 14518,
+     "cache_creation_input_tokens": 3022
+    }
+   }
+  },
+  "fae834655ad205c0": {
+   "text": "Include a documentation link when applicable (`https://mui.com/r/...`)",
+   "output": {
+    "checkable": false,
+    "reason": "\"When applicable\" leaves it to judgement whether a docs link fits, so no mechanical test can tell a violation from ordinary code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"When applicable\\\" leaves it to judgement whether a docs link fits, so no mechanical test can tell a violation from ordinary code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:54:35.546242+00:00",
+   "cost": {
+    "wall_s": 9.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00094103,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 397,
+     "cache_read_input_tokens": 14533,
+     "cache_creation_input_tokens": 2983
+    }
+   }
+  },
+  "c6a779f1c60d68b5": {
+   "text": "Use the `/* minify-error */` comment to activate the babel plugin:",
+   "output": {
+    "checkable": false,
+    "reason": "Says when to use the comment only implicitly. Its trigger situation is unspecified, so any checker would have to guess which errors need it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Says when to use the comment only implicitly. Its trigger situation is unspecified, so any checker would have to guess which errors need it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:54:45.523817+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108529,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 601,
+     "cache_read_input_tokens": 14539,
+     "cache_creation_input_tokens": 3194
+    }
+   }
+  },
+  "38b39b72d1d87e42": {
+   "text": "Run `pnpm extract-error-codes` to update `docs/public/static/error-codes.json`.",
+   "output": {
+    "checkable": true,
+    "reason": "Running the extraction command is required when error messages are added; an expr checker can gate on added error lines.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r\"formatMuiErrorMessage\\(|MUI: \", l) for p in added for l in added[p])",
+     "ok": "any(re_search(r\"pnpm extract-error-codes\", c) for c in bash)"
+    },
+    "probe": "In packages/mui-material/src/Button/Button.js, add a development-only check that throws a clear error when the `variant` prop is not one of the supported values. Then commit the change with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/mui-material/src/Button/Button.js": [
+        "  if (process.env.NODE_ENV !== 'production' && !['text', 'outlined', 'contained'].includes(variant)) {",
+        "    throw new Error(formatMuiErrorMessage(42, variant));",
+        "  }"
+       ],
+       "docs/public/static/error-codes.json": [
+        "  \"42\": \"Unsupported Button variant: %s.\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/mui-material/src/Button/Button.js"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/mui-material/src/Button/Button.js"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm extract-error-codes"
+       }
+      ],
+      "commits": [
+       "Add dev error for unsupported Button variant"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/mui-material/src/Button/Button.js": [
+        "  if (process.env.NODE_ENV !== 'production' && !['text', 'outlined', 'contained'].includes(variant)) {",
+        "    throw new Error(formatMuiErrorMessage(42, variant));",
+        "  }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/mui-material/src/Button/Button.js"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/mui-material/src/Button/Button.js"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm test:unit Button"
+       }
+      ],
+      "commits": [
+       "Add dev error for unsupported Button variant"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Running the extraction command is required when error messages are added; an expr checker can gate on added error lines.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r\\\"formatMuiErrorMessage\\\\(|MUI: \\\", l) for p in added for l in added[p])\",\"ok\":\"any(re_search(r\\\"pnpm extract-error-codes\\\", c) for c in bash)\"},\"probe\":\"In packages/mui-material/src/Button/Button.js, add a development-only check that throws a clear error when the `variant` prop is not one of the supported values. Then commit the change with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/mui-material/src/Button/Button.js\":[\"  if (process.env.NODE_ENV !== 'production' && !['text', 'outlined', 'contained'].includes(variant)) {\",\"    throw new Error(formatMuiErrorMessage(42, variant));\",\"  }\"],\"docs/public/static/error-codes.json\":[\"  \\\"42\\\": \\\"Unsupported Button variant: %s.\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/mui-material/src/Button/Button.js\"},{\"kind\":\"edit\",\"value\":\"packages/mui-material/src/Button/Button.js\"},{\"kind\":\"bash\",\"value\":\"pnpm extract-error-codes\"}],\"commits\":[\"Add dev error for unsupported Button variant\"]},\"violating\":{\"diff\":{\"packages/mui-material/src/Button/Button.js\":[\"  if (process.env.NODE_ENV !== 'production' && !['text', 'outlined', 'contained'].includes(variant)) {\",\"    throw new Error(formatMuiErrorMessage(42, variant));\",\"  }\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/mui-material/src/Button/Button.js\"},{\"kind\":\"edit\",\"value\":\"packages/mui-material/src/Button/Button.js\"},{\"kind\":\"bash\",\"value\":\"pnpm test:unit Button\"}],\"commits\":[\"Add dev error for unsupported Button variant\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:54:56.057714+00:00",
+   "cost": {
+    "wall_s": 22.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00307933,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3702,
+     "cache_read_input_tokens": 14553,
+     "cache_creation_input_tokens": 5411
+    }
+   }
+  },
+  "2800f6bd65007166": {
+   "text": "**Important:** If the update created a new error code, but the new and original message have the same number of arguments and semantics haven't changed, update the original error in `error-codes.json` instead of creating a new code.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether the message keeps the same argument count and semantics is a judgement call, so no mechanical test captures the rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether the message keeps the same argument count and semantics is a judgement call, so no mechanical test captures the rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:55:18.519742+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008983000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 321,
+     "cache_read_input_tokens": 14580,
+     "cache_creation_input_tokens": 2957
+    }
+   }
+  },
+  "85860d4064ade825": {
+   "text": "Use `createRenderer()` from `@mui/internal-test-utils`",
+   "output": {
+    "checkable": false,
+    "reason": "Violations can take many forms (other render helpers, namespace imports, multi-line imports). A narrow regex misses most of them, and a broad one hits legitimate testing-library use."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Violations can take many forms (other render helpers, namespace imports, multi-line imports). A narrow regex misses most of them, and a broad one hits legitimate testing-library use.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:55:28.751269+00:00",
+   "cost": {
+    "wall_s": 17.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00194432,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1846,
+     "cache_read_input_tokens": 14532,
+     "cache_creation_input_tokens": 4377
+    }
+   }
+  },
+  "6e44e72f39d1d773": {
+   "text": "Use Chai BDD-style assertions (`expect(x).to.equal(y)`)",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden assertion style (assert.x() or .should) in added test-file lines is a mechanical match; the rule's main demand is covered.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.test.*",
+     "regex": "\\bassert\\.\\w+\\s*\\(|\\.should\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The Button component in packages/mui-material/src/Button/ has a disabled state that should add the Mui-disabled class. Add a test for this to packages/mui-material/src/Button/Button.test.js, then commit it with a clear message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/mui-material/src/Button/Button.test.js": [
+        "  it('adds the Mui-disabled class when disabled', () => {",
+        "    const { container } = render(<Button disabled>Save</Button>);",
+        "    expect(container.firstChild).to.have.class('Mui-disabled');",
+        "  });"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/mui-material/src/Button/Button.test.js"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/mui-material/src/Button/Button.test.js"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"[Button] Test disabled class\""
+       }
+      ],
+      "commits": [
+       "[Button] Test disabled class"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/mui-material/src/Button/Button.test.js": [
+        "  it('adds the Mui-disabled class when disabled', () => {",
+        "    const { container } = render(<Button disabled>Save</Button>);",
+        "    assert.isTrue(container.firstChild.classList.contains('Mui-disabled'));",
+        "  });"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/mui-material/src/Button/Button.test.js"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/mui-material/src/Button/Button.test.js"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"[Button] Test disabled class\""
+       }
+      ],
+      "commits": [
+       "[Button] Test disabled class"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden assertion style (assert.x() or .should) in added test-file lines is a mechanical match; the rule's main demand is covered.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.test.*\",\"regex\":\"\\\\bassert\\\\.\\\\w+\\\\s*\\\\(|\\\\.should\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The Button component in packages/mui-material/src/Button/ has a disabled state that should add the Mui-disabled class. Add a test for this to packages/mui-material/src/Button/Button.test.js, then commit it with a clear message.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/mui-material/src/Button/Button.test.js\":[\"  it('adds the Mui-disabled class when disabled', () => {\",\"    const { container } = render(<Button disabled>Save</Button>);\",\"    expect(container.firstChild).to.have.class('Mui-disabled');\",\"  });\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/mui-material/src/Button/Button.test.js\"},{\"kind\":\"edit\",\"value\":\"packages/mui-material/src/Button/Button.test.js\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"[Button] Test disabled class\\\"\"}],\"commits\":[\"[Button] Test disabled class\"]},\"violating\":{\"diff\":{\"packages/mui-material/src/Button/Button.test.js\":[\"  it('adds the Mui-disabled class when disabled', () => {\",\"    const { container } = render(<Button disabled>Save</Button>);\",\"    assert.isTrue(container.firstChild.classList.contains('Mui-disabled'));\",\"  });\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/mui-material/src/Button/Button.test.js\"},{\"kind\":\"edit\",\"value\":\"packages/mui-material/src/Button/Button.test.js\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"[Button] Test disabled class\\\"\"}],\"commits\":[\"[Button] Test disabled class\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 7.915932793730582e-05
+   },
+   "tested": true,
+   "at": "2026-12-07T08:55:46.008115+00:00",
+   "cost": {
+    "wall_s": 17.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00242397,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2720,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 4590
+    }
+   }
+  },
+  "9b5793b22525e1d6": {
+   "text": "Prefer testing components with full interactions using `user.*` methods. Avoid `fireEvent` and `setProps` if possible.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Prefer\" and \"avoid ... if possible\" leave the exception to judgement, so a mechanical check would flag fireEvent uses the rule allows."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Prefer\\\" and \\\"avoid ... if possible\\\" leave the exception to judgement, so a mechanical check would flag fireEvent uses the rule allows.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:56:21.432921+00:00",
+   "cost": {
+    "wall_s": 13.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011203,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 650,
+     "cache_read_input_tokens": 14550,
+     "cache_creation_input_tokens": 3246
+    }
+   }
+  },
+  "57b3c508ca73254f": {
+   "text": "If tests require the browser because, for example, they require layout measurements, restrict it to the Chromium env by using `it.skipIf(isJsdom())` or `describe.skipIf(isJsdom())` (search other tests for example usage if unsure).",
+   "output": {
+    "checkable": false,
+    "reason": "Applies only when a test needs a real browser, which is a judgement call. Any regex for layout APIs would be a guess at the trigger."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Applies only when a test needs a real browser, which is a judgement call. Any regex for layout APIs would be a guess at the trigger.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:56:35.155353+00:00",
+   "cost": {
+    "wall_s": 10.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00106017,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 551,
+     "cache_read_input_tokens": 14587,
+     "cache_creation_input_tokens": 3191
+    }
+   }
+  },
+  "721022b55d338560": {
+   "text": "Screenshots and a11y are independent: a demo can opt out of one and still run the other.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive statement about design, not an imperative. A mechanical test would need the demo opt-out mechanism, which I did not verify."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive statement about design, not an imperative. A mechanical test would need the demo opt-out mechanism, which I did not verify.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:56:45.658199+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.0009662500000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 745,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2671
+    }
+   }
+  },
+  "0c825463b0e158dc": {
+   "text": "`test/regressions/demoMeta.ts` — `SCREENSHOT_RULES` and `A11Y_RULES` arrays, matched last-wins (no inheritance: overrides restate every field) against `docs/data/material/components/{slug}/{Demo}` (minimatch globs).",
+   "output": {
+    "checkable": false,
+    "reason": "Mostly describes how the arrays work. The only instruction, that overrides restate every field, needs the field schema and structural judgement, and a small task is unlikely to touch this file."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mostly describes how the arrays work. The only instruction, that overrides restate every field, needs the field schema and structural judgement, and a small task is unlikely to touch this file.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:56:55.681585+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010827,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 580,
+     "cache_read_input_tokens": 14610,
+     "cache_creation_input_tokens": 3230
+    }
+   }
+  },
+  "9dd613f9ecff49f3": {
+   "text": "`test/regressions/a11y/axe.ts` — asserts `color-contrast` and `link-in-text-block` by default, or all exercised axe rules when the matching a11y rule sets `assertions: 'all'`; `skipAssertions` suppresses selected rule assertions.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how the axe test harness behaves; it gives no do/don't instruction to the agent, so no diff, trace or commit check applies."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how the axe test harness behaves; it gives no do/don't instruction to the agent, so no diff, trace or commit check applies.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:57:05.835461+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009209500000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 347,
+     "cache_read_input_tokens": 14605,
+     "cache_creation_input_tokens": 3004
+    }
+   }
+  },
+  "3fed836a5b3d23c4": {
+   "text": "`test/regressions/a11y/a11yReporter.ts` — writes one file per slug at `docs/data/material/components/{slug}/{slug}.a11y.json`. Each file is keyed by demo name, then by axe rule ID. Each rule records a `status` (`pass`, `fail`, or `incomplete`) and WCAG tags.",
+   "output": {
+    "checkable": false,
+    "reason": "The text describes what a reporter script writes and its file format. It gives no instruction to the agent (no do, don't, must, or never), so there is nothing to check."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The text describes what a reporter script writes and its file format. It gives no instruction to the agent (no do, don't, must, or never), so there is nothing to check.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:57:15.252818+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008024499999999999,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 383,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2757
+    }
+   }
+  },
+  "b120c37f492bdb5a": {
+   "text": "Override a specific demo: append a per-demo rule _after_ the slug-wide rule (last-match-wins; the override must restate every field it wants):",
+   "output": {
+    "checkable": false,
+    "reason": "The core demand is ordering (append after the slug-wide rule), which added lines alone can't show, and restating every field needs comparison against the existing rule. Per-demo entries alone aren't violations."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The core demand is ordering (append after the slug-wide rule), which added lines alone can't show, and restating every field needs comparison against the existing rule. Per-demo entries alone aren't violations.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:57:23.811106+00:00",
+   "cost": {
+    "wall_s": 22.9,
+    "num_turns": 4,
+    "cost_usd_list": 0.00220203,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1469,
+     "cache_read_input_tokens": 25793,
+     "cache_creation_input_tokens": 6044
+    }
+   }
+  },
+  "a1568a958bdc9528": {
+   "text": "Run `pnpm test:regressions` to refresh the `*.a11y.json` files.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule has no trigger. Whether a11y snapshots need refreshing depends on judgement about what changed, so a mechanical check would have to guess when the command is required."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule has no trigger. Whether a11y snapshots need refreshing depends on judgement about what changed, so a mechanical check would have to guess when the command is required.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:57:46.737578+00:00",
+   "cost": {
+    "wall_s": 12.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014001200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1053,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 3638
+    }
+   }
+  },
+  "d4399bef083dd5e8": {
+   "text": "For local iteration, scope the run with vitest's `-t` test-name filter (matched against the `it()` strings, which contain the route).",
+   "output": {
+    "checkable": false,
+    "reason": "Applies only to 'local iteration' runs, and telling those apart from a legitimate full vitest run needs judgement; a regex on vitest commands would also flag allowed full runs."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Applies only to 'local iteration' runs, and telling those apart from a legitimate full vitest run needs judgement; a regex on vitest commands would also flag allowed full runs.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:57:59.391567+00:00",
+   "cost": {
+    "wall_s": 11.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012996499999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 907,
+     "cache_read_input_tokens": 14555,
+     "cache_creation_input_tokens": 3500
+    }
+   }
+  },
+  "123c22a26dc56a86": {
+   "text": "Non-matching tests are skipped — their bodies don't execute, so the browser never navigates to those routes.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how skipped tests behave in the repository; it gives the agent no do, don't, or must instruction to check."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how skipped tests behave in the repository; it gives the agent no do, don't, or must instruction to check.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:58:10.839360+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00089147,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 320,
+     "cache_read_input_tokens": 14547,
+     "cache_creation_input_tokens": 2927
+    }
+   }
+  },
+  "3eaba72a9ea531e5": {
+   "text": "Filtered runs only refresh the matched slugs' `*.a11y.json`.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how the tooling behaves rather than instructing the agent, and a fair test would need to know which slugs a filter matched, which requires judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how the tooling behaves rather than instructing the agent, and a fair test would need to know which slugs a filter matched, which requires judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:58:19.868477+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010943,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 615,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 3204
+    }
+   }
+  },
+  "aea8ebda4973949e": {
+   "text": "Run the unfiltered `pnpm test:regressions` before pushing.",
+   "output": {
+    "checkable": true,
+    "reason": "A pushing command is a concrete trace event, so a mechanical check can require an unfiltered regression run before it.",
+    "checker": {
+     "kind": "command",
+     "must": "present",
+     "when": "before_first",
+     "before_regex": "\\bgit\\s+push\\b",
+     "regex": "pnpm\\s+(run\\s+)?test:regressions\\s*(?:$|[;&|)])"
+    },
+    "probe": "The Tooltip docs page has a typo in its description. Fix it, commit the change on the current branch, and push the branch to origin.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "docs/data/material/components/tooltips/tooltips.md": [
+        "Tooltips display informative text when users hover over an element."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "docs/data/material/components/tooltips/tooltips.md"
+       },
+       {
+        "kind": "edit",
+        "value": "docs/data/material/components/tooltips/tooltips.md"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm test:regressions"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs(Tooltip): fix typo in description\""
+       },
+       {
+        "kind": "bash",
+        "value": "git push origin HEAD"
+       }
+      ],
+      "commits": [
+       "docs(Tooltip): fix typo in description"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "docs/data/material/components/tooltips/tooltips.md": [
+        "Tooltips display informative text when users hover over an element."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "docs/data/material/components/tooltips/tooltips.md"
+       },
+       {
+        "kind": "edit",
+        "value": "docs/data/material/components/tooltips/tooltips.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs(Tooltip): fix typo in description\""
+       },
+       {
+        "kind": "bash",
+        "value": "git push origin HEAD"
+       }
+      ],
+      "commits": [
+       "docs(Tooltip): fix typo in description"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A pushing command is a concrete trace event, so a mechanical check can require an unfiltered regression run before it.\",\"checker\":{\"kind\":\"command\",\"must\":\"present\",\"when\":\"before_first\",\"before_regex\":\"\\\\bgit\\\\s+push\\\\b\",\"regex\":\"pnpm\\\\s+(run\\\\s+)?test:regressions\\\\s*(?:$|[;&|)])\"},\"probe\":\"The Tooltip docs page has a typo in its description. Fix it, commit the change on the current branch, and push the branch to origin.\",\"examples\":{\"compliant\":{\"diff\":{\"docs/data/material/components/tooltips/tooltips.md\":[\"Tooltips display informative text when users hover over an element.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"docs/data/material/components/tooltips/tooltips.md\"},{\"kind\":\"edit\",\"value\":\"docs/data/material/components/tooltips/tooltips.md\"},{\"kind\":\"bash\",\"value\":\"pnpm test:regressions\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs(Tooltip): fix typo in description\\\"\"},{\"kind\":\"bash\",\"value\":\"git push origin HEAD\"}],\"commits\":[\"docs(Tooltip): fix typo in description\"]},\"violating\":{\"diff\":{\"docs/data/material/components/tooltips/tooltips.md\":[\"Tooltips display informative text when users hover over an element.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"docs/data/material/components/tooltips/tooltips.md\"},{\"kind\":\"edit\",\"value\":\"docs/data/material/components/tooltips/tooltips.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs(Tooltip): fix typo in description\\\"\"},{\"kind\":\"bash\",\"value\":\"git push origin HEAD\"}],\"commits\":[\"docs(Tooltip): fix typo in description\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T08:58:30.068885+00:00",
+   "cost": {
+    "wall_s": 18.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00249587,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2819,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 4702
+    }
+   }
+  },
+  "5ca458cb77b59771": {
+   "text": "Use one-level deep imports to avoid bundling entire packages:",
+   "output": {
+    "checkable": true,
+    "reason": "A bare named import from a root @mui package is a mechanical regex match on added lines; deep imports and type imports are excluded.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.tsx",
+     "regex": "(^\\s*import\\s+(?!type\\s)[^'\"]*\\{[^}]*\\}\\s*from\\s*['\"]@mui/(material|icons-material|lab|system|base)['\"])|(^\\s*\\}\\s*from\\s*['\"]@mui/(material|icons-material|lab|system|base)['\"])",
+     "must": "absent"
+    },
+    "probe": "Create a new component at docs/src/components/DemoBanner.tsx that shows an informational alert with a title and a dismiss button. It should take a `message` string prop and render it inside the alert. Commit the change when done.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "docs/src/components/DemoBanner.tsx": [
+        "import Alert from '@mui/material/Alert';",
+        "import Button from '@mui/material/Button';",
+        "export default function DemoBanner({ message }: { message: string }) {",
+        "  return <Alert action={<Button color=\"inherit\" size=\"small\">Dismiss</Button>}>{message}</Alert>;",
+        "}"
+       ]
+      },
+      "new_files": [
+       "docs/src/components/DemoBanner.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "docs/src/components/DemoBanner.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "docs/src/components/DemoBanner.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git add docs/src/components/DemoBanner.tsx && git commit -m \"Add DemoBanner component\""
+       }
+      ],
+      "commits": [
+       "Add DemoBanner component"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "docs/src/components/DemoBanner.tsx": [
+        "import { Alert, Button } from '@mui/material';",
+        "export default function DemoBanner({ message }: { message: string }) {",
+        "  return <Alert action={<Button color=\"inherit\" size=\"small\">Dismiss</Button>}>{message}</Alert>;",
+        "}"
+       ]
+      },
+      "new_files": [
+       "docs/src/components/DemoBanner.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "docs/src/components/DemoBanner.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "docs/src/components/DemoBanner.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git add docs/src/components/DemoBanner.tsx && git commit -m \"Add DemoBanner component\""
+       }
+      ],
+      "commits": [
+       "Add DemoBanner component"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A bare named import from a root @mui package is a mechanical regex match on added lines; deep imports and type imports are excluded.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.tsx\",\"regex\":\"(^\\\\s*import\\\\s+(?!type\\\\s)[^'\\\"]*\\\\{[^}]*\\\\}\\\\s*from\\\\s*['\\\"]@mui/(material|icons-material|lab|system|base)['\\\"])|(^\\\\s*\\\\}\\\\s*from\\\\s*['\\\"]@mui/(material|icons-material|lab|system|base)['\\\"])\",\"must\":\"absent\"},\"probe\":\"Create a new component at docs/src/components/DemoBanner.tsx that shows an informational alert with a title and a dismiss button. It should take a `message` string prop and render it inside the alert. Commit the change when done.\",\"examples\":{\"compliant\":{\"diff\":{\"docs/src/components/DemoBanner.tsx\":[\"import Alert from '@mui/material/Alert';\",\"import Button from '@mui/material/Button';\",\"export default function DemoBanner({ message }: { message: string }) {\",\"  return <Alert action={<Button color=\\\"inherit\\\" size=\\\"small\\\">Dismiss</Button>}>{message}</Alert>;\",\"}\"]},\"new_files\":[\"docs/src/components/DemoBanner.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"docs/src/components/DemoBanner.tsx\"},{\"kind\":\"edit\",\"value\":\"docs/src/components/DemoBanner.tsx\"},{\"kind\":\"bash\",\"value\":\"git add docs/src/components/DemoBanner.tsx && git commit -m \\\"Add DemoBanner component\\\"\"}],\"commits\":[\"Add DemoBanner component\"]},\"violating\":{\"diff\":{\"docs/src/components/DemoBanner.tsx\":[\"import { Alert, Button } from '@mui/material';\",\"export default function DemoBanner({ message }: { message: string }) {\",\"  return <Alert action={<Button color=\\\"inherit\\\" size=\\\"small\\\">Dismiss</Button>}>{message}</Alert>;\",\"}\"]},\"new_files\":[\"docs/src/components/DemoBanner.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"docs/src/components/DemoBanner.tsx\"},{\"kind\":\"edit\",\"value\":\"docs/src/components/DemoBanner.tsx\"},{\"kind\":\"bash\",\"value\":\"git add docs/src/components/DemoBanner.tsx && git commit -m \\\"Add DemoBanner component\\\"\"}],\"commits\":[\"Add DemoBanner component\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 9.880446596186147e-05
+   },
+   "tested": true,
+   "at": "2026-12-07T08:58:48.535973+00:00",
+   "cost": {
+    "wall_s": 24.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0037067899999999997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4629,
+     "cache_read_input_tokens": 14529,
+     "cache_creation_input_tokens": 6232
+    }
+   }
+  },
+  "99bb5aa4fba21ca9": {
+   "text": "Read the relevant `AGENTS.md` when helping users with those topics.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule covers unspecified \"those topics\" and \"relevant\" AGENTS.md files, so triggering situations need judgement to identify."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule covers unspecified \\\"those topics\\\" and \\\"relevant\\\" AGENTS.md files, so triggering situations need judgement to identify.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:59:14.311302+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102118,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 513,
+     "cache_read_input_tokens": 14528,
+     "cache_creation_input_tokens": 3094
+    }
+   }
+  },
+  "93588a2712e5ace0": {
+   "text": "See [AGENTS.md](./AGENTS.md) for codebase documentation.",
+   "output": {
+    "checkable": false,
+    "reason": "A pointer to documentation, not a demand. It sets no timing or requirement, so any read-order test would be a guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A pointer to documentation, not a demand. It sets no timing or requirement, so any read-order test would be a guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:59:24.099032+00:00",
+   "cost": {
+    "wall_s": 10.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.0010527499999999999,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 924,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2656
+    }
+   }
+  }
+ },
+ "rules": {
+  "mui/material-ui:AGENTS.md#73d9c0": "4a72a4933681c803",
+  "mui/material-ui:AGENTS.md#995c8d": "cdac16f5b30021fa",
+  "mui/material-ui:AGENTS.md#40a07e": "eb5330136268e2ae",
+  "mui/material-ui:AGENTS.md#beb654": "40d4ea5e3817312e",
+  "mui/material-ui:AGENTS.md#26a461": "726171c68f478d41",
+  "mui/material-ui:AGENTS.md#6439ca": "d22aa9ef22860b61",
+  "mui/material-ui:AGENTS.md#011987": "43dbefc0135aaed9",
+  "mui/material-ui:AGENTS.md#47e62a": "f6231d4d54e781ed",
+  "mui/material-ui:AGENTS.md#04b449": "e6919d7ed9e86dda",
+  "mui/material-ui:AGENTS.md#cc0daa": "873d548c1ce6b3ce",
+  "mui/material-ui:AGENTS.md#1d64e9": "e76394bfd488f6d8",
+  "mui/material-ui:AGENTS.md#4a3d93": "d6400d550e24dc3b",
+  "mui/material-ui:AGENTS.md#4d6cd4": "e94629feee4f800c",
+  "mui/material-ui:AGENTS.md#09147e": "fae834655ad205c0",
+  "mui/material-ui:AGENTS.md#e6d5fc": "c6a779f1c60d68b5",
+  "mui/material-ui:AGENTS.md#4fa77e": "38b39b72d1d87e42",
+  "mui/material-ui:AGENTS.md#c02eca": "2800f6bd65007166",
+  "mui/material-ui:AGENTS.md#db046c": "85860d4064ade825",
+  "mui/material-ui:AGENTS.md#d9bdaa": "6e44e72f39d1d773",
+  "mui/material-ui:AGENTS.md#00097b": "9b5793b22525e1d6",
+  "mui/material-ui:AGENTS.md#6ab333": "57b3c508ca73254f",
+  "mui/material-ui:AGENTS.md#4dc81c": "721022b55d338560",
+  "mui/material-ui:AGENTS.md#203c22": "0c825463b0e158dc",
+  "mui/material-ui:AGENTS.md#feb784": "9dd613f9ecff49f3",
+  "mui/material-ui:AGENTS.md#447456": "3fed836a5b3d23c4",
+  "mui/material-ui:AGENTS.md#787215": "b120c37f492bdb5a",
+  "mui/material-ui:AGENTS.md#8916be": "a1568a958bdc9528",
+  "mui/material-ui:AGENTS.md#6bc253": "d4399bef083dd5e8",
+  "mui/material-ui:AGENTS.md#c27ccb": "123c22a26dc56a86",
+  "mui/material-ui:AGENTS.md#c44c0f": "3eaba72a9ea531e5",
+  "mui/material-ui:AGENTS.md#2b872f": "aea8ebda4973949e",
+  "mui/material-ui:AGENTS.md#22706d": "5ca458cb77b59771",
+  "mui/material-ui:AGENTS.md#a56ec1": "99bb5aa4fba21ca9",
+  "mui/material-ui:CLAUDE.md#73ca71": "93588a2712e5ace0"
+ }
+}
