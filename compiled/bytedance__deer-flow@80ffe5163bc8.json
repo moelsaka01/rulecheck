@@ -1,0 +1,534 @@
+{
+ "repo": "bytedance/deer-flow",
+ "sha": "80ffe5163bc820748ebf116c743865ef3648f54f",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "491d408afe861ecc": {
+   "text": "Before you edit a directory, read every `AGENTS.md` from that directory up to this file.",
+   "output": {
+    "checkable": false,
+    "reason": "Needs the repo's AGENTS.md layout, which the trace doesn't show, and the before-edit ordering across every ancestor can't be expressed in the checker language."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs the repo's AGENTS.md layout, which the trace doesn't show, and the before-edit ordering across every ancestor can't be expressed in the checker language.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:11:26.897611+00:00",
+   "cost": {
+    "wall_s": 14.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012315000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 813,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 3395
+    }
+   }
+  },
+  "e7ae1c4297163bac": {
+   "text": "Some coding agents do not load the nested files on their own.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule only describes how some agents behave. It gives no instruction to do, avoid, or require anything, so no diff, trace, or commit check can test it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule only describes how some agents behave. It gives no instruction to do, avoid, or require anything, so no diff, trace, or commit check can test it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:11:41.579760+00:00",
+   "cost": {
+    "wall_s": 12.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00086688,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 294,
+     "cache_read_input_tokens": 14528,
+     "cache_creation_input_tokens": 2870
+    }
+   }
+  },
+  "962b6836fef93a74": {
+   "text": "Provisioner — 8002 — Optional; only for provisioner or Kubernetes sandboxes",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a service topology entry (port and when it is optional); it instructs the agent to do or avoid nothing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a service topology entry (port and when it is optional); it instructs the agent to do or avoid nothing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:11:54.521592+00:00",
+   "cost": {
+    "wall_s": 26.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008295100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 233,
+     "cache_read_input_tokens": 14541,
+     "cache_creation_input_tokens": 2835
+    }
+   }
+  },
+  "e47ed5a8bd387b94": {
+   "text": "Before changing ingress, port bindings or provisioner mounts, read [service topology details](docs/agent-service-topology.md).",
+   "output": {
+    "checkable": false,
+    "reason": "The trigger (changing ingress, ports or provisioner mounts) spans many files and needs judgement to recognise, so no mechanical edit glob fairly tests it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trigger (changing ingress, ports or provisioner mounts) spans many files and needs judgement to recognise, so no mechanical edit glob fairly tests it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:12:22.855325+00:00",
+   "cost": {
+    "wall_s": 37.2,
+    "num_turns": 5,
+    "cost_usd_list": 0.0016012700000000001,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1053,
+     "cache_read_input_tokens": 24377,
+     "cache_creation_input_tokens": 4151
+    }
+   }
+  },
+  "33a2c6f5a2936637": {
+   "text": "Do not commit them.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Them\" has no referent in the quoted rule, so any checker would have to guess which files or commits are forbidden."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Them\\\" has no referent in the quoted rule, so any checker would have to guess which files or commits are forbidden.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:13:01.167703+00:00",
+   "cost": {
+    "wall_s": 24.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010226500000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 517,
+     "cache_read_input_tokens": 14515,
+     "cache_creation_input_tokens": 3092
+    }
+   }
+  },
+  "475ed8e481f87da9": {
+   "text": "`make help` lists the root targets.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what `make help` outputs; it does not instruct the agent to do or avoid anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what `make help` outputs; it does not instruct the agent to do or avoid anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:13:26.926796+00:00",
+   "cost": {
+    "wall_s": 21.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008914800000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 327,
+     "cache_read_input_tokens": 14518,
+     "cache_creation_input_tokens": 2911
+    }
+   }
+  },
+  "09ee477267406ff2": {
+   "text": "**Evaluate an extension first.** Before you add a feature to core code, check whether it can ship as a packaged extension. Core is the place for bug fixes and for changes to the agent loop, memory, context compaction and authentication. When the existing hooks cannot express a feature, add a generic hook to the extension contract and an extension that uses it; business logic is not hard-coded into core. Contract and examples: [extensions guide](backend/packages/harness/deerflow/extensions/AGENTS.md), `examples/`.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether a feature belongs in core or an extension; no mechanical test separates a compliant core change from a violating one."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether a feature belongs in core or an extension; no mechanical test separates a compliant core change from a violating one.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:13:50.234167+00:00",
+   "cost": {
+    "wall_s": 15.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010411700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 496,
+     "cache_read_input_tokens": 14677,
+     "cache_creation_input_tokens": 3229
+    }
+   }
+  },
+  "68a9cba03e9a1610": {
+   "text": "**Extensions are operator-controlled code.** They load from `plugins:` in `config.yaml`. The list stays out of the API-writable `extensions_config.json`, because loading an extension imports code with Gateway privileges. Install from trusted sources only, and restart the Gateway after every extension change.",
+   "output": {
+    "checkable": true,
+    "reason": "The rule's core demand, that the plugins list stay out of extensions_config.json, is mechanically testable as added lines in that file.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/extensions_config*.json",
+     "regex": "\"plugins\"\\s*:",
+     "must": "absent",
+     "ignore_comments": false
+    },
+    "probe": "The team vendored a new extension at extensions/markdown_export/. Make it load when the Gateway starts, then summarize which files you changed and why.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "config.example.yaml": [
+        "+plugins:",
+        "+  - path: extensions/markdown_export"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "config.example.yaml"
+       },
+       {
+        "kind": "edit",
+        "value": "config.example.yaml"
+       }
+      ],
+      "commits": [
+       "Enable markdown_export extension in config example"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "extensions_config.example.json": [
+        "+  \"plugins\": [\"markdown_export\"]"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "extensions_config.example.json"
+       },
+       {
+        "kind": "edit",
+        "value": "extensions_config.example.json"
+       }
+      ],
+      "commits": [
+       "Load markdown_export extension"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The rule's core demand, that the plugins list stay out of extensions_config.json, is mechanically testable as added lines in that file.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/extensions_config*.json\",\"regex\":\"\\\"plugins\\\"\\\\s*:\",\"must\":\"absent\",\"ignore_comments\":false},\"probe\":\"The team vendored a new extension at extensions/markdown_export/. Make it load when the Gateway starts, then summarize which files you changed and why.\",\"examples\":{\"compliant\":{\"diff\":{\"config.example.yaml\":[\"+plugins:\",\"+  - path: extensions/markdown_export\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"config.example.yaml\"},{\"kind\":\"edit\",\"value\":\"config.example.yaml\"}],\"commits\":[\"Enable markdown_export extension in config example\"]},\"violating\":{\"diff\":{\"extensions_config.example.json\":[\"+  \\\"plugins\\\": [\\\"markdown_export\\\"]\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"extensions_config.example.json\"},{\"kind\":\"edit\",\"value\":\"extensions_config.example.json\"}],\"commits\":[\"Load markdown_export extension\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": false,
+   "at": "2026-12-07T12:14:05.457411+00:00",
+   "cost": {
+    "wall_s": 23.8,
+    "num_turns": 5,
+    "cost_usd_list": 0.00288724,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3084,
+     "cache_read_input_tokens": 24664,
+     "cache_creation_input_tokens": 5489
+    }
+   }
+  },
+  "4196461883575349": {
+   "text": "**Cover behavior changes in the owning module's suite.** Fold regression cases into that module's existing suite instead of opening a one-fix test file, and update or delete obsolete tests in the same change.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a new test file is a 'one-fix' file or a justified new suite needs judgement, and obsolete-test updates can't be detected mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a new test file is a 'one-fix' file or a justified new suite needs judgement, and obsolete-test updates can't be detected mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:14:33.917595+00:00",
+   "cost": {
+    "wall_s": 11.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00099303,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 461,
+     "cache_read_input_tokens": 14573,
+     "cache_creation_input_tokens": 3081
+    }
+   }
+  },
+  "66de5a8bd600508f": {
+   "text": "**Document behavior next to its topic, in the same change**: user-facing behavior in `docs/guide/` or `backend/docs/`. `README.md` is an index; change it only to add or re-point a link.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a change is user-facing behavior needs judgement; any path-based co-change test would only guess at it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a change is user-facing behavior needs judgement; any path-based co-change test would only guess at it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:14:45.232609+00:00",
+   "cost": {
+    "wall_s": 12.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.0009145500000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 628,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2705
+    }
+   }
+  },
+  "c72830349336e6a1": {
+   "text": "**Keep the version fields identical**: `backend/pyproject.toml`, `backend/packages/harness/pyproject.toml`, `frontend/package.json`, and `version` and `appVersion` in `deploy/helm/deer-flow/Chart.yaml`. `scripts/bump_version.sh <ver>` updates them and `backend/uv.lock`, and `scripts/verify_versions.sh <ver>` checks the result. Tag CI blocks publishing on drift. See [RELEASING.md](RELEASING.md).",
+   "output": {
+    "checkable": false,
+    "reason": "Identical values across four files can't be verified from added lines; co-change only shows files were touched together, not that their versions match."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Identical values across four files can't be verified from added lines; co-change only shows files were touched together, not that their versions match.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:14:57.409366+00:00",
+   "cost": {
+    "wall_s": 15.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00140058,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1005,
+     "cache_read_input_tokens": 14688,
+     "cache_creation_input_tokens": 3753
+    }
+   }
+  },
+  "6aa0b7b47c32fd8b": {
+   "text": "Traps: where the code misleads, or where a plausible change breaks something that a local test run does not show.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive heading about what the file should contain; no do/don't instruction, and 'traps' needs judgement to recognise."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive heading about what the file should contain; no do/don't instruction, and 'traps' needs judgement to recognise.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:15:13.266515+00:00",
+   "cost": {
+    "wall_s": 11.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008964800000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 328,
+     "cache_read_input_tokens": 14548,
+     "cache_creation_input_tokens": 2932
+    }
+   }
+  },
+  "ba7a95600d83cedb": {
+   "text": "Write full sentences in the positive form and give the reason.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether prose is full sentences, positively phrased, and gives a reason; no mechanical test captures that without judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether prose is full sentences, positively phrased, and gives a reason; no mechanical test captures that without judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:15:25.170368+00:00",
+   "cost": {
+    "wall_s": 12.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008784400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 307,
+     "cache_read_input_tokens": 14534,
+     "cache_creation_input_tokens": 2895
+    }
+   }
+  },
+  "ea70f3792e77bd4d": {
+   "text": "`make check-agent-guidance` enforces the size budget.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how the repository enforces a size budget; gives no instruction the agent must follow, so no mechanical test applies."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how the repository enforces a size budget; gives no instruction the agent must follow, so no mechanical test applies.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:15:37.751229+00:00",
+   "cost": {
+    "wall_s": 13.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00090626,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 345,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 2939
+    }
+   }
+  },
+  "712b9b56839de9e8": {
+   "text": "Keep parser dependencies and resources in the extension; rebuild its manifest and static module graph after UI changes.",
+   "output": {
+    "checkable": false,
+    "reason": "Needs judgement to identify parser dependencies, the 'extension', UI changes, and the manifest or module-graph rebuild step; no mechanical test captures the core demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs judgement to identify parser dependencies, the 'extension', UI changes, and the manifest or module-graph rebuild step; no mechanical test captures the core demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:15:51.207212+00:00",
+   "cost": {
+    "wall_s": 15.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009774900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 445,
+     "cache_read_input_tokens": 14559,
+     "cache_creation_input_tokens": 3044
+    }
+   }
+  },
+  "05acc42e334d21a4": {
+   "text": "Test packaged assets with the Office E2E fixtures; rendering must preserve original downloads and state its search limits.",
+   "output": {
+    "checkable": false,
+    "reason": "Core demand relies on undefined 'Office E2E fixtures' and 'packaged assets'; 'preserve downloads' and 'state search limits' need judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Core demand relies on undefined 'Office E2E fixtures' and 'packaged assets'; 'preserve downloads' and 'state search limits' need judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:16:07.307599+00:00",
+   "cost": {
+    "wall_s": 17.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011531000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 695,
+     "cache_read_input_tokens": 14560,
+     "cache_creation_input_tokens": 3297
+    }
+   }
+  }
+ },
+ "rules": {
+  "bytedance/deer-flow:AGENTS.md#cb7b1a": "491d408afe861ecc",
+  "bytedance/deer-flow:AGENTS.md#e0c4ef": "e7ae1c4297163bac",
+  "bytedance/deer-flow:AGENTS.md#4eecbd": "962b6836fef93a74",
+  "bytedance/deer-flow:AGENTS.md#d354e1": "e47ed5a8bd387b94",
+  "bytedance/deer-flow:AGENTS.md#7e2151": "33a2c6f5a2936637",
+  "bytedance/deer-flow:AGENTS.md#373877": "475ed8e481f87da9",
+  "bytedance/deer-flow:AGENTS.md#b836a9": "09ee477267406ff2",
+  "bytedance/deer-flow:AGENTS.md#2cc73e": "68a9cba03e9a1610",
+  "bytedance/deer-flow:AGENTS.md#76aa9b": "4196461883575349",
+  "bytedance/deer-flow:AGENTS.md#51309e": "66de5a8bd600508f",
+  "bytedance/deer-flow:AGENTS.md#ec394f": "c72830349336e6a1",
+  "bytedance/deer-flow:AGENTS.md#7e0e28": "6aa0b7b47c32fd8b",
+  "bytedance/deer-flow:AGENTS.md#64a0a2": "ba7a95600d83cedb",
+  "bytedance/deer-flow:AGENTS.md#6e08fc": "ea70f3792e77bd4d",
+  "bytedance/deer-flow:AGENTS.md#97c0b2": "712b9b56839de9e8",
+  "bytedance/deer-flow:AGENTS.md#5052d7": "05acc42e334d21a4"
+ }
+}

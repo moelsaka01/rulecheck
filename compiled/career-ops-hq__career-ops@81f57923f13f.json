@@ -4023,6 +4023,62 @@
      "cache_creation_input_tokens": 3157
     }
    }
+  },
+  "e0dc1f35ef2ae8f1": {
+   "text": "`Evaluated`, `Speculative` (a create-a-role gambit pitch in flight, no posting yet), `Applied`, `Responded`, `Assessment`, `Interview`, `Offer`, `Hired`, `Rejected`, `Discarded` (by the candidate, or the offer closed), `SKIP` (doesn't fit, don't apply).",
+   "output": {
+    "checkable": false,
+    "reason": "Lists canonical status values without an explicit do/don't instruction; enforcing it would mean inferring that the list is mandatory."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lists canonical status values without an explicit do/don't instruction; enforcing it would mean inferring that the list is mandatory.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:09:13.860805+00:00",
+   "cost": {
+    "wall_s": 12.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010398500000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 501,
+     "cache_read_input_tokens": 14655,
+     "cache_creation_input_tokens": 3211
+    }
+   }
+  },
+  "5b3be5a4ed225ae9": {
+   "text": "Use AGENTS.md and the Antigravity skill entrypoint instead.",
+   "output": {
+    "checkable": false,
+    "reason": "Says which instruction file to use instead of GEMINI.md. That is a choice of context, not a diff, command, or commit, and any mechanical proxy would be a guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Says which instruction file to use instead of GEMINI.md. That is a choice of context, not a diff, command, or commit, and any mechanical proxy would be a guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T12:09:26.612041+00:00",
+   "cost": {
+    "wall_s": 21.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012254800000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 805,
+     "cache_read_input_tokens": 14538,
+     "cache_creation_input_tokens": 3385
+    }
+   }
   }
  },
  "rules": {
