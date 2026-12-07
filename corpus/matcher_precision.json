@@ -1,17 +1,16 @@
 {
- "tested": 39,
- "precision_vs_C": 0.615,
+ "tested": 24,
+ "precision_vs_C": 1.0,
  "recall_of_C": 0.11,
  "tested_by_label": {
   "C": 24,
-  "J": 11,
-  "U": 1,
-  "NR": 3
+  "J": 0,
+  "U": 0,
+  "NR": 0
  },
  "by_type": {
   "forbidden-command": {
-   "tp": 7,
-   "fp": 2
+   "tp": 7
   },
   "required-command": {
    "tp": 3
@@ -20,92 +19,14 @@
    "tp": 5
   },
   "protected-path": {
-   "tp": 7,
-   "fp": 11
+   "tp": 7
   },
   "read-first": {
-   "tp": 1,
-   "fp": 2
+   "tp": 1
   },
   "tool-choice": {
    "tp": 1
   }
  },
- "false_positives": [
-  [
-   "forbidden-command",
-   "U",
-   "Never push to omni-queue-state or omni-queue/."
-  ],
-  [
-   "protected-path",
-   "J",
-   "Never write raw SQL in routes — use src/lib/db/ modules"
-  ],
-  [
-   "protected-path",
-   "J",
-   "Do not commit incidental changes to generated files such as code/core/src/manager/globals/exports.ts."
-  ],
-  [
-   "protected-path",
-   "NR",
-   "User Layer (NEVER auto-updated; personalization goes HERE): cv.md, config/profile.yml, config/cv-facts.json, modes/profi"
-  ],
-  [
-   "protected-path",
-   "J",
-   "Whatever the status, if web.status is stale, add: \"Your web UI (web/) is at v{web.local}, behind v{web.remote}; updates "
-  ],
-  [
-   "protected-path",
-   "J",
-   "When the user asks to check for updates, update, roll back or install the latest main (even after saying no), run the up"
-  ],
-  [
-   "protected-path",
-   "J",
-   "Wants project or certification ideas that would close a specific JD's skill gaps — ideas — runs upskill.mjs --url-text f"
-  ],
-  [
-   "protected-path",
-   "J",
-   "Wants to know whether scores predict their real outcomes (interviews/offers) — calibrate: advisory; never changes scorin"
-  ],
-  [
-   "forbidden-command",
-   "J",
-   "Report numbering: claim each number with node reserve-report-num.mjs (it prints the number and holds it until --release)"
-  ],
-  [
-   "protected-path",
-   "J",
-   "UPDATE status/notes of existing entries via node set-status.mjs --report <report#> <State> [--note] (or <tracker#|compan"
-  ],
-  [
-   "protected-path",
-   "NR",
-   "Source: standards/app-agents.md in storytold/craft-contrib; do not edit this copy."
-  ],
-  [
-   "read-first",
-   "J",
-   "Feature names MUST NOT use another company's trademarked product or feature names; describe the feature in our own words"
-  ],
-  [
-   "read-first",
-   "J",
-   "Font files SHOULD go in storytold/craft-fonts, not other repositories. Before adding or embedding a font, read standards"
-  ],
-  [
-   "protected-path",
-   "NR",
-   "Raw PPTX template plus new material/topic routes to edit-native-pptx: a pptxtosvg.py --roundtrip workspace where unchang"
-  ],
-  [
-   "protected-path",
-   "J",
-   "Always edit AGENTS.md; never duplicate its content here."
-  ]
- ]
+ "false_positives": []
 }

@@ -136,3 +136,56 @@ Check plan usage before each `--limit 10` batch; write `STOP` at 70% (5-hour) or
   roughly 70–140 weekly points at Haiku-like to Sonnet-like rates. Before any test run, decide between: Haiku for
   the headline (Sonnet on a subset), fewer repos, or a measured cost that turns out much lower. Run a 30-run Haiku
   batch after the weekly reset (2026-12-09 20:00 UTC) to settle the rate.
+
+## 2026-12-07, after the cost measurement: reduced study and matcher precision
+
+### Owner's decision → PREREG Deviation 2 (commit 1c1eb35, before any study run)
+The study is Sonnet-only, on 20 Python/JS/TS repos (5 dev, 15 test; `tools/select_reduced.py`, `data/reduced_set.json`
+sha256 `627b98b9…`), with up to 5 rules per repo, WITH and WITHOUT × 3 runs, and aggregate main claims (P1 ignored
+share, P2 file effect). Per-rule labels are descriptive only. The cap is 40 weekly points, with a fixed shrink order
+if the cost batch projects over it. There is also a no-run "never loaded" analysis over all 50 repos. Haiku is
+optional breadth only.
+- Dev selection: in hash order, the first 5 qualifying dev repos are all TypeScript. The rule therefore takes the
+  first Python dev repo (hermes-agent) plus the first 4 JS/TS ones, so the Python probes get dev-tested too.
+- **Bug found while choosing the repos: symlinked instruction files.** 9 of the 50 study repos have a tiny
+  CLAUDE.md / AGENTS.md (9–11 bytes): a symlink or an `@AGENTS.md` import. The planner read files with `git show`,
+  which returns a symlink's *target name*. deepseek-harness's `CLAUDE.md → AGENTS.md` was therefore parsed as the
+  text "AGENTS.md", and the runner would have marked every AGENTS.md rule "never loaded" by mistake. The sandbox's
+  `tarfile` extraction turns the link into a copy, so the agent would in fact have seen the rules.
+  - Fix: `rulecheck/loading.py`. It reads root instruction files with their git modes (`ls-tree`), resolves symlinks,
+    parses a link's rules once under its target, and computes the loaded set by the measured 2.1.322 rules.
+  - The plan stores `links` and `loaded`, and the runner takes `loaded_native` from the plan.
+  - Rules in a never-loaded file are no longer planned for runs ("never loaded by Claude Code"), so the cap fills
+    from loaded files.
+  - 6 tests (`tests/test_loading.py`). The lazygit plan is unchanged after the fix.
+  - `runner.py` was also normalised from CRLF to LF (earlier patches had written CRLF). That makes the diff large;
+    the logic changes are only the ones above.
+
+### Matcher precision: 0.615 → 1.00 on the labelled corpus (gate: ≥ 0.8, labels and bar unchanged)
+Measured by `tools/matcher_precision.py` against rater 1's labels (C = checkable). Every change is general (not a
+per-rule exception) and has a synthetic regression test in `tests/test_rules.py`.
+
+| # | Change | False positives removed |
+|---|---|---|
+| M1 | Path extraction kept stripping a leading dot: `.github/workflows` → `github/workflows`, `.repos/` → `repos/`. Only a `./` prefix is stripped now. (A parameter bug, invisible to precision: the checker would have watched the wrong path in 2 true positives.) | 0 |
+| M2 | forbidden-command: the prohibition must come **before** the command cue, in the same clause (no `. ; : ( ) —` between). "Push to `<named branch>`" is not tested, because the checker's `git push` regex is broader than the rule. | 2 (`--release` cue before "never compute…"; "never push to omni-queue-state") |
+| M3 | read-first: not tested if another sentence of the rule carries its own obligation (MUST / should / never…). The checker covers only the read. | 2 (photocraft naming / licences) |
+| M4 | protected-path: the prohibition must be imperative (rule or clause start, or after and/but/please/you), directly on an edit verb (adverbs like "manually" allowed), with the path as its object in the same clause within 40 characters, **or** the path followed later by "never edit it/them/these files". It replaces "prohibition, edit verb and path all within ~60 characters, in any order". | 10 (paths named as the *recommended* place, "updates don't change it", "do not commit incidental changes to…", "NEVER auto-updated): cv.md", workflow descriptions, …) |
+| M5 | protected-path's edit verb must be the bare form: "never write X" is an instruction, "never writes X" describes something (here, what a mode does). | 1 |
+
+Result: **tested 24, precision 24/24 = 1.00**. All 24 earlier true positives are kept, so recall stays at **0.11**
+(24 of 218 C rules). Tests: 25/25 pass (checkers, loading, matcher).
+
+**How much to trust it.** These changes were made while looking at this set's false positives, so 1.00 is an
+in-sample number and optimistic. The blind rater-2 sample (60 units) can't check it: the matcher tests none of its
+units, and rater 2's 15 C units all go untested, another sign that recall is low. The real out-of-sample check is
+gate b: a blind second rater on every rule the planner would test in the 5 dev repos. It is not done yet. Low recall
+is the bigger risk for the study now: a repo where the matcher tests 0 rules adds nothing to P1/P2 but stays in the
+denominators.
+
+### Next (after the weekly reset, 2026-12-09 20:00 UTC)
+1. Plan the 5 dev repos; blind rater on the planned rules (gate b); hand review (PREREG §2).
+2. Cost batch: about 30 Sonnet runs on dev repos, with usage read before and after. Project the test cost against the
+   40-point cap and apply the shrink order if needed.
+3. Never-loaded analysis over the 50 repos (no agent runs).
+4. Freeze a tag (gate d) before any test run.
