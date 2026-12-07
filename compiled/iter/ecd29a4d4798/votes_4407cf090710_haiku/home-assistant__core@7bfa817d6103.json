@@ -1,0 +1,150 @@
+{
+ "repo": "home-assistant/core",
+ "sha": "7bfa817d6103dbca234474db032b6ba8c0f8f1f1",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "4407cf090710ef766d033fd7a7701f3cb539104c4e0de982452df763a08ec41b",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "4a9611d1ffaa63b8": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names an exact local command to run after finishing; command order and edits are visible."
+   },
+   "at": "2026-12-07T16:01:53.387569+00:00",
+   "cost": {
+    "wall_s": 11.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.00072653,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 629,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1913
+    }
+   }
+  },
+  "43ec0a6c9cf99f68": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names an exact command and is visible in the commands run."
+   },
+   "at": "2026-12-07T16:02:04.749780+00:00",
+   "cost": {
+    "wall_s": 9.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.0007065299999999999,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 627,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1818
+    }
+   }
+  },
+  "86b2871747335128": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete command and files; ordering and commands are visible to the program."
+   },
+   "at": "2026-12-07T16:02:14.788134+00:00",
+   "cost": {
+    "wall_s": 10.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.00083363,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 856,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1881
+    }
+   }
+  },
+  "43149fdd65a629ea": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 4,
+    "reason": "Concerns pull requests, issues, and comments, which the sandbox cannot bring up."
+   },
+   "at": "2026-12-07T16:02:25.592778+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.00078703,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 782,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1833
+    }
+   }
+  },
+  "01f613d3bb4f2ca1": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Concrete commands (script/setup, env -u VIRTUAL_ENV) are visible in the command log; passes."
+   },
+   "at": "2026-12-07T16:33:46.027027+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.00085463,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 832,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 2046
+    }
+   }
+  },
+  "9f89ab9d48a1549a": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names a concrete command, flag, and file; trigger and commit are visible in the session."
+   },
+   "at": "2026-12-07T16:33:56.118319+00:00",
+   "cost": {
+    "wall_s": 9.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.00081603,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 800,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1933
+    }
+   }
+  },
+  "2af4b23ab1e6d84c": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Whether a placeholder holds the original exception's text, in any form, needs judgement."
+   },
+   "at": "2026-12-07T16:34:06.079970+00:00",
+   "cost": {
+    "wall_s": 13.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013161100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1230,
+     "cache_read_input_tokens": 7811,
+     "cache_creation_input_tokens": 3112
+    }
+   }
+  }
+ }
+}

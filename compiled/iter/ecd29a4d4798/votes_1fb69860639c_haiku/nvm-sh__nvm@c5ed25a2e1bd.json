@@ -1,0 +1,50 @@
+{
+ "repo": "nvm-sh/nvm",
+ "sha": "c5ed25a2e1bd700c9998db89810a08ff2e2b4621",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "1fb69860639cb7f9727135d33a6bfa47f5b278e2ec8037eb488d10ccc8f7f13a",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "88eb8d1c75c24282": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Direct instruction naming echo and nvm_echo; a program can grep added lines for bare echo."
+   },
+   "at": "2026-12-07T15:29:43.054714+00:00",
+   "cost": {
+    "wall_s": 15.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.00124953,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1825,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1538
+    }
+   }
+  },
+  "3575e6481f0b7ee3": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 5,
+    "reason": "Array detection is mechanical, but whether set -- fits a positional-parameter case needs judgement."
+   },
+   "at": "2026-12-07T16:27:21.710405+00:00",
+   "cost": {
+    "wall_s": 16.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.0013907300000000002,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 2095,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1569
+    }
+   }
+  }
+ }
+}

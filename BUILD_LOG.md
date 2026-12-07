@@ -468,3 +468,32 @@ text was read.
 - Tests: `tests/test_approval.py` (5): pending → decided → stale, interactive recording, run refusal, report fields,
   compiled matcher states for v3/v4. All 57 tests pass. Checked by hand on a copy of the mermaid plan: list, refusal,
   flags, interactive, end of input.
+
+## 2026-12-07 ~16:50 UTC: compiled v4 built on the tuning half and frozen (tag `compiled-v4`), labels still unopened
+- **Tuning data:** frozen v3 compiled the 405 tuning-half rule texts it had not seen (0 failures), so all 608 tuning rules
+  are compiled. Scores below are plain counts on the full half (99 C); the held-out half was not used.
+- **Vote model:** 20 Sonnet votes cost $0.011 list each; all planned votes (~300) projected to ~4 weekly points (2–6),
+  over the 3-point limit of Deviation 5, so **Haiku** ($0.0009 a vote, ~5 s). On those 20 rules Sonnet agreed with
+  Haiku v1 on 9; Sonnet accepted 14 of the 18 C rules among them (kept for the record, not used).
+- **Vote versions** (all in `compiled/vote_versions/`, hash in the name; votes in `compiled/iter/ecd29a4d4798/votes_<hash>_haiku/`):
+
+  | Tuning half (608 rules, 99 C) | tested | TP | precision | recall |
+  |---|---|---|---|---|
+  | v3 alone | 98 | 69 | 0.704 | 0.697 |
+  | v4, vote v1 `1fb69860639c` (strict, "when unsure, false") | 20 | 17 | **0.85** | 0.172 |
+  | v4, vote v2 `282cd32ab0ef` (fuzzy edges allowed when something concrete is named) | 61 | 46 | 0.754 | 0.465 |
+  | v4, vote v3 `4407cf090710` (+ exceptions/scopes don't make a rule judgement) | 77 | 55 | 0.714 | 0.556 |
+
+  - v1 rejected C rules on "nothing concrete" (28) or "judgement" (9) over fuzzy wording.
+  - v2/v3 accept more C rules, but they let back in the false accepts that name concrete identifiers or paths while
+    the labels call them J or U (e.g. "use `PrepareUpload`'s `sender_fingerprint`, never `info.fingerprint`"). A
+    text-only vote does not separate these from C rules.
+  - Out of sample, v3's tuning precision fell from 0.85 (482 rules) to 0.704 (608): the 126 rules compiled last were
+    all non-C and added 17 false accepts.
+- **Frozen: vote v1**, by the Deviation 5 rule: no version reached precision ≥ 0.85 and recall ≥ 0.55, and the
+  version closest to the target, precision first, is v1. It is the only one that meets the precision target, but its
+  recall (0.172) is far below the 0.5 gate. This was chosen by the written rule, not after seeing the dev labels (still
+  unopened: sha256 `4fe2a9c9…` unchanged).
+- Manifest: `compiled/V4.json` (compiler and vote prompt/schema hashes, models, CLI, code hashes, tuning scores). The
+  vote tool gained `--prompt` (to vote with a saved version); `compiled/VOTE.md` is v1 again.
+- Cost: 405 compile calls (~$0.9 list); 4 × vote rounds (~180 Haiku votes, ~$0.17 list); 20 Sonnet votes ($0.22 list).

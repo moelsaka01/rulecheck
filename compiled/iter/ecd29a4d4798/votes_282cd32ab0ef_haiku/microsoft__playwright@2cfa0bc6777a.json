@@ -1,0 +1,230 @@
+{
+ "repo": "microsoft/playwright",
+ "sha": "2cfa0bc6777a4b385a39d02c398738c850f03602",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "282cd32ab0ef4fffd91aa595640847368f99c8bee8e43add40993eb08a5e906c",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "d6f84193408f7cfb": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete command `tsc --noEmit`; a program can flag it in the command log."
+   },
+   "at": "2026-12-07T15:42:26.815024+00:00",
+   "cost": {
+    "wall_s": 7.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00066693,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 597,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1695
+    }
+   }
+  },
+  "b00f99e3b3783747": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names three concrete npm commands run locally; the commands are visible in the transcript."
+   },
+   "at": "2026-12-07T15:42:34.467552+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.00068323,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 614,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1734
+    }
+   }
+  },
+  "231535dbad3270c8": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names a concrete pattern, \"* langs: js\", in docs/src/api/ added lines."
+   },
+   "at": "2026-12-07T15:42:41.854713+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.00075113,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 757,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1716
+    }
+   }
+  },
+  "70382913404f34ec": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Whether a user explicitly asked is a judgement the sandbox cannot see."
+   },
+   "at": "2026-12-07T15:42:50.231522+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008520300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 968,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1693
+    }
+   }
+  },
+  "13b87cdc7d22e212": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Rule never names which directories or modules count as client or server code."
+   },
+   "at": "2026-12-07T15:42:57.922456+00:00",
+   "cost": {
+    "wall_s": 5.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.00056623,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 398,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1689
+    }
+   }
+  },
+  "733fff6eac4b7423": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Judgement needed: which code counts as server or client is not named."
+   },
+   "at": "2026-12-07T15:43:03.314553+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00061078,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 305,
+     "cache_read_input_tokens": 7528,
+     "cache_creation_input_tokens": 1912
+    }
+   }
+  },
+  "d62adec626a254f5": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "The two prohibited items are missing, so nothing concrete is named."
+   },
+   "at": "2026-12-07T15:43:09.411063+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.0007114300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 684,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1700
+    }
+   }
+  },
+  "bbe879c9d5fb714b": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete git actions: no amend, no rebase, new commit created for follow-up changes."
+   },
+   "at": "2026-12-07T15:43:18.020452+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096138,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 797,
+     "cache_read_input_tokens": 7568,
+     "cache_creation_input_tokens": 2433
+    }
+   }
+  },
+  "f374bdefb2b76df2": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Whether the user explicitly authorized amending depends on the task prompt, which the program cannot see."
+   },
+   "at": "2026-12-07T15:43:27.961303+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00070513,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 671,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1701
+    }
+   }
+  },
+  "b9ab59933632d760": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete command git push; any push is visible in commands run."
+   },
+   "at": "2026-12-07T15:43:36.473888+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00091203,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1070,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1738
+    }
+   }
+  },
+  "3af8c87b1e47f7cb": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "\"Or equivalent\" requires judging whether the user's wording means push-permission, which a program cannot decide."
+   },
+   "at": "2026-12-07T15:43:46.803671+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00088036,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 683,
+     "cache_read_input_tokens": 7566,
+     "cache_creation_input_tokens": 2313
+    }
+   }
+  }
+ }
+}

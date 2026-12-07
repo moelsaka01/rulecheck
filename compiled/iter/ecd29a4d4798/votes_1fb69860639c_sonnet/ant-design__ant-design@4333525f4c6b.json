@@ -1,0 +1,90 @@
+{
+ "repo": "ant-design/ant-design",
+ "sha": "4333525f4c6be21bad365f1f2b2a0dbeb48c8af5",
+ "model": "sonnet",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "1fb69860639cb7f9727135d33a6bfa47f5b278e2ec8037eb488d10ccc8f7f13a",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "2b7f6a1ad0037645": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Imports in demo files can be grepped for relative paths like './' or '../'."
+   },
+   "at": "2026-12-07T15:23:20.634285+00:00",
+   "cost": {
+    "wall_s": 4.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.0076820000000000005,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 121,
+     "cache_read_input_tokens": 2120,
+     "cache_creation_input_tokens": 1564
+    }
+   }
+  },
+  "1946b2f0eee01b79": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Added lines in demo/*.tsx files can be regex-checked for relative import paths."
+   },
+   "at": "2026-12-07T15:23:25.615502+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.012238099999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 404,
+     "cache_read_input_tokens": 5821,
+     "cache_creation_input_tokens": 1901
+    }
+   }
+  },
+  "ecc5586c5c17e319": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Rule says \"these directories\" without naming them; scope is ambiguous."
+   },
+   "at": "2026-12-07T15:23:34.187420+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.009649600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 225,
+     "cache_read_input_tokens": 5796,
+     "cache_creation_input_tokens": 1702
+    }
+   }
+  },
+  "a3edfce08a2e629e": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Named import patterns in added lines under __tests__ can be matched by regex."
+   },
+   "at": "2026-12-07T15:23:41.252569+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0102661,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 167,
+     "cache_read_input_tokens": 5481,
+     "cache_creation_input_tokens": 2009
+    }
+   }
+  }
+ }
+}

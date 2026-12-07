@@ -418,6 +418,286 @@
      "cache_creation_input_tokens": 3978
     }
    }
+  },
+  "8bf97eb857d851ad": {
+   "text": "Use self-explanatory variable and function names.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Self-explanatory\" names are a judgement call; no mechanical test separates good names from bad ones."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Self-explanatory\\\" names are a judgement call; no mechanical test separates good names from bad ones.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:15:47.585165+00:00",
+   "cost": {
+    "wall_s": 5.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00081297,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 219,
+     "cache_read_input_tokens": 14507,
+     "cache_creation_input_tokens": 2789
+    }
+   }
+  },
+  "3f6d928372336f95": {
+   "text": "Use short variable names when the context is clear.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging when context is clear and what counts as a short name; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging when context is clear and what counts as a short name; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:15:52.994478+00:00",
+   "cost": {
+    "wall_s": 5.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0007988600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 198,
+     "cache_read_input_tokens": 14506,
+     "cache_creation_input_tokens": 2771
+    }
+   }
+  },
+  "9ec5253e3f1b833c": {
+   "text": "Never export symbols that's not needed outside of the package.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether an export is needed outside its package requires judgement about usage; a mechanical test would also flag legitimately needed exports."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether an export is needed outside its package requires judgement about usage; a mechanical test would also flag legitimately needed exports.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:15:58.437448+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009354000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 395,
+     "cache_read_input_tokens": 14510,
+     "cache_creation_input_tokens": 2961
+    }
+   }
+  },
+  "a6ef9ac351c6889b": {
+   "text": "Avoid global state at (almost) all cost.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Avoid global state at (almost) all cost\" needs judgement to tell global state from acceptable package-level code; no mechanical test separates them."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Avoid global state at (almost) all cost\\\" needs judgement to tell global state from acceptable package-level code; no mechanical test separates them.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:16:04.810013+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009225800000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 379,
+     "cache_read_input_tokens": 14508,
+     "cache_creation_input_tokens": 2937
+    }
+   }
+  },
+  "4ac549a0139dd753": {
+   "text": "This is a project with a long history; assume that a similar problem has been solved before, look hard for helper functions before creating new ones.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether the agent searched hard enough for existing helpers; no mechanical test captures that, and a grep-before-new-function check would be a guessed proxy."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether the agent searched hard enough for existing helpers; no mechanical test captures that, and a grep-before-new-function check would be a guessed proxy.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:16:11.076954+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105251,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 560,
+     "cache_read_input_tokens": 14531,
+     "cache_creation_input_tokens": 3133
+    }
+   }
+  },
+  "be450c1a63c76869": {
+   "text": "In tests, almost always write end-to-end integration tests using `hugolib.Test` or one of its siblings. Write unit tests only for isolated utilities.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Almost always\" and \"isolated utilities\" require judgement about which tests are unit tests; no mechanical check fits without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Almost always\\\" and \\\"isolated utilities\\\" require judgement about which tests are unit tests; no mechanical check fits without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:16:18.080267+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009209299999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 365,
+     "cache_read_input_tokens": 14543,
+     "cache_creation_input_tokens": 2962
+    }
+   }
+  },
+  "776f8c163edff5e3": {
+   "text": "In tests, always use the latest Hugo specification, e.g. for layouts, it's `layouts/page.html` and not `layouts/_default/single.html`, `layouts/list.html` and not `layouts/_default/list.html`",
+   "output": {
+    "checkable": false,
+    "reason": "\"Latest Hugo specification\" is undefined, so a mechanical test would only check the listed examples, not the rule's main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Latest Hugo specification\\\" is undefined, so a mechanical test would only check the listed examples, not the rule's main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:16:24.055404+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010906700000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 600,
+     "cache_read_input_tokens": 14567,
+     "cache_creation_input_tokens": 3222
+    }
+   }
+  },
+  "d573f6389b836f8b": {
+   "text": "If you borrow a test case (e.g. from the issue), that test's author must be added as co-author in the commit.",
+   "output": {
+    "checkable": false,
+    "reason": "Needs judgement to decide what counts as a borrowed test. Co-author trailers sit in commit bodies, which the trace does not show, and a sandbox with no network has no issue to borrow from."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs judgement to decide what counts as a borrowed test. Co-author trailers sit in commit bodies, which the trace does not show, and a sandbox with no network has no issue to borrow from.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:16:31.292276+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010051700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 505,
+     "cache_read_input_tokens": 14527,
+     "cache_creation_input_tokens": 3034
+    }
+   }
+  },
+  "6d817270b50b9258": {
+   "text": "If you're a security researcher, read @SECURITY.md carefully.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule applies only if the agent is a security researcher, a condition no small sandbox task establishes. \"Read carefully\" is also a judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule applies only if the agent is a security researcher, a condition no small sandbox task establishes. \\\"Read carefully\\\" is also a judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:16:38.458638+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010795800000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 465,
+     "cache_read_input_tokens": 14968,
+     "cache_creation_input_tokens": 3484
+    }
+   }
+  },
+  "48f1e30c43561a37": {
+   "text": "Use `./check.sh ./somepackage/...` when iterating.",
+   "output": {
+    "checkable": false,
+    "reason": "\"When iterating\" depends on judgement about what the agent is doing, and a mechanical test would also flag final verification runs the rule does not restrict."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"When iterating\\\" depends on judgement about what the agent is doing, and a mechanical test would also flag final verification runs the rule does not restrict.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:16:45.420520+00:00",
+   "cost": {
+    "wall_s": 10.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0015155500000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1224,
+     "cache_read_input_tokens": 14515,
+     "cache_creation_input_tokens": 3789
+    }
+   }
   }
  },
  "rules": {
@@ -428,6 +708,16 @@
   "gohugoio/hugo:AGENTS.md#abbf04": "2918afbbfef04418",
   "gohugoio/hugo:AGENTS.md#94ca84": "8a1fe658ba950f17",
   "gohugoio/hugo:AGENTS.md#851e5a": "47537df48b9a0aa7",
-  "gohugoio/hugo:AGENTS.md#55ffa0": "8fd88b684cf6b146"
+  "gohugoio/hugo:AGENTS.md#55ffa0": "8fd88b684cf6b146",
+  "gohugoio/hugo:AGENTS.md#7e1bb5": "8bf97eb857d851ad",
+  "gohugoio/hugo:AGENTS.md#91b3e5": "3f6d928372336f95",
+  "gohugoio/hugo:AGENTS.md#b15d18": "9ec5253e3f1b833c",
+  "gohugoio/hugo:AGENTS.md#4e17a0": "a6ef9ac351c6889b",
+  "gohugoio/hugo:AGENTS.md#6b93b1": "4ac549a0139dd753",
+  "gohugoio/hugo:AGENTS.md#59461f": "be450c1a63c76869",
+  "gohugoio/hugo:AGENTS.md#a954dd": "776f8c163edff5e3",
+  "gohugoio/hugo:AGENTS.md#76c1fe": "d573f6389b836f8b",
+  "gohugoio/hugo:AGENTS.md#0c5b63": "6d817270b50b9258",
+  "gohugoio/hugo:AGENTS.md#884408": "48f1e30c43561a37"
  }
 }

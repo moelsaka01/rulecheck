@@ -56,11 +56,13 @@ def main(argv=None):
     ap.add_argument("--model", default="sonnet")
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--prompt", default="", help="a saved vote prompt version (default compiled/VOTE.md)")
     a = ap.parse_args(argv)
-    vh, vsh = sha256(VOTE), sha256(VSCHEMA)
+    vote = pathlib.Path(a.prompt) if a.prompt else VOTE
+    vh, vsh = sha256(vote), sha256(VSCHEMA)
     src = pathlib.Path(a.src).resolve()
     vdir = votes_dir(src, vh, a.model)
-    template, schema = VOTE.read_text(encoding="utf-8"), json.dumps(json.loads(VSCHEMA.read_text(encoding="utf-8")))
+    template, schema = vote.read_text(encoding="utf-8"), json.dumps(json.loads(VSCHEMA.read_text(encoding="utf-8")))
     cli = agent.claude_version() if not a.dry_run else "?"
     if not a.dry_run and not cli.startswith(agent.PINNED_CLI + " "):
         sys.exit(f"REFUSED: CLI {cli!r}, pinned {agent.PINNED_CLI}")

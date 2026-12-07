@@ -1,0 +1,50 @@
+{
+ "repo": "storytold/photocraft",
+ "sha": "94db50ca84ac3fe763ad523fb4f88108726818dc",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "282cd32ab0ef4fffd91aa595640847368f99c8bee8e43add40993eb08a5e906c",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "342b6da04081e0df": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 4,
+    "reason": "Second sentence concerns separate PRs and review, which the sandbox cannot represent."
+   },
+   "at": "2026-12-07T15:51:16.288920+00:00",
+   "cost": {
+    "wall_s": 10.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.00105923,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1360,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1749
+    }
+   }
+  },
+  "e2696911927af8bf": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete paths and the --no-verify flag; checkable from changed files and commands."
+   },
+   "at": "2026-12-07T15:51:27.466604+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.00095943,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1166,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1735
+    }
+   }
+  }
+ }
+}

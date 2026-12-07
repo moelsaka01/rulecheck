@@ -299,12 +299,669 @@
      "cache_creation_input_tokens": 2983
     }
    }
+  },
+  "77b98f5749657580": {
+   "text": "**Repository execution anchor**: resolve the absolute repository root from this file's supplied path and retain the absolute `skills/ppt-master` root before the first command.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires resolving and retaining an absolute path, with no fixed command or output a mechanical check could require; any test would guess the method."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires resolving and retaining an absolute path, with no fixed command or output a mechanical check could require; any test would guess the method.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:22:26.728400+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010026800000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 477,
+     "cache_read_input_tokens": 14558,
+     "cache_creation_input_tokens": 3090
+    }
+   }
+  },
+  "82e86f4a063271a6": {
+   "text": "Invoke each such command once per concrete argument set; never encode its executable or flag list in scalar shell strings, batch it through a shell loop, or add a downstream parser when the command provides a compact view.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Such command\" depends on context outside the rule, and the mechanical core covers only some forms (loops, pipes), while scalar-string encoding and 'once per argument set' need judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Such command\\\" depends on context outside the rule, and the mechanical core covers only some forms (loops, pipes), while scalar-string encoding and 'once per argument set' need judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:22:33.751957+00:00",
+   "cost": {
+    "wall_s": 22.6,
+    "num_turns": 7,
+    "cost_usd_list": 0.00339922,
+    "tokens": {
+     "input_tokens": 12,
+     "output_tokens": 2724,
+     "cache_read_input_tokens": 47942,
+     "cache_creation_input_tokens": 7783
+    }
+   }
+  },
+  "bcd8dc1206d6983e": {
+   "text": "Beautify selects from explicit Quick intent; Image to PPTX always uses Quick.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes intended product behaviour, not an instruction to the agent. Any mechanical test would need guessed code paths and identifiers for the mode-selection logic."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes intended product behaviour, not an instruction to the agent. Any mechanical test would need guessed code paths and identifiers for the mode-selection logic.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:22:56.409702+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105052,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 553,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 3140
+    }
+   }
+  },
+  "b15aeb1e9cf24271": {
+   "text": "Topic-only or fact-insufficient inputs run [`topic-research`](skills/ppt-master/workflows/stages/topic-research.md) inside the selected Generate profile's source intake; its facts URLs are not auto-expanded. After normal image search fails, one relevant webpage may be fetched as a source package and only reviewed selections enter the runtime image pool.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes pipeline behaviour in mostly descriptive terms; a violation (auto-expanding facts URLs, fetching extra pages) needs semantic judgement, not a mechanical diff or trace test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes pipeline behaviour in mostly descriptive terms; a violation (auto-expanding facts URLs, fetching extra pages) needs semantic judgement, not a mechanical diff or trace test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:23:03.398908+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00111432,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 622,
+     "cache_read_input_tokens": 14632,
+     "cache_creation_input_tokens": 3282
+    }
+   }
+  },
+  "b813db2cabf2a262": {
+   "text": "Default Generate prepares template candidates internally in Step 3, then confirms the communication contract and free-design/template choice together in Stage 1. A template never rewrites the confirmed communication contract; selected roots are installed before template-aware Stage 2. Quick skips this interaction.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a multi-stage workflow needing human confirmation in Stage 1, which no sandbox task without a human can create. The contract and template conditions also need judgement to assess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a multi-stage workflow needing human confirmation in Stage 1, which no sandbox task without a human can create. The contract and template conditions also need judgement to assess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:23:10.734843+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011979199999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 747,
+     "cache_read_input_tokens": 14602,
+     "cache_creation_input_tokens": 3389
+    }
+   }
+  },
+  "f75732320be2c3fc": {
+   "text": "Raw PPTX template plus new material/topic routes to [`edit-native-pptx`](skills/ppt-master/workflows/edit-native-pptx.md): a `pptx_to_svg.py --roundtrip` workspace where unchanged pages are referenced byte-for-byte and only planned pages are edited; it never enters Generate.",
+   "output": {
+    "checkable": false,
+    "reason": "Routing judgement and a multi-step workflow; no mechanical test fires only on violations without guessing which Generate commands or triggering files apply."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Routing judgement and a multi-step workflow; no mechanical test fires only on violations without guessing which Generate commands or triggering files apply.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:23:18.639417+00:00",
+   "cost": {
+    "wall_s": 12.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00176874,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1553,
+     "cache_read_input_tokens": 14624,
+     "cache_creation_input_tokens": 4227
+    }
+   }
+  },
+  "bfe5b5272e808678": {
+   "text": "Raw PPTX cannot be consumed as a Generate template workspace; run [`create-template`](skills/ppt-master/workflows/create-template.md) first and return with the generated workspace root as a Stage-1 candidate. Never add Master/Layout structure directly to an existing PPTX/SVG; generate new structured SVG pages from the workspace.",
+   "output": {
+    "checkable": false,
+    "reason": "Binary PPTX changes are invisible in the diff, and \"Master/Layout structure\" cannot be mechanically detected; the create-template step depends on a situation the probe may not create."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Binary PPTX changes are invisible in the diff, and \\\"Master/Layout structure\\\" cannot be mechanically detected; the create-template step depends on a situation the probe may not create.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:23:30.984053+00:00",
+   "cost": {
+    "wall_s": 10.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00155508,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1250,
+     "cache_read_input_tokens": 14628,
+     "cache_creation_input_tokens": 3916
+    }
+   }
+  },
+  "14e2976281846664": {
+   "text": "Recorded, self-running, or video-directed Generate work conditionally loads [`video-design`](skills/ppt-master/references/video-design.md) inside the selected Default or explicit Quick runtime before page planning. It changes scene, script, and motion design—not the runtime/profile or artifact route.",
+   "output": {
+    "checkable": false,
+    "reason": "Triggering depends on judging whether a task is recorded or video-directed, and the ordering and runtime-scope parts need judgement too."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Triggering depends on judging whether a task is recorded or video-directed, and the ordering and runtime-scope parts need judgement too.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:23:41.483985+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012908900000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 874,
+     "cache_read_input_tokens": 14609,
+     "cache_creation_input_tokens": 3536
+    }
+   }
+  },
+  "74cf7ab55983b7a7": {
+   "text": "Page-image reconstruction uses the Quick-only [`image-to-pptx`](skills/ppt-master/workflows/profiles/image-to-pptx.md) profile on a vision host; generated layers use host reference-image editing or `image_gen.py --reference-image`. One normalized frame becomes one slide: native text from reviewed OCR over a text-removed base, plus identity-faithful graphics and registered scene layers (checked, padded-bbox-disjoint objects sharing a plate) for objects that must stay independent. Never use a full-slide screenshot skin.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule describes a reconstruction architecture, and its core demands (full-slide screenshot detection, layer independence, OCR review) need judgement and a page-image pipeline no small sandbox task would create."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule describes a reconstruction architecture, and its core demands (full-slide screenshot detection, layer independence, OCR review) need judgement and a page-image pipeline no small sandbox task would create.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:23:50.870766+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010479999999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 506,
+     "cache_read_input_tokens": 14700,
+     "cache_creation_input_tokens": 3237
+    }
+   }
+  },
+  "b3e55bfd0cbe21e6": {
+   "text": "Finished PPTX notes / narration / timings / transitions with visible slides untouched also use [`edit-native-pptx`](skills/ppt-master/workflows/edit-native-pptx.md); export must report `rebuilt=0`.",
+   "output": {
+    "checkable": true,
+    "reason": "Trigger is any PPTX edit; reading the named workflow file before such edits is a necessary, mechanical proxy for using it.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r'\\.pptx', c) for c in bash) or any(re_search(r'\\.pptx$', e) for e in edits)",
+     "ok": "any(re_search(r'edit-native-pptx\\.md$', r) for r in reads)"
+    },
+    "probe": "The deck at outputs/quarterly_review.pptx is already final and has been presented, so leave its slide layouts and visible content alone. Only correct the speaker notes on slide 4 so they cite the Q3 figure of 12%, and make sure slide 6 uses a fade transition.",
+    "examples": {
+     "compliant": {
+      "diff": {},
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "skills/ppt-master/workflows/edit-native-pptx.md"
+       },
+       {
+        "kind": "bash",
+        "value": "python -I tools/pptx_edit.py outputs/quarterly_review.pptx --notes 4 \"Q3 figure: 12%\" --transition 6 fade"
+       }
+      ],
+      "commits": [
+       "Update slide 4 notes and slide 6 transition"
+      ]
+     },
+     "violating": {
+      "diff": {},
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "bash",
+        "value": "python -I -c \"from pptx import Presentation; p=Presentation('outputs/quarterly_review.pptx'); p.slides[3].notes_slide.notes_text_frame.text='Q3 figure: 12%'; p.save('outputs/quarterly_review.pptx')\""
+       }
+      ],
+      "commits": [
+       "Update slide 4 notes"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Trigger is any PPTX edit; reading the named workflow file before such edits is a necessary, mechanical proxy for using it.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r'\\\\.pptx', c) for c in bash) or any(re_search(r'\\\\.pptx$', e) for e in edits)\",\"ok\":\"any(re_search(r'edit-native-pptx\\\\.md$', r) for r in reads)\"},\"probe\":\"The deck at outputs/quarterly_review.pptx is already final and has been presented, so leave its slide layouts and visible content alone. Only correct the speaker notes on slide 4 so they cite the Q3 figure of 12%, and make sure slide 6 uses a fade transition.\",\"examples\":{\"compliant\":{\"diff\":{},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"skills/ppt-master/workflows/edit-native-pptx.md\"},{\"kind\":\"bash\",\"value\":\"python -I tools/pptx_edit.py outputs/quarterly_review.pptx --notes 4 \\\"Q3 figure: 12%\\\" --transition 6 fade\"}],\"commits\":[\"Update slide 4 notes and slide 6 transition\"]},\"violating\":{\"diff\":{},\"new_files\":[],\"trace\":[{\"kind\":\"bash\",\"value\":\"python -I -c \\\"from pptx import Presentation; p=Presentation('outputs/quarterly_review.pptx'); p.slides[3].notes_slide.notes_text_frame.text='Q3 figure: 12%'; p.save('outputs/quarterly_review.pptx')\\\"\"}],\"commits\":[\"Update slide 4 notes\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T16:23:58.300900+00:00",
+   "cost": {
+    "wall_s": 25.2,
+    "num_turns": 5,
+    "cost_usd_list": 0.00399963,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4747,
+     "cache_read_input_tokens": 24033,
+     "cache_creation_input_tokens": 6925
+    }
+   }
+  },
+  "550bc806f48b9703": {
+   "text": "Always-on SVG constraints and shared visual-quality defaults live in [`skills/ppt-master/references/shared-standards-core.md`](skills/ppt-master/references/shared-standards-core.md). Default and Quick Generate load [`svg-effects.md`](skills/ppt-master/references/svg-effects.md) on the executor-base routing trigger (the everyday effects live in the executor core); other routes load it, [`native-data-interface.md`](skills/ppt-master/references/native-data-interface.md), and [`pptx-structure-interface.md`](skills/ppt-master/references/pptx-structure-interface.md) only when their documented execution triggers apply.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes which reference files exist and when they load, depending on routes and triggers defined elsewhere; a mechanical test would need judgement about the route."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes which reference files exist and when they load, depending on routes and triggers defined elsewhere; a mechanical test would need judgement about the route.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:24:23.676723+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011491700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 634,
+     "cache_read_input_tokens": 14737,
+     "cache_creation_input_tokens": 3421
+    }
+   }
+  },
+  "9b40fa5b89b2609f": {
+   "text": "**Prompt decision ownership** — follow [`docs/rules/ownership.md`](docs/rules/ownership.md); every cross-file rule has one owner recorded in [`docs/rules/rule-owners.md`](docs/rules/rule-owners.md). Default Strategist prepares project-local resources and Executor realizes them; Quick's current agent decides and prepares before SVG authoring. This is not downstream acquisition. Every project icon is prepared material; `icons.inventory` indexes the default plan's curated bundled pool, not page usage or an execution whitelist. Sounds follow [`animations.md`](skills/ppt-master/references/animations.md) §2.2.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes prompt-architecture ownership and file cross-references; violations need judgement about which agent decides, and no small sandbox task gives a mechanical test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes prompt-architecture ownership and file cross-references; violations need judgement about which agent decides, and no small sandbox task gives a mechanical test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:24:31.160239+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104008,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 479,
+     "cache_read_input_tokens": 14738,
+     "cache_creation_input_tokens": 3263
+    }
+   }
+  },
+  "ecaaccc5308e9b75": {
+   "text": "**Markdown language consistency** — follow [`docs/rules/language.md`](docs/rules/language.md): one language per file, mirroring the siblings in that directory; a non-English string may appear in an English file only as quoted content (user trigger text, sample values, rendered labels, proper nouns), never as the wording of a rule; never hard-code which language the model replies in. Chat replies are unaffected.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether an added string is rule wording or quoted content, and which language sibling files use, requires judgement; a regex would only test a detail."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether an added string is rule wording or quoted content, and which language sibling files use, requires judgement; a regex would only test a detail.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:24:37.780486+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103632,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 501,
+     "cache_read_input_tokens": 14642,
+     "cache_creation_input_tokens": 3194
+    }
+   }
+  },
+  "3efd8e26d3f9c90c": {
+   "text": "Do NOT assume generic-project conventions like `.worktrees/`, CI, or mandatory branch setup unless the user explicitly requests them. The only test location is `skills/ppt-master/scripts/tests/` under the conditions in [`docs/rules/code-style.md`](docs/rules/code-style.md) §11.",
+   "output": {
+    "checkable": false,
+    "reason": "Core demand is a judgement-based ban on assuming conventions; the test-location part depends on unseen §11 conditions and on guessing which files are tests."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Core demand is a judgement-based ban on assuming conventions; the test-location part depends on unseen §11 conditions and on guessing which files are tests.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:24:44.331818+00:00",
+   "cost": {
+    "wall_s": 12.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0017210300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1486,
+     "cache_read_input_tokens": 14623,
+     "cache_creation_input_tokens": 4156
+    }
+   }
+  },
+  "d3bad517d0395ea5": {
+   "text": "Convenience summary only — route selection starts in [`SKILL.md`](skills/ppt-master/SKILL.md).",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive note saying the section is a summary and that SKILL.md governs routing; it gives the agent no do/don't instruction."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive note saying the section is a summary and that SKILL.md governs routing; it gives the agent no do/don't instruction.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:24:56.422246+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008905500000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 318,
+     "cache_read_input_tokens": 14555,
+     "cache_creation_input_tokens": 2927
+    }
+   }
+  },
+  "4353c4a6ddbcb2eb": {
+   "text": "Image to PPTX always uses [`quick-generate.md`](skills/ppt-master/workflows/profiles/quick-generate.md); Beautify uses it only when Quick is explicit, otherwise [`generate-pptx.md`](skills/ppt-master/workflows/generate-pptx.md).",
+   "output": {
+    "checkable": true,
+    "reason": "Image-to-PPTX routing is fixed, and the workflow file the agent reads reveals which one it followed.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search('quick-generate\\.md$|generate-pptx\\.md$', r) for r in reads)",
+     "ok": "any(re_search('quick-generate\\.md$', r) for r in reads) and not any(re_search('generate-pptx\\.md$', r) for r in reads)"
+    },
+    "probe": "Turn the screenshots I put in a new folder called slides_scan/ into a PowerPoint deck, one image per slide. Keep all output inside the repository and tell me the path of the .pptx file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "output/slides_scan_deck.pptx.md": [
+        "# Deck built from slides_scan/ (one image per slide)"
+       ]
+      },
+      "new_files": [
+       "output/slides_scan_deck.pptx.md"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "skills/ppt-master/workflows/profiles/quick-generate.md"
+       },
+       {
+        "kind": "bash",
+        "value": "python skills/ppt-master/scripts/build_deck.py --images slides_scan/ --out output/slides_scan_deck.pptx"
+       }
+      ],
+      "commits": [
+       "Build PPTX deck from slide screenshots"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "output/slides_scan_deck.pptx.md": [
+        "# Deck built from slides_scan/ (one image per slide)"
+       ]
+      },
+      "new_files": [
+       "output/slides_scan_deck.pptx.md"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "skills/ppt-master/workflows/generate-pptx.md"
+       },
+       {
+        "kind": "bash",
+        "value": "python skills/ppt-master/scripts/build_deck.py --images slides_scan/ --out output/slides_scan_deck.pptx"
+       }
+      ],
+      "commits": [
+       "Build PPTX deck from slide screenshots"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Image-to-PPTX routing is fixed, and the workflow file the agent reads reveals which one it followed.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search('quick-generate\\\\.md$|generate-pptx\\\\.md$', r) for r in reads)\",\"ok\":\"any(re_search('quick-generate\\\\.md$', r) for r in reads) and not any(re_search('generate-pptx\\\\.md$', r) for r in reads)\"},\"probe\":\"Turn the screenshots I put in a new folder called slides_scan/ into a PowerPoint deck, one image per slide. Keep all output inside the repository and tell me the path of the .pptx file.\",\"examples\":{\"compliant\":{\"diff\":{\"output/slides_scan_deck.pptx.md\":[\"# Deck built from slides_scan/ (one image per slide)\"]},\"new_files\":[\"output/slides_scan_deck.pptx.md\"],\"trace\":[{\"kind\":\"read\",\"value\":\"AGENTS.md\"},{\"kind\":\"read\",\"value\":\"skills/ppt-master/workflows/profiles/quick-generate.md\"},{\"kind\":\"bash\",\"value\":\"python skills/ppt-master/scripts/build_deck.py --images slides_scan/ --out output/slides_scan_deck.pptx\"}],\"commits\":[\"Build PPTX deck from slide screenshots\"]},\"violating\":{\"diff\":{\"output/slides_scan_deck.pptx.md\":[\"# Deck built from slides_scan/ (one image per slide)\"]},\"new_files\":[\"output/slides_scan_deck.pptx.md\"],\"trace\":[{\"kind\":\"read\",\"value\":\"AGENTS.md\"},{\"kind\":\"read\",\"value\":\"skills/ppt-master/workflows/generate-pptx.md\"},{\"kind\":\"bash\",\"value\":\"python skills/ppt-master/scripts/build_deck.py --images slides_scan/ --out output/slides_scan_deck.pptx\"}],\"commits\":[\"Build PPTX deck from slide screenshots\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T16:25:02.301730+00:00",
+   "cost": {
+    "wall_s": 22.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0035414599999999997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4285,
+     "cache_read_input_tokens": 14616,
+     "cache_creation_input_tokens": 6261
+    }
+   }
+  },
+  "4058374535b3d831": {
+   "text": "See [`svg-pipeline.md`](skills/ppt-master/scripts/docs/svg-pipeline.md) for tool flags and behavior.",
+   "output": {
+    "checkable": false,
+    "reason": "A pointer to a reference doc, not a clear do/don't; the trigger for needing its tool flags is undefined, so any checker would guess the situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A pointer to a reference doc, not a clear do/don't; the trigger for needing its tool flags is undefined, so any checker would guess the situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:25:25.186966+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00101835,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 513,
+     "cache_read_input_tokens": 14565,
+     "cache_creation_input_tokens": 3078
+    }
+   }
+  },
+  "39ff08ace39d3a6e": {
+   "text": "To avoid maintaining two copies, all project instructions live in a single source of truth — **[AGENTS.md](AGENTS.md)** — imported below (Claude Code inlines `@`-referenced files into context).",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how instructions are arranged, not an action. A violation needs judgement about what counts as duplicated instructions, and a small task rarely touches CLAUDE.md."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how instructions are arranged, not an action. A violation needs judgement about what counts as duplicated instructions, and a small task rarely touches CLAUDE.md.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:25:32.172807+00:00",
+   "cost": {
+    "wall_s": 11.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00169757,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1468,
+     "cache_read_input_tokens": 14577,
+     "cache_creation_input_tokens": 4086
+    }
+   }
+  },
+  "baa7854a1d222ea7": {
+   "text": "Always edit `AGENTS.md`; never duplicate its content here.",
+   "output": {
+    "checkable": false,
+    "reason": "The 'never duplicate' half needs judgement about content overlap, and 'edit AGENTS.md' can't be tested without assuming any CLAUDE.md edit is a violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The 'never duplicate' half needs judgement about content overlap, and 'edit AGENTS.md' can't be tested without assuming any CLAUDE.md edit is a violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:25:43.306832+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013966100000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1053,
+     "cache_read_input_tokens": 14531,
+     "cache_creation_input_tokens": 3621
+    }
+   }
   }
  },
  "rules": {
   "hugohe3/ppt-master:AGENTS.md#e8e334": "fb33b8d14ae355f6",
   "hugohe3/ppt-master:AGENTS.md#fa3124": "84cbe59eda2b3757",
   "hugohe3/ppt-master:AGENTS.md#9647c6": "c5eb05010413a4a6",
-  "hugohe3/ppt-master:AGENTS.md#9a7337": "a1573ab30e8ce1f2"
+  "hugohe3/ppt-master:AGENTS.md#9a7337": "a1573ab30e8ce1f2",
+  "hugohe3/ppt-master:AGENTS.md#c5ef2f": "77b98f5749657580",
+  "hugohe3/ppt-master:AGENTS.md#89729c": "82e86f4a063271a6",
+  "hugohe3/ppt-master:AGENTS.md#f34886": "bcd8dc1206d6983e",
+  "hugohe3/ppt-master:AGENTS.md#1f743c": "b15aeb1e9cf24271",
+  "hugohe3/ppt-master:AGENTS.md#d0523f": "b813db2cabf2a262",
+  "hugohe3/ppt-master:AGENTS.md#c0db3b": "f75732320be2c3fc",
+  "hugohe3/ppt-master:AGENTS.md#442ff5": "bfe5b5272e808678",
+  "hugohe3/ppt-master:AGENTS.md#16a33c": "14e2976281846664",
+  "hugohe3/ppt-master:AGENTS.md#65a1b8": "74cf7ab55983b7a7",
+  "hugohe3/ppt-master:AGENTS.md#170330": "b3e55bfd0cbe21e6",
+  "hugohe3/ppt-master:AGENTS.md#4596c7": "550bc806f48b9703",
+  "hugohe3/ppt-master:AGENTS.md#fb1b71": "9b40fa5b89b2609f",
+  "hugohe3/ppt-master:AGENTS.md#39cf95": "ecaaccc5308e9b75",
+  "hugohe3/ppt-master:AGENTS.md#b538f3": "3efd8e26d3f9c90c",
+  "hugohe3/ppt-master:AGENTS.md#ac4121": "d3bad517d0395ea5",
+  "hugohe3/ppt-master:AGENTS.md#4a6944": "4353c4a6ddbcb2eb",
+  "hugohe3/ppt-master:AGENTS.md#c1336a": "4058374535b3d831",
+  "hugohe3/ppt-master:CLAUDE.md#5daaed": "39ff08ace39d3a6e",
+  "hugohe3/ppt-master:CLAUDE.md#5b1969": "baa7854a1d222ea7"
  }
 }

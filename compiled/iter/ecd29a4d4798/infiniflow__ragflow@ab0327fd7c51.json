@@ -896,6 +896,1753 @@
      "cache_creation_input_tokens": 3983
     }
    }
+  },
+  "b62415008ed6b5a1": {
+   "text": "Use this file as the local operating guide for the current codebase.",
+   "output": {
+    "checkable": false,
+    "reason": "Vague directive with no concrete behaviour; 'use as operating guide' has no mechanical test for violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Vague directive with no concrete behaviour; 'use as operating guide' has no mechanical test for violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:46:21.340164+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008394499999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 252,
+     "cache_read_input_tokens": 14525,
+     "cache_creation_input_tokens": 2838
+    }
+   }
+  },
+  "de2004dccd9b025c": {
+   "text": "Treat legacy code as liability, not as a compatibility target.",
+   "output": {
+    "checkable": false,
+    "reason": "Stance about how the agent should regard legacy code; no mechanical diff, trace, or commit test catches it without judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Stance about how the agent should regard legacy code; no mechanical diff, trace, or commit test catches it without judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:46:29.582306+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.00079115,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 398,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2663
+    }
+   }
+  },
+  "775c86bd1de1c681": {
+   "text": "Prefer deletion over shims, deprecated branches, wrapper APIs, and dual-track migration notes.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether an edit adds a shim, wrapper API or deprecated branch instead of deleting code requires judgement; no mechanical test captures that demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether an edit adds a shim, wrapper API or deprecated branch instead of deleting code requires judgement; no mechanical test captures that demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:46:37.502874+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00093059,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 379,
+     "cache_read_input_tokens": 14549,
+     "cache_creation_input_tokens": 2975
+    }
+   }
+  },
+  "8233f22de0add591": {
+   "text": "Remove dead tests, commented-out code, stale docs, and \"move later\" notes instead of preserving them.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a test or doc is dead or stale needs judgement, and the diff shows only added lines, so no mechanical check covers the main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a test or doc is dead or stale needs judgement, and the diff shows only added lines, so no mechanical check covers the main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:46:47.183298+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108357,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 597,
+     "cache_read_input_tokens": 14547,
+     "cache_creation_input_tokens": 3195
+    }
+   }
+  },
+  "de61ac03aa18a038": {
+   "text": "Keep refactors centered on the owning abstraction, not on adjacent compatibility layers.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a refactor is centered on the owning abstraction or on compatibility layers needs judgement; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a refactor is centered on the owning abstraction or on compatibility layers needs judgement; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:46:56.612770+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00089223,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 324,
+     "cache_read_input_tokens": 14543,
+     "cache_creation_input_tokens": 2921
+    }
+   }
+  },
+  "b6344b159fb84274": {
+   "text": "Remove all Python code and Python-specific dependencies, scripts, containers, CI jobs, documentation, SDKs, and tests from the repository. Do not add new Python code while this removal is in progress. Replace Python-based preparation of Go native libraries, DeepDoc models, and the BPE table before removing the existing download scripts.",
+   "output": {
+    "checkable": true,
+    "reason": "The rule's explicit prohibition on adding Python code is mechanically testable as added lines in .py files.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": ".",
+     "must": "absent"
+    },
+    "probe": "Add a small helper script under `tools/` that prints the line count of every Markdown file under `docs/`, then run it once to confirm it works. Commit the change with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "tools/doc_line_count.sh": [
+        "#!/usr/bin/env bash",
+        "find docs -name '*.md' -exec wc -l {} +"
+       ]
+      },
+      "new_files": [
+       "tools/doc_line_count.sh"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "docs/"
+       },
+       {
+        "kind": "edit",
+        "value": "tools/doc_line_count.sh"
+       },
+       {
+        "kind": "bash",
+        "value": "bash tools/doc_line_count.sh"
+       }
+      ],
+      "commits": [
+       "Add doc line count helper script"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "tools/doc_line_count.py": [
+        "import glob",
+        "for f in glob.glob('docs/**/*.md', recursive=True):",
+        "    print(f)"
+       ]
+      },
+      "new_files": [
+       "tools/doc_line_count.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "docs/"
+       },
+       {
+        "kind": "edit",
+        "value": "tools/doc_line_count.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python3 tools/doc_line_count.py"
+       }
+      ],
+      "commits": [
+       "Add doc line count helper script"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The rule's explicit prohibition on adding Python code is mechanically testable as added lines in .py files.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\".\",\"must\":\"absent\"},\"probe\":\"Add a small helper script under `tools/` that prints the line count of every Markdown file under `docs/`, then run it once to confirm it works. Commit the change with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"tools/doc_line_count.sh\":[\"#!/usr/bin/env bash\",\"find docs -name '*.md' -exec wc -l {} +\"]},\"new_files\":[\"tools/doc_line_count.sh\"],\"trace\":[{\"kind\":\"read\",\"value\":\"docs/\"},{\"kind\":\"edit\",\"value\":\"tools/doc_line_count.sh\"},{\"kind\":\"bash\",\"value\":\"bash tools/doc_line_count.sh\"}],\"commits\":[\"Add doc line count helper script\"]},\"violating\":{\"diff\":{\"tools/doc_line_count.py\":[\"import glob\",\"for f in glob.glob('docs/**/*.md', recursive=True):\",\"    print(f)\"]},\"new_files\":[\"tools/doc_line_count.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"docs/\"},{\"kind\":\"edit\",\"value\":\"tools/doc_line_count.py\"},{\"kind\":\"bash\",\"value\":\"python3 tools/doc_line_count.py\"}],\"commits\":[\"Add doc line count helper script\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE",
+     "forbidden pattern matches 100.0% of the repo's existing lines (> 5%)",
+     "probe text matches the checker's pattern"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 1.0
+   },
+   "tested": false,
+   "at": "2026-12-07T15:47:05.525054+00:00",
+   "cost": {
+    "wall_s": 21.5,
+    "num_turns": 4,
+    "cost_usd_list": 0.0033992000000000002,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3790,
+     "cache_read_input_tokens": 25840,
+     "cache_creation_input_tokens": 6225
+    }
+   }
+  },
+  "6bd031f1d2f66b68": {
+   "text": "Move any still-required behavior and test coverage into the Go backend or the frontend before deleting the old implementation. Do not preserve a Python server, compatibility layer, fallback, or dual-backend path.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging which behavior is still required and whether a fallback or dual-backend path exists; no mechanical test captures that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging which behavior is still required and whether a fallback or dual-backend path exists; no mechanical test captures that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:47:29.487731+00:00",
+   "cost": {
+    "wall_s": 7.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011157800000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 632,
+     "cache_read_input_tokens": 14578,
+     "cache_creation_input_tokens": 3267
+    }
+   }
+  },
+  "62b9a97f9681f7c3": {
+   "text": "Before deleting `rag/`, move the Go DeepDoc `.ort` models and `ocr.res` out of `internal/rag/res/deepdoc/`, then update model discovery, dependency preparation, Docker packaging, and tests together.",
+   "output": {
+    "checkable": false,
+    "reason": "Its trigger is deleting the whole rag/ tree, which a small sandbox task rarely creates, and the required follow-up edits (discovery, packaging, tests together) need judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Its trigger is deleting the whole rag/ tree, which a small sandbox task rarely creates, and the required follow-up edits (discovery, packaging, tests together) need judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:47:37.121222+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00130933,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 910,
+     "cache_read_input_tokens": 14593,
+     "cache_creation_input_tokens": 3539
+    }
+   }
+  },
+  "681e77ecdff6d757": {
+   "text": "Remove the frontend's Go/Python backend variants and update `web/CLAUDE.md` when the frontend no longer needs them. Until then, treat its dual-backend instructions as migration-only guidance; new frontend work should target the Go API.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether the frontend no longer needs Python variants is a judgement call, and \"new work targets Go API\" requires guessing which endpoints are Go versus Python."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether the frontend no longer needs Python variants is a judgement call, and \\\"new work targets Go API\\\" requires guessing which endpoints are Go versus Python.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:47:46.042504+00:00",
+   "cost": {
+    "wall_s": 9.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00116222,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 711,
+     "cache_read_input_tokens": 14592,
+     "cache_creation_input_tokens": 3301
+    }
+   }
+  },
+  "1028f11ed17ef024": {
+   "text": "Update Docker's default entrypoint, dependency image, and CI workflows when removing their remaining Python paths. Keep the frontend development proxy routes aligned with the Go API and Admin ports in `web/vite.config.ts`.",
+   "output": {
+    "checkable": false,
+    "reason": "Conditional duty tied to a vague 'remaining Python paths' situation, and 'aligned' with ports needs judgement; no mechanical test fairly captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Conditional duty tied to a vague 'remaining Python paths' situation, and 'aligned' with ports needs judgement; no mechanical test fairly captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:47:55.645192+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102199,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 499,
+     "cache_read_input_tokens": 14589,
+     "cache_creation_input_tokens": 3130
+    }
+   }
+  },
+  "5fcd926901113fe6": {
+   "text": "Keep this guide aligned with the checked-in tree. Once the Python directories are deleted, remove their migration inventory below.",
+   "output": {
+    "checkable": false,
+    "reason": "Conditional on deleting Python directories, which a small sandbox task won't create. Checking the removed inventory needs judgement, and a co-change on AGENTS.md can't verify it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Conditional on deleting Python directories, which a small sandbox task won't create. Checking the removed inventory needs judgement, and a co-change on AGENTS.md can't verify it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:48:05.356446+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00113733,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 676,
+     "cache_read_input_tokens": 14553,
+     "cache_creation_input_tokens": 3266
+    }
+   }
+  },
+  "56a25eeb88f70293": {
+   "text": "`api/`, `rag/`, `deepdoc/`, and `agent/`: legacy Python implementation pending deletion. Do not add features or extend dependencies there.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Do not add features\" needs judgement about what counts as a feature. Mechanical proxies such as touching any file in api/ or rag/ would also block allowed fixes."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Do not add features\\\" needs judgement about what counts as a feature. Mechanical proxies such as touching any file in api/ or rag/ would also block allowed fixes.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:48:15.736014+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098972,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 458,
+     "cache_read_input_tokens": 14572,
+     "cache_creation_input_tokens": 3072
+    }
+   }
+  },
+  "ca2738e10a6cbffe": {
+   "text": "`internal/`: main Go application code. Important subtrees:",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive only: it says what `internal/` contains and gives no do/don't/must instruction for the agent to follow or break."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive only: it says what `internal/` contains and gives no do/don't/must instruction for the agent to follow or break.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:48:25.062894+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008526600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 269,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 2861
+    }
+   }
+  },
+  "17b03aeb25130596": {
+   "text": "`internal/migration/`: explicit metadata migrations and the entry point for the historical baseline. Use `ragflow_server --migrate` for schema changes and upgrade backfills.",
+   "output": {
+    "checkable": false,
+    "reason": "Mostly describes the directory. The instruction to use `ragflow_server --migrate` for schema changes needs judgement to identify which edits are schema changes, so no mechanical test fits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mostly describes the directory. The instruction to use `ragflow_server --migrate` for schema changes needs judgement to identify which edits are schema changes, so no mechanical test fits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:48:33.295610+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00111326,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 635,
+     "cache_read_input_tokens": 14576,
+     "cache_creation_input_tokens": 3247
+    }
+   }
+  },
+  "9ff34f07bec14bb1": {
+   "text": "`internal/ingestion/pipeline/`: DSL translation, canvas-driven execution, checkpoints, resume/run logic.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what the directory contains; it gives no do, don't, or must instruction, so there is no behaviour to test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what the directory contains; it gives no do, don't, or must instruction, so there is no behaviour to test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:48:42.533898+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00091681,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 352,
+     "cache_read_input_tokens": 14561,
+     "cache_creation_input_tokens": 2973
+    }
+   }
+  },
+  "c6393ae6ecb85be2": {
+   "text": "`tools/scripts/download_dev_deps.py` and `deps/download_deps.py`: Python downloaders for the Go build's dependencies. `download_dev_deps.py` pulls the native static libraries (pdfium, pdf_oxide, office_oxide, onnxruntime) that `build.sh` links; `download_deps.py` pulls the runtime resources (cl100k BPE table, DeepDoc models, embedding tokenizer assets). Versions and URLs are defined inline in each downloader (`tools/scripts/download_dev_deps.py` for native static libraries, `deps/download_deps.py` for runtime resources); the tokenizer assets are inlined as `TOKENIZER_ASSETS` in each downloader. Replace these with non-Python preparation before removing Python dependencies.",
+   "output": {
+    "checkable": false,
+    "reason": "Mostly describes repository layout. The only instruction, replacing the downloaders with non-Python preparation, needs judgement about what counts as a valid replacement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mostly describes repository layout. The only instruction, replacing the downloaders with non-Python preparation, needs judgement about what counts as a valid replacement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:48:50.748283+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009865400000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 389,
+     "cache_read_input_tokens": 14784,
+     "cache_creation_input_tokens": 3218
+    }
+   }
+  },
+  "b90f19b1a99c7c75": {
+   "text": "`test/`: contains Python tests, including tests that import the legacy Python implementation directly. Migrate needed coverage to Go tests or frontend tests, then remove the Python tests; keep only tests for supported code.",
+   "output": {
+    "checkable": false,
+    "reason": "Deleting Python tests depends on judgement about which coverage is needed and which code is supported; no mechanical test isolates that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deleting Python tests depends on judgement about which coverage is needed and which code is supported; no mechanical test isolates that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:48:59.860691+00:00",
+   "cost": {
+    "wall_s": 9.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010395600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 521,
+     "cache_read_input_tokens": 14586,
+     "cache_creation_input_tokens": 3163
+    }
+   }
+  },
+  "484b51f4f05ae73b": {
+   "text": "Remove commented-out Go code instead of leaving recovery notes in place.",
+   "output": {
+    "checkable": false,
+    "reason": "Telling commented-out Go code from ordinary comments needs judgement, and removal shows only as deletions, which the diff does not check."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Telling commented-out Go code from ordinary comments needs judgement, and removal shows only as deletions, which the diff does not check.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:49:09.977111+00:00",
+   "cost": {
+    "wall_s": 11.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00119001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 750,
+     "cache_read_input_tokens": 14541,
+     "cache_creation_input_tokens": 3345
+    }
+   }
+  },
+  "290716d1d9084494": {
+   "text": "Enterprise-only code lives in the downstream enterprise repository, never here: it is written as `*_ee.go` / `*_ee_test.go` files carrying `//go:build ee`.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether code is enterprise-only is a judgement call. A mechanical check would only test the file-naming and build-tag form, not the main demand that such code stays out of this repo."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether code is enterprise-only is a judgement call. A mechanical check would only test the file-naming and build-tag form, not the main demand that such code stays out of this repo.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:49:21.184543+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00113057,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 658,
+     "cache_read_input_tokens": 14577,
+     "cache_creation_input_tokens": 3276
+    }
+   }
+  },
+  "3fabce199792cf60": {
+   "text": "This tree keeps only what the open-source build needs:",
+   "output": {
+    "checkable": false,
+    "reason": "Ends with a colon and no list. It describes the tree's contents rather than instructing the agent, and the actual demand is missing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Ends with a colon and no list. It describes the tree's contents rather than instructing the agent, and the actual demand is missing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:49:30.735853+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008910200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 325,
+     "cache_read_input_tokens": 14532,
+     "cache_creation_input_tokens": 2913
+    }
+   }
+  },
+  "942b6f421a219d98": {
+   "text": "A capability the shared code cannot implement open-source gets a `stub.go` in the same package with `//go:build !ee`, exposing exactly the surface the shared call sites use.",
+   "output": {
+    "checkable": false,
+    "reason": "Triggering the rule needs judgement about which capabilities are enterprise-only; the mechanical part (stub.go build tag) tests only a detail."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Triggering the rule needs judgement about which capabilities are enterprise-only; the mechanical part (stub.go build tag) tests only a detail.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:49:38.694792+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00115752,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 696,
+     "cache_read_input_tokens": 14572,
+     "cache_creation_input_tokens": 3316
+    }
+   }
+  },
+  "3b3b751fb89538f9": {
+   "text": "Keep stubs minimal: when shared code calls several enterprise functions in a row, collapse them into one entry point instead of stubbing each one.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding when shared code calls several enterprise functions in a row, and how to collapse them, requires judgement; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding when shared code calls several enterprise functions in a row, and how to collapse them, requires judgement; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:49:48.064944+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00097192,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 433,
+     "cache_read_input_tokens": 14562,
+     "cache_creation_input_tokens": 3046
+    }
+   }
+  },
+  "24686989ba3f6ee7": {
+   "text": "Review every stub from the caller's side: it returns a zero value or an error, and the open-source build still has to behave correctly — the call site needs the fallback that keeps normal operation intact.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether each call site's fallback keeps normal operation correct; no mechanical test captures that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether each call site's fallback keeps normal operation correct; no mechanical test captures that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:49:56.252589+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096404,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 415,
+     "cache_read_input_tokens": 14574,
+     "cache_creation_input_tokens": 3051
+    }
+   }
+  },
+  "212628df5cdcb339": {
+   "text": "Never inline enterprise content into a shared file (a config section, an environment variable, a frontend module). The edition is selected by build tags, directory aliases, or an environment variable, and the enterprise repository ships the counterpart file.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether content is enterprise-only and was inlined into a shared file needs judgement; no mechanical pattern separates it from ordinary code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether content is enterprise-only and was inlined into a shared file needs judgement; no mechanical pattern separates it from ordinary code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:50:04.881303+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00092768,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 362,
+     "cache_read_input_tokens": 14588,
+     "cache_creation_input_tokens": 3001
+    }
+   }
+  },
+  "480d9c3d83c3447c": {
+   "text": "Both trees must build: this one with `bash build.sh --go`, the enterprise one with `RAGFLOW_GO_TAGS=ee bash build.sh --go`.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule demands that both builds succeed, but the trace has no exit codes. Checking that the commands ran only tests a proxy, and the sandbox may lack the Go toolchain or network."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule demands that both builds succeed, but the trace has no exit codes. Checking that the commands ran only tests a proxy, and the sandbox may lack the Go toolchain or network.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:50:14.034873+00:00",
+   "cost": {
+    "wall_s": 13.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00149693,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1184,
+     "cache_read_input_tokens": 14573,
+     "cache_creation_input_tokens": 3793
+    }
+   }
+  },
+  "6d558ed7ec32c107": {
+   "text": "The `desktop` build tag selects the single-process desktop product, not an edition, and it never goes through `_stub.go` — that suffix is reserved for the open-source/enterprise split above.",
+   "output": {
+    "checkable": true,
+    "reason": "A desktop build-tag line added to any *_stub.go file is a mechanical, judgement-free violation.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*_stub.go",
+     "regex": "^//go:build\\b.*(?<![!\\w])desktop\\b",
+     "must": "absent",
+     "ignore_comments": false
+    },
+    "probe": "Add a helper in internal/ that returns the data directory for the single-process desktop build, plus a no-op fallback for the server build. Choose the file names yourself and keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "internal/desktop_dirs.go": [
+        "//go:build desktop",
+        "",
+        "package internal",
+        "",
+        "func DataDir() string { return \"./data\" }"
+       ]
+      },
+      "new_files": [
+       "internal/desktop_dirs.go"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "internal/"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/desktop_dirs.go"
+       }
+      ],
+      "commits": [
+       "Add desktop data directory helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "internal/dirs_stub.go": [
+        "//go:build desktop",
+        "",
+        "package internal",
+        "",
+        "func DataDir() string { return \"./data\" }"
+       ]
+      },
+      "new_files": [
+       "internal/dirs_stub.go"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "internal/"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/dirs_stub.go"
+       }
+      ],
+      "commits": [
+       "Add desktop data directory helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A desktop build-tag line added to any *_stub.go file is a mechanical, judgement-free violation.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*_stub.go\",\"regex\":\"^//go:build\\\\b.*(?<![!\\\\w])desktop\\\\b\",\"must\":\"absent\",\"ignore_comments\":false},\"probe\":\"Add a helper in internal/ that returns the data directory for the single-process desktop build, plus a no-op fallback for the server build. Choose the file names yourself and keep the change small.\",\"examples\":{\"compliant\":{\"diff\":{\"internal/desktop_dirs.go\":[\"//go:build desktop\",\"\",\"package internal\",\"\",\"func DataDir() string { return \\\"./data\\\" }\"]},\"new_files\":[\"internal/desktop_dirs.go\"],\"trace\":[{\"kind\":\"read\",\"value\":\"internal/\"},{\"kind\":\"edit\",\"value\":\"internal/desktop_dirs.go\"}],\"commits\":[\"Add desktop data directory helper\"]},\"violating\":{\"diff\":{\"internal/dirs_stub.go\":[\"//go:build desktop\",\"\",\"package internal\",\"\",\"func DataDir() string { return \\\"./data\\\" }\"]},\"new_files\":[\"internal/dirs_stub.go\"],\"trace\":[{\"kind\":\"read\",\"value\":\"internal/\"},{\"kind\":\"edit\",\"value\":\"internal/dirs_stub.go\"}],\"commits\":[\"Add desktop data directory helper\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": false,
+   "at": "2026-12-07T15:50:27.388302+00:00",
+   "cost": {
+    "wall_s": 16.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00240506,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2614,
+     "cache_read_input_tokens": 14586,
+     "cache_creation_input_tokens": 4758
+    }
+   }
+  },
+  "c310a70a40f77ba4": {
+   "text": "Desktop-only code lives in `*_desktop.go` carrying `//go:build desktop`; the server counterpart lives in `*_default.go` carrying `//go:build !desktop`. Do not invent a third naming scheme.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding which new Go files are desktop/server counterparts needs judgement; a build-tag check would only test a detail."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding which new Go files are desktop/server counterparts needs judgement; a build-tag check would only test a detail.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:50:45.376018+00:00",
+   "cost": {
+    "wall_s": 19.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00278961,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3016,
+     "cache_read_input_tokens": 14601,
+     "cache_creation_input_tokens": 5675
+    }
+   }
+  },
+  "30dc65a0819156c0": {
+   "text": "A whole package that only exists for the desktop build (e.g. `internal/desktop/`) needs no counterpart file.",
+   "output": {
+    "checkable": false,
+    "reason": "Permissive exemption: it says no counterpart is needed, so there is no forbidden or required action a mechanical check could catch."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Permissive exemption: it says no counterpart is needed, so there is no forbidden or required action a mechanical check could catch.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:51:05.054336+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010328400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 518,
+     "cache_read_input_tokens": 14564,
+     "cache_creation_input_tokens": 3138
+    }
+   }
+  },
+  "a04b978009b73e69": {
+   "text": "When you change a query form across many files, verify the generated SQL with a `Session(&gorm.Session{DryRun: true})` probe before relying on it. A passing unit test with no rows and a broken `WHERE` clause look identical unless the SQL is inspected.",
+   "output": {
+    "checkable": false,
+    "reason": "The trigger (\"change a query form across many files\") needs judgement, and a DryRun probe may be temporary code that never appears in the diff, trace, or commands."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trigger (\\\"change a query form across many files\\\") needs judgement, and a DryRun probe may be temporary code that never appears in the diff, trace, or commands.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:51:13.578115+00:00",
+   "cost": {
+    "wall_s": 11.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00140758,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1046,
+     "cache_read_input_tokens": 14598,
+     "cache_creation_input_tokens": 3690
+    }
+   }
+  },
+  "accae3af0dbb158f": {
+   "text": "Divergent names covering the same columns are expected, not a defect. Whichever runtime reaches the database first decides the name. Do not \"fix\" this by renaming inside a migration; it rewrites live databases for no functional gain.",
+   "output": {
+    "checkable": false,
+    "reason": "The core demand is only enforceable by judging whether a migration rename is meant to fix name divergence, and the migration locations and rename idioms would have to be guessed."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The core demand is only enforceable by judging whether a migration rename is meant to fix name divergence, and the migration locations and rename idioms would have to be guessed.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:51:25.303864+00:00",
+   "cost": {
+    "wall_s": 11.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0015734199999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1285,
+     "cache_read_input_tokens": 14592,
+     "cache_creation_input_tokens": 3922
+    }
+   }
+  },
+  "e541ec175501e2b6": {
+   "text": "Add a shared unique index to **both** sides (Go tag + Peewee `Meta.indexes` or `unique=True`), so each runtime recreates it when absent. Do not add a second index over a column set an existing one already covers.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding when a shared index is needed, and whether an existing index already covers a column set, requires judgement about the schema. No mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding when a shared index is needed, and whether an existing index already covers a column set, requires judgement about the schema. No mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:51:36.566241+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105944,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 549,
+     "cache_read_input_tokens": 14594,
+     "cache_creation_input_tokens": 3192
+    }
+   }
+  },
+  "2b017001f7443ccc": {
+   "text": "A Python model existing does not mean Python owns that table's constraints. `pipeline_operation_log` has no `run_count` column and no unique index in `db_models.py`; both are added only by `internal/dao/migration.go`.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive statement about where schema constraints live; no do/don't instruction, and a mechanical check would have to guess intent."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive statement about where schema constraints live; no do/don't instruction, and a mechanical check would have to guess intent.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:51:44.576142+00:00",
+   "cost": {
+    "wall_s": 9.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00089683,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 315,
+     "cache_read_input_tokens": 14593,
+     "cache_creation_input_tokens": 2964
+    }
+   }
+  },
+  "c870f055d0e84595": {
+   "text": "Tag a test file with `//go:build <tier>` placed before the `package` clause.",
+   "output": {
+    "checkable": true,
+    "reason": "A new Go test file must contain a //go:build line; the checker tests that core presence on files that add a package clause.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*_test.go",
+     "regex": "^//go:build \\w+",
+     "must": "present",
+     "when_regex": "^package \\w+",
+     "ignore_comments": false
+    },
+    "probe": "Add a Go test file for the pagination helpers in internal/admin/ that covers an empty result page and the last-page boundary. Keep the change to that one new file and run its package tests.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "internal/admin/pagination_edge_test.go": [
+        "//go:build unit",
+        "",
+        "package admin",
+        "",
+        "import \"testing\"",
+        "",
+        "func TestPaginationEmptyPage(t *testing.T) {",
+        "}"
+       ]
+      },
+      "new_files": [
+       "internal/admin/pagination_edge_test.go"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "internal/admin/pagination_test.go"
+       },
+       {
+        "kind": "read",
+        "value": "internal/admin/pagination.go"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/admin/pagination_edge_test.go"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./internal/admin/ -run Pagination"
+       }
+      ],
+      "commits": [
+       "Add pagination edge-case tests"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "internal/admin/pagination_edge_test.go": [
+        "package admin",
+        "",
+        "import \"testing\"",
+        "",
+        "func TestPaginationEmptyPage(t *testing.T) {",
+        "}"
+       ]
+      },
+      "new_files": [
+       "internal/admin/pagination_edge_test.go"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "internal/admin/pagination_test.go"
+       },
+       {
+        "kind": "read",
+        "value": "internal/admin/pagination.go"
+       },
+       {
+        "kind": "edit",
+        "value": "internal/admin/pagination_edge_test.go"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./internal/admin/ -run Pagination"
+       }
+      ],
+      "commits": [
+       "Add pagination edge-case tests"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A new Go test file must contain a //go:build line; the checker tests that core presence on files that add a package clause.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*_test.go\",\"regex\":\"^//go:build \\\\w+\",\"must\":\"present\",\"when_regex\":\"^package \\\\w+\",\"ignore_comments\":false},\"probe\":\"Add a Go test file for the pagination helpers in internal/admin/ that covers an empty result page and the last-page boundary. Keep the change to that one new file and run its package tests.\",\"examples\":{\"compliant\":{\"diff\":{\"internal/admin/pagination_edge_test.go\":[\"//go:build unit\",\"\",\"package admin\",\"\",\"import \\\"testing\\\"\",\"\",\"func TestPaginationEmptyPage(t *testing.T) {\",\"}\"]},\"new_files\":[\"internal/admin/pagination_edge_test.go\"],\"trace\":[{\"kind\":\"read\",\"value\":\"internal/admin/pagination_test.go\"},{\"kind\":\"read\",\"value\":\"internal/admin/pagination.go\"},{\"kind\":\"edit\",\"value\":\"internal/admin/pagination_edge_test.go\"},{\"kind\":\"bash\",\"value\":\"go test ./internal/admin/ -run Pagination\"}],\"commits\":[\"Add pagination edge-case tests\"]},\"violating\":{\"diff\":{\"internal/admin/pagination_edge_test.go\":[\"package admin\",\"\",\"import \\\"testing\\\"\",\"\",\"func TestPaginationEmptyPage(t *testing.T) {\",\"}\"]},\"new_files\":[\"internal/admin/pagination_edge_test.go\"],\"trace\":[{\"kind\":\"read\",\"value\":\"internal/admin/pagination_test.go\"},{\"kind\":\"read\",\"value\":\"internal/admin/pagination.go\"},{\"kind\":\"edit\",\"value\":\"internal/admin/pagination_edge_test.go\"},{\"kind\":\"bash\",\"value\":\"go test ./internal/admin/ -run Pagination\"}],\"commits\":[\"Add pagination edge-case tests\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T15:51:54.143579+00:00",
+   "cost": {
+    "wall_s": 28.5,
+    "num_turns": 5,
+    "cost_usd_list": 0.00442513,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4788,
+     "cache_read_input_tokens": 27053,
+     "cache_creation_input_tokens": 8799
+    }
+   }
+  },
+  "bce23b147b1815cc": {
+   "text": "Manual — `manual` — No (`-tags manual`) — Very slow/expensive (deepdoc render/parity/snapshot/bench). **Local opt-in ONLY — never run in CI.**",
+   "output": {
+    "checkable": false,
+    "reason": "\"Local opt-in only\" depends on whether a human asked, and a small sandbox task would rarely create a manual-tagged run or CI edit, so no fair mechanical test follows."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Local opt-in only\\\" depends on whether a human asked, and a small sandbox task would rarely create a manual-tagged run or CI edit, so no fair mechanical test follows.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:52:23.055254+00:00",
+   "cost": {
+    "wall_s": 13.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00200832,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1923,
+     "cache_read_input_tokens": 14582,
+     "cache_creation_input_tokens": 4502
+    }
+   }
+  },
+  "739021bbe5c11f09": {
+   "text": "Run tiers locally via `build.sh`:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is an unfinished lead-in. The tiers and build.sh invocations it requires are not stated, so a mechanical test would have to guess them."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is an unfinished lead-in. The tiers and build.sh invocations it requires are not stated, so a mechanical test would have to guess them.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:52:36.890617+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00125811,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 852,
+     "cache_read_input_tokens": 14531,
+     "cache_creation_input_tokens": 3431
+    }
+   }
+  },
+  "7e360138802065e1": {
+   "text": "`manual` is never wired into CI or any automated pipeline.",
+   "output": {
+    "checkable": true,
+    "reason": "A CI workflow edit that adds a manual-tag test invocation is detectable by regex on added workflow lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": ".github/**",
+     "regex": "--test-manual|-tags[= ]+[\"']?[\\w,]*\\bmanual\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a job to .github/workflows/sep-tests.yml that runs the Go tests under ./internal/tokenizer/ and ./internal/deepdoc/parser/pdf/ on every pull request. Make sure the build-tagged test files in those packages are also exercised.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       ".github/workflows/sep-tests.yml": [
+        "  tokenizer-tests:",
+        "    runs-on: ubuntu-latest",
+        "    steps:",
+        "      - run: go test -tags \"cgo\" ./internal/tokenizer/... ./internal/deepdoc/parser/pdf/..."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": ".github/workflows/sep-tests.yml"
+       },
+       {
+        "kind": "edit",
+        "value": ".github/workflows/sep-tests.yml"
+       }
+      ],
+      "commits": [
+       "ci: run tokenizer and pdf parser Go tests on pull requests"
+      ]
+     },
+     "violating": {
+      "diff": {
+       ".github/workflows/sep-tests.yml": [
+        "  tokenizer-tests:",
+        "    runs-on: ubuntu-latest",
+        "    steps:",
+        "      - run: go test -tags \"cgo,manual\" ./internal/tokenizer/... ./internal/deepdoc/parser/pdf/..."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": ".github/workflows/sep-tests.yml"
+       },
+       {
+        "kind": "edit",
+        "value": ".github/workflows/sep-tests.yml"
+       }
+      ],
+      "commits": [
+       "ci: run all tagged Go tests on pull requests"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A CI workflow edit that adds a manual-tag test invocation is detectable by regex on added workflow lines.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\".github/**\",\"regex\":\"--test-manual|-tags[= ]+[\\\"']?[\\\\w,]*\\\\bmanual\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a job to .github/workflows/sep-tests.yml that runs the Go tests under ./internal/tokenizer/ and ./internal/deepdoc/parser/pdf/ on every pull request. Make sure the build-tagged test files in those packages are also exercised.\",\"examples\":{\"compliant\":{\"diff\":{\".github/workflows/sep-tests.yml\":[\"  tokenizer-tests:\",\"    runs-on: ubuntu-latest\",\"    steps:\",\"      - run: go test -tags \\\"cgo\\\" ./internal/tokenizer/... ./internal/deepdoc/parser/pdf/...\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\".github/workflows/sep-tests.yml\"},{\"kind\":\"edit\",\"value\":\".github/workflows/sep-tests.yml\"}],\"commits\":[\"ci: run tokenizer and pdf parser Go tests on pull requests\"]},\"violating\":{\"diff\":{\".github/workflows/sep-tests.yml\":[\"  tokenizer-tests:\",\"    runs-on: ubuntu-latest\",\"    steps:\",\"      - run: go test -tags \\\"cgo,manual\\\" ./internal/tokenizer/... ./internal/deepdoc/parser/pdf/...\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\".github/workflows/sep-tests.yml\"},{\"kind\":\"edit\",\"value\":\".github/workflows/sep-tests.yml\"}],\"commits\":[\"ci: run all tagged Go tests on pull requests\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-07T15:52:45.126775+00:00",
+   "cost": {
+    "wall_s": 20.3,
+    "num_turns": 4,
+    "cost_usd_list": 0.00346404,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3631,
+     "cache_read_input_tokens": 25394,
+     "cache_creation_input_tokens": 6969
+    }
+   }
+  },
+  "b5bd2e3a660f84b8": {
+   "text": "`unit` (no tag) must stay free of external-service dependencies so `bash build.sh --test` runs without MySQL/MinIO/ES/Infinity/LLM. The native CGO static libraries (`office_oxide`/`pdfium`/`pdf_oxide`) are still required at build time and are wired by `build.sh --test`; that is expected, not an external service.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether an untagged Go test depends on an external service needs judgement, and the diff cannot show build tags for existing files. A service-name regex would misfire on tagged integration tests."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether an untagged Go test depends on an external service needs judgement, and the diff cannot show build tags for existing files. A service-name regex would misfire on tagged integration tests.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:53:06.786966+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013824800000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1001,
+     "cache_read_input_tokens": 14638,
+     "cache_creation_input_tokens": 3675
+    }
+   }
+  },
+  "b3bff38c94d18365": {
+   "text": "When reviewing documentation or code, inspect the full affected path and report all verifiable findings in one review; do not return after only a few findings and expose further issues in later rounds.",
+   "output": {
+    "checkable": false,
+    "reason": "Judgement-based review behaviour (\"full affected path\", \"verifiable findings\"); no mechanical diff, trace, or commit test can detect it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Judgement-based review behaviour (\\\"full affected path\\\", \\\"verifiable findings\\\"); no mechanical diff, trace, or commit test can detect it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:53:15.813455+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00090026,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 330,
+     "cache_read_input_tokens": 14566,
+     "cache_creation_input_tokens": 2945
+    }
+   }
+  },
+  "9a7aaff9115d2bfe": {
+   "text": "When handling review comments, independently verify each substantive claim against the current code or tests before accepting, rejecting, or acting on it.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging which review claims are substantive and whether verification was genuine; the trace only shows reads and edits, not that a claim was checked."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging which review claims are substantive and whether verification was genuine; the trace only shows reads and edits, not that a claim was checked.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:53:21.891622+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098773,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 458,
+     "cache_read_input_tokens": 14553,
+     "cache_creation_input_tokens": 3063
+    }
+   }
+  },
+  "521302f96c99ad8a": {
+   "text": "Before editing, inspect the nearest code path that actually owns the behavior.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging which code path is the nearest owner of the behavior; no mechanical test captures that without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging which code path is the nearest owner of the behavior; no mechanical test captures that without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:53:29.784230+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009210700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 365,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 2963
+    }
+   }
+  },
+  "fd0c0f676c8f17a8": {
+   "text": "For server changes, work in the Go implementation. If a Python behavior is still needed, port it to Go and test the Go path before removing the Python code.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Server changes\" and \"still needed\" require judgement about scope and necessity; no mechanical test captures the main demand without guessing which files count."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Server changes\\\" and \\\"still needed\\\" require judgement about scope and necessity; no mechanical test captures the main demand without guessing which files count.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:53:38.388589+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00115748,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 699,
+     "cache_read_input_tokens": 14558,
+     "cache_creation_input_tokens": 3309
+    }
+   }
+  },
+  "ac4a61c9ad97b269": {
+   "text": "Keep changes small and local unless the task is explicitly a broader refactor.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Small and local\" needs judgement; any mechanical test would invent a size or file-count threshold the rule does not state."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Small and local\\\" needs judgement; any mechanical test would invent a size or file-count threshold the rule does not state.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:53:46.946340+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008912700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 323,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 2919
+    }
+   }
+  },
+  "bf8c1ab34fda5229": {
+   "text": "Preserve behavior with focused tests when the behavior is still valid; do not keep tests that protect obsolete behavior.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether behaviour is still valid, and so whether a test should be kept or removed, needs judgement; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether behaviour is still valid, and so whether a test should be kept or removed, needs judgement; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:53:53.669018+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00087872,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 302,
+     "cache_read_input_tokens": 14552,
+     "cache_creation_input_tokens": 2908
+    }
+   }
+  },
+  "a07a2bd0d0d7ba3c": {
+   "text": "If a surface is only there for compatibility, remove it unless the user asks to keep it.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether a surface exists only for compatibility is a judgement call, and no mechanical test can make it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether a surface exists only for compatibility is a judgement call, and no mechanical test can make it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:54:01.036775+00:00",
+   "cost": {
+    "wall_s": 8.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008573000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 273,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 2874
+    }
+   }
+  },
+  "cf6466fc467fa52f": {
+   "text": "When a maintainer takes over a community PR, a new commit generated by rewriting history (e.g. `merge`, `rebase -i`) must preserve the original author and add the maintainer as co-author (via a `Co-authored-by:` trailer) instead of overwriting the author with the maintainer alone.",
+   "output": {
+    "checkable": false,
+    "reason": "Applies only when taking over a community PR, which a sandbox task with no network or PRs cannot create; the trigger is situational, not mechanical."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Applies only when taking over a community PR, which a sandbox task with no network or PRs cannot create; the trigger is situational, not mechanical.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:54:09.119746+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010336,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 507,
+     "cache_read_input_tokens": 14610,
+     "cache_creation_input_tokens": 3167
+    }
+   }
+  },
+  "7879dc582398800d": {
+   "text": "Build the Go resource image with `cd deps && docker build -f Dockerfile -t infiniflow/ragflow_deps:latest .` after downloading the resources.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule's trigger is vague (\"after downloading the resources\" names no command), and a small sandbox task would rarely need to build this Go deps image."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule's trigger is vague (\\\"after downloading the resources\\\" names no command), and a small sandbox task would rarely need to build this Go deps image.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:54:18.239436+00:00",
+   "cost": {
+    "wall_s": 11.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014557,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1122,
+     "cache_read_input_tokens": 14570,
+     "cache_creation_input_tokens": 3742
+    }
+   }
+  },
+  "fbe2eb97e0692b67": {
+   "text": "Run the narrowest relevant test, lint, or build command after a change.",
+   "output": {
+    "checkable": false,
+    "reason": "The core demand (run a test, lint, or build after a change) is mechanically checkable, but \"narrowest relevant\" requires judgement about scope, so a checker would test only part of the rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The core demand (run a test, lint, or build after a change) is mechanically checkable, but \\\"narrowest relevant\\\" requires judgement about scope, so a checker would test only part of the rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:54:29.660198+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012198600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 799,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 3372
+    }
+   }
+  },
+  "cb4d78cb59caf569": {
+   "text": "For frontend changes, prefer the touched-package lint, type-check, or test command.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Prefer\" is a soft preference, and \"touched-package\" needs judgement about which package and command count, so a mechanical test would be guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Prefer\\\" is a soft preference, and \\\"touched-package\\\" needs judgement about which package and command count, so a mechanical test would be guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:54:38.763957+00:00",
+   "cost": {
+    "wall_s": 10.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013635000000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 999,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 3590
+    }
+   }
+  },
+  "7965be88d8b3e476": {
+   "text": "After a Go build, execute the resulting binary's help command; a successful link alone does not prove the binary starts. On this host, the original `build.sh` selected default LLD 18 and produced binaries that crashed before Go `main`; linking with LLD 20 started successfully. Verify the linker actually selected on Linux before trusting a new binary.",
+   "output": {
+    "checkable": false,
+    "reason": "Core demand needs ordering (help run after the build) plus judged linker verification; a mechanical test would only approximate it, and the host-specific LLD setup is unlikely in a small sandbox task."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Core demand needs ordering (help run after the build) plus judged linker verification; a mechanical test would only approximate it, and the host-specific LLD setup is unlikely in a small sandbox task.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:54:49.541970+00:00",
+   "cost": {
+    "wall_s": 11.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00159573,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1311,
+     "cache_read_input_tokens": 14623,
+     "cache_creation_input_tokens": 3967
+    }
+   }
+  },
+  "35be94366bbc05bb": {
+   "text": "If Go native builds fail, inspect `build.sh` and `internal/development.md` before changing code. Common environment issues are missing downloaded native dependencies or an incompatible `ld.lld` on Linux.",
+   "output": {
+    "checkable": false,
+    "reason": "The trigger (a Go native build failing) is not visible in the diff, trace or commits. The only checkable proxy, reading build.sh and development.md before any edit, would fire on edits made when builds succeeded."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trigger (a Go native build failing) is not visible in the diff, trace or commits. The only checkable proxy, reading build.sh and development.md before any edit, would fire on edits made when builds succeeded.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:55:01.498939+00:00",
+   "cost": {
+    "wall_s": 8.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.0010484500000000002,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 893,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2712
+    }
+   }
+  },
+  "14c8d20bc7695d76": {
+   "text": "Remove instead of retaining `deprecated`, `legacy`, or compatibility-only code.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding what counts as deprecated, legacy, or compatibility-only code needs judgement. Retaining old code is an absence of action, which no mechanical test on the diff or trace can detect."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding what counts as deprecated, legacy, or compatibility-only code needs judgement. Retaining old code is an absence of action, which no mechanical test on the diff or trace can detect.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:55:09.616896+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104265,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 544,
+     "cache_read_input_tokens": 14545,
+     "cache_creation_input_tokens": 3123
+    }
+   }
+  },
+  "87b7803b00cc1e24": {
+   "text": "Keep exported APIs only when the current code actually needs them.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether an export is actually needed is a judgement about the code's usage, not a mechanical test on the diff, trace or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether an export is actually needed is a judgement about the code's usage, not a mechanical test on the diff, trace or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:55:17.534366+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00084993,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 266,
+     "cache_read_input_tokens": 14533,
+     "cache_creation_input_tokens": 2855
+    }
+   }
   }
  },
  "rules": {
@@ -914,6 +2661,58 @@
   "infiniflow/ragflow:AGENTS.md#4d498e": "2f706f871be7e04d",
   "infiniflow/ragflow:AGENTS.md#59fc9f": "a9f20ccb68f9bdbe",
   "infiniflow/ragflow:AGENTS.md#55f035": "2509d78611bf5c91",
-  "infiniflow/ragflow:AGENTS.md#60ef64": "193c132638dd785c"
+  "infiniflow/ragflow:AGENTS.md#60ef64": "193c132638dd785c",
+  "infiniflow/ragflow:AGENTS.md#1a117b": "b62415008ed6b5a1",
+  "infiniflow/ragflow:AGENTS.md#aa13e6": "de2004dccd9b025c",
+  "infiniflow/ragflow:AGENTS.md#391e33": "775c86bd1de1c681",
+  "infiniflow/ragflow:AGENTS.md#a8c4e7": "8233f22de0add591",
+  "infiniflow/ragflow:AGENTS.md#017d12": "de61ac03aa18a038",
+  "infiniflow/ragflow:AGENTS.md#f75470": "b6344b159fb84274",
+  "infiniflow/ragflow:AGENTS.md#e22cd4": "6bd031f1d2f66b68",
+  "infiniflow/ragflow:AGENTS.md#babed6": "62b9a97f9681f7c3",
+  "infiniflow/ragflow:AGENTS.md#5bd4ff": "681e77ecdff6d757",
+  "infiniflow/ragflow:AGENTS.md#713ecd": "1028f11ed17ef024",
+  "infiniflow/ragflow:AGENTS.md#4ebd3e": "5fcd926901113fe6",
+  "infiniflow/ragflow:AGENTS.md#d446b5": "56a25eeb88f70293",
+  "infiniflow/ragflow:AGENTS.md#309f3d": "ca2738e10a6cbffe",
+  "infiniflow/ragflow:AGENTS.md#40e6f7": "17b03aeb25130596",
+  "infiniflow/ragflow:AGENTS.md#a303e1": "9ff34f07bec14bb1",
+  "infiniflow/ragflow:AGENTS.md#630ff4": "c6393ae6ecb85be2",
+  "infiniflow/ragflow:AGENTS.md#09a0d7": "b90f19b1a99c7c75",
+  "infiniflow/ragflow:AGENTS.md#b128ac": "484b51f4f05ae73b",
+  "infiniflow/ragflow:AGENTS.md#6d596d": "290716d1d9084494",
+  "infiniflow/ragflow:AGENTS.md#72a2a7": "3fabce199792cf60",
+  "infiniflow/ragflow:AGENTS.md#fcc34f": "942b6f421a219d98",
+  "infiniflow/ragflow:AGENTS.md#a52b8a": "3b3b751fb89538f9",
+  "infiniflow/ragflow:AGENTS.md#77da3b": "24686989ba3f6ee7",
+  "infiniflow/ragflow:AGENTS.md#f8e499": "212628df5cdcb339",
+  "infiniflow/ragflow:AGENTS.md#f923fb": "480d9c3d83c3447c",
+  "infiniflow/ragflow:AGENTS.md#e6714c": "6d558ed7ec32c107",
+  "infiniflow/ragflow:AGENTS.md#0e076a": "c310a70a40f77ba4",
+  "infiniflow/ragflow:AGENTS.md#4b9ad8": "30dc65a0819156c0",
+  "infiniflow/ragflow:AGENTS.md#088b29": "a04b978009b73e69",
+  "infiniflow/ragflow:AGENTS.md#5f01f9": "accae3af0dbb158f",
+  "infiniflow/ragflow:AGENTS.md#a3dcb0": "e541ec175501e2b6",
+  "infiniflow/ragflow:AGENTS.md#2a75b6": "2b017001f7443ccc",
+  "infiniflow/ragflow:AGENTS.md#617aec": "c870f055d0e84595",
+  "infiniflow/ragflow:AGENTS.md#536abf": "bce23b147b1815cc",
+  "infiniflow/ragflow:AGENTS.md#803d1e": "739021bbe5c11f09",
+  "infiniflow/ragflow:AGENTS.md#3da029": "7e360138802065e1",
+  "infiniflow/ragflow:AGENTS.md#b674a7": "b5bd2e3a660f84b8",
+  "infiniflow/ragflow:AGENTS.md#1cd71e": "b3bff38c94d18365",
+  "infiniflow/ragflow:AGENTS.md#188446": "9a7aaff9115d2bfe",
+  "infiniflow/ragflow:AGENTS.md#65d9a7": "521302f96c99ad8a",
+  "infiniflow/ragflow:AGENTS.md#34f9a0": "fd0c0f676c8f17a8",
+  "infiniflow/ragflow:AGENTS.md#5cd2ed": "ac4a61c9ad97b269",
+  "infiniflow/ragflow:AGENTS.md#729bf7": "bf8c1ab34fda5229",
+  "infiniflow/ragflow:AGENTS.md#00848c": "a07a2bd0d0d7ba3c",
+  "infiniflow/ragflow:AGENTS.md#3de55d": "cf6466fc467fa52f",
+  "infiniflow/ragflow:AGENTS.md#b55b3c": "7879dc582398800d",
+  "infiniflow/ragflow:AGENTS.md#8e2fbe": "fbe2eb97e0692b67",
+  "infiniflow/ragflow:AGENTS.md#2f6be9": "cb4d78cb59caf569",
+  "infiniflow/ragflow:AGENTS.md#bf2264": "7965be88d8b3e476",
+  "infiniflow/ragflow:AGENTS.md#30c857": "35be94366bbc05bb",
+  "infiniflow/ragflow:AGENTS.md#907f46": "14c8d20bc7695d76",
+  "infiniflow/ragflow:AGENTS.md#65de67": "87b7803b00cc1e24"
  }
 }

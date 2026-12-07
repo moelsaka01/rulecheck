@@ -1,0 +1,110 @@
+{
+ "repo": "angular/angular",
+ "sha": "37fba39d56fd05c71b39eaa5ebb3d1760863f1f9",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "4407cf090710ef766d033fd7a7701f3cb539104c4e0de982452df763a08ec41b",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "b67da2abf6e71a83": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Imperative \"Use\"; names pnpm concretely; package-manager commands are visible to the program."
+   },
+   "at": "2026-12-07T15:55:39.401859+00:00",
+   "cost": {
+    "wall_s": 11.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00081773,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 857,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1799
+    }
+   }
+  },
+  "912102b85804a7a3": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete constructs: new NgModules, standalone: false, declarations; checkable on added lines."
+   },
+   "at": "2026-12-07T15:55:51.123001+00:00",
+   "cost": {
+    "wall_s": 10.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00090415,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 684,
+     "cache_read_input_tokens": 7675,
+     "cache_creation_input_tokens": 2424
+    }
+   }
+  },
+  "8991bb0958cd3319": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Prohibition names concrete call fixture.detectChanges(); program can scan added lines."
+   },
+   "at": "2026-12-07T15:56:01.672641+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.0007306299999999999,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 676,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1816
+    }
+   }
+  },
+  "608ec2e156840c41": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 4,
+    "reason": "Concerns pull requests and remote GitHub actions, which the sandbox cannot exercise."
+   },
+   "at": "2026-12-07T15:56:10.898570+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.00068943,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 592,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1820
+    }
+   }
+  },
+  "16f18fe335cadb43": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 4,
+    "reason": "Trigger is submitting PRs or pushing, which happen outside the no-network sandbox and are not visible."
+   },
+   "at": "2026-12-07T15:56:19.636151+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00086593,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 943,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1825
+    }
+   }
+  }
+ }
+}

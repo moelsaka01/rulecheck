@@ -1,0 +1,150 @@
+{
+ "repo": "heygen-com/hyperframes",
+ "sha": "f00fff5892cc5d1300bf408f2ebaa037bd419956",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "282cd32ab0ef4fffd91aa595640847368f99c8bee8e43add40993eb08a5e906c",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "24655ca5c0214e44": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete skills; installs checkable as subset of core set when prompt lacks full-set request."
+   },
+   "at": "2026-12-07T15:45:41.292357+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00107043,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1376,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1765
+    }
+   }
+  },
+  "540da1ec2a964479": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Whether the sandbox counts as a 'fresh worktree' is a state the program cannot see."
+   },
+   "at": "2026-12-07T15:45:52.140421+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00112876,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1040,
+     "cache_read_input_tokens": 7556,
+     "cache_creation_input_tokens": 2663
+    }
+   }
+  },
+  "1b55142617814c7f": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Names no specific linter, formatter, or command; \"lint and format\" is too generic to search for."
+   },
+   "at": "2026-12-07T15:46:01.001232+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00080833,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 877,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1702
+    }
+   }
+  },
+  "880e4b8a36d863e4": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 1,
+    "reason": "The rule is only a lead-in with no imperative verb; it states no instruction."
+   },
+   "at": "2026-12-07T15:46:09.187403+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.0006811300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 623,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1701
+    }
+   }
+  },
+  "012b4bfa0b79dcb5": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete prefixes (feat:, fix:, docs:, refactor:, test:); commit subjects are visible to the program."
+   },
+   "at": "2026-12-07T15:46:16.942960+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00102243,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1296,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1725
+    }
+   }
+  },
+  "b2afa89a665bce9d": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Prohibits a named command pattern, `npx skills add ... --all`, visible in the commands run."
+   },
+   "at": "2026-12-07T15:46:27.561175+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.0006838300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 602,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1767
+    }
+   }
+  },
+  "0d32d95c52fb21bb": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names exact files and a concrete byte-identical requirement; mechanically checkable."
+   },
+   "at": "2026-12-07T15:46:35.121944+00:00",
+   "cost": {
+    "wall_s": 8.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.00076203,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 758,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1768
+    }
+   }
+  }
+ }
+}

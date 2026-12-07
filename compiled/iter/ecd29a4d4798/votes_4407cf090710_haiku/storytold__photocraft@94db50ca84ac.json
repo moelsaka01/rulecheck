@@ -1,0 +1,50 @@
+{
+ "repo": "storytold/photocraft",
+ "sha": "94db50ca84ac3fe763ad523fb4f88108726818dc",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "4407cf090710ef766d033fd7a7701f3cb539104c4e0de982452df763a08ec41b",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "342b6da04081e0df": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Imperative SHOULD rules naming a repo, a workflow path, and visible changed files; mechanically checkable."
+   },
+   "at": "2026-12-07T16:05:05.612555+00:00",
+   "cost": {
+    "wall_s": 14.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.00116413,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1521,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1871
+    }
+   }
+  },
+  "e2696911927af8bf": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Concrete paths (.claude/, .cursor/) and --no-verify are checkable; \"scratch files\" is an edge case."
+   },
+   "at": "2026-12-07T16:05:20.077489+00:00",
+   "cost": {
+    "wall_s": 13.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.00084033,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 879,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1857
+    }
+   }
+  }
+ }
+}

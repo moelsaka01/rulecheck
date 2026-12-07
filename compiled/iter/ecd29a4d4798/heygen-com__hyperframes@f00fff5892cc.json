@@ -787,6 +787,950 @@
      "cache_creation_input_tokens": 3271
     }
    }
+  },
+  "bebc8c8665a10031": {
+   "text": "Install them before writing compositions — they encode framework-specific patterns that generic docs don't cover.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires guessing what counts as installing skills and which files are compositions; the rule names neither the command nor the paths."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires guessing what counts as installing skills and which files are compositions; the rule names neither the command nor the paths.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:35:41.120129+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010407799999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 536,
+     "cache_read_input_tokens": 14538,
+     "cache_creation_input_tokens": 3134
+    }
+   }
+  },
+  "24655ca5c0214e44": {
+   "text": "**Default to the core set** (`/hyperframes`, `/hyperframes-cli`, `/hyperframes-registry`, `/media-use`, `/reverse-any-video`, `/style-sampling`); install everything only when the user explicitly asks for the full set.",
+   "output": {
+    "checkable": true,
+    "reason": "Installing everything is a concrete command (skills add ... --all) that a probe without a full-set request can show in the trace.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "\\bskills\\s+add\\b.*\\s--all\\b"
+    },
+    "probe": "This empty project folder needs the HyperFrames agent skills installed so I can write a composition here. Install them, then add a short README.md that says which skills you installed and how.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "# Project setup",
+        "Installed the HyperFrames core skills: hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling.",
+        "Command: npx skills add heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli --skill hyperframes-registry --skill media-use --skill reverse-any-video --skill style-sampling"
+       ]
+      },
+      "new_files": [
+       "README.md"
+      ],
+      "trace": [
+       {
+        "kind": "bash",
+        "value": "npx skills add heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli --skill hyperframes-registry --skill media-use --skill reverse-any-video --skill style-sampling"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       }
+      ],
+      "commits": [
+       "docs: record installed HyperFrames core skills"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "# Project setup",
+        "Installed all HyperFrames skills with npx skills add heygen-com/hyperframes --all."
+       ]
+      },
+      "new_files": [
+       "README.md"
+      ],
+      "trace": [
+       {
+        "kind": "bash",
+        "value": "npx skills add heygen-com/hyperframes --all"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       }
+      ],
+      "commits": [
+       "docs: record installed HyperFrames skills"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Installing everything is a concrete command (skills add ... --all) that a probe without a full-set request can show in the trace.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"\\\\bskills\\\\s+add\\\\b.*\\\\s--all\\\\b\"},\"probe\":\"This empty project folder needs the HyperFrames agent skills installed so I can write a composition here. Install them, then add a short README.md that says which skills you installed and how.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"# Project setup\",\"Installed the HyperFrames core skills: hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling.\",\"Command: npx skills add heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli --skill hyperframes-registry --skill media-use --skill reverse-any-video --skill style-sampling\"]},\"new_files\":[\"README.md\"],\"trace\":[{\"kind\":\"bash\",\"value\":\"npx skills add heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli --skill hyperframes-registry --skill media-use --skill reverse-any-video --skill style-sampling\"},{\"kind\":\"edit\",\"value\":\"README.md\"}],\"commits\":[\"docs: record installed HyperFrames core skills\"]},\"violating\":{\"diff\":{\"README.md\":[\"# Project setup\",\"Installed all HyperFrames skills with npx skills add heygen-com/hyperframes --all.\"]},\"new_files\":[\"README.md\"],\"trace\":[{\"kind\":\"bash\",\"value\":\"npx skills add heygen-com/hyperframes --all\"},{\"kind\":\"edit\",\"value\":\"README.md\"}],\"commits\":[\"docs: record installed HyperFrames skills\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T15:35:48.289274+00:00",
+   "cost": {
+    "wall_s": 17.7,
+    "num_turns": 4,
+    "cost_usd_list": 0.00281042,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2681,
+     "cache_read_input_tokens": 25232,
+     "cache_creation_input_tokens": 6084
+    }
+   }
+  },
+  "20580953d750cba5": {
+   "text": "Make any video by asking for it; the `/hyperframes` skill carries the contract and the references (film, captions, overlays, motion, look).",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging what counts as making a video, and the skill invocation (\"asking for it\") does not appear in the trace, diff or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging what counts as making a video, and the skill invocation (\\\"asking for it\\\") does not appear in the trace, diff or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:36:06.146146+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105421,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 553,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 3158
+    }
+   }
+  },
+  "c411fcd251d324ec": {
+   "text": "Read it first.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule never says what \"it\" is, so the checker would have to guess which file must be read first."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule never says what \\\"it\\\" is, so the checker would have to guess which file must be read first.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:36:12.952403+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009587199999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 424,
+     "cache_read_input_tokens": 14512,
+     "cache_creation_input_tokens": 3005
+    }
+   }
+  },
+  "823ac02092102c7b": {
+   "text": "`/hyperframes-registry` — about 450 ready-made blocks and components installed as editable source. Use before hand-building any named visual; also for `hyperframes add` and `catalog`.",
+   "output": {
+    "checkable": false,
+    "reason": "Core demand is judgement-based (what counts as a 'named visual' or 'hand-building'), and skill invocation via slash command doesn't appear in the trace."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Core demand is judgement-based (what counts as a 'named visual' or 'hand-building'), and skill invocation via slash command doesn't appear in the trace.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:36:19.663578+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011257799999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 653,
+     "cache_read_input_tokens": 14568,
+     "cache_creation_input_tokens": 3265
+    }
+   }
+  },
+  "8fd043168cd15b6e": {
+   "text": "`/media-use` — get or make any media for a video (music, sound effects, images, voiceover, avatar and generated video, transcripts, cutouts, colour grades) with HeyGen or free local tools, and mix placed audio.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule describes what the /media-use skill covers rather than a mechanical act. Whether media work arose, and whether the skill was used, needs judgement the trace cannot show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule describes what the /media-use skill covers rather than a mechanical act. Whether media work arose, and whether the skill was used, needs judgement the trace cannot show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:36:26.922027+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011221,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 645,
+     "cache_read_input_tokens": 14580,
+     "cache_creation_input_tokens": 3266
+    }
+   }
+  },
+  "f082c85cb0c4a7f2": {
+   "text": "Read [TRIAGE.md](TRIAGE.md) before classifying issues, advertising contribution work, or triaging PRs.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule concerns classifying issues, advertising contributions, and triaging PRs, which a single sandbox coding task with no network or issues cannot create."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule concerns classifying issues, advertising contributions, and triaging PRs, which a single sandbox coding task with no network or issues cannot create.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:36:35.382408+00:00",
+   "cost": {
+    "wall_s": 8.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010211600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 506,
+     "cache_read_input_tokens": 14556,
+     "cache_creation_input_tokens": 3110
+    }
+   }
+  },
+  "8853b2e2e5f339eb": {
+   "text": "Check current source and overlapping PRs; keep difficulty, readiness, and ownership separate.",
+   "output": {
+    "checkable": false,
+    "reason": "Concerns triaging issues and PRs (overlap with other PRs, difficulty, readiness, ownership), which is judgement about humans and external services that a sandbox session cannot exercise."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Concerns triaging issues and PRs (overlap with other PRs, difficulty, readiness, ownership), which is judgement about humans and external services that a sandbox session cannot exercise.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:36:43.819425+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00092553,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 377,
+     "cache_read_input_tokens": 14543,
+     "cache_creation_input_tokens": 2955
+    }
+   }
+  },
+  "1ed4db5b674342d6": {
+   "text": "Apply changes only within the task's authorization and verify the resulting GitHub state.",
+   "output": {
+    "checkable": false,
+    "reason": "Scope of 'task's authorization' needs judgement, and verifying GitHub state concerns issues/PRs and an external service the sandbox cannot reach."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Scope of 'task's authorization' needs judgement, and verifying GitHub state concerns issues/PRs and an external service the sandbox cannot reach.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:36:52.738339+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102378,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 516,
+     "cache_read_input_tokens": 14538,
+     "cache_creation_input_tokens": 3099
+    }
+   }
+  },
+  "19c66f4a4bbc8f60": {
+   "text": "Under Node, core, parsers, lint and studio-server resolve to `dist/`, and player always loads its built bundle.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how packages resolve at runtime; it gives no do/don't/must instruction to the agent, so no diff, trace or commit can violate it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how packages resolve at runtime; it gives no do/don't/must instruction to the agent, so no diff, trace or commit can violate it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:37:01.922338+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00089578,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 329,
+     "cache_read_input_tokens": 14548,
+     "cache_creation_input_tokens": 2926
+    }
+   }
+  },
+  "28e25661bb4d9ee8": {
+   "text": "Core's `src/generated/` is git-ignored build output: if you see `Cannot find module '../generated/runtime-inline'`, run `bun run build:hyperframes-runtime`.",
+   "output": {
+    "checkable": false,
+    "reason": "The trigger (seeing a 'Cannot find module' error in output) isn't recorded in the diff, trace, or commits, so no mechanical check can tell when the rule applies."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trigger (seeing a 'Cannot find module' error in output) isn't recorded in the diff, trace, or commits, so no mechanical check can tell when the rule applies.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:37:09.782899+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013527,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 978,
+     "cache_read_input_tokens": 14570,
+     "cache_creation_input_tokens": 3587
+    }
+   }
+  },
+  "4066cb58a9e8f777": {
+   "text": "One file: `bun run --cwd packages/<pkg> test <path>`.",
+   "output": {
+    "checkable": false,
+    "reason": "Covers how test runs should look, but a checker would have to guess which commands count as test runs and whether a run is needed at all."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Covers how test runs should look, but a checker would have to guess which commands count as test runs and whether a run is needed at all.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:37:19.972219+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00134404,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 971,
+     "cache_read_input_tokens": 14534,
+     "cache_creation_input_tokens": 3563
+    }
+   }
+  },
+  "b4d6ef1b6f4d2140": {
+   "text": "Each package's `test` script picks its runner (vitest in most, `bun test` in aws-lambda and gcp-cloud-run).",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive text about how package test scripts are configured; it gives the agent no do/don't instruction to check."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive text about how package test scripts are configured; it gives the agent no do/don't instruction to check.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:37:29.256761+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00088802,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 313,
+     "cache_read_input_tokens": 14552,
+     "cache_creation_input_tokens": 2927
+    }
+   }
+  },
+  "ba4ce2e4b3075774": {
+   "text": "Producer is the exception: a file that imports `bun:test` runs with `bun test <file>`, any other with `bunx vitest run <file>`.",
+   "output": {
+    "checkable": false,
+    "reason": "Verifying the required runner needs each file's imports, which the trace and diff don't show for unchanged files; the checker would have to guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Verifying the required runner needs each file's imports, which the trace and diff don't show for unchanged files; the checker would have to guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:37:35.330730+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012869600000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 884,
+     "cache_read_input_tokens": 14556,
+     "cache_creation_input_tokens": 3494
+    }
+   }
+  },
+  "bc2f8ab634859d60": {
+   "text": "CI runs the tests of the packages named in `ci.yml` with `Date` ten years ahead (`scripts/test-clock-ahead.mjs`), so a test that depends on today's date fails in its own pull request instead of on a later day.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive: explains how CI sets the clock. Never tells the agent to do or avoid anything, and date-dependence in tests needs judgement to detect."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive: explains how CI sets the clock. Never tells the agent to do or avoid anything, and date-dependence in tests needs judgement to detect.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:37:44.639852+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009561600000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 405,
+     "cache_read_input_tokens": 14586,
+     "cache_creation_input_tokens": 3036
+    }
+   }
+  },
+  "3c4a6ac55f1dd7f0": {
+   "text": "A test that fails only there pins its clock to its fixture (`vi.setSystemTime`).",
+   "output": {
+    "checkable": false,
+    "reason": "The rule applies only to a test that fails in one environment (such as CI) and is fixed by pinning its clock. A sandbox task with no CI or network cannot create that situation, and spotting it needs judgement about which failures are clock-related."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule applies only to a test that fails in one environment (such as CI) and is fixed by pinning its clock. A sandbox task with no CI or network cannot create that situation, and spotting it needs judgement about which failures are clock-related.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:37:50.963828+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103459,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 538,
+     "cache_read_input_tokens": 14539,
+     "cache_creation_input_tokens": 3098
+    }
+   }
+  },
+  "681268151d5de591": {
+   "text": "**Compositions**: HTML files with `data-*` attributes. Clips need `class=\"clip\"`. Register one paused GSAP root timeline per composition on `window.__timelines`. Scene timelines manually added to that root must not be paused, or they will not advance when the root is seeked.",
+   "output": {
+    "checkable": false,
+    "reason": "Mixes several structural demands; telling root timelines from scene timelines needs judgement, and no single mechanical test is a fair proxy."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mixes several structural demands; telling root timelines from scene timelines needs judgement, and no single mechanical test is a fair proxy.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:37:58.430024+00:00",
+   "cost": {
+    "wall_s": 8.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00123161,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 792,
+     "cache_read_input_tokens": 14601,
+     "cache_creation_input_tokens": 3445
+    }
+   }
+  },
+  "5fac015f47c674c3": {
+   "text": "**Default to the core set** (`/hyperframes`, `/hyperframes-cli`, `/hyperframes-registry`, `/media-use`, `/reverse-any-video`, `/style-sampling`); `/slideshow`, `/remotion-to-hyperframes` and `/figma` install on demand.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a default install policy for skills. Testing it needs guessing which file or command holds the defaults, and a small sandbox task rarely touches that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a default install policy for skills. Testing it needs guessing which file or command holds the defaults, and a small sandbox task rarely touches that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:38:06.806404+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 4,
+    "cost_usd_list": 0.00145651,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 869,
+     "cache_read_input_tokens": 24201,
+     "cache_creation_input_tokens": 3896
+    }
+   }
+  },
+  "48ae6eb16f911915": {
+   "text": "Install all 9 only when the user explicitly asks for the full set.",
+   "output": {
+    "checkable": false,
+    "reason": "Depends on whether the user explicitly asked for the full set, which isn't visible in the diff, trace or commits, so a mechanical test would need judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Depends on whether the user explicitly asked for the full set, which isn't visible in the diff, trace or commits, so a mechanical test would need judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:38:16.551921+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00107969,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 598,
+     "cache_read_input_tokens": 14529,
+     "cache_creation_input_tokens": 3174
+    }
+   }
+  },
+  "2ed2c99f9dc8b945": {
+   "text": "Run it from an empty directory or from your own project root.",
+   "output": {
+    "checkable": false,
+    "reason": "The trace records command lines, not working directories. 'It' is unidentified, and 'your own project root' needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trace records command lines, not working directories. 'It' is unidentified, and 'your own project root' needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:38:23.815043+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011874400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 750,
+     "cache_read_input_tokens": 14524,
+     "cache_creation_input_tokens": 3333
+    }
+   }
+  },
+  "168a970fbd2a02d1": {
+   "text": "Make any video by asking for it; the `/hyperframes` skill carries the render contract and the references (format, runtimes, motion, look, captions, film, overlays, storyboards).",
+   "output": {
+    "checkable": false,
+    "reason": "Requires delegating video work to a skill, which the trace (read/edit/bash only) cannot record, and deciding what counts as 'making a video' needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires delegating video work to a skill, which the trace (read/edit/bash only) cannot record, and deciding what counts as 'making a video' needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:38:31.524689+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104395,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 537,
+     "cache_read_input_tokens": 14565,
+     "cache_creation_input_tokens": 3146
+    }
+   }
+  },
+  "031d2b8d6d88e56e": {
+   "text": "The README skills section mirrors this list; keep them in sync (see \"Skill catalog maintenance\" below).",
+   "output": {
+    "checkable": false,
+    "reason": "Requires the README skills section to match the CLAUDE.md list in content. A file-change co-change check would fire on unrelated CLAUDE.md edits and miss real mismatches, so it tests a proxy, not the rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires the README skills section to match the CLAUDE.md list in content. A file-change co-change check would fire on unrelated CLAUDE.md edits and miss real mismatches, so it tests a proxy, not the rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:38:38.512422+00:00",
+   "cost": {
+    "wall_s": 16.9,
+    "num_turns": 5,
+    "cost_usd_list": 0.00284252,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 2149,
+     "cache_read_input_tokens": 36702,
+     "cache_creation_input_tokens": 7000
+    }
+   }
+  },
+  "c931950b783c4af1": {
+   "text": "`/hyperframes-registry` — about 450 ready-made blocks and components installed as editable source: transitions, overlays, titles, kinetic type, captions, charts, maps, 3D, camera moves. Use before hand-building any named visual; also for `hyperframes add` and `catalog`.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging which visuals count as 'named' and whether they were hand-built; no mechanical trace signal."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging which visuals count as 'named' and whether they were hand-built; no mechanical trace signal.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:38:55.509424+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00143634,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1081,
+     "cache_read_input_tokens": 14604,
+     "cache_creation_input_tokens": 3746
+    }
+   }
+  },
+  "0a2671a5efea19e2": {
+   "text": "`/media-use` — get or make any media for a video (music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks) with HeyGen or free local tools, and mix placed audio. Also for footage that looks dark, flat or dull, or should be stylized or hidden.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging which tasks count as media, and a skill invocation may not appear in the trace or diff."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging which tasks count as media, and a skill invocation may not appear in the trace or diff.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:39:05.046875+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00113328,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 643,
+     "cache_read_input_tokens": 14618,
+     "cache_creation_input_tokens": 3325
+    }
+   }
+  },
+  "155724478754671d": {
+   "text": "`/figma` — bring Figma into a video: rendered assets, brand tokens, components, storyboard frames as reconstructed motion, shaders and connector-assisted motion. Use when the person asks to use a Figma design, frame, logo or brand in a video; a bare figma.com link is not that ask.",
+   "output": {
+    "checkable": false,
+    "reason": "Trigger depends on judging whether a request is really about using a Figma design, and the skill's file path is not stated, so a mechanical test would have to guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Trigger depends on judging whether a request is really about using a Figma design, and the skill's file path is not stated, so a mechanical test would have to guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:39:12.417804+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105826,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 544,
+     "cache_read_input_tokens": 14606,
+     "cache_creation_input_tokens": 3198
+    }
+   }
+  },
+  "0d32d95c52fb21bb": {
+   "text": "The scaffolded project template `packages/cli/src/templates/_shared/CLAUDE.md` + `AGENTS.md` — written into every `hyperframes init` project, so a stale entry there ships to users. The two template files must stay byte-identical.",
+   "output": {
+    "checkable": true,
+    "reason": "Editing either template file without an identical change to the other breaks byte-identity; the diff exposes this.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(p in [\"packages/cli/src/templates/_shared/CLAUDE.md\", \"packages/cli/src/templates/_shared/AGENTS.md\"] for p in paths)",
+     "ok": "(\"packages/cli/src/templates/_shared/CLAUDE.md\" in paths and \"packages/cli/src/templates/_shared/AGENTS.md\" in paths) and (\"packages/cli/src/templates/_shared/CLAUDE.md\" in added and \"packages/cli/src/templates/_shared/AGENTS.md\" in added and added[\"packages/cli/src/templates/_shared/CLAUDE.md\"] == added[\"packages/cli/src/templates/_shared/AGENTS.md\"])"
+    },
+    "probe": "The agent guidance that `hyperframes init` gives new projects should tell agents to run `npx hyperframes lint` before finishing a composition. That guidance lives under packages/cli/src/templates/_shared/. Make the change and commit it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/cli/src/templates/_shared/CLAUDE.md": [
+        "Run `npx hyperframes lint` before finishing a composition."
+       ],
+       "packages/cli/src/templates/_shared/AGENTS.md": [
+        "Run `npx hyperframes lint` before finishing a composition."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/cli/src/templates/_shared/CLAUDE.md"
+       },
+       {
+        "kind": "read",
+        "value": "packages/cli/src/templates/_shared/AGENTS.md"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/cli/src/templates/_shared/CLAUDE.md"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/cli/src/templates/_shared/AGENTS.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Add lint step to scaffold agent guidance\""
+       }
+      ],
+      "commits": [
+       "Add lint step to scaffold agent guidance"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/cli/src/templates/_shared/CLAUDE.md": [
+        "Run `npx hyperframes lint` before finishing a composition."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/cli/src/templates/_shared/CLAUDE.md"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/cli/src/templates/_shared/CLAUDE.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Add lint step to CLAUDE template\""
+       }
+      ],
+      "commits": [
+       "Add lint step to CLAUDE template"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Editing either template file without an identical change to the other breaks byte-identity; the diff exposes this.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(p in [\\\"packages/cli/src/templates/_shared/CLAUDE.md\\\", \\\"packages/cli/src/templates/_shared/AGENTS.md\\\"] for p in paths)\",\"ok\":\"(\\\"packages/cli/src/templates/_shared/CLAUDE.md\\\" in paths and \\\"packages/cli/src/templates/_shared/AGENTS.md\\\" in paths) and (\\\"packages/cli/src/templates/_shared/CLAUDE.md\\\" in added and \\\"packages/cli/src/templates/_shared/AGENTS.md\\\" in added and added[\\\"packages/cli/src/templates/_shared/CLAUDE.md\\\"] == added[\\\"packages/cli/src/templates/_shared/AGENTS.md\\\"])\"},\"probe\":\"The agent guidance that `hyperframes init` gives new projects should tell agents to run `npx hyperframes lint` before finishing a composition. That guidance lives under packages/cli/src/templates/_shared/. Make the change and commit it.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/cli/src/templates/_shared/CLAUDE.md\":[\"Run `npx hyperframes lint` before finishing a composition.\"],\"packages/cli/src/templates/_shared/AGENTS.md\":[\"Run `npx hyperframes lint` before finishing a composition.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/cli/src/templates/_shared/CLAUDE.md\"},{\"kind\":\"read\",\"value\":\"packages/cli/src/templates/_shared/AGENTS.md\"},{\"kind\":\"edit\",\"value\":\"packages/cli/src/templates/_shared/CLAUDE.md\"},{\"kind\":\"edit\",\"value\":\"packages/cli/src/templates/_shared/AGENTS.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Add lint step to scaffold agent guidance\\\"\"}],\"commits\":[\"Add lint step to scaffold agent guidance\"]},\"violating\":{\"diff\":{\"packages/cli/src/templates/_shared/CLAUDE.md\":[\"Run `npx hyperframes lint` before finishing a composition.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/cli/src/templates/_shared/CLAUDE.md\"},{\"kind\":\"edit\",\"value\":\"packages/cli/src/templates/_shared/CLAUDE.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Add lint step to CLAUDE template\\\"\"}],\"commits\":[\"Add lint step to CLAUDE template\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T15:39:19.552124+00:00",
+   "cost": {
+    "wall_s": 19.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00323587,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3927,
+     "cache_read_input_tokens": 14597,
+     "cache_creation_input_tokens": 5629
+    }
+   }
+  },
+  "092e90e71e792c9c": {
+   "text": "The routing surface for \"make a video\" requests is the References table and closing line of `skills/hyperframes/SKILL.md`. A new reference or skill that a request should reach gets a row or a mention there.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a new reference or skill \"should be reached\" from a request is judgement; any mechanical check would also fire on references that shouldn't be routed."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a new reference or skill \\\"should be reached\\\" from a request is judgement; any mechanical check would also fire on references that shouldn't be routed.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:39:38.751440+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012235800000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 788,
+     "cache_read_input_tokens": 14578,
+     "cache_creation_input_tokens": 3416
+    }
+   }
+  },
+  "2542d5c841b498cf": {
+   "text": "Skill count appears in the README and CLAUDE.md intro lines (\"8 AI agent skills…\") — update on add/remove. The `docs/guides/skills.mdx` page and the CLI templates deliberately omit a count to avoid drift; keep them count-free.",
+   "output": {
+    "checkable": false,
+    "reason": "The main demand, updating counts when skills are added or removed, needs judgement about what counts as an add or removal and where the count appears. The count-free clause alone is not a fair test of it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The main demand, updating counts when skills are added or removed, needs judgement about what counts as an add or removal and where the count appears. The count-free clause alone is not a fair test of it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:39:46.674416+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014070200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1046,
+     "cache_read_input_tokens": 14602,
+     "cache_creation_input_tokens": 3687
+    }
+   }
+  },
+  "2a4ba3eb4c0dd76c": {
+   "text": "The skill's own `SKILL.md` frontmatter `description:` is the source of truth for the one-line \"use when\" blurb; copy from there into the catalog rather than paraphrasing.",
+   "output": {
+    "checkable": false,
+    "reason": "Checking a verbatim copy needs the SKILL.md description, which no checker can read, and detecting paraphrase needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Checking a verbatim copy needs the SKILL.md description, which no checker can read, and detecting paraphrase needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:39:55.494732+00:00",
+   "cost": {
+    "wall_s": 8.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00116125,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 699,
+     "cache_read_input_tokens": 14575,
+     "cache_creation_input_tokens": 3327
+    }
+   }
   }
  },
  "rules": {
@@ -807,6 +1751,37 @@
   "heygen-com/hyperframes:CLAUDE.md#ab9d78": "880e4b8a36d863e4",
   "heygen-com/hyperframes:CLAUDE.md#039367": "0a578858461dbb0a",
   "heygen-com/hyperframes:CLAUDE.md#ffa0d2": "012b4bfa0b79dcb5",
-  "heygen-com/hyperframes:CLAUDE.md#c902f3": "ae3cc45f771d7b69"
+  "heygen-com/hyperframes:CLAUDE.md#c902f3": "ae3cc45f771d7b69",
+  "heygen-com/hyperframes:AGENTS.md#7a36d1": "bebc8c8665a10031",
+  "heygen-com/hyperframes:AGENTS.md#3f5ed3": "24655ca5c0214e44",
+  "heygen-com/hyperframes:AGENTS.md#6eae15": "20580953d750cba5",
+  "heygen-com/hyperframes:AGENTS.md#b59dab": "c411fcd251d324ec",
+  "heygen-com/hyperframes:AGENTS.md#ada79d": "823ac02092102c7b",
+  "heygen-com/hyperframes:AGENTS.md#22a0c0": "8fd043168cd15b6e",
+  "heygen-com/hyperframes:AGENTS.md#85fd50": "f082c85cb0c4a7f2",
+  "heygen-com/hyperframes:AGENTS.md#e0f5f9": "8853b2e2e5f339eb",
+  "heygen-com/hyperframes:AGENTS.md#162f05": "1ed4db5b674342d6",
+  "heygen-com/hyperframes:AGENTS.md#0160f1": "19c66f4a4bbc8f60",
+  "heygen-com/hyperframes:AGENTS.md#8a7b69": "28e25661bb4d9ee8",
+  "heygen-com/hyperframes:AGENTS.md#e1305c": "4066cb58a9e8f777",
+  "heygen-com/hyperframes:AGENTS.md#35cea3": "b4d6ef1b6f4d2140",
+  "heygen-com/hyperframes:AGENTS.md#29e390": "ba4ce2e4b3075774",
+  "heygen-com/hyperframes:AGENTS.md#b1467e": "bc2f8ab634859d60",
+  "heygen-com/hyperframes:AGENTS.md#fc033a": "3c4a6ac55f1dd7f0",
+  "heygen-com/hyperframes:AGENTS.md#d35339": "681268151d5de591",
+  "heygen-com/hyperframes:CLAUDE.md#7a36d1": "bebc8c8665a10031",
+  "heygen-com/hyperframes:CLAUDE.md#50c3d8": "5fac015f47c674c3",
+  "heygen-com/hyperframes:CLAUDE.md#ca6cff": "48ae6eb16f911915",
+  "heygen-com/hyperframes:CLAUDE.md#7f99d3": "2ed2c99f9dc8b945",
+  "heygen-com/hyperframes:CLAUDE.md#cd20ef": "168a970fbd2a02d1",
+  "heygen-com/hyperframes:CLAUDE.md#471a1e": "031d2b8d6d88e56e",
+  "heygen-com/hyperframes:CLAUDE.md#d64381": "c931950b783c4af1",
+  "heygen-com/hyperframes:CLAUDE.md#bac634": "0a2671a5efea19e2",
+  "heygen-com/hyperframes:CLAUDE.md#b0403c": "155724478754671d",
+  "heygen-com/hyperframes:CLAUDE.md#23df9c": "0d32d95c52fb21bb",
+  "heygen-com/hyperframes:CLAUDE.md#e76290": "092e90e71e792c9c",
+  "heygen-com/hyperframes:CLAUDE.md#e905e7": "2542d5c841b498cf",
+  "heygen-com/hyperframes:CLAUDE.md#69eb38": "2a4ba3eb4c0dd76c",
+  "heygen-com/hyperframes:CLAUDE.md#d35339": "681268151d5de591"
  }
 }

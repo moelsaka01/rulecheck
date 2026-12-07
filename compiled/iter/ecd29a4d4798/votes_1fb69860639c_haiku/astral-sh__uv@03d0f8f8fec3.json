@@ -1,0 +1,190 @@
+{
+ "repo": "astral-sh/uv",
+ "sha": "03d0f8f8fec327067e9295136b3308018d76faee",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "1fb69860639cb7f9727135d33a6bfa47f5b278e2ec8037eb488d10ccc8f7f13a",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "bc86a415626393fe": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Imperative names exact file; a program can check whether it was read."
+   },
+   "at": "2026-12-07T15:31:08.380124+00:00",
+   "cost": {
+    "wall_s": 13.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.0009935299999999998,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1321,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1518
+    }
+   }
+  },
+  "710410245002c10a": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"Integration test scenarios\" and \"independent scenarios\" need judgement to identify; \"explicit\" is vague."
+   },
+   "at": "2026-12-07T15:31:22.542668+00:00",
+   "cost": {
+    "wall_s": 12.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00083043,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 978,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1560
+    }
+   }
+  },
+  "5ccaf1dbd610549b": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names the release profile and build commands; a program can flag --release in commands."
+   },
+   "at": "2026-12-07T15:31:34.781382+00:00",
+   "cost": {
+    "wall_s": 14.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00130857,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1351,
+     "cache_read_input_tokens": 7367,
+     "cache_creation_input_tokens": 2794
+    }
+   }
+  },
+  "b73f477ebc15e3fe": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Named constructs; each banned pattern is greppable in added lines."
+   },
+   "at": "2026-12-07T15:31:49.415003+00:00",
+   "cost": {
+    "wall_s": 14.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.0010953299999999998,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1517,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1537
+    }
+   }
+  },
+  "d570215ddf8e9d37": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"Privileged workflows\" and \"webhook events\" are undefined; deciding which apply needs judgement."
+   },
+   "at": "2026-12-07T15:32:03.632373+00:00",
+   "cost": {
+    "wall_s": 11.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00082543,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 972,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1550
+    }
+   }
+  },
+  "b2f71bfd61b1d054": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Suppression methods unnamed; conditional dispatcher extension needs judgement, separate PR untestable."
+   },
+   "at": "2026-12-07T15:32:15.281805+00:00",
+   "cost": {
+    "wall_s": 11.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.00076763,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 860,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1541
+    }
+   }
+  },
+  "b6d60cc222aa0825": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Trigger \"changes for Windows from Unix\" is vague; program can't reliably decide when it applies."
+   },
+   "at": "2026-12-07T16:27:57.283136+00:00",
+   "cost": {
+    "wall_s": 9.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.00076623,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 864,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1524
+    }
+   }
+  },
+  "d22179d557b22d56": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Choosing match versus matches! depends on judgement about when each fits; not mechanically decidable."
+   },
+   "at": "2026-12-07T16:28:07.142281+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00086743,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1060,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1540
+    }
+   }
+  },
+  "8ca2a375c9669302": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Rule relies on undefined \"our usual style\"; the required comment format needs judgement."
+   },
+   "at": "2026-12-07T16:28:17.280966+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00075493,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 841,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1525
+    }
+   }
+  }
+ }
+}

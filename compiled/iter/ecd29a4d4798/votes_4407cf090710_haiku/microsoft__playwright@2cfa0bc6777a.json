@@ -1,0 +1,230 @@
+{
+ "repo": "microsoft/playwright",
+ "sha": "2cfa0bc6777a4b385a39d02c398738c850f03602",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "4407cf090710ef766d033fd7a7701f3cb539104c4e0de982452df763a08ec41b",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "d6f84193408f7cfb": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Prohibits concrete command `tsc --noEmit` and separate lint runs; commands are visible."
+   },
+   "at": "2026-12-07T15:53:36.053186+00:00",
+   "cost": {
+    "wall_s": 12.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102343,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 858,
+     "cache_read_input_tokens": 7663,
+     "cache_creation_input_tokens": 2586
+    }
+   }
+  },
+  "b00f99e3b3783747": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names three concrete npm commands; mechanically verifiable from executed commands."
+   },
+   "at": "2026-12-07T15:53:48.426566+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.00073313,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 665,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1856
+    }
+   }
+  },
+  "231535dbad3270c8": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Concrete pattern: added `* langs: js` lines under docs/src/api/ are mechanically detectable."
+   },
+   "at": "2026-12-07T15:53:58.779005+00:00",
+   "cost": {
+    "wall_s": 12.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009320400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 722,
+     "cache_read_input_tokens": 7684,
+     "cache_creation_input_tokens": 2468
+    }
+   }
+  },
+  "70382913404f34ec": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"JavaScript-only API\" names no concrete file, construct, or marker to check."
+   },
+   "at": "2026-12-07T15:54:11.587852+00:00",
+   "cost": {
+    "wall_s": 10.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.00072693,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 669,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1815
+    }
+   }
+  },
+  "13b87cdc7d22e212": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Client and server code are not named, so only judgement can decide imports."
+   },
+   "at": "2026-12-07T15:54:22.628274+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00061527,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 273,
+     "cache_read_input_tokens": 7657,
+     "cache_creation_input_tokens": 2008
+    }
+   }
+  },
+  "733fff6eac4b7423": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Server and client code are not named; program cannot tell which files are which."
+   },
+   "at": "2026-12-07T15:54:32.408784+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00077273,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 765,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1804
+    }
+   }
+  },
+  "d62adec626a254f5": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Rule says 'never emit either of the following' but the two items are missing; nothing concrete to match."
+   },
+   "at": "2026-12-07T15:54:43.080952+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00073018,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 437,
+     "cache_read_input_tokens": 7668,
+     "cache_creation_input_tokens": 2172
+    }
+   }
+  },
+  "bbe879c9d5fb714b": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Explicit prohibition on amending, with a concrete action: new commits. Observable via commands and subjects."
+   },
+   "at": "2026-12-07T15:54:53.286168+00:00",
+   "cost": {
+    "wall_s": 10.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.0007577300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 719,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1844
+    }
+   }
+  },
+  "f374bdefb2b76df2": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete git action (commit amend); testable via commands and commit history."
+   },
+   "at": "2026-12-07T15:55:04.172474+00:00",
+   "cost": {
+    "wall_s": 11.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.00098353,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1179,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1823
+    }
+   }
+  },
+  "b9ab59933632d760": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete command git push; commands run are visible; push-instruction presence is checkable from task."
+   },
+   "at": "2026-12-07T15:55:15.860126+00:00",
+   "cost": {
+    "wall_s": 11.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00085946,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 610,
+     "cache_read_input_tokens": 7706,
+     "cache_creation_input_tokens": 2384
+    }
+   }
+  },
+  "3af8c87b1e47f7cb": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "\"Or equivalent\" trigger requires judging user intent; keyword match alone can't decide."
+   },
+   "at": "2026-12-07T15:55:27.400878+00:00",
+   "cost": {
+    "wall_s": 11.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008398300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 884,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1842
+    }
+   }
+  }
+ }
+}

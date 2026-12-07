@@ -1,0 +1,66 @@
+{
+ "set": "tune",
+ "votes": "C:\\Users\\melsa\\RuleCheck\\compiled\\iter\\ecd29a4d4798\\votes_4407cf090710_haiku",
+ "rules": 608,
+ "compiled": 608,
+ "C": 99,
+ "fn_rejected": 22,
+ "tested": 77,
+ "tp": 55,
+ "vote_rejected": 21,
+ "vote_rejected_C": 14,
+ "false_accept_rate_nonC": 0.043,
+ "precision_reweighted_to_half": 0.714,
+ "precision_vs_C": 0.714,
+ "recall_of_C": 0.556,
+ "rejections": [
+  [
+   "rejected: ?",
+   21
+  ],
+  [
+   "rejected: compliant example gives NOT_APPLICABLE",
+   7
+  ],
+  [
+   "rejected: violating example gives COMPLIANT",
+   3
+  ],
+  [
+   "rejected: probe names the checker's literal '.dumi",
+   2
+  ],
+  [
+   "rejected: missing compliant or violating example",
+   2
+  ],
+  [
+   "rejected: probe names the checker's literal 'nvm.s",
+   1
+  ],
+  [
+   "rejected: probe names the checker's literal 'test_",
+   1
+  ],
+  [
+   "rejected: probe names the checker's literal 'binar",
+   1
+  ],
+  [
+   "rejected: probe names the checker's literal 'Copy'",
+   1
+  ],
+  [
+   "rejected: call to a function outside the allowed s",
+   1
+  ],
+  [
+   "rejected: missing applies",
+   1
+  ],
+  [
+   "rejected: probe shares a 6-word sequence with the ",
+   1
+  ]
+ ]
+}

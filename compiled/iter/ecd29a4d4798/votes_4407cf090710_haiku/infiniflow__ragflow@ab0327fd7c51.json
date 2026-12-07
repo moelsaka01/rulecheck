@@ -1,0 +1,170 @@
+{
+ "repo": "infiniflow/ragflow",
+ "sha": "ab0327fd7c51386d961ee506ad16016c96d335a5",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "4407cf090710ef766d033fd7a7701f3cb539104c4e0de982452df763a08ec41b",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "6acf242a251af398": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "The no-mocks requirement needs judgement: code under test and integration scope are unnamed."
+   },
+   "at": "2026-12-07T15:59:14.955373+00:00",
+   "cost": {
+    "wall_s": 14.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.00102143,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1238,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1865
+    }
+   }
+  },
+  "be6331c6d4c0038c": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names exact go vet commands, with and without -tags desktop; execution is visible."
+   },
+   "at": "2026-12-07T15:59:29.104714+00:00",
+   "cost": {
+    "wall_s": 11.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.0006912299999999999,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 578,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1864
+    }
+   }
+  },
+  "ca9ba395f1fb2628": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Requires judgement whether doc's execution order and version table accurately reflect code."
+   },
+   "at": "2026-12-07T15:59:40.681829+00:00",
+   "cost": {
+    "wall_s": 11.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.0009450299999999999,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1068,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1908
+    }
+   }
+  },
+  "c870f055d0e84595": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names a concrete construct: a `//go:build` line placed before `package`; checkable by pattern."
+   },
+   "at": "2026-12-07T15:59:52.485540+00:00",
+   "cost": {
+    "wall_s": 12.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00097211,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 779,
+     "cache_read_input_tokens": 7681,
+     "cache_creation_input_tokens": 2526
+    }
+   }
+  },
+  "503d45fe7a34e6ed": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete command build.sh; running go tests through it is visible. Dangling \"them\" is a minor edge."
+   },
+   "at": "2026-12-07T16:00:05.006758+00:00",
+   "cost": {
+    "wall_s": 12.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.00087043,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 948,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1835
+    }
+   }
+  },
+  "a9f20ccb68f9bdbe": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Explicit imperative names concrete scripts and the uv run command; visible in commands run."
+   },
+   "at": "2026-12-07T16:00:18.122192+00:00",
+   "cost": {
+    "wall_s": 18.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0018810900000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2053,
+     "cache_read_input_tokens": 7759,
+     "cache_creation_input_tokens": 3882
+    }
+   }
+  },
+  "2509d78611bf5c91": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete command and order; the integration-tier clause is an applicability condition, not the main demand."
+   },
+   "at": "2026-12-07T16:00:36.621871+00:00",
+   "cost": {
+    "wall_s": 10.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.00080773,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 809,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1869
+    }
+   }
+  },
+  "7e360138802065e1": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete `manual` tag; agent edits to CI or pipeline files are visible in the diff."
+   },
+   "at": "2026-12-07T16:33:02.105330+00:00",
+   "cost": {
+    "wall_s": 10.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00114894,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1034,
+     "cache_read_input_tokens": 7674,
+     "cache_creation_input_tokens": 2773
+    }
+   }
+  }
+ }
+}

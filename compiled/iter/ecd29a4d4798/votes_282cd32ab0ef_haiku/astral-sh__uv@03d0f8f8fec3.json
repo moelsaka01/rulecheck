@@ -1,0 +1,190 @@
+{
+ "repo": "astral-sh/uv",
+ "sha": "03d0f8f8fec327067e9295136b3308018d76faee",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "282cd32ab0ef4fffd91aa595640847368f99c8bee8e43add40993eb08a5e906c",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "bc86a415626393fe": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names the concrete file CONTRIBUTING.md; a read of it is visible in the read order."
+   },
+   "at": "2026-12-07T15:47:44.559211+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00066018,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 376,
+     "cache_read_input_tokens": 7538,
+     "cache_creation_input_tokens": 1981
+    }
+   }
+  },
+  "710410245002c10a": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Whether a loop runs integration scenarios, or scenarios are independent, needs judgement the program cannot see."
+   },
+   "at": "2026-12-07T15:47:50.944412+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009935,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 841,
+     "cache_read_input_tokens": 7580,
+     "cache_creation_input_tokens": 2483
+    }
+   }
+  },
+  "5ccaf1dbd610549b": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Concrete release-build ban, but the \"unless asked or reproducing performance\" exception depends on unseen intent."
+   },
+   "at": "2026-12-07T15:48:00.367590+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.0006139299999999999,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 491,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1695
+    }
+   }
+  },
+  "b73f477ebc15e3fe": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete constructs (panic!, unreachable!, .unwrap(), unsafe, clippy ignores) a program can scan for."
+   },
+   "at": "2026-12-07T15:48:07.695814+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.00067513,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 607,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1711
+    }
+   }
+  },
+  "d570215ddf8e9d37": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete file and `pull_request_target`; workflow edits are visible in sandbox."
+   },
+   "at": "2026-12-07T15:48:15.800599+00:00",
+   "cost": {
+    "wall_s": 11.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.00101073,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1273,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1724
+    }
+   }
+  },
+  "b2f71bfd61b1d054": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Conditional branch depends on judging whether the dispatcher supports the required event."
+   },
+   "at": "2026-12-07T15:48:26.963058+00:00",
+   "cost": {
+    "wall_s": 10.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.00104093,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1337,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1715
+    }
+   }
+  },
+  "b6d60cc222aa0825": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Whether changes are 'for Windows from Unix' is a situation the program cannot see."
+   },
+   "at": "2026-12-07T16:30:39.584909+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00086434,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 665,
+     "cache_read_input_tokens": 7544,
+     "cache_creation_input_tokens": 2279
+    }
+   }
+  },
+  "d22179d557b22d56": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Whether a matched type is an enum that may grow needs judgement; program can't see."
+   },
+   "at": "2026-12-07T16:30:49.155644+00:00",
+   "cost": {
+    "wall_s": 10.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.00091523,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1086,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1714
+    }
+   }
+  },
+  "8ca2a375c9669302": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "\"Following our usual style\" for SAFETY comment content needs judgement; a marker check misses the main demand."
+   },
+   "at": "2026-12-07T16:31:00.091795+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.00080373,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 869,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1699
+    }
+   }
+  }
+ }
+}

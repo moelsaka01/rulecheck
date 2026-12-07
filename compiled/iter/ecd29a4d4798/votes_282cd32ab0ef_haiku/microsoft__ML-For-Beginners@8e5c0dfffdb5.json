@@ -1,0 +1,170 @@
+{
+ "repo": "microsoft/ML-For-Beginners",
+ "sha": "8e5c0dfffdb56181450363f9ccd880bc69737ae8",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "282cd32ab0ef4fffd91aa595640847368f99c8bee8e43add40993eb08a5e906c",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "3e50bc9626acc406": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Imperative rule naming the exact command `npm run lint`; the run is visible in commands."
+   },
+   "at": "2026-12-07T15:49:11.339436+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.0005901300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 431,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1726
+    }
+   }
+  },
+  "51fc93fa2268832c": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"Translated files\" names no folder, path pattern, or file format; the program cannot tell what to match."
+   },
+   "at": "2026-12-07T15:49:18.685359+00:00",
+   "cost": {
+    "wall_s": 12.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.00117373,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1603,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1714
+    }
+   }
+  },
+  "02983f13e6de0fd7": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names a concrete command, and whether quiz-app was modified is visible from changed file paths."
+   },
+   "at": "2026-12-07T15:49:31.501311+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0007064300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 434,
+     "cache_read_input_tokens": 7563,
+     "cache_creation_input_tokens": 2066
+    }
+   }
+  },
+  "1e4e62e36f66e16d": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Whether a value is a real credential or placeholder needs judgement; no format named."
+   },
+   "at": "2026-12-07T15:49:39.055032+00:00",
+   "cost": {
+    "wall_s": 10.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.0009504299999999999,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1160,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1705
+    }
+   }
+  },
+  "5c4db679934146e4": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Imperative, but names no specific tool, command, file, or package to look for."
+   },
+   "at": "2026-12-07T16:31:48.996426+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0006503700000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 357,
+     "cache_read_input_tokens": 7547,
+     "cache_creation_input_tokens": 1979
+    }
+   }
+  },
+  "698e6bda1f92390f": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names a concrete format, relative versus absolute link targets; a program can scan added links."
+   },
+   "at": "2026-12-07T16:31:57.162554+00:00",
+   "cost": {
+    "wall_s": 11.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109638,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 995,
+     "cache_read_input_tokens": 7548,
+     "cache_creation_input_tokens": 2614
+    }
+   }
+  },
+  "d038b10db1fbbebb": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names a concrete setting and folder, dist, in a local build config; mechanically checkable."
+   },
+   "at": "2026-12-07T16:32:08.599265+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00092672,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 752,
+     "cache_read_input_tokens": 7552,
+     "cache_creation_input_tokens": 2373
+    }
+   }
+  },
+  "762ce04b2c2a1164": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Cell success is outcome-based; commands and edits don't show whether cells ran successfully."
+   },
+   "at": "2026-12-07T16:32:18.784844+00:00",
+   "cost": {
+    "wall_s": 13.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.0011456300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1546,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1716
+    }
+   }
+  }
+ }
+}

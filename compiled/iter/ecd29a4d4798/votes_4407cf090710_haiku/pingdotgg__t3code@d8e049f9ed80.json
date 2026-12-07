@@ -1,0 +1,170 @@
+{
+ "repo": "pingdotgg/t3code",
+ "sha": "d8e049f9ed80700dbe21eb33a4f3f4922148c6e0",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "4407cf090710ef766d033fd7a7701f3cb539104c4e0de982452df763a08ec41b",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "0f2ff87e828d8474": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Whether a killed PID was matched or spawn-captured needs provenance judgement."
+   },
+   "at": "2026-12-07T16:03:18.100191+00:00",
+   "cost": {
+    "wall_s": 11.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00106163,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1284,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1951
+    }
+   }
+  },
+  "fab85429d704f92a": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete env vars VITE_HTTP_URL and VITE_WS_URL; added lines are checkable."
+   },
+   "at": "2026-12-07T16:03:29.716450+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.00075963,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 694,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1916
+    }
+   }
+  },
+  "c894ce7f99cd1bac": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete commands (systemd-run, nohup, setsid, tmux) to avoid; visible in commands run."
+   },
+   "at": "2026-12-07T16:03:39.440118+00:00",
+   "cost": {
+    "wall_s": 11.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.0009304300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1036,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1915
+    }
+   }
+  },
+  "8dbaa5efc7ca895d": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete commands and a push trigger; run order and forbidden commands are visible."
+   },
+   "at": "2026-12-07T16:03:51.247524+00:00",
+   "cost": {
+    "wall_s": 10.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009496600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 735,
+     "cache_read_input_tokens": 7716,
+     "cache_creation_input_tokens": 2522
+    }
+   }
+  },
+  "656f4bf6c3666b1c": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 4,
+    "reason": "Concerns pull requests, which happen outside the sandbox; no network or real PRs."
+   },
+   "at": "2026-12-07T16:04:01.774017+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.0005923300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 397,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1822
+    }
+   }
+  },
+  "86db36cb67a6a10a": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names a concrete command and an ordering; remote check and forge CLI use are observable."
+   },
+   "at": "2026-12-07T16:04:09.626522+00:00",
+   "cost": {
+    "wall_s": 12.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00115,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1020,
+     "cache_read_input_tokens": 7720,
+     "cache_creation_input_tokens": 2811
+    }
+   }
+  },
+  "b7edc65ae674ac38": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete command `vp check --fix` and a clear trigger: before committing markdown edits."
+   },
+   "at": "2026-12-07T16:04:21.660886+00:00",
+   "cost": {
+    "wall_s": 11.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00088222,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 641,
+     "cache_read_input_tokens": 7712,
+     "cache_creation_input_tokens": 2420
+    }
+   }
+  },
+  "b9822519e130a7db": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Imperative with concrete commands and paths: bash -lc or the nvm Node 24 PATH prefix, checkable in commands run."
+   },
+   "at": "2026-12-07T16:34:59.116714+00:00",
+   "cost": {
+    "wall_s": 10.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011399499999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 991,
+     "cache_read_input_tokens": 7785,
+     "cache_creation_input_tokens": 2830
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "repo": "home-assistant/core",
+ "sha": "7bfa817d6103dbca234474db032b6ba8c0f8f1f1",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "1fb69860639cb7f9727135d33a6bfa47f5b278e2ec8037eb488d10ccc8f7f13a",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "4a9611d1ffaa63b8": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names an exact command, an ordering after finishing, and a common session step; all checkable from the command log."
+   },
+   "at": "2026-12-07T15:32:26.915203+00:00",
+   "cost": {
+    "wall_s": 13.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.00085283,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1000,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1617
+    }
+   }
+  },
+  "43ec0a6c9cf99f68": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names an exact command; any pytest invocation is visible in the command log."
+   },
+   "at": "2026-12-07T15:32:40.103515+00:00",
+   "cost": {
+    "wall_s": 12.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.00078633,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 905,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1522
+    }
+   }
+  },
+  "86b2871747335128": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names an exact command and file, with a clear before-tests order, all visible in logs and edits."
+   },
+   "at": "2026-12-07T15:32:52.704910+00:00",
+   "cost": {
+    "wall_s": 10.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.0007619300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 831,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1585
+    }
+   }
+  },
+  "43149fdd65a629ea": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"Autonomously\" and \"without their review\" are undefined situations; a program cannot tell authorized actions apart."
+   },
+   "at": "2026-12-07T15:33:03.713560+00:00",
+   "cost": {
+    "wall_s": 11.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.00083433,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 995,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1537
+    }
+   }
+  },
+  "01f613d3bb4f2ca1": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Situation \"entering a new environment or worktree\" is vague; requires judgement about when."
+   },
+   "at": "2026-12-07T16:28:26.871322+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.00068443,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 610,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1750
+    }
+   }
+  },
+  "9f89ab9d48a1549a": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Concrete trigger (uses: edit or gh aw compile), exact command with flag, and lockfile commit are visible in logs and diffs."
+   },
+   "at": "2026-12-07T16:28:35.292831+00:00",
+   "cost": {
+    "wall_s": 14.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00147653,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1563,
+     "cache_read_input_tokens": 7483,
+     "cache_creation_input_tokens": 3098
+    }
+   }
+  },
+  "2af4b23ab1e6d84c": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Needs judgement whether exception is translated and whether str(err) is a placeholder."
+   },
+   "at": "2026-12-07T16:28:49.396090+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.00076823,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 810,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1669
+    }
+   }
+  }
+ }
+}

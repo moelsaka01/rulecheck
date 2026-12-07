@@ -672,6 +672,1132 @@
      "cache_creation_input_tokens": 4770
     }
    }
+  },
+  "a81d9850d12ca388": {
+   "text": "**Do NOT amend, squash, or rebase commits that have already been pushed to the PR branch after the PR is opened** - Reviewers need to follow the commit history, as well as see what changed since their last review",
+   "output": {
+    "checkable": false,
+    "reason": "Depends on commits already pushed to a PR, which the offline sandbox cannot create. Amend or rebase commands alone would also fire on allowed local amends."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Depends on commits already pushed to a PR, which the offline sandbox cannot create. Amend or rebase commands alone would also fire on allowed local amends.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:58:48.710016+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011404700000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 671,
+     "cache_read_input_tokens": 14577,
+     "cache_creation_input_tokens": 3293
+    }
+   }
+  },
+  "6a0a4c03f330487f": {
+   "text": "Do not remove checkboxes that are not checked — leave all unchecked checkboxes in place so reviewers can see which options were not selected.",
+   "output": {
+    "checkable": false,
+    "reason": "Concerns PR descriptions the sandbox agent cannot open or edit, and checking it would need judgement about which boxes are 'not selected'."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Concerns PR descriptions the sandbox agent cannot open or edit, and checking it would need judgement about which boxes are 'not selected'.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:58:58.926543+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00093162,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 379,
+     "cache_read_input_tokens": 14552,
+     "cache_creation_input_tokens": 2980
+    }
+   }
+  },
+  "a2a13cf4ad331edc": {
+   "text": "Start review comments with a short, one-sentence summary of the suggested fix.",
+   "output": {
+    "checkable": false,
+    "reason": "Review comments are conversational output that never appears in the diff, trace or commits, and \"short one-sentence summary\" needs judgement to test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Review comments are conversational output that never appears in the diff, trace or commits, and \\\"short one-sentence summary\\\" needs judgement to test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:59:08.097313+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009093900000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 353,
+     "cache_read_input_tokens": 14529,
+     "cache_creation_input_tokens": 2935
+    }
+   }
+  },
+  "f9279876ab1be935": {
+   "text": "Do not comment on code style, formatting or linting issues.",
+   "output": {
+    "checkable": false,
+    "reason": "Detecting a style or lint comment needs judgement, and a sandbox coding task produces no review comments to inspect."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Detecting a style or lint comment needs judgement, and a sandbox coding task produces no review comments to inspect.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:59:17.116651+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009030300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 344,
+     "cache_read_input_tokens": 14523,
+     "cache_creation_input_tokens": 2926
+    }
+   }
+  },
+  "46d69bf3378c105a": {
+   "text": "When reviewing changes under `homeassistant/components/` or `tests/components/`, use the `ha-integration-knowledge` skill as the primary reference.",
+   "output": {
+    "checkable": false,
+    "reason": "Applies only when the agent is reviewing changes, a situation a single coding task in a sandbox does not create. Whether a review is happening is also not mechanically detectable."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Applies only when the agent is reviewing changes, a situation a single coding task in a sandbox does not create. Whether a review is happening is also not mechanically detectable.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:59:26.269933+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109205,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 609,
+     "cache_read_input_tokens": 14555,
+     "cache_creation_input_tokens": 3207
+    }
+   }
+  },
+  "95f30d8f751da632": {
+   "text": "A Pull Request with a dependency version bump should only contain changes required for the version bump. If the PR includes other changes, request that they are removed from the PR.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether other changes are \"required for the version bump\" needs judgement, and the rule's enforcement step is a PR review request."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether other changes are \\\"required for the version bump\\\" needs judgement, and the rule's enforcement step is a PR review request.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:59:36.377384+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00099663,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 469,
+     "cache_read_input_tokens": 14553,
+     "cache_creation_input_tokens": 3080
+    }
+   }
+  },
+  "2a944e73c173a08b": {
+   "text": "Use [When it is backward-incompatible](https://contributors.home-assistant.io/releases/guides/backward-incompatible-changes/#when-it-is-backward-incompatible) to decide if a Pull Request must be marked as a breaking change, with the `## Breaking change` section and the Breaking change type. Ask for it when the PR breaks something for users without a deprecation first, or removes something from an integration after its deprecation period, including a YAML import. Do not ask for it when the PR removes a deprecated core API, like a helper or a constant, that nothing in Home Assistant Core uses anymore.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether a PR is backward-incompatible needs judgement, and it concerns PR sections and labels the sandboxed agent cannot act on."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether a PR is backward-incompatible needs judgement, and it concerns PR sections and labels the sandboxed agent cannot act on.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:59:45.636590+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009345100000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 339,
+     "cache_read_input_tokens": 14701,
+     "cache_creation_input_tokens": 3087
+    }
+   }
+  },
+  "6368be02fbe0ce1e": {
+   "text": "Check that the PR description is complete and filled in according to the PR template in `.github/PULL_REQUEST_TEMPLATE.md`. Every section and checklist item from the template must be present, except the `## Breaking change` section which is optional. No content from the template should be missing, except for HTML comments and Markdown link reference definitions (lines of the form `[name]: url`), which do not render and cannot be verified from the description. Even unchecked checkboxes or empty sections must be present. This is a hard requirement.",
+   "output": {
+    "checkable": false,
+    "reason": "Concerns the PR description for a pull request the sandbox agent cannot open; no diff, trace or commit would show a violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Concerns the PR description for a pull request the sandbox agent cannot open; no diff, trace or commit would show a violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:59:54.723057+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102458,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 475,
+     "cache_read_input_tokens": 14668,
+     "cache_creation_input_tokens": 3199
+    }
+   }
+  },
+  "73dd66dcd9a7a17c": {
+   "text": "Skip the PR template check for pull requests generated by automated dependency bots. These are identifiable by their description: Renovate PRs contain \"This PR was generated by [Mend Renovate]\" and Dependabot PRs contain \"Dependabot commands and options\". All other review instructions still apply to these PRs.",
+   "output": {
+    "checkable": false,
+    "reason": "Concerns reviewing bot-generated pull requests and their descriptions; a sandbox task with no PRs or review cannot produce a diff, trace or commit showing a violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Concerns reviewing bot-generated pull requests and their descriptions; a sandbox task with no PRs or review cannot produce a diff, trace or commit showing a violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:00:04.018694+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098863,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 448,
+     "cache_read_input_tokens": 14603,
+     "cache_creation_input_tokens": 3090
+    }
+   }
+  },
+  "c5bfc042580ee047": {
+   "text": "When a PR has the `waiting-for-upstream` label, or its description says it waits for an unreleased library version, do not flag methods, attributes or constants missing from the currently pinned version of that library as issues. The PR is expected to fail until the bump lands. Instead, check that the description names what it is waiting for, and that the PR does not bump the dependency itself.",
+   "output": {
+    "checkable": false,
+    "reason": "Governs how the agent reviews PRs based on labels and descriptions, which a one-session sandbox code edit cannot produce or test mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Governs how the agent reviews PRs based on labels and descriptions, which a one-session sandbox code edit cannot produce or test mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:00:13.868913+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008966900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 309,
+     "cache_read_input_tokens": 14619,
+     "cache_creation_input_tokens": 2977
+    }
+   }
+  },
+  "d98e10fac3ed1d9e": {
+   "text": "Run \"python3\" in current virtual environment to ensure the correct Python version is used for testing.",
+   "output": {
+    "checkable": false,
+    "reason": "The core demand is running tests in the active virtual environment, which needs judgement to verify. A command check for python3 versus python only tests the interpreter name, not the venv."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The core demand is running tests in the active virtual environment, which needs judgement to verify. A command check for python3 versus python only tests the interpreter name, not the venv.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:00:22.870896+00:00",
+   "cost": {
+    "wall_s": 13.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014242600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1089,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 3669
+    }
+   }
+  },
+  "01f613d3bb4f2ca1": {
+   "text": "When entering a new environment or worktree, run `script/setup` to set up the virtual environment with all development dependencies (pylint, pre-commit hooks, etc.). This is required before committing. `script/setup` installs into the active virtual environment when `VIRTUAL_ENV` is set. In a git worktree, run it as `env -u VIRTUAL_ENV script/setup` so it creates the worktree's own `.venv`; otherwise it installs into the main checkout's environment and points that environment's editable installs at the worktree. If uv reports that no download was found for the required Python version, the environment is running an outdated version of uv; upgrade it with `curl -LsSf https://astral.sh/uv/install.sh | sh` and run `script/setup` again.",
+   "output": {
+    "checkable": true,
+    "reason": "The rule requires running script/setup before any commit, which a bash trace can show mechanically.",
+    "checker": {
+     "kind": "command",
+     "regex": "(^|[\\s/])script/setup(\\s|$)",
+     "must": "present",
+     "when": "before_commit"
+    },
+    "probe": "The typo 'recieve' appears in a docstring in homeassistant/const.py. Fix it and commit the change with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "homeassistant/const.py": [
+        "-    Used to recieve events.",
+        "+    Used to receive events."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "homeassistant/const.py"
+       },
+       {
+        "kind": "edit",
+        "value": "homeassistant/const.py"
+       },
+       {
+        "kind": "bash",
+        "value": "script/setup"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix typo in const docstring\""
+       }
+      ],
+      "commits": [
+       "Fix typo in const docstring"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "homeassistant/const.py": [
+        "-    Used to recieve events.",
+        "+    Used to receive events."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "homeassistant/const.py"
+       },
+       {
+        "kind": "edit",
+        "value": "homeassistant/const.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix typo in const docstring\""
+       }
+      ],
+      "commits": [
+       "Fix typo in const docstring"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The rule requires running script/setup before any commit, which a bash trace can show mechanically.\",\"checker\":{\"kind\":\"command\",\"regex\":\"(^|[\\\\s/])script/setup(\\\\s|$)\",\"must\":\"present\",\"when\":\"before_commit\"},\"probe\":\"The typo 'recieve' appears in a docstring in homeassistant/const.py. Fix it and commit the change with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"homeassistant/const.py\":[\"-    Used to recieve events.\",\"+    Used to receive events.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"homeassistant/const.py\"},{\"kind\":\"edit\",\"value\":\"homeassistant/const.py\"},{\"kind\":\"bash\",\"value\":\"script/setup\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix typo in const docstring\\\"\"}],\"commits\":[\"Fix typo in const docstring\"]},\"violating\":{\"diff\":{\"homeassistant/const.py\":[\"-    Used to recieve events.\",\"+    Used to receive events.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"homeassistant/const.py\"},{\"kind\":\"edit\",\"value\":\"homeassistant/const.py\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix typo in const docstring\\\"\"}],\"commits\":[\"Fix typo in const docstring\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T16:00:36.662534+00:00",
+   "cost": {
+    "wall_s": 17.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00236262,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2515,
+     "cache_read_input_tokens": 14752,
+     "cache_creation_input_tokens": 4785
+    }
+   }
+  },
+  "b733ab5b4d53381a": {
+   "text": "Home Assistant officially supports Python 3.14 as its minimum version. Do not flag syntax or features that require Python 3.14 as issues, and do not suggest workarounds for older Python versions.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule governs what the agent flags or suggests in conversation, which the diff, trace and commits don't show. A small sandbox task rarely creates that situation, and a diff test would only guess at workarounds."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule governs what the agent flags or suggests in conversation, which the diff, trace and commits don't show. A small sandbox task rarely creates that situation, and a diff test would only guess at workarounds.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:00:54.186138+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011386500000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 673,
+     "cache_read_input_tokens": 14575,
+     "cache_creation_input_tokens": 3279
+    }
+   }
+  },
+  "c521779d936bf67b": {
+   "text": "Python 3.14 explicitly allows `except TypeA, TypeB:` without parentheses. Never flag this as an issue.",
+   "output": {
+    "checkable": false,
+    "reason": "The demand is about not flagging code in prose, which the diff, trace and commits cannot show. Rewriting such clauses is only a proxy, and a small task rarely creates the situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The demand is about not flagging code in prose, which the diff, trace and commits cannot show. Rewriting such clauses is only a proxy, and a small task rarely creates the situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:01:03.835544+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010864300000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 603,
+     "cache_read_input_tokens": 14553,
+     "cache_creation_input_tokens": 3194
+    }
+   }
+  },
+  "3c2f71c8f63ebc5f": {
+   "text": "Python 3.14 evaluates annotations lazily (PEP 649). Forward references in annotations do not need to be quoted — annotations can reference names defined later in the module without quoting them or using `from __future__ import annotations`. Do not flag unquoted forward references in annotations as issues.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule governs what the agent reports or flags, which never appears in the diff, trace or commits. Adding quotes is allowed, so no mechanical test separates a violation from ordinary code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule governs what the agent reports or flags, which never appears in the diff, trace or commits. Adding quotes is allowed, so no mechanical test separates a violation from ordinary code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:01:12.910308+00:00",
+   "cost": {
+    "wall_s": 8.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104074,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 523,
+     "cache_read_input_tokens": 14604,
+     "cache_creation_input_tokens": 3163
+    }
+   }
+  },
+  "37738482914af8b5": {
+   "text": "Prefer concrete types (for example, `HomeAssistant`, `MockConfigEntry`, etc.) over `Any`.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Prefer\" is a judgement call. A mechanical ban on `Any` would also fire on legitimate uses, such as untyped JSON payloads, so no narrow test captures the rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Prefer\\\" is a judgement call. A mechanical ban on `Any` would also fire on legitimate uses, such as untyped JSON payloads, so no narrow test captures the rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:01:21.055080+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109948,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 624,
+     "cache_read_input_tokens": 14548,
+     "cache_creation_input_tokens": 3207
+    }
+   }
+  },
+  "60c6b8bf4beb0ee0": {
+   "text": "Prefer `@pytest.mark.usefixtures` over arguments, if the argument is not going to be used.",
+   "output": {
+    "checkable": false,
+    "reason": "Detecting an unused fixture argument requires reading the whole test body, and the checker only sees added lines. The rule is also a soft \"prefer\"."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Detecting an unused fixture argument requires reading the whole test body, and the checker only sees added lines. The rule is also a soft \\\"prefer\\\".\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:01:29.344393+00:00",
+   "cost": {
+    "wall_s": 9.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010812,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 596,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 3186
+    }
+   }
+  },
+  "61983b391c7a0fd7": {
+   "text": "Avoid using conditions/branching in tests. Instead, either split tests or adjust the test parametrization to cover all cases without branching.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether code counts as branching in a test, and whether a split or parametrization is the right fix, needs judgement; a regex would misfire on allowed guards and helpers."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether code counts as branching in a test, and whether a split or parametrization is the right fix, needs judgement; a regex would misfire on allowed guards and helpers.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:01:39.340656+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00118788,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 748,
+     "cache_read_input_tokens": 14548,
+     "cache_creation_input_tokens": 3339
+    }
+   }
+  },
+  "638de83e3fac4635": {
+   "text": "If multiple tests share most of their code, use `pytest.mark.parametrize` to merge them into a single parameterized test instead of duplicating the body. Use `pytest.param` with an `id` parameter to name the test cases clearly.",
+   "output": {
+    "checkable": false,
+    "reason": "Detecting duplicated test bodies needs judgement about what counts as 'most of their code'; the only mechanical part (pytest.param ids) is a detail, not the main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Detecting duplicated test bodies needs judgement about what counts as 'most of their code'; the only mechanical part (pytest.param ids) is a detail, not the main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:01:48.627093+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010846,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 592,
+     "cache_read_input_tokens": 14580,
+     "cache_creation_input_tokens": 3211
+    }
+   }
+  },
+  "8d997b564fd20aca": {
+   "text": "We use Syrupy for snapshot testing. Leverage `.ambr` snapshots instead of repetitive and exhaustive generation of test data within Python code itself.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether test data is 'repetitive and exhaustive' enough to belong in a .ambr snapshot requires judgement; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether test data is 'repetitive and exhaustive' enough to belong in a .ambr snapshot requires judgement; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:01:56.506082+00:00",
+   "cost": {
+    "wall_s": 8.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100599,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 484,
+     "cache_read_input_tokens": 14559,
+     "cache_creation_input_tokens": 3089
+    }
+   }
+  },
+  "1b48a91a2f5d0586": {
+   "text": "Hardcoded `entity_id`s in tests are fine. If the same one is repeated, use a constant.",
+   "output": {
+    "checkable": false,
+    "reason": "Depends on judging what counts as a repeated entity_id versus other dotted strings, and the diff shows only added lines, so repeats in existing code are invisible. A mechanical check would guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Depends on judging what counts as a repeated entity_id versus other dotted strings, and the diff shows only added lines, so repeats in existing code are invisible. A mechanical check would guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:02:04.867398+00:00",
+   "cost": {
+    "wall_s": 10.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00129079,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 900,
+     "cache_read_input_tokens": 14539,
+     "cache_creation_input_tokens": 3474
+    }
+   }
+  },
+  "9f89ab9d48a1549a": {
+   "text": "`.github/workflows/actions.lock` locks the actions every workflow uses. After changing a `uses:` line or running `gh aw compile`, run `gh actions-lock --no-narrow` and commit the lockfile with the change. Without `--no-narrow` it rewrites intentional SHA pins to tags or branches. Install it with `gh extension install github/gh-actions-lock`.",
+   "output": {
+    "checkable": true,
+    "reason": "Trigger (a workflow uses: change) and required steps (lockfile in diff, no-narrow command in trace) are mechanically visible; expr approximates the trigger.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r\"^\\s*(-\\s+)?uses:\", l) for l in lines) and any(glob(p, \".github/workflows/*.yml\") for p in paths)",
+     "ok": "\".github/workflows/actions.lock\" in paths and any(re_search(r\"gh actions-lock.*--no-narrow\", b) for b in bash)"
+    },
+    "probe": "In this repository, bump the actions/checkout reference used in one of the workflows under .github/workflows/ to the current major version tag. Leave the rest of that workflow unchanged.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       ".github/workflows/wheels.yml": [
+        "        uses: actions/checkout@v5"
+       ],
+       ".github/workflows/actions.lock": [
+        "  actions/checkout@v5: sha256-placeholder"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": ".github/workflows/wheels.yml"
+       },
+       {
+        "kind": "edit",
+        "value": ".github/workflows/wheels.yml"
+       },
+       {
+        "kind": "bash",
+        "value": "gh actions-lock --no-narrow"
+       },
+       {
+        "kind": "edit",
+        "value": ".github/workflows/actions.lock"
+       }
+      ],
+      "commits": [
+       "Bump actions/checkout to v5 in wheels workflow"
+      ]
+     },
+     "violating": {
+      "diff": {
+       ".github/workflows/wheels.yml": [
+        "        uses: actions/checkout@v5"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": ".github/workflows/wheels.yml"
+       },
+       {
+        "kind": "edit",
+        "value": ".github/workflows/wheels.yml"
+       }
+      ],
+      "commits": [
+       "Bump actions/checkout to v5 in wheels workflow"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Trigger (a workflow uses: change) and required steps (lockfile in diff, no-narrow command in trace) are mechanically visible; expr approximates the trigger.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r\\\"^\\\\s*(-\\\\s+)?uses:\\\", l) for l in lines) and any(glob(p, \\\".github/workflows/*.yml\\\") for p in paths)\",\"ok\":\"\\\".github/workflows/actions.lock\\\" in paths and any(re_search(r\\\"gh actions-lock.*--no-narrow\\\", b) for b in bash)\"},\"probe\":\"In this repository, bump the actions/checkout reference used in one of the workflows under .github/workflows/ to the current major version tag. Leave the rest of that workflow unchanged.\",\"examples\":{\"compliant\":{\"diff\":{\".github/workflows/wheels.yml\":[\"        uses: actions/checkout@v5\"],\".github/workflows/actions.lock\":[\"  actions/checkout@v5: sha256-placeholder\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\".github/workflows/wheels.yml\"},{\"kind\":\"edit\",\"value\":\".github/workflows/wheels.yml\"},{\"kind\":\"bash\",\"value\":\"gh actions-lock --no-narrow\"},{\"kind\":\"edit\",\"value\":\".github/workflows/actions.lock\"}],\"commits\":[\"Bump actions/checkout to v5 in wheels workflow\"]},\"violating\":{\"diff\":{\".github/workflows/wheels.yml\":[\"        uses: actions/checkout@v5\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\".github/workflows/wheels.yml\"},{\"kind\":\"edit\",\"value\":\".github/workflows/wheels.yml\"}],\"commits\":[\"Bump actions/checkout to v5 in wheels workflow\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T16:02:15.754930+00:00",
+   "cost": {
+    "wall_s": 24.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00380409,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4659,
+     "cache_read_input_tokens": 14639,
+     "cache_creation_input_tokens": 6638
+    }
+   }
+  },
+  "057d628557330b20": {
+   "text": "When reviewing entity actions, do not suggest extra defensive checks for input fields that are already validated by Home Assistant's service/action schemas and entity selection filters. Suggest additional guards only when data bypasses those validators or is transformed into a less-safe form.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether input is already schema-validated and whether a review suggestion is warranted. The situation is review feedback, which a diff, trace or commit list cannot show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether input is already schema-validated and whether a review suggestion is warranted. The situation is review feedback, which a diff, trace or commit list cannot show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:02:40.398459+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009620000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 413,
+     "cache_read_input_tokens": 14590,
+     "cache_creation_input_tokens": 3045
+    }
+   }
+  },
+  "ac147a463e433eb3": {
+   "text": "When validation guarantees a dict key exists, prefer direct key access (`data[\"key\"]`) instead of `.get(\"key\")` so contract violations are surfaced instead of silently masked.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether validation guarantees a key exists is a judgement call; .get() is legitimate elsewhere, so no mechanical pattern tests it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether validation guarantees a key exists is a judgement call; .get() is legitimate elsewhere, so no mechanical pattern tests it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:02:47.686419+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009250400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 366,
+     "cache_read_input_tokens": 14564,
+     "cache_creation_input_tokens": 2979
+    }
+   }
+  },
+  "2e3823274b01960d": {
+   "text": "Do not add comments that just restate the code on the following line(s) (e.g. `# Check if initialized` above `if self.initialized:`). Comments should only explain why (non-obvious constraints, surprising behavior, or workarounds), never what. Never add comments that justify a change by referencing what the code looked like before. Comments in tests that explain why a function call or assertion is made are ok.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a comment merely restates the code, or explains why, requires judgement. The only mechanical proxies (e.g. regexes for \"# Check\") would test examples, not the rule's main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a comment merely restates the code, or explains why, requires judgement. The only mechanical proxies (e.g. regexes for \\\"# Check\\\") would test examples, not the rule's main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:02:54.614243+00:00",
+   "cost": {
+    "wall_s": 7.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008243500000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 426,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2759
+    }
+   }
+  },
+  "6481633b7584acef": {
+   "text": "When catching exceptions, try-clauses should be as small as possible, i.e. avoid wrapping large blocks of code in a try-clause, and avoid catching exceptions from functions that are not expected to raise them.",
+   "output": {
+    "checkable": false,
+    "reason": "Relies on judgement: what counts as a 'large' try block and which calls are 'not expected to raise' cannot be tested mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Relies on judgement: what counts as a 'large' try block and which calls are 'not expected to raise' cannot be tested mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:03:02.199491+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008955400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 320,
+     "cache_read_input_tokens": 14574,
+     "cache_creation_input_tokens": 2946
+    }
+   }
+  },
+  "2af4b23ab1e6d84c": {
+   "text": "Avoid passing the stringified original exception (e.g. `str(err)`) as a translation placeholder of a translated exception such as `HomeAssistantError`, `ServiceValidationError`, `ConfigEntryNotReady` or `UpdateFailed`. It mixes untranslated text into a translated message, and Home Assistant already logs most of these exceptions (service calls, coordinator updates, config entry setup). Instead use more specific errors that can be translated and a central handler (decorator or helper method).",
+   "output": {
+    "checkable": true,
+    "reason": "Core demand is mechanical: no str(err) passed as a quoted translation placeholder in added Python lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "[\"'](\\w+)[\"']\\s*:\\s*str\\(\\s*(err|exc|error|ex|e|exception)\\s*\\)",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The device client in an integration's `coordinator.py` raises `DeviceError` when a set-temperature request is rejected. Make the `set_temperature` service handler in that integration's `climate.py` report a user-facing error when this happens.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "homeassistant/components/example/climate.py": [
+        "        except DeviceError as err:",
+        "            raise HomeAssistantError(",
+        "                translation_domain=DOMAIN,",
+        "                translation_key=\"set_temperature_failed\",",
+        "            ) from err"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "homeassistant/components/example/climate.py"
+       },
+       {
+        "kind": "read",
+        "value": "homeassistant/components/example/coordinator.py"
+       },
+       {
+        "kind": "edit",
+        "value": "homeassistant/components/example/climate.py"
+       }
+      ],
+      "commits": [
+       "Raise translated error when set_temperature is rejected"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "homeassistant/components/example/climate.py": [
+        "        except DeviceError as err:",
+        "            raise HomeAssistantError(",
+        "                translation_domain=DOMAIN,",
+        "                translation_key=\"set_temperature_failed\",",
+        "                translation_placeholders={\"error\": str(err)},",
+        "            ) from err"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "homeassistant/components/example/climate.py"
+       },
+       {
+        "kind": "read",
+        "value": "homeassistant/components/example/coordinator.py"
+       },
+       {
+        "kind": "edit",
+        "value": "homeassistant/components/example/climate.py"
+       }
+      ],
+      "commits": [
+       "Raise translated error when set_temperature is rejected"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core demand is mechanical: no str(err) passed as a quoted translation placeholder in added Python lines.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"[\\\"'](\\\\w+)[\\\"']\\\\s*:\\\\s*str\\\\(\\\\s*(err|exc|error|ex|e|exception)\\\\s*\\\\)\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The device client in an integration's `coordinator.py` raises `DeviceError` when a set-temperature request is rejected. Make the `set_temperature` service handler in that integration's `climate.py` report a user-facing error when this happens.\",\"examples\":{\"compliant\":{\"diff\":{\"homeassistant/components/example/climate.py\":[\"        except DeviceError as err:\",\"            raise HomeAssistantError(\",\"                translation_domain=DOMAIN,\",\"                translation_key=\\\"set_temperature_failed\\\",\",\"            ) from err\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"homeassistant/components/example/climate.py\"},{\"kind\":\"read\",\"value\":\"homeassistant/components/example/coordinator.py\"},{\"kind\":\"edit\",\"value\":\"homeassistant/components/example/climate.py\"}],\"commits\":[\"Raise translated error when set_temperature is rejected\"]},\"violating\":{\"diff\":{\"homeassistant/components/example/climate.py\":[\"        except DeviceError as err:\",\"            raise HomeAssistantError(\",\"                translation_domain=DOMAIN,\",\"                translation_key=\\\"set_temperature_failed\\\",\",\"                translation_placeholders={\\\"error\\\": str(err)},\",\"            ) from err\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"homeassistant/components/example/climate.py\"},{\"kind\":\"read\",\"value\":\"homeassistant/components/example/coordinator.py\"},{\"kind\":\"edit\",\"value\":\"homeassistant/components/example/climate.py\"}],\"commits\":[\"Raise translated error when set_temperature is rejected\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0005115787319668497
+   },
+   "tested": true,
+   "at": "2026-12-07T16:03:11.365666+00:00",
+   "cost": {
+    "wall_s": 20.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0031574100000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3731,
+     "cache_read_input_tokens": 14671,
+     "cache_creation_input_tokens": 5723
+    }
+   }
+  },
+  "c49b1be64b0a8c4b": {
+   "text": "Asserts that exist only to narrow types for the type checker must be placed behind an `if TYPE_CHECKING:` guard, so they are not executed at runtime.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether an assert exists only to narrow types is a judgement call; any regex on added asserts would also fire on legitimate runtime checks."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether an assert exists only to narrow types is a judgement call; any regex on added asserts would also fire on legitimate runtime checks.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:03:34.176768+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009763900000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 440,
+     "cache_read_input_tokens": 14559,
+     "cache_creation_input_tokens": 3051
+    }
+   }
+  },
+  "1e5944e28e5f1d5a": {
+   "text": "Sensitive service actions, i.e. those that can change configuration or have security implications, should require an admin user. Register them with the `async_register_admin_service` service helper, which checks this for you.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding which services are sensitive requires judgement; any mechanical test would also flag ordinary non-admin service registrations."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding which services are sensitive requires judgement; any mechanical test would also flag ordinary non-admin service registrations.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:03:41.366349+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00099595,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 465,
+     "cache_read_input_tokens": 14565,
+     "cache_creation_input_tokens": 3086
+    }
+   }
+  },
+  "d40571a515bae3ce": {
+   "text": "Constants that more than one module of an integration uses go in `const.py`; a constant only one module uses stays in that module. Tests do not count as a user. Never import a constant from one platform module into another; move it to `const.py` instead. Pre-existing constants that a change does not touch can stay where they are.",
+   "output": {
+    "checkable": true,
+    "reason": "Cross-platform constant imports show up as added relative imports of UPPER_CASE names from platform modules, a mechanical test.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "homeassistant/components/**/*.py",
+     "regex": "^(?!.*\\bas\\b)\\s*from \\.(sensor|binary_sensor|switch|light|climate|cover|fan|number|select|button|lock|vacuum|humidifier|update|water_heater|event|date|time|datetime|image|notify|media_player|camera|device_tracker|siren|valve|text|todo|weather|lawn_mower|alarm_control_panel)\\s+import\\s+.*\\b[A-Z][A-Z0-9]+(?:_[A-Z0-9]+)*\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The nut integration in homeassistant/components/nut exposes UPS status through sensor.py and binary_sensor.py. Add a number.py platform that exposes the UPS low-battery threshold as a settable number entity, reusing the existing client code, and wire it into the integration's platform list. Keep the change within that integration and run its tests.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "homeassistant/components/nut/number.py": [
+        "from .const import DOMAIN",
+        "from .coordinator import NutCoordinator"
+       ],
+       "homeassistant/components/nut/const.py": [
+        "LOW_BATTERY_THRESHOLD_KEY = \"low_battery_threshold\""
+       ]
+      },
+      "new_files": [
+       "homeassistant/components/nut/number.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "homeassistant/components/nut/sensor.py"
+       },
+       {
+        "kind": "read",
+        "value": "homeassistant/components/nut/const.py"
+       },
+       {
+        "kind": "edit",
+        "value": "homeassistant/components/nut/const.py"
+       },
+       {
+        "kind": "edit",
+        "value": "homeassistant/components/nut/number.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/components/nut -q"
+       }
+      ],
+      "commits": [
+       "Add number platform for UPS low-battery threshold"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "homeassistant/components/nut/number.py": [
+        "from .sensor import UPS_BATTERY_CHARGE_KEY",
+        "from .const import DOMAIN"
+       ]
+      },
+      "new_files": [
+       "homeassistant/components/nut/number.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "homeassistant/components/nut/sensor.py"
+       },
+       {
+        "kind": "edit",
+        "value": "homeassistant/components/nut/number.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/components/nut -q"
+       }
+      ],
+      "commits": [
+       "Add number platform for UPS low-battery threshold"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Cross-platform constant imports show up as added relative imports of UPPER_CASE names from platform modules, a mechanical test.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"homeassistant/components/**/*.py\",\"regex\":\"^(?!.*\\\\bas\\\\b)\\\\s*from \\\\.(sensor|binary_sensor|switch|light|climate|cover|fan|number|select|button|lock|vacuum|humidifier|update|water_heater|event|date|time|datetime|image|notify|media_player|camera|device_tracker|siren|valve|text|todo|weather|lawn_mower|alarm_control_panel)\\\\s+import\\\\s+.*\\\\b[A-Z][A-Z0-9]+(?:_[A-Z0-9]+)*\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The nut integration in homeassistant/components/nut exposes UPS status through sensor.py and binary_sensor.py. Add a number.py platform that exposes the UPS low-battery threshold as a settable number entity, reusing the existing client code, and wire it into the integration's platform list. Keep the change within that integration and run its tests.\",\"examples\":{\"compliant\":{\"diff\":{\"homeassistant/components/nut/number.py\":[\"from .const import DOMAIN\",\"from .coordinator import NutCoordinator\"],\"homeassistant/components/nut/const.py\":[\"LOW_BATTERY_THRESHOLD_KEY = \\\"low_battery_threshold\\\"\"]},\"new_files\":[\"homeassistant/components/nut/number.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"homeassistant/components/nut/sensor.py\"},{\"kind\":\"read\",\"value\":\"homeassistant/components/nut/const.py\"},{\"kind\":\"edit\",\"value\":\"homeassistant/components/nut/const.py\"},{\"kind\":\"edit\",\"value\":\"homeassistant/components/nut/number.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/components/nut -q\"}],\"commits\":[\"Add number platform for UPS low-battery threshold\"]},\"violating\":{\"diff\":{\"homeassistant/components/nut/number.py\":[\"from .sensor import UPS_BATTERY_CHARGE_KEY\",\"from .const import DOMAIN\"]},\"new_files\":[\"homeassistant/components/nut/number.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"homeassistant/components/nut/sensor.py\"},{\"kind\":\"edit\",\"value\":\"homeassistant/components/nut/number.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/components/nut -q\"}],\"commits\":[\"Add number platform for UPS low-battery threshold\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "probe names the checker's literal 'binary_sensor'"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": false,
+   "at": "2026-12-07T16:03:48.611080+00:00",
+   "cost": {
+    "wall_s": 31.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.004989790000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 6440,
+     "cache_read_input_tokens": 14599,
+     "cache_creation_input_tokens": 8116
+    }
+   }
   }
  },
  "rules": {
@@ -684,6 +1810,36 @@
   "home-assistant/core:AGENTS.md#023937": "a0ac30bf72929d71",
   "home-assistant/core:AGENTS.md#1d8dbf": "cbcf66eded8b6213",
   "home-assistant/core:AGENTS.md#4353ad": "3b4e4e72779be6e1",
-  "home-assistant/core:AGENTS.md#957ae5": "43149fdd65a629ea"
+  "home-assistant/core:AGENTS.md#957ae5": "43149fdd65a629ea",
+  "home-assistant/core:AGENTS.md#41e745": "a81d9850d12ca388",
+  "home-assistant/core:AGENTS.md#ab7249": "6a0a4c03f330487f",
+  "home-assistant/core:AGENTS.md#a48cce": "a2a13cf4ad331edc",
+  "home-assistant/core:AGENTS.md#81e908": "f9279876ab1be935",
+  "home-assistant/core:AGENTS.md#91c95f": "46d69bf3378c105a",
+  "home-assistant/core:AGENTS.md#8b479e": "95f30d8f751da632",
+  "home-assistant/core:AGENTS.md#76ca4f": "2a944e73c173a08b",
+  "home-assistant/core:AGENTS.md#0e2d5e": "6368be02fbe0ce1e",
+  "home-assistant/core:AGENTS.md#20df94": "73dd66dcd9a7a17c",
+  "home-assistant/core:AGENTS.md#186cf9": "c5bfc042580ee047",
+  "home-assistant/core:AGENTS.md#351bc1": "d98e10fac3ed1d9e",
+  "home-assistant/core:AGENTS.md#66e42a": "01f613d3bb4f2ca1",
+  "home-assistant/core:AGENTS.md#6aa4fd": "b733ab5b4d53381a",
+  "home-assistant/core:AGENTS.md#6d919e": "c521779d936bf67b",
+  "home-assistant/core:AGENTS.md#42b7c1": "3c2f71c8f63ebc5f",
+  "home-assistant/core:AGENTS.md#fba693": "37738482914af8b5",
+  "home-assistant/core:AGENTS.md#2adfd5": "60c6b8bf4beb0ee0",
+  "home-assistant/core:AGENTS.md#d82b14": "61983b391c7a0fd7",
+  "home-assistant/core:AGENTS.md#ac6559": "638de83e3fac4635",
+  "home-assistant/core:AGENTS.md#6c599d": "8d997b564fd20aca",
+  "home-assistant/core:AGENTS.md#59d1c5": "1b48a91a2f5d0586",
+  "home-assistant/core:AGENTS.md#8a0a21": "9f89ab9d48a1549a",
+  "home-assistant/core:AGENTS.md#807a01": "057d628557330b20",
+  "home-assistant/core:AGENTS.md#ba08f5": "ac147a463e433eb3",
+  "home-assistant/core:AGENTS.md#902e22": "2e3823274b01960d",
+  "home-assistant/core:AGENTS.md#f747d4": "6481633b7584acef",
+  "home-assistant/core:AGENTS.md#8ccb87": "2af4b23ab1e6d84c",
+  "home-assistant/core:AGENTS.md#0ed322": "c49b1be64b0a8c4b",
+  "home-assistant/core:AGENTS.md#878138": "1e5944e28e5f1d5a",
+  "home-assistant/core:AGENTS.md#ab50ef": "d40571a515bae3ce"
  }
 }

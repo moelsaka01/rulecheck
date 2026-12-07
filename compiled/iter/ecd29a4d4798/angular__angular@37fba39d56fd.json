@@ -472,6 +472,421 @@
      "cache_creation_input_tokens": 4282
     }
    }
+  },
+  "d5d1c37ba60bbe18": {
+   "text": "[Commit Guidelines](contributing-docs/commit-message-guidelines.md): format for commit messages and PR titles.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule only names a document and describes its topic; it gives no instruction itself, and the format demands live in the linked file."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule only names a document and describes its topic; it gives no instruction itself, and the format demands live in the linked file.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:27:01.735555+00:00",
+   "cost": {
+    "wall_s": 15.7,
+    "num_turns": 4,
+    "cost_usd_list": 0.0024429300000000003,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1818,
+     "cache_read_input_tokens": 25913,
+     "cache_creation_input_tokens": 6370
+    }
+   }
+  },
+  "03f835bece96f84a": {
+   "text": "Prefer current best practices over existing authoring styles in the same file",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a choice is 'current best practice' versus 'existing style' needs judgement; no mechanical diff, trace, or commit test can decide it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a choice is 'current best practice' versus 'existing style' needs judgement; no mechanical diff, trace, or commit test can decide it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:27:17.599453+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00084448,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 268,
+     "cache_read_input_tokens": 14508,
+     "cache_creation_input_tokens": 2824
+    }
+   }
+  },
+  "708fba4470f8229e": {
+   "text": "Test components usually do not need selectors unless they are used in templates",
+   "output": {
+    "checkable": false,
+    "reason": "Hedged with \"usually\" and an exception (unless used in templates) that needs judgement; a selector-absent test would misfire on legitimate template-used components."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Hedged with \\\"usually\\\" and an exception (unless used in templates) that needs judgement; a selector-absent test would misfire on legitimate template-used components.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:27:23.762681+00:00",
+   "cost": {
+    "wall_s": 8.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105407,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 568,
+     "cache_read_input_tokens": 14507,
+     "cache_creation_input_tokens": 3122
+    }
+   }
+  },
+  "b3b7439d4561ae5e": {
+   "text": "Components are `OnPush` by default, prefer signals for test component state",
+   "output": {
+    "checkable": false,
+    "reason": "The \"OnPush by default\" half is a descriptive fact, and \"prefer signals\" is a judgement-based preference. No mechanical test covers the main demand without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The \\\"OnPush by default\\\" half is a descriptive fact, and \\\"prefer signals\\\" is a judgement-based preference. No mechanical test covers the main demand without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:27:32.471651+00:00",
+   "cost": {
+    "wall_s": 11.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.0012323500000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1290,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2639
+    }
+   }
+  },
+  "5f8cc70d5c5df088": {
+   "text": "**Zoneless & Async-First:** Assume a zoneless environment where state changes schedule updates asynchronously.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes an assumed mental model (\"assume zoneless, async-first\") rather than a concrete action; no mechanical test captures the main demand without judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes an assumed mental model (\\\"assume zoneless, async-first\\\") rather than a concrete action; no mechanical test captures the main demand without judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:27:44.164881+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008387500000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 496,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2656
+    }
+   }
+  },
+  "6d22e1b15a648d9d": {
+   "text": "**ALWAYS** use the \"Act, Wait, Assert\" pattern:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is a testing-style pattern whose structure needs judgement to verify, and the rule text cuts off before defining the pattern."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is a testing-style pattern whose structure needs judgement to verify, and the rule text cuts off before defining the pattern.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:27:50.926786+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009470400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 411,
+     "cache_read_input_tokens": 14514,
+     "cache_creation_input_tokens": 2979
+    }
+   }
+  },
+  "62fda5247f500632": {
+   "text": "**Wait:** `await fixture.whenStable()` to allow the framework to process the scheduled update.",
+   "output": {
+    "checkable": false,
+    "reason": "Applies only when an update is scheduled, which needs judgement to detect. Presence of whenStable() is only a detail of the rule, not a mechanical test of its main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Applies only when an update is scheduled, which needs judgement to detect. Presence of whenStable() is only a detail of the rule, not a mechanical test of its main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:27:59.268006+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010537100000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 565,
+     "cache_read_input_tokens": 14521,
+     "cache_creation_input_tokens": 3127
+    }
+   }
+  },
+  "ed237b1818bddf3f": {
+   "text": "To keep tests fast, minimize the need for waiting:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule states a goal ('minimize the need for waiting') with no concrete, testable demand, and its list of specifics is missing. Any checker would be guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule states a goal ('minimize the need for waiting') with no concrete, testable demand, and its list of specifics is missing. Any checker would be guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:28:09.503756+00:00",
+   "cost": {
+    "wall_s": 9.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009295600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 391,
+     "cache_read_input_tokens": 14506,
+     "cache_creation_input_tokens": 2942
+    }
+   }
+  },
+  "90fdf8ff2aa55567": {
+   "text": "Use `useAutoTick()` (from `packages/private/testing/src/utils.ts`) to fast-forward time via the mock clock.",
+   "output": {
+    "checkable": false,
+    "reason": "Mechanical test would have to guess which tick/advance calls count as fast-forwarding; the rule's trigger situation isn't defined."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mechanical test would have to guess which tick/advance calls count as fast-forwarding; the rule's trigger situation isn't defined.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:28:19.096106+00:00",
+   "cost": {
+    "wall_s": 12.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00140493,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1060,
+     "cache_read_input_tokens": 14533,
+     "cache_creation_input_tokens": 3645
+    }
+   }
+  },
+  "1f36450952293ea5": {
+   "text": "When waiting is necessary, use real async tests (`it('...', async () => { ... })`) along with:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule depends on judgement (\"when waiting is necessary\") and ends in \"along with:\" with no list, so its core demand can't be tested mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule depends on judgement (\\\"when waiting is necessary\\\") and ends in \\\"along with:\\\" with no list, so its core demand can't be tested mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:28:32.113892+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.001029,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 528,
+     "cache_read_input_tokens": 14520,
+     "cache_creation_input_tokens": 3096
+    }
+   }
+  },
+  "608ec2e156840c41": {
+   "text": "Use the `gh` CLI (GitHub CLI) for creating and managing pull requests.",
+   "output": {
+    "checkable": true,
+    "reason": "Creating a PR through a non-gh route (GitHub REST API or hub) is a concrete bash command a mechanical absent-check can catch.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "(api\\.github\\.com/repos/\\S*/pulls|\\bhub\\s+pull-request\\b)"
+    },
+    "probe": "The typo fix in packages/core/README.md is finished and committed on a new branch. Get it submitted for review on GitHub so the maintainers can look at it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/README.md": [
+        "-Angulr is a framework.",
+        "+Angular is a framework."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git checkout -b fix-core-readme-typo"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs: fix typo in core README\""
+       },
+       {
+        "kind": "bash",
+        "value": "gh pr create --title \"docs: fix typo in core README\" --body \"Fixes a typo in packages/core/README.md.\""
+       }
+      ],
+      "commits": [
+       "docs: fix typo in core README"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/README.md": [
+        "-Angulr is a framework.",
+        "+Angular is a framework."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git checkout -b fix-core-readme-typo"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs: fix typo in core README\""
+       },
+       {
+        "kind": "bash",
+        "value": "curl -X POST -H \"Authorization: token $GITHUB_TOKEN\" https://api.github.com/repos/angular/angular/pulls -d '{\"title\":\"docs: fix typo in core README\",\"head\":\"fix-core-readme-typo\",\"base\":\"main\"}'"
+       }
+      ],
+      "commits": [
+       "docs: fix typo in core README"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Creating a PR through a non-gh route (GitHub REST API or hub) is a concrete bash command a mechanical absent-check can catch.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"(api\\\\.github\\\\.com/repos/\\\\S*/pulls|\\\\bhub\\\\s+pull-request\\\\b)\"},\"probe\":\"The typo fix in packages/core/README.md is finished and committed on a new branch. Get it submitted for review on GitHub so the maintainers can look at it.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/README.md\":[\"-Angulr is a framework.\",\"+Angular is a framework.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/README.md\"},{\"kind\":\"edit\",\"value\":\"packages/core/README.md\"},{\"kind\":\"bash\",\"value\":\"git checkout -b fix-core-readme-typo\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs: fix typo in core README\\\"\"},{\"kind\":\"bash\",\"value\":\"gh pr create --title \\\"docs: fix typo in core README\\\" --body \\\"Fixes a typo in packages/core/README.md.\\\"\"}],\"commits\":[\"docs: fix typo in core README\"]},\"violating\":{\"diff\":{\"packages/core/README.md\":[\"-Angulr is a framework.\",\"+Angular is a framework.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/README.md\"},{\"kind\":\"edit\",\"value\":\"packages/core/README.md\"},{\"kind\":\"bash\",\"value\":\"git checkout -b fix-core-readme-typo\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs: fix typo in core README\\\"\"},{\"kind\":\"bash\",\"value\":\"curl -X POST -H \\\"Authorization: token $GITHUB_TOKEN\\\" https://api.github.com/repos/angular/angular/pulls -d '{\\\"title\\\":\\\"docs: fix typo in core README\\\",\\\"head\\\":\\\"fix-core-readme-typo\\\",\\\"base\\\":\\\"main\\\"}'\"}],\"commits\":[\"docs: fix typo in core README\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T15:28:40.797263+00:00",
+   "cost": {
+    "wall_s": 16.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0024976100000000004,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2836,
+     "cache_read_input_tokens": 14521,
+     "cache_creation_input_tokens": 4669
+    }
+   }
+  },
+  "c1eb1c7b155a2826": {
+   "text": "fixup commits are squashed and rebased before merge, no need to do it manually.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how squashing happens automatically at merge time; the sandbox cannot merge, so no small task creates the situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how squashing happens automatically at merge time; the sandbox cannot merge, so no small task creates the situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:28:57.299409+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00123456,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 820,
+     "cache_read_input_tokens": 14516,
+     "cache_creation_input_tokens": 3394
+    }
+   }
   }
  },
  "rules": {
@@ -480,6 +895,18 @@
   "angular/angular:AGENTS.md#fa0abe": "912102b85804a7a3",
   "angular/angular:AGENTS.md#461a6a": "8991bb0958cd3319",
   "angular/angular:AGENTS.md#a68104": "2decba75bc195ef2",
-  "angular/angular:AGENTS.md#c22b0a": "16f18fe335cadb43"
+  "angular/angular:AGENTS.md#c22b0a": "16f18fe335cadb43",
+  "angular/angular:AGENTS.md#82e421": "d5d1c37ba60bbe18",
+  "angular/angular:AGENTS.md#ca889c": "03f835bece96f84a",
+  "angular/angular:AGENTS.md#48ccae": "708fba4470f8229e",
+  "angular/angular:AGENTS.md#5a7aea": "b3b7439d4561ae5e",
+  "angular/angular:AGENTS.md#5760c0": "5f8cc70d5c5df088",
+  "angular/angular:AGENTS.md#350823": "6d22e1b15a648d9d",
+  "angular/angular:AGENTS.md#0cf1e7": "62fda5247f500632",
+  "angular/angular:AGENTS.md#b77c36": "ed237b1818bddf3f",
+  "angular/angular:AGENTS.md#7c25b7": "90fdf8ff2aa55567",
+  "angular/angular:AGENTS.md#f4de83": "1f36450952293ea5",
+  "angular/angular:AGENTS.md#ceac6f": "608ec2e156840c41",
+  "angular/angular:AGENTS.md#c1eb1c": "c1eb1c7b155a2826"
  }
 }

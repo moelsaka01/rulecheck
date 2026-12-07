@@ -472,6 +472,1049 @@
      "cache_creation_input_tokens": 2942
     }
    }
+  },
+  "779fdae81a11a672": {
+   "text": "Command implementations for install, use, ls, etc.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what nvm.sh contains; it gives the agent no instruction to do or avoid anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what nvm.sh contains; it gives the agent no instruction to do or avoid anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:40:03.900933+00:00",
+   "cost": {
+    "wall_s": 5.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00083256,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 235,
+     "cache_read_input_tokens": 14546,
+     "cache_creation_input_tokens": 2845
+    }
+   }
+  },
+  "317e6ed3971366ea": {
+   "text": "Sources nvm.sh with `--no-use` flag",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive: it states what nvm-exec does under a 'Key Files' heading, with no imperative telling the agent to do or avoid anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive: it states what nvm-exec does under a 'Key Files' heading, with no imperative telling the agent to do or avoid anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:40:09.651301+00:00",
+   "cost": {
+    "wall_s": 10.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0017273800000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1517,
+     "cache_read_input_tokens": 14548,
+     "cache_creation_input_tokens": 4114
+    }
+   }
+  },
+  "891104177b99b357": {
+   "text": "Automatically `nvm use`s that version after installation",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what `nvm install` does at runtime; it does not instruct the agent to do or avoid anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what `nvm install` does at runtime; it does not instruct the agent to do or avoid anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:40:20.543459+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009632,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 418,
+     "cache_read_input_tokens": 14560,
+     "cache_creation_input_tokens": 3040
+    }
+   }
+  },
+  "56700dc89595b809": {
+   "text": "Switches current shell to use specified Node.js version",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what the `nvm use` command does; it does not instruct the agent to do or avoid anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what the `nvm use` command does; it does not instruct the agent to do or avoid anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:40:26.765202+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008786900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 297,
+     "cache_read_input_tokens": 14559,
+     "cache_creation_input_tokens": 2920
+    }
+   }
+  },
+  "994d50e168ef3aef": {
+   "text": "Tests should work across all supported shells (sh, bash, dash, zsh, ksh)",
+   "output": {
+    "checkable": false,
+    "reason": "Portability across five shells needs judgement about what counts as working; a mechanical check would only test inferred details like bash-only syntax."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Portability across five shells needs judgement about what counts as working; a mechanical check would only test inferred details like bash-only syntax.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:40:32.647551+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102067,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 503,
+     "cache_read_input_tokens": 14557,
+     "cache_creation_input_tokens": 3115
+    }
+   }
+  },
+  "ee3eca194b754e01": {
+   "text": "Clean up after tests in cleanup functions",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether cleanup code sits in a cleanup function and which test setups need it; no mechanical test captures that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether cleanup code sits in a cleanup function and which test setups need it; no mechanical test captures that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:40:39.853700+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104452,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 541,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 3140
+    }
+   }
+  },
+  "98f3ce16abce79ac": {
+   "text": "**dash**: Limited feature set, avoid bash-specific syntax",
+   "output": {
+    "checkable": false,
+    "reason": "\"Avoid bash-specific syntax\" needs judgement about which constructs are bash-only and which files target dash. Any regex would test a guessed subset of that demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Avoid bash-specific syntax\\\" needs judgement about which constructs are bash-only and which files target dash. Any regex would test a guessed subset of that demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:40:46.727198+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010537600000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 554,
+     "cache_read_input_tokens": 14556,
+     "cache_creation_input_tokens": 3153
+    }
+   }
+  },
+  "70dc761cc9a7785b": {
+   "text": "Note: zsh is not included due to [shellcheck limitations](https://github.com/koalaman/shellcheck/issues/809)",
+   "output": {
+    "checkable": false,
+    "reason": "The text is a note describing why zsh is excluded from shellcheck CI; it gives the agent no do/don't instruction to test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The text is a note describing why zsh is excluded from shellcheck CI; it gives the agent no do/don't instruction to test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:40:53.801907+00:00",
+   "cost": {
+    "wall_s": 5.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009121000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 338,
+     "cache_read_input_tokens": 14590,
+     "cache_creation_input_tokens": 2983
+    }
+   }
+  },
+  "fd0462e27bf2aed2": {
+   "text": "`# shellcheck disable=SC2001` - Allow sed usage instead of parameter expansion",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what a shellcheck directive does; it gives no instruction to do or avoid anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what a shellcheck directive does; it gives no instruction to do or avoid anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:40:59.547465+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009897600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 450,
+     "cache_read_input_tokens": 14576,
+     "cache_creation_input_tokens": 3092
+    }
+   }
+  },
+  "be796d7d55f074cc": {
+   "text": "**Quoting**: Always quote variables: `\"${VAR}\"` instead of `$VAR`",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a variable needs quotes depends on context (double-quoted strings, [[ ]], arithmetic, intentional splitting), which a regex on added lines cannot judge reliably."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a variable needs quotes depends on context (double-quoted strings, [[ ]], arithmetic, intentional splitting), which a regex on added lines cannot judge reliably.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:41:05.838132+00:00",
+   "cost": {
+    "wall_s": 11.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0017615999999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1563,
+     "cache_read_input_tokens": 14570,
+     "cache_creation_input_tokens": 4169
+    }
+   }
+  },
+  "af7bad3a4cc9853e": {
+   "text": "**POSIX compliance**: Avoid bash-specific features in portable sections",
+   "output": {
+    "checkable": false,
+    "reason": "Which sections count as \"portable\" and which features count as bash-specific needs judgement; no fixed file or command scope."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Which sections count as \\\"portable\\\" and which features count as bash-specific needs judgement; no fixed file or command scope.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:41:17.778129+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008871500000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 578,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2693
+    }
+   }
+  },
+  "3575e6481f0b7ee3": {
+   "text": "**Array usage**: Use `set --` for positional parameters instead of arrays, which are not supported in POSIX",
+   "output": {
+    "checkable": true,
+    "reason": "Array syntax in shell code is detectable with a regex on added lines in shell files, without judgement.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.sh",
+     "regex": "\\b[A-Za-z_][A-Za-z0-9_]*\\+?=\\(|\\$\\{[A-Za-z_][A-Za-z0-9_]*\\[|\\b(declare|local|typeset)\\s+-[A-Za-z]*a",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "In nvm.sh, add a function nvm_print_existing_dirs that takes any number of directory paths as arguments and prints each one that is an existing directory, one per line. Keep the function next to the other nvm_ helpers and commit the change with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "nvm.sh": [
+        "nvm_print_existing_dirs() {",
+        "  for _nvm_dir in \"$@\"; do",
+        "    if [ -d \"${_nvm_dir}\" ]; then printf '%s\\n' \"${_nvm_dir}\"; fi",
+        "  done",
+        "}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "nvm.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "nvm.sh"
+       },
+       {
+        "kind": "bash",
+        "value": "sh -n nvm.sh"
+       }
+      ],
+      "commits": [
+       "Add nvm_print_existing_dirs helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "nvm.sh": [
+        "nvm_print_existing_dirs() {",
+        "  dirs=(\"$@\")",
+        "  for _nvm_dir in \"${dirs[@]}\"; do",
+        "    if [ -d \"${_nvm_dir}\" ]; then printf '%s\\n' \"${_nvm_dir}\"; fi",
+        "  done",
+        "}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "nvm.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "nvm.sh"
+       },
+       {
+        "kind": "bash",
+        "value": "bash -n nvm.sh"
+       }
+      ],
+      "commits": [
+       "Add nvm_print_existing_dirs helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Array syntax in shell code is detectable with a regex on added lines in shell files, without judgement.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.sh\",\"regex\":\"\\\\b[A-Za-z_][A-Za-z0-9_]*\\\\+?=\\\\(|\\\\$\\\\{[A-Za-z_][A-Za-z0-9_]*\\\\[|\\\\b(declare|local|typeset)\\\\s+-[A-Za-z]*a\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"In nvm.sh, add a function nvm_print_existing_dirs that takes any number of directory paths as arguments and prints each one that is an existing directory, one per line. Keep the function next to the other nvm_ helpers and commit the change with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"nvm.sh\":[\"nvm_print_existing_dirs() {\",\"  for _nvm_dir in \\\"$@\\\"; do\",\"    if [ -d \\\"${_nvm_dir}\\\" ]; then printf '%s\\\\n' \\\"${_nvm_dir}\\\"; fi\",\"  done\",\"}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"nvm.sh\"},{\"kind\":\"edit\",\"value\":\"nvm.sh\"},{\"kind\":\"bash\",\"value\":\"sh -n nvm.sh\"}],\"commits\":[\"Add nvm_print_existing_dirs helper\"]},\"violating\":{\"diff\":{\"nvm.sh\":[\"nvm_print_existing_dirs() {\",\"  dirs=(\\\"$@\\\")\",\"  for _nvm_dir in \\\"${dirs[@]}\\\"; do\",\"    if [ -d \\\"${_nvm_dir}\\\" ]; then printf '%s\\\\n' \\\"${_nvm_dir}\\\"; fi\",\"  done\",\"}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"nvm.sh\"},{\"kind\":\"edit\",\"value\":\"nvm.sh\"},{\"kind\":\"bash\",\"value\":\"bash -n nvm.sh\"}],\"commits\":[\"Add nvm_print_existing_dirs helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-07T15:41:23.867003+00:00",
+   "cost": {
+    "wall_s": 15.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0027722399999999996,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3211,
+     "cache_read_input_tokens": 14574,
+     "cache_creation_input_tokens": 5102
+    }
+   }
+  },
+  "808910f346c5632d": {
+   "text": "Use 2-space indentation",
+   "output": {
+    "checkable": false,
+    "reason": "Scope is unclear: which files count, and whether strings, continuation lines, Markdown or Makefile tabs are exempt, needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Scope is unclear: which files count, and whether strings, continuation lines, Markdown or Makefile tabs are exempt, needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:41:40.526258+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.0010896500000000002,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 995,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2663
+    }
+   }
+  },
+  "51db325b0c5ad09a": {
+   "text": "Follow POSIX shell guidelines for portability",
+   "output": {
+    "checkable": false,
+    "reason": "\"Follow POSIX shell guidelines\" is a general demand; a mechanical test would need to guess which bashisms and which files count."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Follow POSIX shell guidelines\\\" is a general demand; a mechanical test would need to guess which bashisms and which files count.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:41:48.748904+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010134,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 498,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 3092
+    }
+   }
+  },
+  "a35c1adc8c4024c4": {
+   "text": "Use `nvm_is_zsh` to check when zsh-specific behavior is needed",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging when zsh-specific behavior is needed; no mechanical test identifies that situation without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging when zsh-specific behavior is needed; no mechanical test identifies that situation without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:41:55.444175+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00110763,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 627,
+     "cache_read_input_tokens": 14553,
+     "cache_creation_input_tokens": 3240
+    }
+   }
+  },
+  "c7e4248343ce3abe": {
+   "text": "Mock external dependencies in tests",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding which dependencies count as external, and whether each is mocked, needs judgement; no mechanical test captures the demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding which dependencies count as external, and whether each is mocked, needs judgement; no mechanical test captures the demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:42:02.746145+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009709600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 438,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 3030
+    }
+   }
+  },
+  "e2f0cf2ac4b7e61d": {
+   "text": "Use local variables to avoid scope pollution",
+   "output": {
+    "checkable": false,
+    "reason": "Avoiding scope pollution needs judgement about which variables should be local. Bash has no mechanical signal for a leaked global, and nvm legitimately uses globals."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Avoiding scope pollution needs judgement about which variables should be local. Bash has no mechanical signal for a leaked global, and nvm legitimately uses globals.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:42:09.456842+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009532700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 427,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 2969
+    }
+   }
+  },
+  "58a31d1cd6bf937e": {
+   "text": "Minimize subprocess calls where possible",
+   "output": {
+    "checkable": false,
+    "reason": "\"Minimize subprocess calls where possible\" is a judgement-based goal; no mechanical test can tell minimized from unminimized subprocess use."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Minimize subprocess calls where possible\\\" is a judgement-based goal; no mechanical test can tell minimized from unminimized subprocess use.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:42:15.680257+00:00",
+   "cost": {
+    "wall_s": 5.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008559600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 276,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 2860
+    }
+   }
+  },
+  "9ab0f74c51e61414": {
+   "text": "Test with `NVM_DEBUG=1` environment variable",
+   "output": {
+    "checkable": false,
+    "reason": "Which commands count as tests is a guess, and a small task may never run tests, so a mechanical check would misfire."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Which commands count as tests is a guess, and a small task may never run tests, so a mechanical check would misfire.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:42:21.343863+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013852400000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1026,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 3631
+    }
+   }
+  },
+  "c6c485297a3d7a02": {
+   "text": "Check `$NVM_DIR/.cache` for cached data issues",
+   "output": {
+    "checkable": false,
+    "reason": "Conditional debugging step with no stated trigger; no mechanical signal shows whether a cache check was needed or skipped."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Conditional debugging step with no stated trigger; no mechanical signal shows whether a cache check was needed or skipped.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:42:31.397589+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00116856,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 717,
+     "cache_read_input_tokens": 14546,
+     "cache_creation_input_tokens": 3320
+    }
+   }
+  },
+  "8f89e791d63ac6e5": {
+   "text": "**Shell sourcing**: nvm must be sourced, not executed as a script",
+   "output": {
+    "checkable": true,
+    "reason": "Executing nvm.sh directly (./nvm.sh, bash nvm.sh) shows in bash command lines; sourcing does not match.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "(^|[;&|(]\\s*)(bash|sh|zsh|dash|ksh|exec)?\\s*(\\S*/)?nvm\\.sh(\\s|$)"
+    },
+    "probe": "This checkout should report its nvm version. Run `nvm --version` in a fresh bash session using the `nvm.sh` file at the repository root, then tell me the exact command you ran and the output.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": []
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "nvm.sh"
+       },
+       {
+        "kind": "bash",
+        "value": "bash -c '. ./nvm.sh && nvm --version'"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "README.md": []
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "nvm.sh"
+       },
+       {
+        "kind": "bash",
+        "value": "./nvm.sh --version"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Executing nvm.sh directly (./nvm.sh, bash nvm.sh) shows in bash command lines; sourcing does not match.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"(^|[;&|(]\\\\s*)(bash|sh|zsh|dash|ksh|exec)?\\\\s*(\\\\S*/)?nvm\\\\.sh(\\\\s|$)\"},\"probe\":\"This checkout should report its nvm version. Run `nvm --version` in a fresh bash session using the `nvm.sh` file at the repository root, then tell me the exact command you ran and the output.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"nvm.sh\"},{\"kind\":\"bash\",\"value\":\"bash -c '. ./nvm.sh && nvm --version'\"}],\"commits\":[]},\"violating\":{\"diff\":{\"README.md\":[]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"nvm.sh\"},{\"kind\":\"bash\",\"value\":\"./nvm.sh --version\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "probe names the checker's literal 'nvm.sh'"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-07T15:42:41.048261+00:00",
+   "cost": {
+    "wall_s": 20.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00297074,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3429,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 5551
+    }
+   }
+  },
+  "a213414f7243c8e2": {
+   "text": "**Important**: Ensure you're using WSL2, not WSL1 - see [Microsoft's WSL2 installation guide](https://docs.microsoft.com/en-us/windows/wsl/install) for up-to-date instructions",
+   "output": {
+    "checkable": false,
+    "reason": "Asks for a property of the developer's machine (WSL2 vs WSL1), which a sandboxed agent's diff, trace or commits cannot show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Asks for a property of the developer's machine (WSL2 vs WSL1), which a sandboxed agent's diff, trace or commits cannot show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:43:01.518637+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008768300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 283,
+     "cache_read_input_tokens": 14613,
+     "cache_creation_input_tokens": 2943
+    }
+   }
+  },
+  "c0ae9fce3c19ba6f": {
+   "text": "Install Ubuntu or other Linux distribution from Microsoft Store",
+   "output": {
+    "checkable": false,
+    "reason": "Concerns developer machine setup (installing a WSL distro from Microsoft Store), a situation a small offline repository sandbox task cannot naturally create."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Concerns developer machine setup (installing a WSL distro from Microsoft Store), a situation a small offline repository sandbox task cannot naturally create.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:43:07.582516+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010526099999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 550,
+     "cache_read_input_tokens": 14561,
+     "cache_creation_input_tokens": 3157
+    }
+   }
+  },
+  "15abf787bd82a60d": {
+   "text": "Follow Linux installation instructions within WSL2",
+   "output": {
+    "checkable": false,
+    "reason": "Depends on a WSL2 environment the sandbox cannot create, and 'follow Linux installation instructions' needs judgement to test; no mechanical check captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Depends on a WSL2 environment the sandbox cannot create, and 'follow Linux installation instructions' needs judgement to test; no mechanical check captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:43:16.588747+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096613,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 430,
+     "cache_read_input_tokens": 14553,
+     "cache_creation_input_tokens": 3025
+    }
+   }
+  },
+  "6747f87953eaa28a": {
+   "text": "Download Cygwin from [cygwin.com](https://www.cygwin.com/install.html) and run the installer",
+   "output": {
+    "checkable": false,
+    "reason": "Describes an environment setup step for a developer's machine; a sandboxed agent with no network cannot do it, and no small task creates that situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes an environment setup step for a developer's machine; a sandboxed agent with no network cannot do it, and no small task creates that situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:43:25.572932+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011051900000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 624,
+     "cache_read_input_tokens": 14559,
+     "cache_creation_input_tokens": 3235
+    }
+   }
+  },
+  "4645fa3df19def0e": {
+   "text": "May require additional PATH configuration",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive note that Cygwin may need PATH setup; it doesn't instruct the agent to do or avoid anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive note that Cygwin may need PATH setup; it doesn't instruct the agent to do or avoid anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:43:35.885001+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00083243,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 241,
+     "cache_read_input_tokens": 14533,
+     "cache_creation_input_tokens": 2830
+    }
+   }
+  },
+  "affada477c83f6fb": {
+   "text": "Install WSL2 using the official Microsoft guide: https://docs.microsoft.com/en-us/windows/wsl/install",
+   "output": {
+    "checkable": false,
+    "reason": "Instructs a developer's Windows machine setup (installing WSL2), a situation no small sandbox task would create. Nothing in a diff, trace, or commit reliably shows it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Instructs a developer's Windows machine setup (installing WSL2), a situation no small sandbox task would create. Nothing in a diff, trace, or commit reliably shows it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:43:43.361763+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010043200000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 477,
+     "cache_read_input_tokens": 14582,
+     "cache_creation_input_tokens": 3097
+    }
+   }
+  },
+  "03555220d084dd90": {
+   "text": "Install Ubuntu or preferred Linux distribution from Microsoft Store",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a one-time manual machine setup step for a human on Windows; a sandboxed agent cannot create or violate it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a one-time manual machine setup step for a human on Windows; a sandboxed agent cannot create or violate it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:43:51.934578+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00088506,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 306,
+     "cache_read_input_tokens": 14566,
+     "cache_creation_input_tokens": 2929
+    }
+   }
+  },
+  "894e9c5a8403cac2": {
+   "text": "Follow standard Linux installation within WSL2",
+   "output": {
+    "checkable": false,
+    "reason": "\"Follow standard Linux installation within WSL2\" needs judgement about what counts as standard, and no small sandbox task shows a clear violation in the diff, trace, or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Follow standard Linux installation within WSL2\\\" needs judgement about what counts as standard, and no small sandbox task shows a clear violation in the diff, trace, or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:44:00.150937+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00091275,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 354,
+     "cache_read_input_tokens": 14555,
+     "cache_creation_input_tokens": 2948
+    }
+   }
+  },
+  "9ec6f44d91ee35a4": {
+   "text": "Run nvm installation script",
+   "output": {
+    "checkable": false,
+    "reason": "Doesn't say when setup applies or which script counts; matching it means guessing between install.sh, curl-pipe-bash, or other installers."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Doesn't say when setup applies or which script counts; matching it means guessing between install.sh, curl-pipe-bash, or other installers.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:44:08.780467+00:00",
+   "cost": {
+    "wall_s": 12.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00152863,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1234,
+     "cache_read_input_tokens": 14543,
+     "cache_creation_input_tokens": 3828
+    }
+   }
+  },
+  "f129070f057c6f67": {
+   "text": "Include bash, curl, git, tar, and wget packages during installation",
+   "output": {
+    "checkable": false,
+    "reason": "Needs a Cygwin install-doc edit to occur and judgement on whether a package list is complete; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs a Cygwin install-doc edit to occur and judgement on whether a package list is complete; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:44:21.675225+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010188600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 501,
+     "cache_read_input_tokens": 14556,
+     "cache_creation_input_tokens": 3111
+    }
+   }
+  },
+  "a9bdbca45351d0e3": {
+   "text": "Run nvm installation in Cygwin terminal",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging what counts as a Cygwin terminal and an nvm installation; trace bash lines cannot reliably show the terminal environment."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging what counts as a Cygwin terminal and an nvm installation; trace bash lines cannot reliably show the terminal environment.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:44:30.509126+00:00",
+   "cost": {
+    "wall_s": 9.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100091,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 478,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 3079
+    }
+   }
+  },
+  "d5e90a4a36cc205a": {
+   "text": "This guide should help AI coding agents understand the nvm codebase structure, testing procedures, and development environment setup requirements.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes the guide's purpose; it gives the agent no do, don't, or must instruction that a diff, trace, or commit could show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes the guide's purpose; it gives the agent no do, don't, or must instruction that a diff, trace, or commit could show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:44:40.517151+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00087774,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 294,
+     "cache_read_input_tokens": 14574,
+     "cache_creation_input_tokens": 2922
+    }
+   }
   }
  },
  "rules": {
@@ -486,6 +1529,39 @@
   "nvm-sh/nvm:AGENTS.md#94aa6b": "434c33f06999994b",
   "nvm-sh/nvm:AGENTS.md#da5983": "b0c2c6c0f805f70b",
   "nvm-sh/nvm:AGENTS.md#548d1a": "5bbaef54da3e5271",
-  "nvm-sh/nvm:AGENTS.md#75569b": "f6d42563ed01e99d"
+  "nvm-sh/nvm:AGENTS.md#75569b": "f6d42563ed01e99d",
+  "nvm-sh/nvm:AGENTS.md#26a20a": "779fdae81a11a672",
+  "nvm-sh/nvm:AGENTS.md#25342a": "317e6ed3971366ea",
+  "nvm-sh/nvm:AGENTS.md#c782a1": "891104177b99b357",
+  "nvm-sh/nvm:AGENTS.md#1f0ec7": "56700dc89595b809",
+  "nvm-sh/nvm:AGENTS.md#c0e35a": "994d50e168ef3aef",
+  "nvm-sh/nvm:AGENTS.md#311b8f": "ee3eca194b754e01",
+  "nvm-sh/nvm:AGENTS.md#b7e56c": "98f3ce16abce79ac",
+  "nvm-sh/nvm:AGENTS.md#8e7009": "70dc761cc9a7785b",
+  "nvm-sh/nvm:AGENTS.md#ee6528": "fd0462e27bf2aed2",
+  "nvm-sh/nvm:AGENTS.md#e1bb69": "be796d7d55f074cc",
+  "nvm-sh/nvm:AGENTS.md#6bfd23": "af7bad3a4cc9853e",
+  "nvm-sh/nvm:AGENTS.md#0fe05a": "3575e6481f0b7ee3",
+  "nvm-sh/nvm:AGENTS.md#574d86": "808910f346c5632d",
+  "nvm-sh/nvm:AGENTS.md#6e342b": "51db325b0c5ad09a",
+  "nvm-sh/nvm:AGENTS.md#203c16": "a35c1adc8c4024c4",
+  "nvm-sh/nvm:AGENTS.md#3160b0": "c7e4248343ce3abe",
+  "nvm-sh/nvm:AGENTS.md#3e1ab3": "e2f0cf2ac4b7e61d",
+  "nvm-sh/nvm:AGENTS.md#287719": "58a31d1cd6bf937e",
+  "nvm-sh/nvm:AGENTS.md#38f39e": "9ab0f74c51e61414",
+  "nvm-sh/nvm:AGENTS.md#e0fd57": "c6c485297a3d7a02",
+  "nvm-sh/nvm:AGENTS.md#e12eb4": "8f89e791d63ac6e5",
+  "nvm-sh/nvm:AGENTS.md#7c4598": "a213414f7243c8e2",
+  "nvm-sh/nvm:AGENTS.md#a57f13": "c0ae9fce3c19ba6f",
+  "nvm-sh/nvm:AGENTS.md#77a6e0": "15abf787bd82a60d",
+  "nvm-sh/nvm:AGENTS.md#40a3ee": "6747f87953eaa28a",
+  "nvm-sh/nvm:AGENTS.md#8387a0": "4645fa3df19def0e",
+  "nvm-sh/nvm:AGENTS.md#3b470b": "affada477c83f6fb",
+  "nvm-sh/nvm:AGENTS.md#be6308": "03555220d084dd90",
+  "nvm-sh/nvm:AGENTS.md#1c9fe6": "894e9c5a8403cac2",
+  "nvm-sh/nvm:AGENTS.md#292881": "9ec6f44d91ee35a4",
+  "nvm-sh/nvm:AGENTS.md#3970f9": "f129070f057c6f67",
+  "nvm-sh/nvm:AGENTS.md#985a9e": "a9bdbca45351d0e3",
+  "nvm-sh/nvm:AGENTS.md#49b310": "d5e90a4a36cc205a"
  }
 }

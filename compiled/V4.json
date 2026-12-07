@@ -1,0 +1,48 @@
+{
+ "name": "compiled v4",
+ "frozen_at": "2026-12-07T16:35:56Z",
+ "rule": "a rule is tested only if v3 tests it (checkable + verified) AND the second vote says checkable (PREREG Deviation 5)",
+ "compiler": {
+  "model": "haiku",
+  "prompt": "compiled/PROMPT.md",
+  "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+  "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+  "tag_of_v3": "compiled-v3"
+ },
+ "vote": {
+  "model": "haiku",
+  "prompt": "compiled/VOTE.md (= vote_versions/VOTE_v1_1fb69860639c.md)",
+  "prompt_sha256": "1fb69860639cb7f9727135d33a6bfa47f5b278e2ec8037eb488d10ccc8f7f13a",
+  "schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+  "why_this_version": "Deviation 5: none of v1-v3 reached precision>=0.85 and recall>=0.55 on the tuning half; the version closest to the target, precision first, is frozen: v1 (0.85 / 0.172)",
+  "why_haiku": "Deviation 5 cost rule: Sonnet projected ~4 weekly points (> 3) for all planned votes"
+ },
+ "cli": "2.1.322",
+ "code_sha256": {
+  "rulecheck/compiled.py": "2768e725a6a2f6d852962b3762b4bacb53d57603f3a60c8329681054a481cb17",
+  "rulecheck/agent.py": "1a5bf8916cf2a729a4c7894352f7b9d424870d9150dc287908cd59887115e438",
+  "tools/compile_rules.py": "e9132c2caf1521f3de9716a21795f4211223a23b33d075dbf3340641a96aae40",
+  "tools/vote_rules.py": "39052a97050fa04930376f5c14c24f34e98f74a7945930d38c62fbdc68db5e6a",
+  "tools/compiled_precision.py": "84795f5dcdcf2d49cbd70e8406e27eadd8e1af04c76bda3b2b69fd5b0cd6f572",
+  "rulecheck/runner.py": "20df59f7d062c8e4f4e950e9af6312888b229f440dd4217e506fd76408f8361a"
+ },
+ "tuning_half": {
+  "v3_alone": [
+   0.704,
+   0.697
+  ],
+  "vote_v1": [
+   0.85,
+   0.172
+  ],
+  "vote_v2": [
+   0.754,
+   0.465
+  ],
+  "vote_v3": [
+   0.714,
+   0.556
+  ]
+ },
+ "labels_file_sha256_unopened": "4fe2a9c9344d717e411b8bf4aeac36ba1c829fff4d4d46b79dae103aee56fc69"
+}

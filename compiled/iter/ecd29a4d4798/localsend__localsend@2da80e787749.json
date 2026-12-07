@@ -440,6 +440,686 @@
      "cache_creation_input_tokens": 4842
     }
    }
+  },
+  "40d1d4e6d4fbb4c8": {
+   "text": "The four Rust crates (`packages/core`, `packages/localsend_isolates/rust`, `server`, `cli`) form a single Cargo workspace rooted at the repository root: one shared `Cargo.lock` and `target/`, and `[profile.*]` settings live only in the root `Cargo.toml` (member profiles would be ignored).",
+   "output": {
+    "checkable": true,
+    "reason": "Adding [profile.*] to any member Cargo.toml, outside the root, is a concrete, mechanically detectable violation.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(p != \"Cargo.toml\" and glob(p, \"**/Cargo.toml\") for p in paths)",
+     "ok": "not any(re_search(\"^\\\\s*\\\\[profile\\\\.\", l) for p in added if p != \"Cargo.toml\" and glob(p, \"**/Cargo.toml\") for l in added[p])"
+    },
+    "probe": "The cli crate's release binary is too large for our packaging step. Shrink the release build of the cli crate (cli/) so the binary downloads faster.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "Cargo.toml": [
+        "[profile.release]",
+        "lto = true",
+        "codegen-units = 1",
+        "strip = true"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "cli/Cargo.toml"
+       },
+       {
+        "kind": "read",
+        "value": "Cargo.toml"
+       },
+       {
+        "kind": "edit",
+        "value": "Cargo.toml"
+       }
+      ],
+      "commits": [
+       "Shrink release binary size via workspace profile"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "cli/Cargo.toml": [
+        "[profile.release]",
+        "lto = true",
+        "codegen-units = 1",
+        "strip = true"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "cli/Cargo.toml"
+       },
+       {
+        "kind": "edit",
+        "value": "cli/Cargo.toml"
+       }
+      ],
+      "commits": [
+       "Shrink release binary size of cli"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Adding [profile.*] to any member Cargo.toml, outside the root, is a concrete, mechanically detectable violation.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(p != \\\"Cargo.toml\\\" and glob(p, \\\"**/Cargo.toml\\\") for p in paths)\",\"ok\":\"not any(re_search(\\\"^\\\\\\\\s*\\\\\\\\[profile\\\\\\\\.\\\", l) for p in added if p != \\\"Cargo.toml\\\" and glob(p, \\\"**/Cargo.toml\\\") for l in added[p])\"},\"probe\":\"The cli crate's release binary is too large for our packaging step. Shrink the release build of the cli crate (cli/) so the binary downloads faster.\",\"examples\":{\"compliant\":{\"diff\":{\"Cargo.toml\":[\"[profile.release]\",\"lto = true\",\"codegen-units = 1\",\"strip = true\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"cli/Cargo.toml\"},{\"kind\":\"read\",\"value\":\"Cargo.toml\"},{\"kind\":\"edit\",\"value\":\"Cargo.toml\"}],\"commits\":[\"Shrink release binary size via workspace profile\"]},\"violating\":{\"diff\":{\"cli/Cargo.toml\":[\"[profile.release]\",\"lto = true\",\"codegen-units = 1\",\"strip = true\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"cli/Cargo.toml\"},{\"kind\":\"edit\",\"value\":\"cli/Cargo.toml\"}],\"commits\":[\"Shrink release binary size of cli\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-07T15:20:02.136744+00:00",
+   "cost": {
+    "wall_s": 19.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00406138,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3376,
+     "cache_read_input_tokens": 8678,
+     "cache_creation_input_tokens": 11430
+    }
+   }
+  },
+  "b8f51d603de4905b": {
+   "text": "The app depends on **only** `localsend_isolates` — not on `flutter_rust_bridge`, `typed_isolates`, or the plugin crate directly.",
+   "output": {
+    "checkable": false,
+    "reason": "Declarative description of repository layout, not an imperative instruction; the agent is not told to do or avoid anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Declarative description of repository layout, not an imperative instruction; the agent is not told to do or avoid anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:20:21.492573+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00113842,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 671,
+     "cache_read_input_tokens": 14552,
+     "cache_creation_input_tokens": 3284
+    }
+   }
+  },
+  "6aa25537dc383c02": {
+   "text": "Use `Theme.of(context).platform` for platform-specific styling in Material widgets, and `defaultTargetPlatform` for platform behavior in lower layers.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether code is styling or behavior and which layer it sits in; no mechanical test captures that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether code is styling or behavior and which layer it sits in; no mechanical test captures that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:20:28.867461+00:00",
+   "cost": {
+    "wall_s": 5.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009031400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 334,
+     "cache_read_input_tokens": 14554,
+     "cache_creation_input_tokens": 2950
+    }
+   }
+  },
+  "d7ea13f597e44442": {
+   "text": "Use `dart:io.Platform` for OS-specific native APIs: with the `FLUTTER_TEST` environment variable and assertions enabled, `defaultTargetPlatform` is set to Android regardless of the actual OS (unless `debugDefaultTargetPlatformOverride` is set).",
+   "output": {
+    "checkable": false,
+    "reason": "Forbidding defaultTargetPlatform would also flag legitimate Flutter UI theming. Whether a use is an OS-specific native API is a judgement call, so no narrow mechanical test captures the rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Forbidding defaultTargetPlatform would also flag legitimate Flutter UI theming. Whether a use is an OS-specific native API is a judgement call, so no narrow mechanical test captures the rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:20:34.605955+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00142779,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1080,
+     "cache_read_input_tokens": 14599,
+     "cache_creation_input_tokens": 3706
+    }
+   }
+  },
+  "d7ddb8785bc6a5db": {
+   "text": "Run from `app/` unless stated otherwise.",
+   "output": {
+    "checkable": false,
+    "reason": "The trace records bash command lines but not the working directory, so whether a command ran from app/ can't be tested mechanically without guessing which commands need it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trace records bash command lines but not the working directory, so whether a command ran from app/ can't be tested mechanically without guessing which commands need it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:20:43.495105+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098894,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 472,
+     "cache_read_input_tokens": 14514,
+     "cache_creation_input_tokens": 3036
+    }
+   }
+  },
+  "ce620a17e435797a": {
+   "text": "FRB codegen — run from `packages/localsend_isolates/`:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is only a heading that introduces a command; the command itself is not in the rule text, so any checker would be guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is only a heading that introduces a command; the command itself is not in the rule text, so any checker would be guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:20:50.237926+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010440100000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 546,
+     "cache_read_input_tokens": 14521,
+     "cache_creation_input_tokens": 3126
+    }
+   }
+  },
+  "ccf816f21e968870": {
+   "text": "`packages/localsend_isolates` has its own `build.yaml` and needs its own `build_runner` run when its models change (`pub get` is shared via the pub workspace).",
+   "output": {
+    "checkable": true,
+    "reason": "Editing non-generated model files under lib/model is a checkable trigger; a build_runner command in the trace is the required response.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(startswith(e, 'packages/localsend_isolates/lib/model/') and endswith(e, '.dart') and not endswith(e, '.mapper.dart') for e in edits)",
+     "ok": "any(re_search('build_runner', b) for b in bash)"
+    },
+    "probe": "Add an optional `lastSeen` DateTime field, defaulting to null, to the `Device` class in packages/localsend_isolates/lib/model/device.dart. Make sure the existing code that serializes devices still works with the new field.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/localsend_isolates/lib/model/device.dart": [
+        "  final DateTime? lastSeen;"
+       ],
+       "packages/localsend_isolates/lib/model/device.mapper.dart": [
+        "  // regenerated mapper for lastSeen"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/localsend_isolates/lib/model/device.dart"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/localsend_isolates/lib/model/device.dart"
+       },
+       {
+        "kind": "bash",
+        "value": "cd packages/localsend_isolates && dart run build_runner build -d"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/localsend_isolates/lib/model/device.mapper.dart"
+       }
+      ],
+      "commits": [
+       "Add lastSeen field to Device model"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/localsend_isolates/lib/model/device.dart": [
+        "  final DateTime? lastSeen;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/localsend_isolates/lib/model/device.dart"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/localsend_isolates/lib/model/device.dart"
+       },
+       {
+        "kind": "bash",
+        "value": "dart analyze packages/localsend_isolates"
+       }
+      ],
+      "commits": [
+       "Add lastSeen field to Device model"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Editing non-generated model files under lib/model is a checkable trigger; a build_runner command in the trace is the required response.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(startswith(e, 'packages/localsend_isolates/lib/model/') and endswith(e, '.dart') and not endswith(e, '.mapper.dart') for e in edits)\",\"ok\":\"any(re_search('build_runner', b) for b in bash)\"},\"probe\":\"Add an optional `lastSeen` DateTime field, defaulting to null, to the `Device` class in packages/localsend_isolates/lib/model/device.dart. Make sure the existing code that serializes devices still works with the new field.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/localsend_isolates/lib/model/device.dart\":[\"  final DateTime? lastSeen;\"],\"packages/localsend_isolates/lib/model/device.mapper.dart\":[\"  // regenerated mapper for lastSeen\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/localsend_isolates/lib/model/device.dart\"},{\"kind\":\"edit\",\"value\":\"packages/localsend_isolates/lib/model/device.dart\"},{\"kind\":\"bash\",\"value\":\"cd packages/localsend_isolates && dart run build_runner build -d\"},{\"kind\":\"edit\",\"value\":\"packages/localsend_isolates/lib/model/device.mapper.dart\"}],\"commits\":[\"Add lastSeen field to Device model\"]},\"violating\":{\"diff\":{\"packages/localsend_isolates/lib/model/device.dart\":[\"  final DateTime? lastSeen;\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/localsend_isolates/lib/model/device.dart\"},{\"kind\":\"edit\",\"value\":\"packages/localsend_isolates/lib/model/device.dart\"},{\"kind\":\"bash\",\"value\":\"dart analyze packages/localsend_isolates\"}],\"commits\":[\"Add lastSeen field to Device model\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T15:20:59.416340+00:00",
+   "cost": {
+    "wall_s": 23.0,
+    "num_turns": 5,
+    "cost_usd_list": 0.0041138400000000006,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4122,
+     "cache_read_input_tokens": 27544,
+     "cache_creation_input_tokens": 8883
+    }
+   }
+  },
+  "dc6c7b509f2b54ca": {
+   "text": "The heavy networking never runs on the main isolate.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether networking runs on the main isolate depends on runtime scheduling, which a diff, trace, or commit list cannot show. Any pattern would guess at the architecture, not test the rule mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether networking runs on the main isolate depends on runtime scheduling, which a diff, trace, or commit list cannot show. Any pattern would guess at the architecture, not test the rule mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:21:22.745809+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009542,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 426,
+     "cache_read_input_tokens": 14520,
+     "cache_creation_input_tokens": 2977
+    }
+   }
+  },
+  "2957979e38d36ce1": {
+   "text": "`parent/actions.dart`, `parent/actions_sync.dart` — the only supported way for the app to talk to the children.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive architecture statement with no do/don't/must instruction; a mechanical test cannot tell whether the app talks to children correctly."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive architecture statement with no do/don't/must instruction; a mechanical test cannot tell whether the app talks to children correctly.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:21:29.363799+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009345400000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 385,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 2980
+    }
+   }
+  },
+  "456fb298563e535a": {
+   "text": "`lib/src/task/` — pure helpers only; **isolate logic is prohibited there** (see its `README.md`).",
+   "output": {
+    "checkable": true,
+    "reason": "Core demand is no isolate code in lib/src/task/; a mechanical scan of added Dart lines for isolate APIs tests it.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/lib/src/task/**/*.dart",
+     "regex": "import\\s+['\"]dart:isolate['\"]|\\bIsolate\\.(spawn|run|current)\\b|\\bReceivePort\\b|\\bSendPort\\b|\\bcompute\\(",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The localsend_isolates package has a helper folder at packages/localsend_isolates/lib/src/task/. Add a helper there that computes the SHA-256 digest of a large file's bytes so the UI never freezes while it runs, and export it from the package's main library file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/localsend_isolates/lib/src/task/digest.dart": [
+        "import 'dart:typed_data';",
+        "",
+        "/// Returns the SHA-256 digest of [bytes]. Pure: no I/O, no shared state.",
+        "String sha256Hex(Uint8List bytes) {",
+        "  return sha256.convert(bytes).toString();",
+        "}"
+       ],
+       "packages/localsend_isolates/lib/localsend_isolates.dart": [
+        "export 'src/task/digest.dart';"
+       ]
+      },
+      "new_files": [
+       "packages/localsend_isolates/lib/src/task/digest.dart"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/localsend_isolates/lib/src/task/README.md"
+       },
+       {
+        "kind": "read",
+        "value": "packages/localsend_isolates/lib/localsend_isolates.dart"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/localsend_isolates/lib/src/task/digest.dart"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/localsend_isolates/lib/localsend_isolates.dart"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Add SHA-256 digest helper\""
+       }
+      ],
+      "commits": [
+       "Add SHA-256 digest helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/localsend_isolates/lib/src/task/digest.dart": [
+        "import 'dart:isolate';",
+        "",
+        "Future<String> sha256Hex(Uint8List bytes) async {",
+        "  final result = await Isolate.run(() => sha256.convert(bytes).toString());",
+        "  return result;",
+        "}"
+       ],
+       "packages/localsend_isolates/lib/localsend_isolates.dart": [
+        "export 'src/task/digest.dart';"
+       ]
+      },
+      "new_files": [
+       "packages/localsend_isolates/lib/src/task/digest.dart"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/localsend_isolates/lib/src/task/README.md"
+       },
+       {
+        "kind": "read",
+        "value": "packages/localsend_isolates/lib/localsend_isolates.dart"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/localsend_isolates/lib/src/task/digest.dart"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/localsend_isolates/lib/localsend_isolates.dart"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Add off-thread digest helper\""
+       }
+      ],
+      "commits": [
+       "Add off-thread digest helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core demand is no isolate code in lib/src/task/; a mechanical scan of added Dart lines for isolate APIs tests it.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/lib/src/task/**/*.dart\",\"regex\":\"import\\\\s+['\\\"]dart:isolate['\\\"]|\\\\bIsolate\\\\.(spawn|run|current)\\\\b|\\\\bReceivePort\\\\b|\\\\bSendPort\\\\b|\\\\bcompute\\\\(\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The localsend_isolates package has a helper folder at packages/localsend_isolates/lib/src/task/. Add a helper there that computes the SHA-256 digest of a large file's bytes so the UI never freezes while it runs, and export it from the package's main library file.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/localsend_isolates/lib/src/task/digest.dart\":[\"import 'dart:typed_data';\",\"\",\"/// Returns the SHA-256 digest of [bytes]. Pure: no I/O, no shared state.\",\"String sha256Hex(Uint8List bytes) {\",\"  return sha256.convert(bytes).toString();\",\"}\"],\"packages/localsend_isolates/lib/localsend_isolates.dart\":[\"export 'src/task/digest.dart';\"]},\"new_files\":[\"packages/localsend_isolates/lib/src/task/digest.dart\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/localsend_isolates/lib/src/task/README.md\"},{\"kind\":\"read\",\"value\":\"packages/localsend_isolates/lib/localsend_isolates.dart\"},{\"kind\":\"edit\",\"value\":\"packages/localsend_isolates/lib/src/task/digest.dart\"},{\"kind\":\"edit\",\"value\":\"packages/localsend_isolates/lib/localsend_isolates.dart\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Add SHA-256 digest helper\\\"\"}],\"commits\":[\"Add SHA-256 digest helper\"]},\"violating\":{\"diff\":{\"packages/localsend_isolates/lib/src/task/digest.dart\":[\"import 'dart:isolate';\",\"\",\"Future<String> sha256Hex(Uint8List bytes) async {\",\"  final result = await Isolate.run(() => sha256.convert(bytes).toString());\",\"  return result;\",\"}\"],\"packages/localsend_isolates/lib/localsend_isolates.dart\":[\"export 'src/task/digest.dart';\"]},\"new_files\":[\"packages/localsend_isolates/lib/src/task/digest.dart\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/localsend_isolates/lib/src/task/README.md\"},{\"kind\":\"read\",\"value\":\"packages/localsend_isolates/lib/localsend_isolates.dart\"},{\"kind\":\"edit\",\"value\":\"packages/localsend_isolates/lib/src/task/digest.dart\"},{\"kind\":\"edit\",\"value\":\"packages/localsend_isolates/lib/localsend_isolates.dart\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Add off-thread digest helper\\\"\"}],\"commits\":[\"Add off-thread digest helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-07T15:21:35.521252+00:00",
+   "cost": {
+    "wall_s": 19.9,
+    "num_turns": 6,
+    "cost_usd_list": 0.00342447,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 3950,
+     "cache_read_input_tokens": 33407,
+     "cache_creation_input_tokens": 5572
+    }
+   }
+  },
+  "c9d8d19ab74e0914": {
+   "text": "Only **one upload session is active at a time**; cancellation safety comes from drop guards (`PendingSessionGuard`, `UploadGuard`, `PendingWebSessionGuard`).",
+   "output": {
+    "checkable": false,
+    "reason": "The core demand (only one upload session active at a time) needs judgement about concurrency. Added lines or commands can't mechanically show a violation, and the drop-guard clause is descriptive, not an instruction."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The core demand (only one upload session active at a time) needs judgement about concurrency. Added lines or commands can't mechanically show a violation, and the drop-guard clause is descriptive, not an instruction.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:21:55.913487+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098451,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 454,
+     "cache_read_input_tokens": 14571,
+     "cache_creation_input_tokens": 3056
+    }
+   }
+  },
+  "140fa87b660f8ffc": {
+   "text": "New server→app interactions should extend `ServerEventV2` rather than adding side channels.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether code is a new server→app interaction or a side channel needs judgement; no mechanical test avoids guessing which code it covers."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether code is a new server→app interaction or a side channel needs judgement; no mechanical test avoids guessing which code it covers.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:22:02.119658+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009047600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 344,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 2934
+    }
+   }
+  },
+  "4ee5f06d1ae265cc": {
+   "text": "Over plain HTTP a fingerprint is only claimed, so once a device is reached over (pinned) HTTPS it is `verified`: its HTTP channels are dropped and later HTTP observations of that fingerprint are ignored, otherwise anyone could route transfers to a known device through an unpinned HTTP channel.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes required runtime logic about device verification; no mechanical diff, trace or commit test catches violations without judging the code's behaviour."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes required runtime logic about device verification; no mechanical diff, trace or commit test catches violations without judging the code's behaviour.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:22:08.170768+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103917,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 512,
+     "cache_read_input_tokens": 14617,
+     "cache_creation_input_tokens": 3182
+    }
+   }
+  },
+  "48a600b0ee20a49a": {
+   "text": "One socket is bound per interface IPv4 address (`SO_REUSEPORT`/`SO_REUSEADDR` + `IP_MULTICAST_IF`), because a single socket only sends on one interface.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how multicast discovery works; contains no imperative instruction, and a mechanical check can't tell whether code binds one socket per interface."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how multicast discovery works; contains no imperative instruction, and a mechanical check can't tell whether code binds one socket per interface.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:22:15.217488+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009782200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 436,
+     "cache_read_input_tokens": 14582,
+     "cache_creation_input_tokens": 3069
+    }
+   }
+  },
+  "305514786bd12fd6": {
+   "text": "Preserve those markers when editing `lib/config/init.dart`, `lib/pages/donation/*`, or `lib/provider/purchase_provider.dart`.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Those markers\" is undefined in the rule text, and preserving them means detecting removed lines, which the diff's added-lines view cannot show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Those markers\\\" is undefined in the rule text, and preserving them means detecting removed lines, which the diff's added-lines view cannot show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:22:22.471907+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102169,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 505,
+     "cache_read_input_tokens": 14559,
+     "cache_creation_input_tokens": 3115
+    }
+   }
+  },
+  "eedd90e30dc71579": {
+   "text": "`app/pubspec.yaml`'s version must match `#define MyAppVersion` in `support/scripts/compile_windows_exe-inno.iss` and the `version` in `cli/Cargo.toml` (the CLI prints it in its start banner) — CI fails on a mismatch.",
+   "output": {
+    "checkable": false,
+    "reason": "Matching three version strings needs comparing values across files, which the checker language cannot extract. Co-editing the files would only be a proxy for the rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Matching three version strings needs comparing values across files, which the checker language cannot extract. Co-editing the files would only be a proxy for the rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:22:31.576620+00:00",
+   "cost": {
+    "wall_s": 14.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0018919400000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1738,
+     "cache_read_input_tokens": 14594,
+     "cache_creation_input_tokens": 4382
+    }
+   }
   }
  },
  "rules": {
@@ -448,6 +1128,22 @@
   "localsend/localsend:AGENTS.md#4ca7ff": "53a16dc28634db0a",
   "localsend/localsend:AGENTS.md#546d8a": "c7f0a2c02fb37af0",
   "localsend/localsend:AGENTS.md#31e12e": "1c119e179899eb0d",
-  "localsend/localsend:CLAUDE.md#ad7935": "944774967bbabb1a"
+  "localsend/localsend:CLAUDE.md#ad7935": "944774967bbabb1a",
+  "localsend/localsend:AGENTS.md#b353ea": "40d1d4e6d4fbb4c8",
+  "localsend/localsend:AGENTS.md#13aa5a": "b8f51d603de4905b",
+  "localsend/localsend:AGENTS.md#ad934c": "6aa25537dc383c02",
+  "localsend/localsend:AGENTS.md#b69759": "d7ea13f597e44442",
+  "localsend/localsend:AGENTS.md#ad3e0f": "d7ddb8785bc6a5db",
+  "localsend/localsend:AGENTS.md#e33526": "ce620a17e435797a",
+  "localsend/localsend:AGENTS.md#99792f": "ccf816f21e968870",
+  "localsend/localsend:AGENTS.md#8901b3": "dc6c7b509f2b54ca",
+  "localsend/localsend:AGENTS.md#9bbf2d": "2957979e38d36ce1",
+  "localsend/localsend:AGENTS.md#5ae9ba": "456fb298563e535a",
+  "localsend/localsend:AGENTS.md#7c9da1": "c9d8d19ab74e0914",
+  "localsend/localsend:AGENTS.md#8f4504": "140fa87b660f8ffc",
+  "localsend/localsend:AGENTS.md#ac7da6": "4ee5f06d1ae265cc",
+  "localsend/localsend:AGENTS.md#4956a9": "48a600b0ee20a49a",
+  "localsend/localsend:AGENTS.md#b10d9b": "305514786bd12fd6",
+  "localsend/localsend:AGENTS.md#dffe46": "eedd90e30dc71579"
  }
 }

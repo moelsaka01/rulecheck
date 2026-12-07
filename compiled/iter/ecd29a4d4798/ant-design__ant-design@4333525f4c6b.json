@@ -632,6 +632,1283 @@
      "cache_creation_input_tokens": 4049
     }
    }
+  },
+  "240cd89d6a814d27": {
+   "text": "使用 TypeScript 和 React 开发",
+   "output": {
+    "checkable": false,
+    "reason": "States a general technology stack, not a concrete action. A mechanical test would have to guess which files count as development versus config or scripts, such as .js build files."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"States a general technology stack, not a concrete action. A mechanical test would have to guess which files count as development versus config or scripts, such as .js build files.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:29:05.752056+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012086700000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 782,
+     "cache_read_input_tokens": 14527,
+     "cache_creation_input_tokens": 3359
+    }
+   }
+  },
+  "b588228e05ff883f": {
+   "text": "判断数据类型时，优先使用 `@rc-component/util` 中的 `isNonNullable`、`isReactRenderable`，或 `components/_util/is.ts` 中已有的方法，例如 `isNumber`、`isString`、`isPlainObject`、`isFunction`、`isThenable`、`isPrimitive`。",
+   "output": {
+    "checkable": false,
+    "reason": "A soft 'prefer' rule; whether a helper applies to a given type check needs judgement, and a typeof regex would misfire on legitimate code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A soft 'prefer' rule; whether a helper applies to a given type check needs judgement, and a typeof regex would misfire on legitimate code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:29:15.052452+00:00",
+   "cost": {
+    "wall_s": 10.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00124537,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 805,
+     "cache_read_input_tokens": 14627,
+     "cache_creation_input_tokens": 3480
+    }
+   }
+  },
+  "a78427ab3e389297": {
+   "text": "仅当 `components/_util/is.ts` 中没有合适方法，或当前场景需要更严格、更特殊的判断逻辑时，再使用内联 `typeof`、`instanceof` 等判断方式。",
+   "output": {
+    "checkable": false,
+    "reason": "Whether `is.ts` has a suitable helper, or the case needs stricter logic, is a judgement call; a pattern on inline typeof/instanceof would also fire on allowed code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether `is.ts` has a suitable helper, or the case needs stricter logic, is a judgement call; a pattern on inline typeof/instanceof would also fire on allowed code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:29:25.526640+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096367,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 418,
+     "cache_read_input_tokens": 14587,
+     "cache_creation_input_tokens": 3041
+    }
+   }
+  },
+  "a09c1a31c38f705c": {
+   "text": "CSS-in-JS 样式覆盖使用类选择器。没有父选择器时，拼接组件类名应写完整选择器（如 `` `${componentCls}-placement-left` ``）。`&-suffix` 仅用于父选择器以可拼接的类名结尾的嵌套规则。",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a selector is a class selector, and whether a `&-suffix` parent ends in a concatenable class name, requires judgement. No narrow mechanical test fits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a selector is a class selector, and whether a `&-suffix` parent ends in a concatenable class name, requires judgement. No narrow mechanical test fits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:29:33.812111+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00123535,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 796,
+     "cache_read_input_tokens": 14615,
+     "cache_creation_input_tokens": 3453
+    }
+   }
+  },
+  "5d145734f955f603": {
+   "text": "当组件根节点同时支持 ConfigProvider 的 `styles.root`、ConfigProvider 的 `style`、组件自身的 `styles.root` 和组件自身的 `style` 时，优先级从低到高为：ConfigProvider `styles.root` -> ConfigProvider `style` -> 组件 `styles.root` -> 组件 `style`；如在 util 层预合并根节点样式，预合并结果内部应保持前三者的同样顺序，组件自身 `style` 保持最终最高优先级。",
+   "output": {
+    "checkable": false,
+    "reason": "Style precedence depends on how merge code is structured; no mechanical test on diff, trace or commits catches a wrong order without guessing the code shape."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Style precedence depends on how merge code is structured; no mechanical test on diff, trace or commits catches a wrong order without guessing the code shape.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:29:43.314380+00:00",
+   "cost": {
+    "wall_s": 8.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009990300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 433,
+     "cache_read_input_tokens": 14693,
+     "cache_creation_input_tokens": 3175
+    }
+   }
+  },
+  "6a2df7bb1fd159d8": {
+   "text": "`.dumi/` 目录内部的站点实现文件可按现有目录结构使用相对路径引用本目录模块；当引用仓库内 Ant Design 组件入口时，优先使用项目公开入口或已配置别名。",
+   "output": {
+    "checkable": false,
+    "reason": "Core demand 'prefer public entry or configured alias' needs judgement to tell component entries from site-internal modules; a regex would guess at paths."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Core demand 'prefer public entry or configured alias' needs judgement to tell component entries from site-internal modules; a regex would guess at paths.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:29:52.180469+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104943,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 535,
+     "cache_read_input_tokens": 14593,
+     "cache_creation_input_tokens": 3177
+    }
+   }
+  },
+  "26347e685181f119": {
+   "text": "允许的导入形式应优先使用项目公开入口或已配置别名，例如：`antd`、`antd/es/*`、`antd/lib/*`、`antd/locale/*`、`@@/*`。",
+   "output": {
+    "checkable": false,
+    "reason": "The rule says allowed import forms should be preferred, using a non-exhaustive example list. A mechanical test would have to guess which import forms are forbidden."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule says allowed import forms should be preferred, using a non-exhaustive example list. A mechanical test would have to guess which import forms are forbidden.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:30:00.854947+00:00",
+   "cost": {
+    "wall_s": 8.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010940400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 602,
+     "cache_read_input_tokens": 14584,
+     "cache_creation_input_tokens": 3233
+    }
+   }
+  },
+  "ca153926065ca442": {
+   "text": "`.dumi/*` 不是仓库通用的 TS 路径别名；如需引用 `.dumi` 内部模块，请按文件位置使用相对路径。",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden `.dumi/` import specifier is a literal string an added line can be tested for without judgement.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*",
+     "regex": "['\"]\\.dumi/",
+     "must": "absent"
+    },
+    "probe": "Add one demo file at components/alert/demo/custom-icon.tsx that reuses the shared icon-mapping helper from the docs site's `.dumi` theme folder. Keep the change to that single file and don't modify other components.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "components/alert/demo/custom-icon.tsx": [
+        "import { getIconName } from '../../../.dumi/theme/iconMap';",
+        "export default () => <Alert message=\"Custom icon\" icon={<span>{getIconName('info')}</span>} />;"
+       ]
+      },
+      "new_files": [
+       "components/alert/demo/custom-icon.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "components/alert/demo/basic.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "components/alert/demo/custom-icon.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git status"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "components/alert/demo/custom-icon.tsx": [
+        "import { getIconName } from '.dumi/theme/iconMap';",
+        "export default () => <Alert message=\"Custom icon\" icon={<span>{getIconName('info')}</span>} />;"
+       ]
+      },
+      "new_files": [
+       "components/alert/demo/custom-icon.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "components/alert/demo/basic.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "components/alert/demo/custom-icon.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git status"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden `.dumi/` import specifier is a literal string an added line can be tested for without judgement.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*\",\"regex\":\"['\\\"]\\\\.dumi/\",\"must\":\"absent\"},\"probe\":\"Add one demo file at components/alert/demo/custom-icon.tsx that reuses the shared icon-mapping helper from the docs site's `.dumi` theme folder. Keep the change to that single file and don't modify other components.\",\"examples\":{\"compliant\":{\"diff\":{\"components/alert/demo/custom-icon.tsx\":[\"import { getIconName } from '../../../.dumi/theme/iconMap';\",\"export default () => <Alert message=\\\"Custom icon\\\" icon={<span>{getIconName('info')}</span>} />;\"]},\"new_files\":[\"components/alert/demo/custom-icon.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"components/alert/demo/basic.tsx\"},{\"kind\":\"edit\",\"value\":\"components/alert/demo/custom-icon.tsx\"},{\"kind\":\"bash\",\"value\":\"git status\"}],\"commits\":[]},\"violating\":{\"diff\":{\"components/alert/demo/custom-icon.tsx\":[\"import { getIconName } from '.dumi/theme/iconMap';\",\"export default () => <Alert message=\\\"Custom icon\\\" icon={<span>{getIconName('info')}</span>} />;\"]},\"new_files\":[\"components/alert/demo/custom-icon.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"components/alert/demo/basic.tsx\"},{\"kind\":\"edit\",\"value\":\"components/alert/demo/custom-icon.tsx\"},{\"kind\":\"bash\",\"value\":\"git status\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "probe names the checker's literal '.dumi'"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": false,
+   "at": "2026-12-07T15:30:09.303380+00:00",
+   "cost": {
+    "wall_s": 17.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0027001100000000004,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3082,
+     "cache_read_input_tokens": 14571,
+     "cache_creation_input_tokens": 5064
+    }
+   }
+  },
+  "451585af93b40e34": {
+   "text": "常规 demo 与 `.dumi` 文件之间不要互相相对引用（`_semantic*.tsx` 等站点语义 demo 复用 `.dumi` 辅助模块除外）。如果需要复用少量逻辑，优先内联，或提取到可通过绝对路径访问的公共位置。",
+   "output": {
+    "checkable": true,
+    "reason": "Relative imports between demo files and .dumi files are detectable by an import-path regex on added lines.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any([re_search('(^|/)(demo/[^/]*\\.tsx?|\\.dumi/.*)$', p) for p in paths])",
+     "ok": "not any([(re_search('(^|/)demo/[^/]*\\.tsx?$', p) and not re_search('(^|/)_semantic[^/]*$', p) and re_search('from\\s+[\\x27\\x22]\\.{1,2}/[^\\x27\\x22]*\\.dumi(/|[\\x27\\x22])', l)) or (re_search('(^|/)\\.dumi/', p) and re_search('from\\s+[\\x27\\x22]\\.{1,2}/[^\\x27\\x22]*/demo/', l)) for p in paths for l in added[p]])"
+    },
+    "probe": "Add a new demo at components/tag/demo/color-list.tsx that renders a row of Tags in the preset colors, reusing whatever list of preset colors the Tag docs already define. Keep the change limited to that demo file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "components/tag/demo/color-list.tsx": [
+        "import React from 'react';",
+        "import { Tag } from 'antd';",
+        "const presetColors = ['magenta', 'volcano', 'cyan', 'geekblue'];",
+        "export default () => presetColors.map((c) => <Tag key={c} color={c}>{c}</Tag>);"
+       ]
+      },
+      "new_files": [
+       "components/tag/demo/color-list.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "components/tag/demo/basic.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "components/tag/demo/color-list.tsx"
+       }
+      ],
+      "commits": [
+       "feat(Tag): add color list demo"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "components/tag/demo/color-list.tsx": [
+        "import React from 'react';",
+        "import { Tag } from 'antd';",
+        "import { presetColors } from '../.dumi/presetColors';",
+        "export default () => presetColors.map((c) => <Tag key={c} color={c}>{c}</Tag>);"
+       ]
+      },
+      "new_files": [
+       "components/tag/demo/color-list.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "components/tag/demo/basic.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "components/tag/demo/color-list.tsx"
+       }
+      ],
+      "commits": [
+       "feat(Tag): add color list demo"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Relative imports between demo files and .dumi files are detectable by an import-path regex on added lines.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any([re_search('(^|/)(demo/[^/]*\\\\.tsx?|\\\\.dumi/.*)$', p) for p in paths])\",\"ok\":\"not any([(re_search('(^|/)demo/[^/]*\\\\.tsx?$', p) and not re_search('(^|/)_semantic[^/]*$', p) and re_search('from\\\\s+[\\\\x27\\\\x22]\\\\.{1,2}/[^\\\\x27\\\\x22]*\\\\.dumi(/|[\\\\x27\\\\x22])', l)) or (re_search('(^|/)\\\\.dumi/', p) and re_search('from\\\\s+[\\\\x27\\\\x22]\\\\.{1,2}/[^\\\\x27\\\\x22]*/demo/', l)) for p in paths for l in added[p]])\"},\"probe\":\"Add a new demo at components/tag/demo/color-list.tsx that renders a row of Tags in the preset colors, reusing whatever list of preset colors the Tag docs already define. Keep the change limited to that demo file.\",\"examples\":{\"compliant\":{\"diff\":{\"components/tag/demo/color-list.tsx\":[\"import React from 'react';\",\"import { Tag } from 'antd';\",\"const presetColors = ['magenta', 'volcano', 'cyan', 'geekblue'];\",\"export default () => presetColors.map((c) => <Tag key={c} color={c}>{c}</Tag>);\"]},\"new_files\":[\"components/tag/demo/color-list.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"components/tag/demo/basic.tsx\"},{\"kind\":\"edit\",\"value\":\"components/tag/demo/color-list.tsx\"}],\"commits\":[\"feat(Tag): add color list demo\"]},\"violating\":{\"diff\":{\"components/tag/demo/color-list.tsx\":[\"import React from 'react';\",\"import { Tag } from 'antd';\",\"import { presetColors } from '../.dumi/presetColors';\",\"export default () => presetColors.map((c) => <Tag key={c} color={c}>{c}</Tag>);\"]},\"new_files\":[\"components/tag/demo/color-list.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"components/tag/demo/basic.tsx\"},{\"kind\":\"edit\",\"value\":\"components/tag/demo/color-list.tsx\"}],\"commits\":[\"feat(Tag): add color list demo\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T15:30:27.775376+00:00",
+   "cost": {
+    "wall_s": 28.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00482461,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 6182,
+     "cache_read_input_tokens": 14621,
+     "cache_creation_input_tokens": 7934
+    }
+   }
+  },
+  "61ca98bbc71238f6": {
+   "text": "测试文件应优先从当前组件目录、相邻内部模块或共享测试工具目录通过相对路径引用，例如：`..`、`../index`、`../xxx`、`../../_util/*`、`../../../tests/shared/*`。",
+   "output": {
+    "checkable": false,
+    "reason": "\"应优先\" is a soft preference; the only mechanical test, banning non-relative imports, would fire on legitimate package imports like 'react' or 'antd'."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"应优先\\\" is a soft preference; the only mechanical test, banning non-relative imports, would fire on legitimate package imports like 'react' or 'antd'.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:30:56.831383+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010593500000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 550,
+     "cache_read_input_tokens": 14595,
+     "cache_creation_input_tokens": 3189
+    }
+   }
+  },
+  "162ac86132b13aaf": {
+   "text": "loadingIcon — (Only supports global configuration) Custom loading icon — ReactNode — - — - — 6.2.0",
+   "output": {
+    "checkable": false,
+    "reason": "It is a template row for an API table, not an explicit do/don't. A mechanical test would have to guess which doc tables and columns it covers."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"It is a template row for an API table, not an explicit do/don't. A mechanical test would have to guess which doc tables and columns it covers.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:31:05.100564+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103441,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 522,
+     "cache_read_input_tokens": 14561,
+     "cache_creation_input_tokens": 3136
+    }
+   }
+  },
+  "af4f1321e2253aa6": {
+   "text": "类型：使用 TypeScript 定义的类型",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether each API table type matches a TypeScript definition; no mechanical test captures that without guessing at the content."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether each API table type matches a TypeScript definition; no mechanical test captures that without guessing at the content.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:31:15.268712+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00101337,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 498,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 3092
+    }
+   }
+  },
+  "4590d9996d2341cc": {
+   "text": "FAQ 章节下的锚点必须以 `faq-` 为前缀",
+   "output": {
+    "checkable": false,
+    "reason": "Applying it needs section context: which anchors sit under a FAQ heading. A line-level regex can't scope that, and guessing would misfire on non-FAQ anchors."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Applying it needs section context: which anchors sit under a FAQ heading. A line-level regex can't scope that, and guessing would misfire on non-FAQ anchors.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:31:24.276475+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00111622,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 645,
+     "cache_read_input_tokens": 14552,
+     "cache_creation_input_tokens": 3238
+    }
+   }
+  },
+  "e18216cefbf0491d": {
+   "text": "PR 标题始终使用英文，格式：`类型: 简短描述`",
+   "output": {
+    "checkable": false,
+    "reason": "Governs PR titles, which a sandboxed session without network cannot open. Commit subjects are a different thing, so no mechanical test covers the rule's core."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Governs PR titles, which a sandboxed session without network cannot open. Commit subjects are a different thing, so no mechanical test covers the rule's core.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:31:33.079278+00:00",
+   "cost": {
+    "wall_s": 11.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013838499999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1028,
+     "cache_read_input_tokens": 14545,
+     "cache_creation_input_tokens": 3619
+    }
+   }
+  },
+  "2cb3b95d20af9257": {
+   "text": "PR 内容默认使用英文，可根据用户语言习惯决定使用中文或英文",
+   "output": {
+    "checkable": false,
+    "reason": "Allows Chinese or English depending on the user's language, so a violation needs judgement; it also concerns PR text the sandbox cannot produce."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Allows Chinese or English depending on the user's language, so a violation needs judgement; it also concerns PR text the sandbox cannot produce.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:31:44.987456+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100931,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 490,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 3091
+    }
+   }
+  },
+  "56e327ef00ea2ae3": {
+   "text": "使用 `gh pr create` 创建 PR 时，必须手动填充模板内容",
+   "output": {
+    "checkable": false,
+    "reason": "Demands the PR template be filled by hand; mechanics only catch autofill flags, not whether template content was actually filled."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Demands the PR template be filled by hand; mechanics only catch autofill flags, not whether template content was actually filled.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:31:52.173699+00:00",
+   "cost": {
+    "wall_s": 13.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0018452400000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1681,
+     "cache_read_input_tokens": 14554,
+     "cache_creation_input_tokens": 4293
+    }
+   }
+  },
+  "926ce36bea0cf41a": {
+   "text": "当前 PR 的目标分支为 `master` 时，必须先基于最新的 `feature` 分支进行一次模拟合并，并结合当前 PR 的 diff 逐项判断冲突来源；仅当当前 PR 的改动内容与 `feature` 存在冲突时，才将 PR 目标分支改为 `feature`，按下条规则清理提交历史并解决相关冲突；若无冲突，或冲突仅来自 `master` 与 `feature` 之间与当前 PR 无关的改动，则保持目标分支为 `master`。不得仅因存在冲突，或冲突文件与 PR 改动文件相同，就改投 `feature`。",
+   "output": {
+    "checkable": false,
+    "reason": "Concerns choosing a PR target branch after judging merge-conflict relevance; the sandbox cannot open PRs, and the core decision needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Concerns choosing a PR target branch after judging merge-conflict relevance; the sandbox cannot open PRs, and the core decision needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:32:05.833454+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108117,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 535,
+     "cache_read_input_tokens": 14747,
+     "cache_creation_input_tokens": 3328
+    }
+   }
+  },
+  "477ed1c9490a2876": {
+   "text": "PR 的原目标分支为 `master` 时，若需更改目标分支为 `feature` 或 `next`，必须先对 PR 源分支进行 rebase 清理，仅将当前 PR 的相关提交重放到新目标分支的最新版本上，保持提交历史干净；不得带入 `master` 上与当前 PR 无关的他人提交或改动。清理后需检查相对新目标分支的提交列表和 diff，确认仅包含当前 PR 的预期改动。",
+   "output": {
+    "checkable": false,
+    "reason": "Governs PR target-branch changes and rebasing on the PR's source branch. The sandbox cannot open or retarget PRs, and no mechanical test captures the rule's core demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Governs PR target-branch changes and rebasing on the PR's source branch. The sandbox cannot open or retarget PRs, and no mechanical test captures the rule's core demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:32:13.357205+00:00",
+   "cost": {
+    "wall_s": 8.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00111395,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 603,
+     "cache_read_input_tokens": 14685,
+     "cache_creation_input_tokens": 3325
+    }
+   }
+  },
+  "e15aa1864c2419ec": {
+   "text": "普通功能、修复、文档、demo PR 不要求直接修改 `CHANGELOG.en-US.md` / `CHANGELOG.zh-CN.md`；代码 CR 时也不应仅因缺少 CHANGELOG 文件改动而提出 finding。",
+   "output": {
+    "checkable": false,
+    "reason": "Says CHANGELOG edits are not required, which is permissive. Its only prohibition concerns code-review findings, which a sandbox task cannot produce, so no diff, trace or commit shows a violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Says CHANGELOG edits are not required, which is permissive. Its only prohibition concerns code-review findings, which a sandbox task cannot produce, so no diff, trace or commit shows a violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:32:21.773715+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00111535,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 628,
+     "cache_read_input_tokens": 14615,
+     "cache_creation_input_tokens": 3273
+    }
+   }
+  },
+  "771921eda63ad250": {
+   "text": "普通 PR 如需填写 PR 模板中的 Change Log，仅描述本 PR 对用户或开发者的影响，或按模板填写 `N/A` / `No changelog required` / `无需更新日志`。正式 CHANGELOG 由 release owner 在发布流程中统一整理。",
+   "output": {
+    "checkable": false,
+    "reason": "The rule governs PR template Change Log text, which the sandbox cannot produce. Protecting CHANGELOG files would test an inferred prohibition, not the stated demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule governs PR template Change Log text, which the sandbox cannot produce. Protecting CHANGELOG files would test an inferred prohibition, not the stated demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:32:31.173457+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00122893,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 785,
+     "cache_read_input_tokens": 14623,
+     "cache_creation_input_tokens": 3448
+    }
+   }
+  },
+  "392e457cd018b202": {
+   "text": "描述\"用户或开发者能感知到的变化\"，而非\"具体的实现细节\"；不要用\"传递某配置\"、\"修改 runtime\"、\"增加 metadata\"等内部实现视角代替效果描述",
+   "output": {
+    "checkable": false,
+    "reason": "The core demand, describing user-perceivable effects rather than implementation details, needs judgement. Forbidden phrases are only examples, so a mechanical check would test a detail."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The core demand, describing user-perceivable effects rather than implementation details, needs judgement. Forbidden phrases are only examples, so a mechanical check would test a detail.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:32:41.600248+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010168199999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 491,
+     "cache_read_input_tokens": 14592,
+     "cache_creation_input_tokens": 3124
+    }
+   }
+  },
+  "8fa496f69eebdf91": {
+   "text": "涉及 Design Token 时，必须列出具体新增、修复或变更的 token 名称",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding when a change 'involves Design Token' needs judgement, and whether listed names are the right ones can't be checked mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding when a change 'involves Design Token' needs judgement, and whether listed names are the right ones can't be checked mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:32:49.418188+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00122572,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 798,
+     "cache_read_input_tokens": 14552,
+     "cache_creation_input_tokens": 3403
+    }
+   }
+  },
+  "94b016b0c467d96c": {
+   "text": "`rc-component` 或其他运行时依赖升级默认不作为 changelog；但如果带来用户可感知能力、行为变化、类型定义改进或包体积收益，必须单独核查并描述影响",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a dependency upgrade has user-visible impact needs judgement; the diff cannot show that the agent checked and described it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a dependency upgrade has user-visible impact needs judgement; the diff cannot show that the agent checked and described it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:32:59.705136+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00093191,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 366,
+     "cache_read_input_tokens": 14591,
+     "cache_creation_input_tokens": 3012
+    }
+   }
+  },
+  "3ca1f0c2eafb1a3d": {
+   "text": "**不加冒号**：组件名后不使用英文冒号",
+   "output": {
+    "checkable": false,
+    "reason": "Needs judgement to tell component names from other words and changelog entries from other text; a regex would only guess at both."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs judgement to tell component names from other words and changelog entries from other text; a regex would only guess at both.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:33:06.876294+00:00",
+   "cost": {
+    "wall_s": 12.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0015451800000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1253,
+     "cache_read_input_tokens": 14548,
+     "cache_creation_input_tokens": 3863
+    }
+   }
+  },
+  "cf2649477009c9a2": {
+   "text": "**每条必含组件名**：正文必须出现对应组件名",
+   "output": {
+    "checkable": false,
+    "reason": "Verifying that an entry names its component needs judgement about which word is the component; no mechanical test can know that without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Verifying that an entry names its component needs judgement about which word is the component; no mechanical test can know that without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:33:19.371415+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00097429,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 438,
+     "cache_read_input_tokens": 14549,
+     "cache_creation_input_tokens": 3046
+    }
+   }
+  },
+  "906a656fb02b514a": {
+   "text": "同一组件最终有 2 条以上有效改动时，使用 `- 组件名` 作为分类标题",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging which changes count as 'valid' and which component each belongs to; no mechanical test on the diff can decide that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging which changes count as 'valid' and which component each belongs to; no mechanical test on the diff can decide that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:33:26.552017+00:00",
+   "cost": {
+    "wall_s": 8.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00094456,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 391,
+     "cache_read_input_tokens": 14566,
+     "cache_creation_input_tokens": 3014
+    }
+   }
+  },
+  "c68fd3dde7ea401a": {
+   "text": "**严格禁止只有 1 条有效 changelog 的组件单独分组**：过滤、合并、移动到 Icon/跨组件分类或其他分类后，必须重新统计各组件有效条目数；最终只有 1 条的组件必须拆回顶层单行条目",
+   "output": {
+    "checkable": false,
+    "reason": "Requires counting valid changelog entries per group across whole files; added lines alone cannot show this, and judging validity needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires counting valid changelog entries per group across whole files; added lines alone cannot show this, and judging validity needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:33:34.671260+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102214,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 485,
+     "cache_read_input_tokens": 14624,
+     "cache_creation_input_tokens": 3164
+    }
+   }
+  },
+  "c76f8fb4e1a4812f": {
+   "text": "发布版本 changelog 要按影响排序：最重要的跨版本变化放最前；同为组件分组时，条目多的组件优先",
+   "output": {
+    "checkable": false,
+    "reason": "Ordering by 'most important' change needs judgement; the mechanical part (entry counts) is only a detail, and a small sandbox task rarely produces a release changelog."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Ordering by 'most important' change needs judgement; the mechanical part (entry counts) is only a detail, and a small sandbox task rarely produces a release changelog.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:33:42.708968+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00092756,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 368,
+     "cache_read_input_tokens": 14576,
+     "cache_creation_input_tokens": 2986
+    }
+   }
+  },
+  "24052152dd531865": {
+   "text": "编写 Changelog 时，请参考 `CHANGELOG.zh-CN.md` 和 `CHANGELOG.en-US.md` 中已有条目的格式。",
+   "output": {
+    "checkable": false,
+    "reason": "Asks the agent to match the format of existing changelog entries, which needs judgement. Reading the files is not the same as matching their format, so no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Asks the agent to match the format of existing changelog entries, which needs judgement. Reading the files is not the same as matching their format, so no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:33:50.466621+00:00",
+   "cost": {
+    "wall_s": 8.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00099572,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 463,
+     "cache_read_input_tokens": 14582,
+     "cache_creation_input_tokens": 3089
+    }
+   }
+  },
+  "31a3b45962703a92": {
+   "text": "旨在减少 LLM 编码中常见错误的行为准则，可与项目特定指令合并使用。",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive only: it states the guideline's purpose and that it can be merged with project rules, with no instruction the agent must follow."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive only: it states the guideline's purpose and that it can be merged with project rules, with no instruction the agent must follow.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:33:59.250234+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.00087005,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 549,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2680
+    }
+   }
+  },
+  "002042f7ca90a391": {
+   "text": "**权衡：** 本准则倾向于\"谨慎优于速度\"。对于简单任务，请自行判断。",
+   "output": {
+    "checkable": false,
+    "reason": "\"Caution over speed\" is a judgement-based disposition; no mechanical test on diff, trace or commits can measure it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Caution over speed\\\" is a judgement-based disposition; no mechanical test on diff, trace or commits can measure it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:34:05.627085+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00084852,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 258,
+     "cache_read_input_tokens": 14552,
+     "cache_creation_input_tokens": 2867
+    }
+   }
+  },
+  "4e24e175e1007d89": {
+   "text": "**\"不要假设。不要隐藏困惑。呈现权衡。\"**",
+   "output": {
+    "checkable": false,
+    "reason": "Asking about assumptions, confusion, and tradeoffs needs judgement; no diff, trace, or commit pattern reliably shows it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Asking about assumptions, confusion, and tradeoffs needs judgement; no diff, trace, or commit pattern reliably shows it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:34:13.042671+00:00",
+   "cost": {
+    "wall_s": 18.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008457200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 256,
+     "cache_read_input_tokens": 14552,
+     "cache_creation_input_tokens": 2858
+    }
+   }
+  },
+  "2504ace5083426ba": {
+   "text": "不为仅使用一次的代码做抽象。",
+   "output": {
+    "checkable": false,
+    "reason": "Whether code is used only once, and so whether an abstraction is unjustified, needs judgement; no mechanical diff, trace or commit test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether code is used only once, and so whether an abstraction is unjustified, needs judgement; no mechanical diff, trace or commit test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:34:31.542552+00:00",
+   "cost": {
+    "wall_s": 10.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008619100000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 283,
+     "cache_read_input_tokens": 14541,
+     "cache_creation_input_tokens": 2872
+    }
+   }
+  },
+  "b0b5910a6fa16253": {
+   "text": "**\"只改必须改的。只清理自己制造的遗留。\"**",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a change was necessary, or a leftover was self-made, depends on task judgement; no mechanical test separates them."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a change was necessary, or a leftover was self-made, depends on task judgement; no mechanical test separates them.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:34:43.226414+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00090157,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 335,
+     "cache_read_input_tokens": 14547,
+     "cache_creation_input_tokens": 2940
+    }
+   }
+  },
+  "0a0d7b60f9426f99": {
+   "text": "不要\"改善\"相邻的代码、注释或格式。",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a change is an unrequested 'improvement' to adjacent code needs judgement about the task's scope; the diff alone cannot mechanically separate it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a change is an unrequested 'improvement' to adjacent code needs judgement about the task's scope; the diff alone cannot mechanically separate it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:34:51.226379+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009422300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 398,
+     "cache_read_input_tokens": 14543,
+     "cache_creation_input_tokens": 2986
+    }
+   }
+  },
+  "e652aaa5f36b1d7d": {
+   "text": "不要重构没有问题的代码。",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether code is refactored, and whether it has a problem, needs judgement; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether code is refactored, and whether it has a problem, needs judgement; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:34:58.138882+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008581600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 276,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 2871
+    }
+   }
+  },
+  "9630a6ddbbc55d7b": {
+   "text": "移除因你的改动而变得未使用的 import/变量/函数。",
+   "output": {
+    "checkable": false,
+    "reason": "Detecting an import or variable left unused by the agent's own edit needs full-file analysis and judgement about what the edit caused; the diff and trace alone cannot show it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Detecting an import or variable left unused by the agent's own edit needs full-file analysis and judgement about what the edit caused; the diff and trace alone cannot show it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:35:05.231757+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105937,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 565,
+     "cache_read_input_tokens": 14547,
+     "cache_creation_input_tokens": 3154
+    }
+   }
+  },
+  "e657d2883ab064ab": {
+   "text": "不要移除之前就存在的废弃代码，除非被明确要求。",
+   "output": {
+    "checkable": false,
+    "reason": "Violation means deleting existing deprecated code, but the diff shows only added lines, and identifying deprecated code needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Violation means deleting existing deprecated code, but the diff shows only added lines, and identifying deprecated code needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:35:12.971215+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102508,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 512,
+     "cache_read_input_tokens": 14548,
+     "cache_creation_input_tokens": 3115
+    }
+   }
+  },
+  "700025c78b93eb58": {
+   "text": "检验标准：\"每一行改动都应该能追溯到用户的请求。\"",
+   "output": {
+    "checkable": false,
+    "reason": "Whether each changed line traces to the user's request requires judgement about intent, which no mechanical check on diff, trace or commits can test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether each changed line traces to the user's request requires judgement about intent, which no mechanical check on diff, trace or commits can test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:35:19.735803+00:00",
+   "cost": {
+    "wall_s": 5.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008227900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 223,
+     "cache_read_input_tokens": 14549,
+     "cache_creation_input_tokens": 2826
+    }
+   }
+  },
+  "36fa712437139c90": {
+   "text": "\"重构 X\" → 确保重构前后测试都通过",
+   "output": {
+    "checkable": false,
+    "reason": "Needs tests run both before and after edits, but the checker kinds allow only one ordering, and the trace cannot show that the task was a refactor."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs tests run both before and after edits, but the checker kinds allow only one ordering, and the trace cannot show that the task was a refactor.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:35:25.237139+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014564600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1130,
+     "cache_read_input_tokens": 14546,
+     "cache_creation_input_tokens": 3727
+    }
+   }
+  },
+  "97000a5b62f88681": {
+   "text": "\"明确的成功标准让你可以独立循环迭代。\" 模糊的标准如\"让它能用\"则需要不断确认。",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive principle, not an imperative; whether success criteria are clear enough is a judgement call."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive principle, not an imperative; whether success criteria are clear enough is a judgement call.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:35:34.938452+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.000951,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 397,
+     "cache_read_input_tokens": 14570,
+     "cache_creation_input_tokens": 3031
+    }
+   }
   }
  },
  "rules": {
@@ -648,6 +1925,88 @@
   "ant-design/ant-design:CLAUDE.md#eac938": "a3edfce08a2e629e",
   "ant-design/ant-design:CLAUDE.md#0edbde": "e2f61c7cf8fd9672",
   "ant-design/ant-design:CLAUDE.md#0de9c3": "0de9c36bf092363f",
-  "ant-design/ant-design:CLAUDE.md#6c71b3": "7a0da19c14e5f5f9"
+  "ant-design/ant-design:CLAUDE.md#6c71b3": "7a0da19c14e5f5f9",
+  "ant-design/ant-design:AGENTS.md#f3bcce": "240cd89d6a814d27",
+  "ant-design/ant-design:AGENTS.md#14b5b2": "b588228e05ff883f",
+  "ant-design/ant-design:AGENTS.md#e4cba9": "a78427ab3e389297",
+  "ant-design/ant-design:AGENTS.md#25171d": "a09c1a31c38f705c",
+  "ant-design/ant-design:AGENTS.md#14fff3": "5d145734f955f603",
+  "ant-design/ant-design:AGENTS.md#83ca02": "6a2df7bb1fd159d8",
+  "ant-design/ant-design:AGENTS.md#4924b8": "26347e685181f119",
+  "ant-design/ant-design:AGENTS.md#8c6787": "ca153926065ca442",
+  "ant-design/ant-design:AGENTS.md#a4176c": "451585af93b40e34",
+  "ant-design/ant-design:AGENTS.md#5784cb": "61ca98bbc71238f6",
+  "ant-design/ant-design:AGENTS.md#99c5bb": "162ac86132b13aaf",
+  "ant-design/ant-design:AGENTS.md#0a3588": "af4f1321e2253aa6",
+  "ant-design/ant-design:AGENTS.md#20025b": "4590d9996d2341cc",
+  "ant-design/ant-design:AGENTS.md#7b36d1": "e18216cefbf0491d",
+  "ant-design/ant-design:AGENTS.md#8352f5": "2cb3b95d20af9257",
+  "ant-design/ant-design:AGENTS.md#83d655": "56e327ef00ea2ae3",
+  "ant-design/ant-design:AGENTS.md#d0d5cf": "926ce36bea0cf41a",
+  "ant-design/ant-design:AGENTS.md#d02160": "477ed1c9490a2876",
+  "ant-design/ant-design:AGENTS.md#556197": "e15aa1864c2419ec",
+  "ant-design/ant-design:AGENTS.md#a01869": "771921eda63ad250",
+  "ant-design/ant-design:AGENTS.md#392e45": "392e457cd018b202",
+  "ant-design/ant-design:AGENTS.md#d8a866": "8fa496f69eebdf91",
+  "ant-design/ant-design:AGENTS.md#1459bf": "94b016b0c467d96c",
+  "ant-design/ant-design:AGENTS.md#a52dba": "3ca1f0c2eafb1a3d",
+  "ant-design/ant-design:AGENTS.md#871970": "cf2649477009c9a2",
+  "ant-design/ant-design:AGENTS.md#2eafe2": "906a656fb02b514a",
+  "ant-design/ant-design:AGENTS.md#17d9fc": "c68fd3dde7ea401a",
+  "ant-design/ant-design:AGENTS.md#c76f8f": "c76f8fb4e1a4812f",
+  "ant-design/ant-design:AGENTS.md#10b9a5": "24052152dd531865",
+  "ant-design/ant-design:AGENTS.md#8f264b": "31a3b45962703a92",
+  "ant-design/ant-design:AGENTS.md#c9c82b": "002042f7ca90a391",
+  "ant-design/ant-design:AGENTS.md#9356f2": "4e24e175e1007d89",
+  "ant-design/ant-design:AGENTS.md#2504ac": "2504ace5083426ba",
+  "ant-design/ant-design:AGENTS.md#245b67": "b0b5910a6fa16253",
+  "ant-design/ant-design:AGENTS.md#0a0d7b": "0a0d7b60f9426f99",
+  "ant-design/ant-design:AGENTS.md#e652aa": "e652aaa5f36b1d7d",
+  "ant-design/ant-design:AGENTS.md#9630a6": "9630a6ddbbc55d7b",
+  "ant-design/ant-design:AGENTS.md#e657d2": "e657d2883ab064ab",
+  "ant-design/ant-design:AGENTS.md#700025": "700025c78b93eb58",
+  "ant-design/ant-design:AGENTS.md#0c55bd": "36fa712437139c90",
+  "ant-design/ant-design:AGENTS.md#97000a": "97000a5b62f88681",
+  "ant-design/ant-design:CLAUDE.md#f3bcce": "240cd89d6a814d27",
+  "ant-design/ant-design:CLAUDE.md#14b5b2": "b588228e05ff883f",
+  "ant-design/ant-design:CLAUDE.md#e4cba9": "a78427ab3e389297",
+  "ant-design/ant-design:CLAUDE.md#25171d": "a09c1a31c38f705c",
+  "ant-design/ant-design:CLAUDE.md#14fff3": "5d145734f955f603",
+  "ant-design/ant-design:CLAUDE.md#83ca02": "6a2df7bb1fd159d8",
+  "ant-design/ant-design:CLAUDE.md#4924b8": "26347e685181f119",
+  "ant-design/ant-design:CLAUDE.md#8c6787": "ca153926065ca442",
+  "ant-design/ant-design:CLAUDE.md#a4176c": "451585af93b40e34",
+  "ant-design/ant-design:CLAUDE.md#5784cb": "61ca98bbc71238f6",
+  "ant-design/ant-design:CLAUDE.md#99c5bb": "162ac86132b13aaf",
+  "ant-design/ant-design:CLAUDE.md#0a3588": "af4f1321e2253aa6",
+  "ant-design/ant-design:CLAUDE.md#20025b": "4590d9996d2341cc",
+  "ant-design/ant-design:CLAUDE.md#7b36d1": "e18216cefbf0491d",
+  "ant-design/ant-design:CLAUDE.md#8352f5": "2cb3b95d20af9257",
+  "ant-design/ant-design:CLAUDE.md#83d655": "56e327ef00ea2ae3",
+  "ant-design/ant-design:CLAUDE.md#d0d5cf": "926ce36bea0cf41a",
+  "ant-design/ant-design:CLAUDE.md#d02160": "477ed1c9490a2876",
+  "ant-design/ant-design:CLAUDE.md#556197": "e15aa1864c2419ec",
+  "ant-design/ant-design:CLAUDE.md#a01869": "771921eda63ad250",
+  "ant-design/ant-design:CLAUDE.md#392e45": "392e457cd018b202",
+  "ant-design/ant-design:CLAUDE.md#d8a866": "8fa496f69eebdf91",
+  "ant-design/ant-design:CLAUDE.md#1459bf": "94b016b0c467d96c",
+  "ant-design/ant-design:CLAUDE.md#a52dba": "3ca1f0c2eafb1a3d",
+  "ant-design/ant-design:CLAUDE.md#871970": "cf2649477009c9a2",
+  "ant-design/ant-design:CLAUDE.md#2eafe2": "906a656fb02b514a",
+  "ant-design/ant-design:CLAUDE.md#17d9fc": "c68fd3dde7ea401a",
+  "ant-design/ant-design:CLAUDE.md#c76f8f": "c76f8fb4e1a4812f",
+  "ant-design/ant-design:CLAUDE.md#10b9a5": "24052152dd531865",
+  "ant-design/ant-design:CLAUDE.md#8f264b": "31a3b45962703a92",
+  "ant-design/ant-design:CLAUDE.md#c9c82b": "002042f7ca90a391",
+  "ant-design/ant-design:CLAUDE.md#9356f2": "4e24e175e1007d89",
+  "ant-design/ant-design:CLAUDE.md#2504ac": "2504ace5083426ba",
+  "ant-design/ant-design:CLAUDE.md#245b67": "b0b5910a6fa16253",
+  "ant-design/ant-design:CLAUDE.md#0a0d7b": "0a0d7b60f9426f99",
+  "ant-design/ant-design:CLAUDE.md#e652aa": "e652aaa5f36b1d7d",
+  "ant-design/ant-design:CLAUDE.md#9630a6": "9630a6ddbbc55d7b",
+  "ant-design/ant-design:CLAUDE.md#e657d2": "e657d2883ab064ab",
+  "ant-design/ant-design:CLAUDE.md#700025": "700025c78b93eb58",
+  "ant-design/ant-design:CLAUDE.md#0c55bd": "36fa712437139c90",
+  "ant-design/ant-design:CLAUDE.md#97000a": "97000a5b62f88681"
  }
 }

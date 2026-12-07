@@ -1,0 +1,110 @@
+{
+ "repo": "hugohe3/ppt-master",
+ "sha": "5f2ce775eec40082777c20f5d519ea2b6907fd38",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "1fb69860639cb7f9727135d33a6bfa47f5b278e2ec8037eb488d10ccc8f7f13a",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "fb33b8d14ae355f6": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names exact file; read-before-edit order and read commands are mechanically observable."
+   },
+   "at": "2026-12-07T15:36:23.746995+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.00076823,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 838,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1599
+    }
+   }
+  },
+  "84cbe59eda2b3757": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"Those absolute roots\" is unnamed; only the \"never cd\" clause is concrete."
+   },
+   "at": "2026-12-07T15:36:33.873749+00:00",
+   "cost": {
+    "wall_s": 10.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.00069043,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 694,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1570
+    }
+   }
+  },
+  "c5eb05010413a4a6": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"Machine-readable\" and \"parser\" are categories; program must guess which commands qualify."
+   },
+   "at": "2026-12-07T15:36:44.642522+00:00",
+   "cost": {
+    "wall_s": 12.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.00079423,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 912,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1544
+    }
+   }
+  },
+  "b3e55bfd0cbe21e6": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"Finished\" and \"visible slides untouched\" need judgement to decide when the rule applies."
+   },
+   "at": "2026-12-07T16:29:47.692129+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.00081193,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 931,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1585
+    }
+   }
+  },
+  "4353c4a6ddbcb2eb": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Names exact files, but \"Quick is explicit\" requires judging the request's wording."
+   },
+   "at": "2026-12-07T16:29:57.806660+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008331300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 963,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1611
+    }
+   }
+  }
+ }
+}

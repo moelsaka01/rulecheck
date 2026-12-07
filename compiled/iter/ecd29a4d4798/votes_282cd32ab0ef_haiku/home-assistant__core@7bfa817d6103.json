@@ -1,0 +1,150 @@
+{
+ "repo": "home-assistant/core",
+ "sha": "7bfa817d6103dbca234474db032b6ba8c0f8f1f1",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "282cd32ab0ef4fffd91aa595640847368f99c8bee8e43add40993eb08a5e906c",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "4a9611d1ffaa63b8": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names an exact local command to run after editing; the commands run are visible."
+   },
+   "at": "2026-12-07T15:48:37.861030+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.00069963,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 624,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1791
+    }
+   }
+  },
+  "43ec0a6c9cf99f68": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names a concrete command; the program can check whether pytest was run via uv."
+   },
+   "at": "2026-12-07T15:48:45.920587+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0007578200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 512,
+     "cache_read_input_tokens": 7542,
+     "cache_creation_input_tokens": 2129
+    }
+   }
+  },
+  "86b2871747335128": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names an exact command, visible file changes, and command order before tests."
+   },
+   "at": "2026-12-07T15:48:54.139915+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.00059573,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 429,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1759
+    }
+   }
+  },
+  "43149fdd65a629ea": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Names no tool, command, file or code pattern; PRs and issues are outside sandbox."
+   },
+   "at": "2026-12-07T15:49:01.567477+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00087663,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1010,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1711
+    }
+   }
+  },
+  "01f613d3bb4f2ca1": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 4,
+    "reason": "The uv upgrade step downloads from astral.sh, which the no-network sandbox cannot do."
+   },
+   "at": "2026-12-07T16:31:10.319473+00:00",
+   "cost": {
+    "wall_s": 16.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00152723,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 2226,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1924
+    }
+   }
+  },
+  "9f89ab9d48a1549a": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 4,
+    "reason": "Requires GitHub network access (extension install, action SHA resolution); sandbox has no network."
+   },
+   "at": "2026-12-07T16:31:26.495421+00:00",
+   "cost": {
+    "wall_s": 11.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.0010136300000000002,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1244,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1811
+    }
+   }
+  },
+  "2af4b23ab1e6d84c": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Concrete pattern: no str(err) in translation_placeholders of translated exceptions; checkable from added lines."
+   },
+   "at": "2026-12-07T16:31:37.775277+00:00",
+   "cost": {
+    "wall_s": 11.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.00098153,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1167,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1843
+    }
+   }
+  }
+ }
+}

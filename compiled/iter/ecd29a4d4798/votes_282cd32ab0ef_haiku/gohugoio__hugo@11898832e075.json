@@ -1,0 +1,70 @@
+{
+ "repo": "gohugoio/hugo",
+ "sha": "11898832e075404247e5de9b126f41291d111925",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "282cd32ab0ef4fffd91aa595640847368f99c8bee8e43add40993eb08a5e906c",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "2918afbbfef04418": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Imperative names concrete constructs: qt matchers versus raw if/t.Fatal checks in tests."
+   },
+   "at": "2026-12-07T15:50:54.719107+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.00067513,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 599,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1731
+    }
+   }
+  },
+  "8a1fe658ba950f17": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "\"Descriptive\" test names need judgement; the program can only check the TestIssueNNNN pattern."
+   },
+   "at": "2026-12-07T15:51:00.673491+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.00067343,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 590,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1745
+    }
+   }
+  },
+  "8fd88b684cf6b146": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete local command ./check.sh; run presence is visible in commands ran."
+   },
+   "at": "2026-12-07T15:51:07.704997+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00075799,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 517,
+     "cache_read_input_tokens": 7529,
+     "cache_creation_input_tokens": 2118
+    }
+   }
+  }
+ }
+}

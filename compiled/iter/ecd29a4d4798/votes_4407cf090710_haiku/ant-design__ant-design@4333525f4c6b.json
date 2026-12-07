@@ -1,0 +1,150 @@
+{
+ "repo": "ant-design/ant-design",
+ "sha": "4333525f4c6be21bad365f1f2b2a0dbeb48c8af5",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "4407cf090710ef766d033fd7a7701f3cb539104c4e0de982452df763a08ec41b",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "2b7f6a1ad0037645": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete import style: relative vs absolute paths, in components/**/demo files."
+   },
+   "at": "2026-12-07T15:56:30.328922+00:00",
+   "cost": {
+    "wall_s": 9.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00087217,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 621,
+     "cache_read_input_tokens": 7727,
+     "cache_creation_input_tokens": 2419
+    }
+   }
+  },
+  "1946b2f0eee01b79": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Prohibits concrete relative import paths (`.`, `..`, `./`, `../`) in demo files; mechanically detectable."
+   },
+   "at": "2026-12-07T15:56:40.263741+00:00",
+   "cost": {
+    "wall_s": 10.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.00094503,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1072,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1898
+    }
+   }
+  },
+  "451585af93b40e34": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete import pattern: relative references to .dumi, with _semantic*.tsx exception."
+   },
+   "at": "2026-12-07T15:56:51.239877+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00074913,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 673,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1916
+    }
+   }
+  },
+  "ecc5586c5c17e319": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete construct: relative versus absolute import paths for Ant Design modules, scoped to test files."
+   },
+   "at": "2026-12-07T15:57:00.374708+00:00",
+   "cost": {
+    "wall_s": 11.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008825300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 957,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1873
+    }
+   }
+  },
+  "a3edfce08a2e629e": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Prohibition names concrete import specifiers and the __tests__ folder; a program can scan added imports."
+   },
+   "at": "2026-12-07T15:57:11.677628+00:00",
+   "cost": {
+    "wall_s": 9.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00078165,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 488,
+     "cache_read_input_tokens": 7745,
+     "cache_creation_input_tokens": 2298
+    }
+   }
+  },
+  "e2f61c7cf8fd9672": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Instruction names a concrete heading format: CJK headings need an explicit {#english-id} anchor."
+   },
+   "at": "2026-12-07T15:57:21.605696+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00074602,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 450,
+     "cache_read_input_tokens": 7702,
+     "cache_creation_input_tokens": 2217
+    }
+   }
+  },
+  "0de9c36bf092363f": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Names no concrete file, format, or construct; 'both versions' is undefined and unmatchable by a program."
+   },
+   "at": "2026-12-07T15:57:30.915047+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0007660499999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 487,
+     "cache_read_input_tokens": 7675,
+     "cache_creation_input_tokens": 2226
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "repo": "nvm-sh/nvm",
+ "sha": "c5ed25a2e1bd700c9998db89810a08ff2e2b4621",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "4407cf090710ef766d033fd7a7701f3cb539104c4e0de982452df763a08ec41b",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "3575e6481f0b7ee3": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete constructs: `set --` versus array syntax, which a pattern can detect in added lines."
+   },
+   "at": "2026-12-07T15:58:53.501451+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0007542100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 459,
+     "cache_read_input_tokens": 7711,
+     "cache_creation_input_tokens": 2235
+    }
+   }
+  },
+  "88eb8d1c75c24282": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete constructs `echo` and `nvm_echo`; edge cases don't make it judgement-based."
+   },
+   "at": "2026-12-07T15:59:03.830193+00:00",
+   "cost": {
+    "wall_s": 10.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0007968,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 530,
+     "cache_read_input_tokens": 7680,
+     "cache_creation_input_tokens": 2272
+    }
+   }
+  }
+ }
+}

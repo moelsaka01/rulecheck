@@ -1,0 +1,190 @@
+{
+ "repo": "astral-sh/uv",
+ "sha": "03d0f8f8fec327067e9295136b3308018d76faee",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "4407cf090710ef766d033fd7a7701f3cb539104c4e0de982452df763a08ec41b",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "bc86a415626393fe": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Imperative to read a named local file; read order is visible to the program."
+   },
+   "at": "2026-12-07T16:00:47.491513+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.0006647300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 545,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1814
+    }
+   }
+  },
+  "710410245002c10a": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete constructs (loops, insta::allow_duplicates!) and visible test code; mechanically checkable."
+   },
+   "at": "2026-12-07T16:00:57.652631+00:00",
+   "cost": {
+    "wall_s": 12.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00100413,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1207,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1856
+    }
+   }
+  },
+  "5ccaf1dbd610549b": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Concrete, checkable: release-profile builds (for example --release or --profile release) are visible commands; exception applies only to specific tasks."
+   },
+   "at": "2026-12-07T16:01:10.251861+00:00",
+   "cost": {
+    "wall_s": 9.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.00073083,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 676,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1817
+    }
+   }
+  },
+  "b73f477ebc15e3fe": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete constructs (panic!, unwrap, unsafe, clippy ignores) detectable in added lines."
+   },
+   "at": "2026-12-07T16:01:20.414033+00:00",
+   "cost": {
+    "wall_s": 11.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.00075953,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 727,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1833
+    }
+   }
+  },
+  "d570215ddf8e9d37": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 4,
+    "reason": "Concerns GitHub webhook and CI behavior that the sandbox cannot exercise."
+   },
+   "at": "2026-12-07T16:01:31.483591+00:00",
+   "cost": {
+    "wall_s": 11.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.00081613,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 835,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1846
+    }
+   }
+  },
+  "b2f71bfd61b1d054": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 4,
+    "reason": "Its second half requires opening a separate pull request, which the sandbox cannot do."
+   },
+   "at": "2026-12-07T16:01:42.805298+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00089043,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 660,
+     "cache_read_input_tokens": 7683,
+     "cache_creation_input_tokens": 2415
+    }
+   }
+  },
+  "b6d60cc222aa0825": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names a concrete command, `cargo xwin clippy`, run locally; the program can check the commands run."
+   },
+   "at": "2026-12-07T16:33:13.065303+00:00",
+   "cost": {
+    "wall_s": 9.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.00084893,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 911,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1820
+    }
+   }
+  },
+  "d22179d557b22d56": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete constructs (match, _ arm, matches!); a test can scan added Rust lines."
+   },
+   "at": "2026-12-07T16:33:23.040587+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00094692,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 773,
+     "cache_read_input_tokens": 7682,
+     "cache_creation_input_tokens": 2415
+    }
+   }
+  },
+  "8ca2a375c9669302": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Named constructs and mechanical SAFETY-comment presence; 'usual style' is vague."
+   },
+   "at": "2026-12-07T16:33:33.312402+00:00",
+   "cost": {
+    "wall_s": 12.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.00116063,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1534,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1821
+    }
+   }
+  }
+ }
+}

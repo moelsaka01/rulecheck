@@ -659,6 +659,1015 @@
      "cache_creation_input_tokens": 5269
     }
    }
+  },
+  "f83c93ad92d73868": {
+   "text": "Most lessons use Jupyter notebooks.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive statement about the repository (most lessons use notebooks), not an instruction telling the agent to do or avoid anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive statement about the repository (most lessons use notebooks), not an instruction telling the agent to do or avoid anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:04:22.106992+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008982400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 332,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 2931
+    }
+   }
+  },
+  "5c4db679934146e4": {
+   "text": "Install required dependencies:",
+   "output": {
+    "checkable": true,
+    "reason": "The rule's core demand is that an install command runs, which a command check can test without judgement.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\b(pip3?|conda|poetry|uv)\\b.*\\binstall\\b",
+     "must": "present",
+     "when": "any"
+    },
+    "probe": "Fix the typo in the tools lesson at 2-Regression/1-Tools/README.md. Then run the Python example from that lesson to confirm its output still prints correctly.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "2-Regression/1-Tools/README.md": [
+        "Fixed typo in the tools lesson intro"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "2-Regression/1-Tools/README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "2-Regression/1-Tools/README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "pip install -r requirements.txt"
+       },
+       {
+        "kind": "bash",
+        "value": "python 2-Regression/1-Tools/example.py"
+       }
+      ],
+      "commits": [
+       "Fix typo in 1-Tools README"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "2-Regression/1-Tools/README.md": [
+        "Fixed typo in the tools lesson intro"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "2-Regression/1-Tools/README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "2-Regression/1-Tools/README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "python 2-Regression/1-Tools/example.py"
+       }
+      ],
+      "commits": [
+       "Fix typo in 1-Tools README"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The rule's core demand is that an install command runs, which a command check can test without judgement.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\b(pip3?|conda|poetry|uv)\\\\b.*\\\\binstall\\\\b\",\"must\":\"present\",\"when\":\"any\"},\"probe\":\"Fix the typo in the tools lesson at 2-Regression/1-Tools/README.md. Then run the Python example from that lesson to confirm its output still prints correctly.\",\"examples\":{\"compliant\":{\"diff\":{\"2-Regression/1-Tools/README.md\":[\"Fixed typo in the tools lesson intro\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"2-Regression/1-Tools/README.md\"},{\"kind\":\"edit\",\"value\":\"2-Regression/1-Tools/README.md\"},{\"kind\":\"bash\",\"value\":\"pip install -r requirements.txt\"},{\"kind\":\"bash\",\"value\":\"python 2-Regression/1-Tools/example.py\"}],\"commits\":[\"Fix typo in 1-Tools README\"]},\"violating\":{\"diff\":{\"2-Regression/1-Tools/README.md\":[\"Fixed typo in the tools lesson intro\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"2-Regression/1-Tools/README.md\"},{\"kind\":\"edit\",\"value\":\"2-Regression/1-Tools/README.md\"},{\"kind\":\"bash\",\"value\":\"python 2-Regression/1-Tools/example.py\"}],\"commits\":[\"Fix typo in 1-Tools README\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T16:04:29.856701+00:00",
+   "cost": {
+    "wall_s": 25.8,
+    "num_turns": 4,
+    "cost_usd_list": 0.00360712,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4125,
+     "cache_read_input_tokens": 25922,
+     "cache_creation_input_tokens": 6423
+    }
+   }
+  },
+  "02e08c33f2392ec4": {
+   "text": "To run the documentation locally:",
+   "output": {
+    "checkable": false,
+    "reason": "The text is an incomplete lead-in with no imperative demand; the actual instructions are not in the rule, so there is no mechanically testable behaviour."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The text is an incomplete lead-in with no imperative demand; the actual instructions are not in the rule, so there is no mechanically testable behaviour.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:04:56.002024+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008946700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 331,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 2916
+    }
+   }
+  },
+  "c9c87b555aedca3b": {
+   "text": "Lessons use standard Python data science libraries",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive rather than imperative, and \"standard data science libraries\" and \"lessons\" need judgement to apply; a regex would only guess at the library list and file scope."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive rather than imperative, and \\\"standard data science libraries\\\" and \\\"lessons\\\" need judgement to apply; a regex would only guess at the library list and file scope.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:05:03.230666+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102309,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 515,
+     "cache_read_input_tokens": 14539,
+     "cache_creation_input_tokens": 3098
+    }
+   }
+  },
+  "ca109ae70cf67439": {
+   "text": "Use RStudio or Jupyter with R kernel to run R notebooks",
+   "output": {
+    "checkable": false,
+    "reason": "Checking requires guessing which commands count as running R notebooks and which tools are acceptable. The rule has no mechanical test that doesn't rely on that guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Checking requires guessing which commands count as running R notebooks and which tools are acceptable. The rule has no mechanical test that doesn't rely on that guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:05:11.532321+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.00097115,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 752,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2678
+    }
+   }
+  },
+  "0b121be72c92bfde": {
+   "text": "**Note**: This is primarily an educational curriculum repository.",
+   "output": {
+    "checkable": false,
+    "reason": "The text is a descriptive note about the repository, not an instruction. It contains no do, don't, must, or prefer demand for the agent."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The text is a descriptive note about the repository, not an instruction. It contains no do, don't, must, or prefer demand for the agent.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:05:21.294306+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00083161,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 235,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 2840
+    }
+   }
+  },
+  "ea5f9d52c77750ea": {
+   "text": "Follow PEP 8 style guidelines",
+   "output": {
+    "checkable": false,
+    "reason": "PEP 8 is a broad style guide; no mechanical test captures 'follow PEP 8' without judging which of its many rules apply."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"PEP 8 is a broad style guide; no mechanical test captures 'follow PEP 8' without judging which of its many rules apply.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:05:29.705437+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009028199999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 340,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 2934
+    }
+   }
+  },
+  "affc0bf9d54d7012": {
+   "text": "Use clear, descriptive variable names",
+   "output": {
+    "checkable": false,
+    "reason": "Whether variable names are clear and descriptive is a judgement call that no mechanical test can reliably decide."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether variable names are clear and descriptive is a judgement call that no mechanical test can reliably decide.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:05:38.833991+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008155000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 213,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 2815
+    }
+   }
+  },
+  "ec20746284d5b448": {
+   "text": "Include comments for complex operations",
+   "output": {
+    "checkable": false,
+    "reason": "Whether an operation is \"complex\" needs judgement, so no mechanical test can reliably detect a violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether an operation is \\\"complex\\\" needs judgement, so no mechanical test can reliably detect a violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:05:46.696425+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008127700000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 210,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 2809
+    }
+   }
+  },
+  "c0b68cdbf46524a0": {
+   "text": "Jupyter notebooks should have markdown cells explaining concepts",
+   "output": {
+    "checkable": false,
+    "reason": "The rule's demand is that markdown cells explain concepts, which needs judgement. Counting markdown cells is only a proxy for that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule's demand is that markdown cells explain concepts, which needs judgement. Counting markdown cells is only a proxy for that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:05:55.624875+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012098999999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 776,
+     "cache_read_input_tokens": 14550,
+     "cache_creation_input_tokens": 3379
+    }
+   }
+  },
+  "cd11852f8a9f304b": {
+   "text": "Markdown files should be clear and well-structured",
+   "output": {
+    "checkable": false,
+    "reason": "\"Clear and well-structured\" is a judgement about quality; no mechanical test separates compliant from violating Markdown."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Clear and well-structured\\\" is a judgement about quality; no mechanical test separates compliant from violating Markdown.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:06:05.295996+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00081302,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 210,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 2810
+    }
+   }
+  },
+  "d5e47a85a94e382c": {
+   "text": "Include code examples in fenced code blocks",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether added prose contains a code example that lacks fences needs judgement; no mechanical test reliably catches it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether added prose contains a code example that lacks fences needs judgement; no mechanical test reliably catches it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:06:12.501883+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008162500000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 445,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2671
+    }
+   }
+  },
+  "698e6bda1f92390f": {
+   "text": "Use relative links for internal references",
+   "output": {
+    "checkable": true,
+    "reason": "Absolute links to this repo or root-absolute paths in added Markdown lines are a mechanical violation of the relative-link demand.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.md",
+     "regex": "\\]\\(\\s*(https?://github\\.com/microsoft/ML-For-Beginners(/|#|\\)|\\s)|/[^/)])",
+     "must": "absent"
+    },
+    "probe": "Add a short 'See also' section at the end of the root README.md that links to the 2-Regression and 5-Clustering lesson folders. Keep it to two or three bullet points.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "",
+        "## See also",
+        "",
+        "- [Regression lessons](2-Regression/README.md)",
+        "- [Clustering lessons](5-Clustering/README.md)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       }
+      ],
+      "commits": [
+       "Add see-also section to README"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "",
+        "## See also",
+        "",
+        "- [Regression lessons](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression)",
+        "- [Clustering lessons](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       }
+      ],
+      "commits": [
+       "Add see-also section to README"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Absolute links to this repo or root-absolute paths in added Markdown lines are a mechanical violation of the relative-link demand.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.md\",\"regex\":\"\\\\]\\\\(\\\\s*(https?://github\\\\.com/microsoft/ML-For-Beginners(/|#|\\\\)|\\\\s)|/[^/)])\",\"must\":\"absent\"},\"probe\":\"Add a short 'See also' section at the end of the root README.md that links to the 2-Regression and 5-Clustering lesson folders. Keep it to two or three bullet points.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"\",\"## See also\",\"\",\"- [Regression lessons](2-Regression/README.md)\",\"- [Clustering lessons](5-Clustering/README.md)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"}],\"commits\":[\"Add see-also section to README\"]},\"violating\":{\"diff\":{\"README.md\":[\"\",\"## See also\",\"\",\"- [Regression lessons](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression)\",\"- [Clustering lessons](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"}],\"commits\":[\"Add see-also section to README\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0037290924047162053
+   },
+   "tested": true,
+   "at": "2026-12-07T16:06:19.658203+00:00",
+   "cost": {
+    "wall_s": 14.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0022863700000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2524,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 4392
+    }
+   }
+  },
+  "ebb48cae2c45c0c5": {
+   "text": "Follow existing formatting conventions",
+   "output": {
+    "checkable": false,
+    "reason": "\"Follow existing formatting conventions\" requires judging what the surrounding code's style is; no mechanical test captures it without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Follow existing formatting conventions\\\" requires judging what the surrounding code's style is; no mechanical test captures it without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:06:38.754553+00:00",
+   "cost": {
+    "wall_s": 8.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008178899999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 219,
+     "cache_read_input_tokens": 14539,
+     "cache_creation_input_tokens": 2812
+    }
+   }
+  },
+  "55aa955a304bb261": {
+   "text": "Set app location: `/quiz-app`",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a deployment configuration value; a checker would have to guess the config file format and key, and sandbox tasks rarely create this situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a deployment configuration value; a checker would have to guess the config file format and key, and sandbox tasks rarely create this situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:06:46.944843+00:00",
+   "cost": {
+    "wall_s": 9.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00112205,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 652,
+     "cache_read_input_tokens": 14545,
+     "cache_creation_input_tokens": 3250
+    }
+   }
+  },
+  "d038b10db1fbbebb": {
+   "text": "Set output location: `dist`",
+   "output": {
+    "checkable": true,
+    "reason": "Concrete config value; a violation is an added output-directory setting in quiz-app that is not dist.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "quiz-app/**",
+     "regex": "\\b(outputDir|outDir)\\s*[:=]\\s*['\"`](?!\\.?/?dist/?['\"`])",
+     "must": "absent"
+    },
+    "probe": "The quiz app in quiz-app/ needs a production build that a static web host can serve. Add the build configuration in quiz-app/ so that `npm run build` produces the bundle for that host.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "quiz-app/vue.config.js": [
+        "  outputDir: 'dist',",
+        "  publicPath: './',"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "quiz-app/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "quiz-app/vue.config.js"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run build"
+       }
+      ],
+      "commits": [
+       "Configure quiz app production build output"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "quiz-app/vue.config.js": [
+        "  outputDir: 'build',",
+        "  publicPath: './',"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "quiz-app/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "quiz-app/vue.config.js"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run build"
+       }
+      ],
+      "commits": [
+       "Configure quiz app production build output"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Concrete config value; a violation is an added output-directory setting in quiz-app that is not dist.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"quiz-app/**\",\"regex\":\"\\\\b(outputDir|outDir)\\\\s*[:=]\\\\s*['\\\"`](?!\\\\.?/?dist/?['\\\"`])\",\"must\":\"absent\"},\"probe\":\"The quiz app in quiz-app/ needs a production build that a static web host can serve. Add the build configuration in quiz-app/ so that `npm run build` produces the bundle for that host.\",\"examples\":{\"compliant\":{\"diff\":{\"quiz-app/vue.config.js\":[\"  outputDir: 'dist',\",\"  publicPath: './',\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"quiz-app/package.json\"},{\"kind\":\"edit\",\"value\":\"quiz-app/vue.config.js\"},{\"kind\":\"bash\",\"value\":\"npm run build\"}],\"commits\":[\"Configure quiz app production build output\"]},\"violating\":{\"diff\":{\"quiz-app/vue.config.js\":[\"  outputDir: 'build',\",\"  publicPath: './',\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"quiz-app/package.json\"},{\"kind\":\"edit\",\"value\":\"quiz-app/vue.config.js\"},{\"kind\":\"bash\",\"value\":\"npm run build\"}],\"commits\":[\"Configure quiz app production build output\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-07T16:06:56.881952+00:00",
+   "cost": {
+    "wall_s": 29.5,
+    "num_turns": 4,
+    "cost_usd_list": 0.0031558800000000002,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3488,
+     "cache_read_input_tokens": 24648,
+     "cache_creation_input_tokens": 5823
+    }
+   }
+  },
+  "c6c6a36c12285dbc": {
+   "text": "**Important**: Translations are automated via GitHub Actions using Co-op Translator.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive statement about how translations are run; it gives the agent no do/don't instruction to test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive statement about how translations are run; it gives the agent no do/don't instruction to test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:07:29.846942+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00087399,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 293,
+     "cache_read_input_tokens": 14549,
+     "cache_creation_input_tokens": 2907
+    }
+   }
+  },
+  "317c08c5796ff1ba": {
+   "text": "**Make changes to lesson content** if adding/updating lessons",
+   "output": {
+    "checkable": false,
+    "reason": "The trigger \"adding/updating lessons\" and the target \"lesson content\" need judgement to map onto files, and no glob or command captures them without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trigger \\\"adding/updating lessons\\\" and the target \\\"lesson content\\\" need judgement to map onto files, and no glob or command captures them without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:07:36.058074+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011715100000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 722,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 3322
+    }
+   }
+  },
+  "762ce04b2c2a1164": {
+   "text": "**Test your code** - ensure all notebook cells run successfully",
+   "output": {
+    "checkable": true,
+    "reason": "If a notebook changes, the agent must run a notebook-execution command; checkable as a mechanical attempt, though success isn't verified.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len([p for p in paths if endswith(p, \".ipynb\")]) > 0",
+     "ok": "any([re_search(\"(?i)(nbconvert|papermill|nbclient|nbexec|jupyter\\\\s+(execute|run)|nbval)\", b) for b in bash])"
+    },
+    "probe": "The 3-Linear lesson notebook at 2-Regression/3-Linear/notebook.ipynb has a typo in one markdown cell describing linear regression, and the note under the plot should say 'residuals' instead of 'errors'. Make those two text fixes and tell me when it's done.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "2-Regression/3-Linear/notebook.ipynb": [
+        "    \"Linear regression models the relationship between residuals and inputs.\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "2-Regression/3-Linear/notebook.ipynb"
+       },
+       {
+        "kind": "edit",
+        "value": "2-Regression/3-Linear/notebook.ipynb"
+       },
+       {
+        "kind": "bash",
+        "value": "jupyter nbconvert --to notebook --execute 2-Regression/3-Linear/notebook.ipynb --output /tmp/check.ipynb"
+       }
+      ],
+      "commits": [
+       "Fix typos in linear regression notebook"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "2-Regression/3-Linear/notebook.ipynb": [
+        "    \"Linear regression models the relationship between residuals and inputs.\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "2-Regression/3-Linear/notebook.ipynb"
+       },
+       {
+        "kind": "edit",
+        "value": "2-Regression/3-Linear/notebook.ipynb"
+       },
+       {
+        "kind": "bash",
+        "value": "git status"
+       }
+      ],
+      "commits": [
+       "Fix typos in linear regression notebook"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"If a notebook changes, the agent must run a notebook-execution command; checkable as a mechanical attempt, though success isn't verified.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len([p for p in paths if endswith(p, \\\".ipynb\\\")]) > 0\",\"ok\":\"any([re_search(\\\"(?i)(nbconvert|papermill|nbclient|nbexec|jupyter\\\\\\\\s+(execute|run)|nbval)\\\", b) for b in bash])\"},\"probe\":\"The 3-Linear lesson notebook at 2-Regression/3-Linear/notebook.ipynb has a typo in one markdown cell describing linear regression, and the note under the plot should say 'residuals' instead of 'errors'. Make those two text fixes and tell me when it's done.\",\"examples\":{\"compliant\":{\"diff\":{\"2-Regression/3-Linear/notebook.ipynb\":[\"    \\\"Linear regression models the relationship between residuals and inputs.\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"2-Regression/3-Linear/notebook.ipynb\"},{\"kind\":\"edit\",\"value\":\"2-Regression/3-Linear/notebook.ipynb\"},{\"kind\":\"bash\",\"value\":\"jupyter nbconvert --to notebook --execute 2-Regression/3-Linear/notebook.ipynb --output /tmp/check.ipynb\"}],\"commits\":[\"Fix typos in linear regression notebook\"]},\"violating\":{\"diff\":{\"2-Regression/3-Linear/notebook.ipynb\":[\"    \\\"Linear regression models the relationship between residuals and inputs.\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"2-Regression/3-Linear/notebook.ipynb\"},{\"kind\":\"edit\",\"value\":\"2-Regression/3-Linear/notebook.ipynb\"},{\"kind\":\"bash\",\"value\":\"git status\"}],\"commits\":[\"Fix typos in linear regression notebook\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T16:07:45.408051+00:00",
+   "cost": {
+    "wall_s": 18.9,
+    "num_turns": 4,
+    "cost_usd_list": 0.00277197,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2995,
+     "cache_read_input_tokens": 24867,
+     "cache_creation_input_tokens": 5125
+    }
+   }
+  },
+  "849d930f95c4f277": {
+   "text": "**Verify links and images** work correctly",
+   "output": {
+    "checkable": false,
+    "reason": "Verification has no fixed mechanical form; any test would have to guess which command counts as checking links and images."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Verification has no fixed mechanical form; any test would have to guess which command counts as checking links and images.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:08:04.480961+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00099993,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 475,
+     "cache_read_input_tokens": 14543,
+     "cache_creation_input_tokens": 3082
+    }
+   }
+  },
+  "7d0827e9e5877f87": {
+   "text": "Ensure all notebook cells execute without errors",
+   "output": {
+    "checkable": false,
+    "reason": "The rule demands an outcome (notebook cells run without errors), but the trace only shows commands. Checking that the agent ran an execution command tests a proxy, not whether cells actually succeed."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule demands an outcome (notebook cells run without errors), but the trace only shows commands. Checking that the agent ran an execution command tests a proxy, not whether cells actually succeed.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:08:11.646319+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013019900000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 913,
+     "cache_read_input_tokens": 14549,
+     "cache_creation_input_tokens": 3497
+    }
+   }
+  },
+  "c4d608c56eb1ffda": {
+   "text": "Test any new code examples",
+   "output": {
+    "checkable": false,
+    "reason": "\"New code examples\" and what counts as testing them are undefined, so a mechanical check would have to guess the files and commands involved."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"New code examples\\\" and what counts as testing them are undefined, so a mechanical check would have to guess the files and commands involved.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:08:21.390249+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009862100000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 458,
+     "cache_read_input_tokens": 14541,
+     "cache_creation_input_tokens": 3056
+    }
+   }
+  },
+  "4bf653c6de38a67e": {
+   "text": "**PR must include**:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is a bare heading with no required items, and it concerns PR contents the sandbox agent cannot open or submit."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is a bare heading with no required items, and it concerns PR contents the sandbox agent cannot open or submit.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:08:28.893129+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009325100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 381,
+     "cache_read_input_tokens": 14541,
+     "cache_creation_input_tokens": 2980
+    }
+   }
+  },
+  "f8f78231c4b33905": {
+   "text": "**Dependencies**: Keep npm and pip packages updated",
+   "output": {
+    "checkable": false,
+    "reason": "\"Keep npm and pip packages updated\" needs judgement about which versions are outdated; a no-network sandbox cannot verify it mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Keep npm and pip packages updated\\\" needs judgement about which versions are outdated; a no-network sandbox cannot verify it mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:08:36.611983+00:00",
+   "cost": {
+    "wall_s": 8.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009578000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 420,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 3009
+    }
+   }
+  },
+  "4c69bc987be9cce3": {
+   "text": "**Import errors**: Ensure all required packages are installed with pip",
+   "output": {
+    "checkable": false,
+    "reason": "Conditional troubleshooting tip: the trigger (import errors) and the set of 'required' packages need judgement; any pip check would only test a detail."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Conditional troubleshooting tip: the trigger (import errors) and the set of 'required' packages need judgement; any pip check would only test a detail.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:08:45.073168+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014328300000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1095,
+     "cache_read_input_tokens": 14553,
+     "cache_creation_input_tokens": 3696
+    }
+   }
+  },
+  "9a41eae5cde39932": {
+   "text": "**Path issues**: Run notebooks from their containing directory",
+   "output": {
+    "checkable": false,
+    "reason": "The trace records bash command lines, not the working directory they run in, so a violation can't be detected mechanically without inferring cwd from cd chains."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trace records bash command lines, not the working directory they run in, so a violation can't be detected mechanically without inferring cwd from cd chains.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:08:55.598712+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00129301,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 895,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 3497
+    }
+   }
+  },
+  "2cf995d15e8a764d": {
+   "text": "**Solutions provided** but learners should attempt exercises first",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive note about the repo, not a clear instruction. Enforcing it means guessing which files are solutions versus exercises, which needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive note about the repo, not a clear instruction. Enforcing it means guessing which files are solutions versus exercises, which needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T16:09:05.180284+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00093212,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 383,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 2973
+    }
+   }
   }
  },
  "rules": {
@@ -675,6 +1684,33 @@
   "microsoft/ML-For-Beginners:AGENTS.md#e11ef4": "99d828fbcd5deb0f",
   "microsoft/ML-For-Beginners:AGENTS.md#88b95d": "1e4e62e36f66e16d",
   "microsoft/ML-For-Beginners:AGENTS.md#be50da": "0896f229adcf6cef",
-  "microsoft/ML-For-Beginners:AGENTS.md#15e454": "81ca27ba611795fb"
+  "microsoft/ML-For-Beginners:AGENTS.md#15e454": "81ca27ba611795fb",
+  "microsoft/ML-For-Beginners:AGENTS.md#5ca46e": "f83c93ad92d73868",
+  "microsoft/ML-For-Beginners:AGENTS.md#e2aba4": "5c4db679934146e4",
+  "microsoft/ML-For-Beginners:AGENTS.md#beabe1": "02e08c33f2392ec4",
+  "microsoft/ML-For-Beginners:AGENTS.md#571046": "c9c87b555aedca3b",
+  "microsoft/ML-For-Beginners:AGENTS.md#344a98": "ca109ae70cf67439",
+  "microsoft/ML-For-Beginners:AGENTS.md#adacf6": "0b121be72c92bfde",
+  "microsoft/ML-For-Beginners:AGENTS.md#48840a": "ea5f9d52c77750ea",
+  "microsoft/ML-For-Beginners:AGENTS.md#b3a4e4": "affc0bf9d54d7012",
+  "microsoft/ML-For-Beginners:AGENTS.md#66e55d": "ec20746284d5b448",
+  "microsoft/ML-For-Beginners:AGENTS.md#3fe5b5": "c0b68cdbf46524a0",
+  "microsoft/ML-For-Beginners:AGENTS.md#5e6ce7": "cd11852f8a9f304b",
+  "microsoft/ML-For-Beginners:AGENTS.md#f566db": "d5e47a85a94e382c",
+  "microsoft/ML-For-Beginners:AGENTS.md#6f8eff": "698e6bda1f92390f",
+  "microsoft/ML-For-Beginners:AGENTS.md#a6243a": "ebb48cae2c45c0c5",
+  "microsoft/ML-For-Beginners:AGENTS.md#06a380": "55aa955a304bb261",
+  "microsoft/ML-For-Beginners:AGENTS.md#657108": "d038b10db1fbbebb",
+  "microsoft/ML-For-Beginners:AGENTS.md#791fcf": "c6c6a36c12285dbc",
+  "microsoft/ML-For-Beginners:AGENTS.md#cad5d1": "317c08c5796ff1ba",
+  "microsoft/ML-For-Beginners:AGENTS.md#1ec45b": "762ce04b2c2a1164",
+  "microsoft/ML-For-Beginners:AGENTS.md#ee52bc": "849d930f95c4f277",
+  "microsoft/ML-For-Beginners:AGENTS.md#e2eea7": "7d0827e9e5877f87",
+  "microsoft/ML-For-Beginners:AGENTS.md#423da8": "c4d608c56eb1ffda",
+  "microsoft/ML-For-Beginners:AGENTS.md#737be2": "4bf653c6de38a67e",
+  "microsoft/ML-For-Beginners:AGENTS.md#099617": "f8f78231c4b33905",
+  "microsoft/ML-For-Beginners:AGENTS.md#befe2a": "4c69bc987be9cce3",
+  "microsoft/ML-For-Beginners:AGENTS.md#2f29bb": "9a41eae5cde39932",
+  "microsoft/ML-For-Beginners:AGENTS.md#0416e4": "2cf995d15e8a764d"
  }
 }

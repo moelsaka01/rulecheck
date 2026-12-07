@@ -1,0 +1,230 @@
+{
+ "repo": "microsoft/playwright",
+ "sha": "2cfa0bc6777a4b385a39d02c398738c850f03602",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "1fb69860639cb7f9727135d33a6bfa47f5b278e2ec8037eb488d10ccc8f7f13a",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "d6f84193408f7cfb": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"Individual lint commands\" is unnamed, and \"separately\" needs judgement about which combined commands count."
+   },
+   "at": "2026-12-07T15:25:20.088683+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.00063313,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 599,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1521
+    }
+   }
+  },
+  "b00f99e3b3783747": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names exact commands for three browsers; command invocations are mechanically observable in one session."
+   },
+   "at": "2026-12-07T15:25:28.828771+00:00",
+   "cost": {
+    "wall_s": 11.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.00090093,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1119,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1560
+    }
+   }
+  },
+  "231535dbad3270c8": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"New APIs\" requires judging which docs entries are newly added; not mechanically decidable."
+   },
+   "at": "2026-12-07T15:25:39.942086+00:00",
+   "cost": {
+    "wall_s": 12.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.0010093300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1343,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1542
+    }
+   }
+  },
+  "bbe879c9d5fb714b": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 4,
+    "reason": "Needs earlier commit plus follow-up in one session; PR iteration can't occur in sandbox."
+   },
+   "at": "2026-12-07T15:25:52.414109+00:00",
+   "cost": {
+    "wall_s": 15.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00124753,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1817,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1548
+    }
+   }
+  },
+  "f374bdefb2b76df2": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"Explicitly says so\" is a situation requiring judgement about the user's words, not a concrete named trigger."
+   },
+   "at": "2026-12-07T15:26:07.614412+00:00",
+   "cost": {
+    "wall_s": 12.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00101743,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 937,
+     "cache_read_input_tokens": 7373,
+     "cache_creation_input_tokens": 2373
+    }
+   }
+  },
+  "b9ab59933632d760": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names the exact command \"git push\"; visible in the commands run. Task prompt controls whether push was requested."
+   },
+   "at": "2026-12-07T15:26:20.322159+00:00",
+   "cost": {
+    "wall_s": 12.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00078923,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 894,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1564
+    }
+   }
+  },
+  "3af8c87b1e47f7cb": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"or equivalent\" forces guessing which user phrasings authorize a push; the trigger needs judgement."
+   },
+   "at": "2026-12-07T15:26:32.646780+00:00",
+   "cost": {
+    "wall_s": 9.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.00069813,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 719,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1546
+    }
+   }
+  },
+  "70382913404f34ec": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "\"An API\" names no concrete API; \"explicitly asks\" needs judgement about user intent."
+   },
+   "at": "2026-12-07T16:26:01.076833+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.00057973,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 493,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1519
+    }
+   }
+  },
+  "13b87cdc7d22e212": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Rule names no paths; 'client code' and 'server code' require guessing which files count."
+   },
+   "at": "2026-12-07T16:26:09.538686+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00071911,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 539,
+     "cache_read_input_tokens": 7361,
+     "cache_creation_input_tokens": 1877
+    }
+   }
+  },
+  "733fff6eac4b7423": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "Names no concrete server or client paths; which files count requires guessing."
+   },
+   "at": "2026-12-07T16:26:18.636940+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.00062553,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 589,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1508
+    }
+   }
+  },
+  "d62adec626a254f5": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 2,
+    "reason": "The rule's two prohibited items are missing, so nothing concrete is named."
+   },
+   "at": "2026-12-07T16:26:26.929880+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 2,
+    "cost_usd_list": 0.00064963,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 630,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1526
+    }
+   }
+  }
+ }
+}

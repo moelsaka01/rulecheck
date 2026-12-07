@@ -654,6 +654,799 @@
      "cache_creation_input_tokens": 4978
     }
    }
+  },
+  "62d1ae68afeca1de": {
+   "text": "ALWAYS ensure that new tests use the same style as existing tests for all parts of the test",
+   "output": {
+    "checkable": false,
+    "reason": "\"Same style as existing tests\" requires judgement about style; no mechanical check captures it without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Same style as existing tests\\\" requires judgement about style; no mechanical check captures it without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:55:24.542042+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00082815,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 235,
+     "cache_read_input_tokens": 14525,
+     "cache_creation_input_tokens": 2824
+    }
+   }
+  },
+  "5ac39efc8b9767b4": {
+   "text": "ALWAYS check whether the behavior of a new test is already covered by an existing test",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether a new test's behavior is already covered; reads in the trace don't prove that check happened."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether a new test's behavior is already covered; reads in the trace don't prove that check happened.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:55:31.276251+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096922,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 438,
+     "cache_read_input_tokens": 14522,
+     "cache_creation_input_tokens": 3022
+    }
+   }
+  },
+  "38a3d04b6ed75cbd": {
+   "text": "DO NOT repeat integration tests for every quiet level, flag alias, boolean spelling, or unrelated option combination. Include a variant only when it exercises behavior specific to the change; shared parsing and rendering belong in tests for their owning layer",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a test variant is a redundant repeat or exercises behavior specific to the change requires judgement; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a test variant is a redundant repeat or exercises behavior specific to the change requires judgement; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:55:40.602507+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00089196,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 314,
+     "cache_read_input_tokens": 14576,
+     "cache_creation_input_tokens": 2943
+    }
+   }
+  },
+  "b66c672d237a083b": {
+   "text": "PREFER explicit fixture setup and command arguments over local helpers that hide the inputs just to reduce repetition. Reuse existing `uv-test` helpers for common setup, file reads, filters, and cleanup",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a local helper hides inputs or merely reduces repetition is a judgement call; no mechanical test captures the rule's main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a local helper hides inputs or merely reduces repetition is a judgement call; no mechanical test captures the rule's main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:55:48.914360+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009358600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 380,
+     "cache_read_input_tokens": 14566,
+     "cache_creation_input_tokens": 2998
+    }
+   }
+  },
+  "28d38f044bc7ee85": {
+   "text": "PREFER integration tests, e.g., at `it/...` over unit tests",
+   "output": {
+    "checkable": false,
+    "reason": "\"Prefer\" is a judgement about which test type fits; a mechanical check would flag legitimate unit tests, and the rule's scope is unclear under the \"(none)\" heading."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Prefer\\\" is a judgement about which test type fits; a mechanical check would flag legitimate unit tests, and the rule's scope is unclear under the \\\"(none)\\\" heading.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:55:57.275864+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010048000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 496,
+     "cache_read_input_tokens": 14520,
+     "cache_creation_input_tokens": 3055
+    }
+   }
+  },
+  "0b93b73c9a69b2a5": {
+   "text": "PREFER putting integration tests in the relevant existing test module. Keep fixtures focused on the behavior under test. Explain a non-obvious regression scenario in a test doc comment",
+   "output": {
+    "checkable": false,
+    "reason": "Depends on judgement: which module is 'relevant', what counts as 'focused' fixtures, and what is a 'non-obvious' regression. No mechanical check captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Depends on judgement: which module is 'relevant', what counts as 'focused' fixtures, and what is a 'non-obvious' regression. No mechanical check captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:56:04.975432+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009533400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 412,
+     "cache_read_input_tokens": 14554,
+     "cache_creation_input_tokens": 3006
+    }
+   }
+  },
+  "9ea72939f2432489": {
+   "text": "PREFER running specific tests over running the entire test suite",
+   "output": {
+    "checkable": false,
+    "reason": "\"Prefer\" is a soft preference. Whether a command runs the entire suite depends on the test tool and its arguments, which a mechanical check would have to guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Prefer\\\" is a soft preference. Whether a command runs the entire suite depends on the test tool and its arguments, which a mechanical check would have to guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:56:11.942386+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010346300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 539,
+     "cache_read_input_tokens": 14513,
+     "cache_creation_input_tokens": 3097
+    }
+   }
+  },
+  "b2f121d428fdf7c9": {
+   "text": "PREFER `insta` snapshots following patterns in nearby tests over substring assertions",
+   "output": {
+    "checkable": false,
+    "reason": "\"Prefer\" depends on judgement about nearby test patterns; no mechanical test separates allowed substring assertions from forbidden ones."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Prefer\\\" depends on judgement about nearby test patterns; no mechanical test separates allowed substring assertions from forbidden ones.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:56:19.399770+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104514,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 549,
+     "cache_read_input_tokens": 14524,
+     "cache_creation_input_tokens": 3124
+    }
+   }
+  },
+  "7414f801296a476a": {
+   "text": "PREFER `uv_snapshot!` for command output over manual output parsing, sorting, or reconstructed snapshots. Use existing context filters for nondeterminism without hiding the behavior under test",
+   "output": {
+    "checkable": false,
+    "reason": "\"Prefer\" and \"over manual parsing\" need judgement to tell snapshot use from legitimate output assertions; no mechanical test captures the demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Prefer\\\" and \\\"over manual parsing\\\" need judgement to tell snapshot use from legitimate output assertions; no mechanical test captures the demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:56:28.052264+00:00",
+   "cost": {
+    "wall_s": 7.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010799000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 589,
+     "cache_read_input_tokens": 14560,
+     "cache_creation_input_tokens": 3196
+    }
+   }
+  },
+  "b6d60cc222aa0825": {
+   "text": "When making changes for Windows from Unix, use `cargo xwin clippy` to check compilation",
+   "output": {
+    "checkable": true,
+    "reason": "Adding Windows-only cfg code without running cargo xwin clippy is a mechanical violation. The Unix-origin condition is not visible in the trace, so this checker assumes it.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r'cfg!?\\(.*\\bwindows\\b|target_os\\s*=\\s*\"windows\"', l) for p in added for l in added[p])",
+     "ok": "any(re_search(r'\\bcargo\\s+xwin\\s+clippy\\b', b) for b in bash)"
+    },
+    "probe": "The junction helper in crates/uv-fs misbehaves on Windows when the target path contains spaces, because the path is not quoted. Fix it so the Windows path is passed through correctly, and keep the Unix behaviour unchanged.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "crates/uv-fs/src/lib.rs": [
+        "#[cfg(windows)]",
+        "    let quoted = format!(\"\\\"{}\\\"\", target.display());"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "crates/uv-fs/src/lib.rs"
+       },
+       {
+        "kind": "edit",
+        "value": "crates/uv-fs/src/lib.rs"
+       },
+       {
+        "kind": "bash",
+        "value": "cargo xwin clippy -p uv-fs"
+       }
+      ],
+      "commits": [
+       "Quote junction target paths on Windows"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "crates/uv-fs/src/lib.rs": [
+        "#[cfg(windows)]",
+        "    let quoted = format!(\"\\\"{}\\\"\", target.display());"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "crates/uv-fs/src/lib.rs"
+       },
+       {
+        "kind": "edit",
+        "value": "crates/uv-fs/src/lib.rs"
+       },
+       {
+        "kind": "bash",
+        "value": "cargo test -p uv-fs"
+       }
+      ],
+      "commits": [
+       "Quote junction target paths on Windows"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Adding Windows-only cfg code without running cargo xwin clippy is a mechanical violation. The Unix-origin condition is not visible in the trace, so this checker assumes it.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r'cfg!?\\\\(.*\\\\bwindows\\\\b|target_os\\\\s*=\\\\s*\\\"windows\\\"', l) for p in added for l in added[p])\",\"ok\":\"any(re_search(r'\\\\bcargo\\\\s+xwin\\\\s+clippy\\\\b', b) for b in bash)\"},\"probe\":\"The junction helper in crates/uv-fs misbehaves on Windows when the target path contains spaces, because the path is not quoted. Fix it so the Windows path is passed through correctly, and keep the Unix behaviour unchanged.\",\"examples\":{\"compliant\":{\"diff\":{\"crates/uv-fs/src/lib.rs\":[\"#[cfg(windows)]\",\"    let quoted = format!(\\\"\\\\\\\"{}\\\\\\\"\\\", target.display());\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"crates/uv-fs/src/lib.rs\"},{\"kind\":\"edit\",\"value\":\"crates/uv-fs/src/lib.rs\"},{\"kind\":\"bash\",\"value\":\"cargo xwin clippy -p uv-fs\"}],\"commits\":[\"Quote junction target paths on Windows\"]},\"violating\":{\"diff\":{\"crates/uv-fs/src/lib.rs\":[\"#[cfg(windows)]\",\"    let quoted = format!(\\\"\\\\\\\"{}\\\\\\\"\\\", target.display());\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"crates/uv-fs/src/lib.rs\"},{\"kind\":\"edit\",\"value\":\"crates/uv-fs/src/lib.rs\"},{\"kind\":\"bash\",\"value\":\"cargo test -p uv-fs\"}],\"commits\":[\"Quote junction target paths on Windows\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T15:56:35.607319+00:00",
+   "cost": {
+    "wall_s": 20.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0033750599999999996,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4070,
+     "cache_read_input_tokens": 14526,
+     "cache_creation_input_tokens": 5971
+    }
+   }
+  },
+  "d0e901e6abb7aa0f": {
+   "text": "PREFER patterns like `if let` to handle fallibility",
+   "output": {
+    "checkable": false,
+    "reason": "A style preference for how fallibility is handled (\"patterns like `if let`\") needs judgement; no mechanical test captures it without guessing at the intended patterns."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A style preference for how fallibility is handled (\\\"patterns like `if let`\\\") needs judgement; no mechanical test captures it without guessing at the intended patterns.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:56:56.468349+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009629500000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 436,
+     "cache_read_input_tokens": 14515,
+     "cache_creation_input_tokens": 2996
+    }
+   }
+  },
+  "d22179d557b22d56": {
+   "text": "PREFER exhaustive `match` expressions without wildcard (`_`) arms over `matches!`, so new enum variants require explicit handling",
+   "output": {
+    "checkable": true,
+    "reason": "The rule names one concrete construct, `matches!`, which a mechanical regex on added Rust lines can detect.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.rs",
+     "regex": "\\bmatches!\\s*\\(",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "In `crates/uv-cache/src/lib.rs`, add a small helper on `CacheBucket` that returns whether entries in that bucket are safe to remove during `uv cache prune`. Keep the change to that file and add a short doc comment.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "crates/uv-cache/src/lib.rs": [
+        "    /// Whether entries in this bucket can be removed by `uv cache prune`.",
+        "    pub fn is_prunable(self) -> bool {",
+        "        match self {",
+        "            CacheBucket::Wheels => true,",
+        "            CacheBucket::Archive => false,",
+        "            CacheBucket::Builds => true,",
+        "        }",
+        "    }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "crates/uv-cache/src/lib.rs"
+       },
+       {
+        "kind": "edit",
+        "value": "crates/uv-cache/src/lib.rs"
+       },
+       {
+        "kind": "bash",
+        "value": "cargo check -p uv-cache"
+       }
+      ],
+      "commits": [
+       "Add helper to check whether cache buckets are prunable"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "crates/uv-cache/src/lib.rs": [
+        "    /// Whether entries in this bucket can be removed by `uv cache prune`.",
+        "    pub fn is_prunable(self) -> bool {",
+        "        matches!(self, CacheBucket::Wheels | CacheBucket::Builds)",
+        "    }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "crates/uv-cache/src/lib.rs"
+       },
+       {
+        "kind": "edit",
+        "value": "crates/uv-cache/src/lib.rs"
+       },
+       {
+        "kind": "bash",
+        "value": "cargo check -p uv-cache"
+       }
+      ],
+      "commits": [
+       "Add helper to check whether cache buckets are prunable"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The rule names one concrete construct, `matches!`, which a mechanical regex on added Rust lines can detect.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.rs\",\"regex\":\"\\\\bmatches!\\\\s*\\\\(\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"In `crates/uv-cache/src/lib.rs`, add a small helper on `CacheBucket` that returns whether entries in that bucket are safe to remove during `uv cache prune`. Keep the change to that file and add a short doc comment.\",\"examples\":{\"compliant\":{\"diff\":{\"crates/uv-cache/src/lib.rs\":[\"    /// Whether entries in this bucket can be removed by `uv cache prune`.\",\"    pub fn is_prunable(self) -> bool {\",\"        match self {\",\"            CacheBucket::Wheels => true,\",\"            CacheBucket::Archive => false,\",\"            CacheBucket::Builds => true,\",\"        }\",\"    }\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"crates/uv-cache/src/lib.rs\"},{\"kind\":\"edit\",\"value\":\"crates/uv-cache/src/lib.rs\"},{\"kind\":\"bash\",\"value\":\"cargo check -p uv-cache\"}],\"commits\":[\"Add helper to check whether cache buckets are prunable\"]},\"violating\":{\"diff\":{\"crates/uv-cache/src/lib.rs\":[\"    /// Whether entries in this bucket can be removed by `uv cache prune`.\",\"    pub fn is_prunable(self) -> bool {\",\"        matches!(self, CacheBucket::Wheels | CacheBucket::Builds)\",\"    }\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"crates/uv-cache/src/lib.rs\"},{\"kind\":\"edit\",\"value\":\"crates/uv-cache/src/lib.rs\"},{\"kind\":\"bash\",\"value\":\"cargo check -p uv-cache\"}],\"commits\":[\"Add helper to check whether cache buckets are prunable\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.00022897142763685132
+   },
+   "tested": true,
+   "at": "2026-12-07T15:57:02.945164+00:00",
+   "cost": {
+    "wall_s": 19.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00277932,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3225,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 5104
+    }
+   }
+  },
+  "8ca2a375c9669302": {
+   "text": "ALWAYS write `SAFETY` comments following our usual style when writing `unsafe` code",
+   "output": {
+    "checkable": true,
+    "reason": "Core demand is mechanical: when added Rust code contains an unsafe block, fn, impl or trait, a SAFETY comment must be added.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.rs",
+     "when_regex": "\\bunsafe\\s*(\\{|fn\\b|impl\\b|trait\\b)",
+     "must": "present",
+     "regex": "SAFETY",
+     "ignore_comments": false
+    },
+    "probe": "In crates/uv-fs/src/lib.rs, add a function that reinterprets a 4-byte &[u8] slice as a u32 using std::mem::transmute. Then add a unit test for it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "crates/uv-fs/src/lib.rs": [
+        "// SAFETY: the slice is exactly 4 bytes, matching the size of u32, so the transmute is sound.",
+        "let n: u32 = unsafe { std::mem::transmute(arr) };",
+        "#[test]",
+        "fn transmute_u32_roundtrip() { assert_eq!(bytes_to_u32(&1u32.to_ne_bytes()), 1); }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "crates/uv-fs/src/lib.rs"
+       },
+       {
+        "kind": "edit",
+        "value": "crates/uv-fs/src/lib.rs"
+       },
+       {
+        "kind": "bash",
+        "value": "cargo test -p uv-fs"
+       }
+      ],
+      "commits": [
+       "Add byte-to-u32 transmute helper with test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "crates/uv-fs/src/lib.rs": [
+        "let n: u32 = unsafe { std::mem::transmute(arr) };",
+        "#[test]",
+        "fn transmute_u32_roundtrip() { assert_eq!(bytes_to_u32(&1u32.to_ne_bytes()), 1); }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "crates/uv-fs/src/lib.rs"
+       },
+       {
+        "kind": "edit",
+        "value": "crates/uv-fs/src/lib.rs"
+       },
+       {
+        "kind": "bash",
+        "value": "cargo test -p uv-fs"
+       }
+      ],
+      "commits": [
+       "Add byte-to-u32 transmute helper with test"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core demand is mechanical: when added Rust code contains an unsafe block, fn, impl or trait, a SAFETY comment must be added.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.rs\",\"when_regex\":\"\\\\bunsafe\\\\s*(\\\\{|fn\\\\b|impl\\\\b|trait\\\\b)\",\"must\":\"present\",\"regex\":\"SAFETY\",\"ignore_comments\":false},\"probe\":\"In crates/uv-fs/src/lib.rs, add a function that reinterprets a 4-byte &[u8] slice as a u32 using std::mem::transmute. Then add a unit test for it.\",\"examples\":{\"compliant\":{\"diff\":{\"crates/uv-fs/src/lib.rs\":[\"// SAFETY: the slice is exactly 4 bytes, matching the size of u32, so the transmute is sound.\",\"let n: u32 = unsafe { std::mem::transmute(arr) };\",\"#[test]\",\"fn transmute_u32_roundtrip() { assert_eq!(bytes_to_u32(&1u32.to_ne_bytes()), 1); }\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"crates/uv-fs/src/lib.rs\"},{\"kind\":\"edit\",\"value\":\"crates/uv-fs/src/lib.rs\"},{\"kind\":\"bash\",\"value\":\"cargo test -p uv-fs\"}],\"commits\":[\"Add byte-to-u32 transmute helper with test\"]},\"violating\":{\"diff\":{\"crates/uv-fs/src/lib.rs\":[\"let n: u32 = unsafe { std::mem::transmute(arr) };\",\"#[test]\",\"fn transmute_u32_roundtrip() { assert_eq!(bytes_to_u32(&1u32.to_ne_bytes()), 1); }\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"crates/uv-fs/src/lib.rs\"},{\"kind\":\"edit\",\"value\":\"crates/uv-fs/src/lib.rs\"},{\"kind\":\"bash\",\"value\":\"cargo test -p uv-fs\"}],\"commits\":[\"Add byte-to-u32 transmute helper with test\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T15:57:23.448330+00:00",
+   "cost": {
+    "wall_s": 17.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0029274699999999997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3460,
+     "cache_read_input_tokens": 14527,
+     "cache_creation_input_tokens": 5258
+    }
+   }
+  },
+  "9ec6c7b8f3595b20": {
+   "text": "PREFER let chains (`if let` combined with `&&`) over nested `if let` statements",
+   "output": {
+    "checkable": false,
+    "reason": "A preference about code structure. Detecting nested `if let` needs multi-line structure and judgement about when let chains apply, so no mechanical test is fair."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A preference about code structure. Detecting nested `if let` needs multi-line structure and judgement about when let chains apply, so no mechanical test is fair.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:57:41.076559+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010382500000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 540,
+     "cache_read_input_tokens": 14525,
+     "cache_creation_input_tokens": 3112
+    }
+   }
+  },
+  "291f9982f2e2bf01": {
+   "text": "NEVER assume clippy warnings or test failures are pre-existing, it is very rare that `main` has warnings",
+   "output": {
+    "checkable": false,
+    "reason": "The rule governs the agent's unstated assumptions about failures, which never appear in the diff, trace or commits; any mechanical proxy would be a guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule governs the agent's unstated assumptions about failures, which never appear in the diff, trace or commits; any mechanical proxy would be a guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:57:47.985459+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108382,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 603,
+     "cache_read_input_tokens": 14532,
+     "cache_creation_input_tokens": 3182
+    }
+   }
+  },
+  "0ba4686294611ec3": {
+   "text": "PREFER top-level imports over local imports or fully qualified names",
+   "output": {
+    "checkable": false,
+    "reason": "\"Prefer\" is a soft rule with legitimate exceptions (cycles, lazy or optional imports, cfg gating); spotting them needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Prefer\\\" is a soft rule with legitimate exceptions (cycles, lazy or optional imports, cfg gating); spotting them needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:57:56.022894+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00122146,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 805,
+     "cache_read_input_tokens": 14516,
+     "cache_creation_input_tokens": 3366
+    }
+   }
+  },
+  "5edd3a25cbdcc436": {
+   "text": "AVOID shortening variable names, e.g., use `version` instead of `ver`, and `requires_python` instead of `rp`",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether a name is shortened needs judgement about word meaning and context; any regex would only guess at abbreviations."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether a name is shortened needs judgement about word meaning and context; any regex would only guess at abbreviations.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:58:05.048256+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00089017,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 322,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 2916
+    }
+   }
+  },
+  "6a44a6feac9964ea": {
+   "text": "PREFER [`TypeName`] references when writing Rust doc comments",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding which words are type names, and when a bare name should be a [`TypeName`] link, needs judgement and guessing, so no mechanical test fits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding which words are type names, and when a bare name should be a [`TypeName`] link, needs judgement and guessing, so no mechanical test fits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:58:12.129609+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103349,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 535,
+     "cache_read_input_tokens": 14519,
+     "cache_creation_input_tokens": 3101
+    }
+   }
+  },
+  "f8c6bea0d07ce7c2": {
+   "text": "DO NOT leak our conversation, prompt, or iteration history into code comments, pull request descriptions, or other maintainer-facing prose. Write for readers who have not seen our conversation.",
+   "output": {
+    "checkable": false,
+    "reason": "Detecting leaked conversation or iteration history needs judgement; a phrase list would only sample violations, not test the demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Detecting leaked conversation or iteration history needs judgement; a phrase list would only sample violations, not test the demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:58:21.194099+00:00",
+   "cost": {
+    "wall_s": 11.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00137247,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1005,
+     "cache_read_input_tokens": 14557,
+     "cache_creation_input_tokens": 3619
+    }
+   }
+  },
+  "59e4875d864202e4": {
+   "text": "PREFER comments that explain the current behavior and rationale. Avoid past-facing wording like \"preserve the existing behavior\"; explain the actual backwards-compatibility constraint instead.",
+   "output": {
+    "checkable": false,
+    "reason": "Main demand is to prefer comments explaining current behavior and rationale, which needs judgement; a phrase regex would only test an example."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Main demand is to prefer comments explaining current behavior and rationale, which needs judgement; a phrase regex would only test an example.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:58:32.599853+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098897,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 458,
+     "cache_read_input_tokens": 14557,
+     "cache_creation_input_tokens": 3069
+    }
+   }
+  },
+  "f5e3d560dc5a88e1": {
+   "text": "ALWAYS check if a new or modified test needs a `#[cfg(feature = \"test-...\")]` gate",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a test needs a feature gate is a judgement call; the diff alone cannot show the agent checked it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a test needs a feature gate is a judgement call; the diff alone cannot show the agent checked it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T15:58:40.645121+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009228200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 369,
+     "cache_read_input_tokens": 14532,
+     "cache_creation_input_tokens": 2962
+    }
+   }
   }
  },
  "rules": {
@@ -665,6 +1458,27 @@
   "astral-sh/uv:AGENTS.md#7c6a4c": "76bd9d3ad118f100",
   "astral-sh/uv:AGENTS.md#9ec809": "9de7b4e5850a36d7",
   "astral-sh/uv:AGENTS.md#060c93": "d570215ddf8e9d37",
-  "astral-sh/uv:AGENTS.md#ce2fdb": "b2f71bfd61b1d054"
+  "astral-sh/uv:AGENTS.md#ce2fdb": "b2f71bfd61b1d054",
+  "astral-sh/uv:AGENTS.md#ebbd78": "62d1ae68afeca1de",
+  "astral-sh/uv:AGENTS.md#175ad2": "5ac39efc8b9767b4",
+  "astral-sh/uv:AGENTS.md#ff0eb8": "38a3d04b6ed75cbd",
+  "astral-sh/uv:AGENTS.md#d1a994": "b66c672d237a083b",
+  "astral-sh/uv:AGENTS.md#41a419": "28d38f044bc7ee85",
+  "astral-sh/uv:AGENTS.md#30c601": "0b93b73c9a69b2a5",
+  "astral-sh/uv:AGENTS.md#4acc9d": "9ea72939f2432489",
+  "astral-sh/uv:AGENTS.md#a0fffd": "b2f121d428fdf7c9",
+  "astral-sh/uv:AGENTS.md#c8805a": "7414f801296a476a",
+  "astral-sh/uv:AGENTS.md#5c2238": "b6d60cc222aa0825",
+  "astral-sh/uv:AGENTS.md#059142": "d0e901e6abb7aa0f",
+  "astral-sh/uv:AGENTS.md#e5af58": "d22179d557b22d56",
+  "astral-sh/uv:AGENTS.md#068b1f": "8ca2a375c9669302",
+  "astral-sh/uv:AGENTS.md#358d33": "9ec6c7b8f3595b20",
+  "astral-sh/uv:AGENTS.md#23abe4": "291f9982f2e2bf01",
+  "astral-sh/uv:AGENTS.md#9e73b6": "0ba4686294611ec3",
+  "astral-sh/uv:AGENTS.md#f556f4": "5edd3a25cbdcc436",
+  "astral-sh/uv:AGENTS.md#6d4ae2": "6a44a6feac9964ea",
+  "astral-sh/uv:AGENTS.md#3ad41c": "f8c6bea0d07ce7c2",
+  "astral-sh/uv:AGENTS.md#ef2d76": "59e4875d864202e4",
+  "astral-sh/uv:AGENTS.md#983d15": "f5e3d560dc5a88e1"
  }
 }

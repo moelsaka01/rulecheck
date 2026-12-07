@@ -1,0 +1,110 @@
+{
+ "repo": "localsend/localsend",
+ "sha": "2da80e7877490586e5352262a3d96b59279b2c2a",
+ "model": "sonnet",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "1fb69860639cb7f9727135d33a6bfa47f5b278e2ec8037eb488d10ccc8f7f13a",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "b05d24916d381940": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Concrete instruction: commands must use fvm flutter/fvm dart, not bare flutter/dart."
+   },
+   "at": "2026-12-07T15:21:37.577329+00:00",
+   "cost": {
+    "wall_s": 5.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0186214,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 196,
+     "cache_read_input_tokens": 3294,
+     "cache_creation_input_tokens": 4080
+    }
+   }
+  },
+  "ccf816f21e968870": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 1,
+    "reason": "Describes a project fact about build.yaml and build_runner; not phrased as an instruction."
+   },
+   "at": "2026-12-07T15:21:42.948353+00:00",
+   "cost": {
+    "wall_s": 5.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.010235399999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 180,
+     "cache_read_input_tokens": 5434,
+     "cache_creation_input_tokens": 1970
+    }
+   }
+  },
+  "3b41623d4837ecad": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Cargo build/check/test commands visible; bare invocations without --features full are mechanically detectable."
+   },
+   "at": "2026-12-07T15:21:48.334727+00:00",
+   "cost": {
+    "wall_s": 5.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0103631,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 185,
+     "cache_read_input_tokens": 5451,
+     "cache_creation_input_tokens": 1989
+    }
+   }
+  },
+  "c7f0a2c02fb37af0": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 4,
+    "reason": "Rarely arises in ordinary tasks; the anonymous-never-matches-favorite part needs semantic judgement."
+   },
+   "at": "2026-12-07T15:21:53.764883+00:00",
+   "cost": {
+    "wall_s": 5.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0109096,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 207,
+     "cache_read_input_tokens": 5516,
+     "cache_creation_input_tokens": 2069
+    }
+   }
+  },
+  "944774967bbabb1a": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Commands run can be checked for bare flutter/dart versus fvm-prefixed invocations."
+   },
+   "at": "2026-12-07T15:21:59.398983+00:00",
+   "cost": {
+    "wall_s": 5.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0103234,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 181,
+     "cache_read_input_tokens": 5454,
+     "cache_creation_input_tokens": 1989
+    }
+   }
+  }
+ }
+}

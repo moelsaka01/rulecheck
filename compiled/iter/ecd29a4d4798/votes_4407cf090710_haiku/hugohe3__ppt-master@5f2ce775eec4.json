@@ -1,0 +1,110 @@
+{
+ "repo": "hugohe3/ppt-master",
+ "sha": "5f2ce775eec40082777c20f5d519ea2b6907fd38",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "4407cf090710ef766d033fd7a7701f3cb539104c4e0de982452df763a08ec41b",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "fb33b8d14ae355f6": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names a concrete file; read-before-edit order and commands are visible to a program."
+   },
+   "at": "2026-12-07T16:05:33.619765+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008300100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 556,
+     "cache_read_input_tokens": 7741,
+     "cache_creation_input_tokens": 2370
+    }
+   }
+  },
+  "84cbe59eda2b3757": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Concrete, checkable: bans `cd skills/ppt-master` and `cd projects/...` and requires the absolute path in commands."
+   },
+   "at": "2026-12-07T16:05:44.426288+00:00",
+   "cost": {
+    "wall_s": 11.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00082113,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 837,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1866
+    }
+   }
+  },
+  "c5eb05010413a4a6": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete pattern: no `2>&1` before JSON/XML parsers; checkable from commands run."
+   },
+   "at": "2026-12-07T16:05:55.648631+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008997600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 675,
+     "cache_read_input_tokens": 7686,
+     "cache_creation_input_tokens": 2424
+    }
+   }
+  },
+  "b3e55bfd0cbe21e6": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names a concrete workflow file and an export result; use of the workflow is checkable from reads and commands."
+   },
+   "at": "2026-12-07T16:35:10.098226+00:00",
+   "cost": {
+    "wall_s": 12.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.00116513,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1519,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1881
+    }
+   }
+  },
+  "4353c4a6ddbcb2eb": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete workflow files the agent must read; read order is observable. \"Explicit\" is a task-controlled exception."
+   },
+   "at": "2026-12-07T16:35:23.100345+00:00",
+   "cost": {
+    "wall_s": 9.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008473300000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 873,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1907
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "repo": "heygen-com/hyperframes",
+ "sha": "f00fff5892cc5d1300bf408f2ebaa037bd419956",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "4407cf090710ef766d033fd7a7701f3cb539104c4e0de982452df763a08ec41b",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "24655ca5c0214e44": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names six concrete skills; install-scope checkable from commands; exception is scoped."
+   },
+   "at": "2026-12-07T15:57:39.773797+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00086333,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 913,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1887
+    }
+   }
+  },
+  "540da1ec2a964479": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names the concrete command `bun run build`; order and count of runs are visible in commands."
+   },
+   "at": "2026-12-07T15:57:50.378351+00:00",
+   "cost": {
+    "wall_s": 10.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.00077733,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 763,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1832
+    }
+   }
+  },
+  "1b55142617814c7f": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names a generic action with its timing: lint and format changed files before committing, which is visible."
+   },
+   "at": "2026-12-07T15:58:00.884445+00:00",
+   "cost": {
+    "wall_s": 9.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0007076000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 403,
+     "cache_read_input_tokens": 7670,
+     "cache_creation_input_tokens": 2144
+    }
+   }
+  },
+  "880e4b8a36d863e4": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 1,
+    "reason": "Rule is only a trigger clause ending in a colon; no instruction is stated."
+   },
+   "at": "2026-12-07T15:58:10.363019+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 2,
+    "cost_usd_list": 0.00053503,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 282,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1823
+    }
+   }
+  },
+  "012b4bfa0b79dcb5": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete commit prefixes; commit subjects are visible and mechanically matchable."
+   },
+   "at": "2026-12-07T15:58:19.508413+00:00",
+   "cost": {
+    "wall_s": 11.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00086833,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 939,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1847
+    }
+   }
+  },
+  "b2afa89a665bce9d": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Prohibits a concrete command, `npx skills add ... --all`, which a program can match in the command log."
+   },
+   "at": "2026-12-07T15:58:31.176419+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00077973,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 745,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1889
+    }
+   }
+  },
+  "0d32d95c52fb21bb": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names two exact files and a concrete invariant: byte-identical; checkable by comparing edits."
+   },
+   "at": "2026-12-07T15:58:41.818944+00:00",
+   "cost": {
+    "wall_s": 11.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009201599999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 688,
+     "cache_read_input_tokens": 7736,
+     "cache_creation_input_tokens": 2491
+    }
+   }
+  }
+ }
+}

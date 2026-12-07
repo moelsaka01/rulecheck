@@ -1,0 +1,130 @@
+{
+ "repo": "localsend/localsend",
+ "sha": "2da80e7877490586e5352262a3d96b59279b2c2a",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "vote_prompt_sha256": "282cd32ab0ef4fffd91aa595640847368f99c8bee8e43add40993eb08a5e906c",
+ "vote_schema_sha256": "d4086925125512e7f1cb5b6bbe0535540b9c74ca02facce92a8a8ee8d2989da0",
+ "by_text": {
+  "b05d24916d381940": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete commands (fvm flutter, fvm dart); usage is visible in the command log."
+   },
+   "at": "2026-12-07T15:41:39.448086+00:00",
+   "cost": {
+    "wall_s": 5.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00069406,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 419,
+     "cache_read_input_tokens": 7556,
+     "cache_creation_input_tokens": 2042
+    }
+   }
+  },
+  "ccf816f21e968870": {
+   "checkable": false,
+   "output": {
+    "checkable": false,
+    "failed": 3,
+    "reason": "Whether a change touches 'its models' needs judgement; the program can't define which files are models."
+   },
+   "at": "2026-12-07T15:41:45.155331+00:00",
+   "cost": {
+    "wall_s": 10.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014177600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1446,
+     "cache_read_input_tokens": 7576,
+     "cache_creation_input_tokens": 3092
+    }
+   }
+  },
+  "3b41623d4837ecad": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete cargo commands and the --features full flag; visible in commands run."
+   },
+   "at": "2026-12-07T15:41:55.560309+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.00088983,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1022,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1747
+    }
+   }
+  },
+  "456fb298563e535a": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names a concrete folder and Dart isolate constructs, so added isolate calls or imports can be detected mechanically."
+   },
+   "at": "2026-12-07T15:42:03.550851+00:00",
+   "cost": {
+    "wall_s": 10.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00143326,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1474,
+     "cache_read_input_tokens": 7566,
+     "cache_creation_input_tokens": 3100
+    }
+   }
+  },
+  "c7f0a2c02fb37af0": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete identifiers (sender_fingerprint, info.fingerprint, senderFingerprint); a pattern can check them."
+   },
+   "at": "2026-12-07T15:42:14.378240+00:00",
+   "cost": {
+    "wall_s": 5.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.00066633,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 549,
+     "cache_read_input_tokens": 2923,
+     "cache_creation_input_tokens": 1812
+    }
+   }
+  },
+  "944774967bbabb1a": {
+   "checkable": true,
+   "output": {
+    "checkable": true,
+    "failed": 0,
+    "reason": "Names concrete commands (fvm flutter/dart, bare flutter/dart); commands run are visible."
+   },
+   "at": "2026-12-07T15:42:19.813886+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00088106,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 675,
+     "cache_read_input_tokens": 7596,
+     "cache_creation_input_tokens": 2335
+    }
+   }
+  }
+ }
+}
