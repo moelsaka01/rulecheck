@@ -1,0 +1,70 @@
+{
+ "repo": "microsoft/playwright",
+ "sha": "2cfa0bc6777a4b385a39d02c398738c850f03602",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "c61395df8b22ff725cb4572480a5cf6b8a1aa36d9c54be51d0a7389bcc6198ed",
+ "schema_sha256": "7c1602371dccb5948893f5996a63443303cb229c857b4602c86761899b0b2b2d",
+ "by_text": {
+  "9583f685aaa5d4a1": {
+   "text": "Import boundaries are enforced via `DEPS.list` files (52+ across the repo), checked by `npm run flint`.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how import boundaries are enforced; it gives the agent no do/don't instruction to test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how import boundaries are enforced; it gives the agent no do/don't instruction to test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:44:16.615801+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00085077,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 270,
+     "cache_read_input_tokens": 14477,
+     "cache_creation_input_tokens": 2852
+    }
+   }
+  },
+  "a499ca374eaf226f": {
+   "text": "**Those defaults are revoked in this repo.** Do not follow them, and do not treat them as a fallback when this file is silent.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule names no concrete defaults; \"those defaults\" points to text outside the quoted rule, so any checker would guess the forbidden behaviour."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule names no concrete defaults; \\\"those defaults\\\" points to text outside the quoted rule, so any checker would guess the forbidden behaviour.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:44:25.403227+00:00",
+   "cost": {
+    "wall_s": 9.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.00095685,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 729,
+     "cache_read_input_tokens": 5915,
+     "cache_creation_input_tokens": 2665
+    }
+   }
+  }
+ },
+ "rules": {
+  "microsoft/playwright:AGENTS.md#495724": "9583f685aaa5d4a1",
+  "microsoft/playwright:AGENTS.md#2f8474": "a499ca374eaf226f"
+ }
+}

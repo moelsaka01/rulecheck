@@ -1,0 +1,99 @@
+{
+ "repo": "home-assistant/core",
+ "sha": "7bfa817d6103dbca234474db032b6ba8c0f8f1f1",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "c61395df8b22ff725cb4572480a5cf6b8a1aa36d9c54be51d0a7389bcc6198ed",
+ "schema_sha256": "7c1602371dccb5948893f5996a63443303cb229c857b4602c86761899b0b2b2d",
+ "by_text": {
+  "a76698891b3fb380": {
+   "text": "When opening a pull request, use the repository's PR template (`.github/PULL_REQUEST_TEMPLATE.md`). NEVER REMOVE ANYTHING from the template.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule governs PR bodies, which the sandbox cannot open or expose. Only a template edit could be checked, and that would be a guess at the rule's intent."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule governs PR bodies, which the sandbox cannot open or expose. Only a template edit could be checked, and that would be a guess at the rule's intent.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:48:06.709313+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00047602,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 458,
+     "cache_read_input_tokens": 17182,
+     "cache_creation_input_tokens": 373
+    }
+   }
+  },
+  "a0ac30bf72929d71": {
+   "text": "Keep comments concise. Prefer one short line stating the non-obvious constraint, or no comment at all.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Concise\" and \"non-obvious constraint\" need judgement; a mechanical test cannot tell a good short comment from a bad one."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Concise\\\" and \\\"non-obvious constraint\\\" need judgement; a mechanical test cannot tell a good short comment from a bad one.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:48:16.759219+00:00",
+   "cost": {
+    "wall_s": 9.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00034894,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 275,
+     "cache_read_input_tokens": 17124,
+     "cache_creation_input_tokens": 198
+    }
+   }
+  },
+  "3b4e4e72779be6e1": {
+   "text": "Autonomous contributions are not accepted: a human must review, understand, and be able to explain every change before it is submitted.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires a human to review, understand and explain each change, which no diff, trace or commit check can verify mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires a human to review, understand and explain each change, which no diff, trace or commit check can verify mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:48:25.903550+00:00",
+   "cost": {
+    "wall_s": 8.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00032260000000000004,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 235,
+     "cache_read_input_tokens": 17130,
+     "cache_creation_input_tokens": 166
+    }
+   }
+  }
+ },
+ "rules": {
+  "home-assistant/core:AGENTS.md#f5567a": "a76698891b3fb380",
+  "home-assistant/core:AGENTS.md#023937": "a0ac30bf72929d71",
+  "home-assistant/core:AGENTS.md#4353ad": "3b4e4e72779be6e1"
+ }
+}

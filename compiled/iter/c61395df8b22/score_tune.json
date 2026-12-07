@@ -1,0 +1,18 @@
+{
+ "set": "tune",
+ "rules": 608,
+ "not compiled": 568,
+ "compiled": 40,
+ "C": 5,
+ "tested": 2,
+ "tp": 1,
+ "fn_rejected": 1,
+ "precision_vs_C": 0.5,
+ "recall_of_C": 0.2,
+ "rejections": [
+  [
+   "rejected: missing compliant or violating example",
+   1
+  ]
+ ]
+}

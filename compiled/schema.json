@@ -78,11 +78,15 @@
      "enum": [
       "after_last_edit",
       "before_commit",
-      "any"
+      "any",
+      "before_first"
      ]
     },
     "ignore_comments": {
      "type": "boolean"
+    },
+    "before_regex": {
+     "type": "string"
     }
    }
   },

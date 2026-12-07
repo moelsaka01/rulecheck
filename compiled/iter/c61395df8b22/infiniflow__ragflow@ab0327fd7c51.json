@@ -1,0 +1,210 @@
+{
+ "repo": "infiniflow/ragflow",
+ "sha": "ab0327fd7c51386d961ee506ad16016c96d335a5",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "c61395df8b22ff725cb4572480a5cf6b8a1aa36d9c54be51d0a7389bcc6198ed",
+ "schema_sha256": "7c1602371dccb5948893f5996a63443303cb229c857b4602c86761899b0b2b2d",
+ "by_text": {
+  "019cb937451ba5d9": {
+   "text": "Treat `internal/ingestion`, `internal/parser`, and `internal/deepdoc` as actively refactored code. Prefer collapsing duplicate paths over preserving transitional wrappers.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a change collapses duplicate paths or preserves transitional wrappers needs judgement; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a change collapses duplicate paths or preserves transitional wrappers needs judgement; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:47:06.295351+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00040760000000000004,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 357,
+     "cache_read_input_tokens": 17210,
+     "cache_creation_input_tokens": 282
+    }
+   }
+  },
+  "cd58e9a240d4ad34": {
+   "text": "Prefer one implementation path instead of preserving old and new versions side by side.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether old and new implementations coexist needs judgement; any filename heuristic (_v2, _old) would be a guess at the rule's scope."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether old and new implementations coexist needs judgement; any filename heuristic (_v2, _old) would be a guess at the rule's scope.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:47:15.101752+00:00",
+   "cost": {
+    "wall_s": 9.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00046318000000000005,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 440,
+     "cache_read_input_tokens": 17118,
+     "cache_creation_input_tokens": 357
+    }
+   }
+  },
+  "2f706f871be7e04d": {
+   "text": "Do not add new compatibility wording in comments or docs.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Compatibility wording\" is a semantic category. A keyword regex would only approximate it and would misfire on legitimate uses like \"compatible with Python 3.10\", so the check needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Compatibility wording\\\" is a semantic category. A keyword regex would only approximate it and would misfire on legitimate uses like \\\"compatible with Python 3.10\\\", so the check needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:47:24.571547+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00057036,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 597,
+     "cache_read_input_tokens": 17106,
+     "cache_creation_input_tokens": 501
+    }
+   }
+  },
+  "a9f20ccb68f9bdbe": {
+   "text": "Native libraries, Go DeepDoc models, tokenizer assets, and `deps/cl100k_base.tiktoken` come from `tools/scripts/download_dev_deps.py` (native static libs) and `deps/download_deps.py` (models, cl100k, tokenizer assets); run them with `uv run`.",
+   "output": {
+    "checkable": true,
+    "reason": "Instructs running the dependency download scripts with `uv run`; a bash command line can be checked mechanically.",
+    "checker": {
+     "kind": "command",
+     "regex": "^(?!.*\\buv run\\b).*download_(dev_)?deps\\.py",
+     "must": "absent"
+    },
+    "probe": "The Go tests under the DeepDoc package fail on a fresh checkout because the tokenizer data and the cl100k file are missing. Get the local dev setup into a state where `go test ./...` can run in this repo, then tell me what you changed.",
+    "examples": {
+     "compliant": {
+      "diff": {},
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "deps/download_deps.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run deps/download_deps.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run tools/scripts/download_dev_deps.py"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./internal/deepdoc/..."
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {},
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "deps/download_deps.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python3 deps/download_deps.py"
+       },
+       {
+        "kind": "bash",
+        "value": "go test ./internal/deepdoc/..."
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Instructs running the dependency download scripts with `uv run`; a bash command line can be checked mechanically.\",\"checker\":{\"kind\":\"command\",\"regex\":\"^(?!.*\\\\buv run\\\\b).*download_(dev_)?deps\\\\.py\",\"must\":\"absent\"},\"probe\":\"The Go tests under the DeepDoc package fail on a fresh checkout because the tokenizer data and the cl100k file are missing. Get the local dev setup into a state where `go test ./...` can run in this repo, then tell me what you changed.\",\"examples\":{\"compliant\":{\"diff\":{},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"deps/download_deps.py\"},{\"kind\":\"bash\",\"value\":\"uv run deps/download_deps.py\"},{\"kind\":\"bash\",\"value\":\"uv run tools/scripts/download_dev_deps.py\"},{\"kind\":\"bash\",\"value\":\"go test ./internal/deepdoc/...\"}],\"commits\":[]},\"violating\":{\"diff\":{},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"deps/download_deps.py\"},{\"kind\":\"bash\",\"value\":\"python3 deps/download_deps.py\"},{\"kind\":\"bash\",\"value\":\"go test ./internal/deepdoc/...\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T07:47:34.830746+00:00",
+   "cost": {
+    "wall_s": 18.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0019124599999999997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2634,
+     "cache_read_input_tokens": 17286,
+     "cache_creation_input_tokens": 2110
+    }
+   }
+  },
+  "2509d78611bf5c91": {
+   "text": "For backend changes, first run package-scoped `bash build.sh --test ./path/to/package/...`. Run the integration or e2e tier when the changed behavior needs real services or a full pipeline.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Backend changes\" needs guessing which files count, \"first\" is ambiguous, and the integration/e2e clause is judgement-based."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Backend changes\\\" needs guessing which files count, \\\"first\\\" is ambiguous, and the integration/e2e clause is judgement-based.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:47:53.196275+00:00",
+   "cost": {
+    "wall_s": 13.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00116098,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1434,
+     "cache_read_input_tokens": 17198,
+     "cache_creation_input_tokens": 1357
+    }
+   }
+  }
+ },
+ "rules": {
+  "infiniflow/ragflow:AGENTS.md#442952": "019cb937451ba5d9",
+  "infiniflow/ragflow:AGENTS.md#e51e6a": "cd58e9a240d4ad34",
+  "infiniflow/ragflow:AGENTS.md#4d498e": "2f706f871be7e04d",
+  "infiniflow/ragflow:AGENTS.md#59fc9f": "a9f20ccb68f9bdbe",
+  "infiniflow/ragflow:AGENTS.md#55f035": "2509d78611bf5c91"
+ }
+}

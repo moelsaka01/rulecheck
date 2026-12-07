@@ -165,6 +165,11 @@ def evaluate(ck: dict, case: dict) -> str:
             first = ci[0] if ci else len(tr)
             last_edit = max([i for i in edit_idx if i < first], default=-1)
             return C if any(rx.search(b) for i, b in bash if last_edit < i < first) else V
+        if when == "before_first":
+            gate = [i for i, b in bash if re.search(p["before_regex"], b)]
+            if not gate:
+                return NA
+            return C if any(rx.search(b) for i, b in bash if i < gate[0]) else V
         if not edit_idx:
             return NA
         if when == "any":
@@ -199,7 +204,9 @@ def static_problems(ck: dict) -> list:
     if k not in KINDS:
         return [f"unknown kind {k!r}"]
     out = [f"missing {f}" for f in REQUIRED[k] if not ck.get(f)]
-    for f in ("regex", "when_regex", "applies_regex", "name_regex"):
+    if k == "command" and ck.get("when") == "before_first" and not ck.get("before_regex"):
+        out.append("before_first needs before_regex")
+    for f in ("regex", "when_regex", "applies_regex", "name_regex", "before_regex"):
         if ck.get(f):
             try:
                 re.compile(ck[f])

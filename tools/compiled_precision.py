@@ -39,7 +39,16 @@ def main(which: str, out: pathlib.Path):
         elif e.get("output", {}) and (e.get("output") or {}).get("checkable"):
             reasons["rejected: " + ((e.get("verification") or {}).get("problems") or ["?"])[0][:40]] += 1
             n["fn_rejected"] += c
-    res = {"set": which, **n, "precision_vs_C": round(n["tp"] / max(1, n["tested"]), 3),
+    # re-weighted to the half's real class mix (for label-stratified samples): recall on C and the false-accept rate on
+    # non-C are each unbiased; population precision = R*C_all / (R*C_all + F*nonC_all)
+    c_all = sum(lab[r["uid"]]["cls"] == "C" for _, _, r in rules_for(which))
+    non_all = n["rules"] - c_all
+    fp = n["tested"] - n["tp"]
+    non_compiled = n["compiled"] - n["C"]
+    R = n["tp"] / max(1, n["C"]); F = fp / max(1, non_compiled)
+    est = (R * c_all) / max(1e-9, R * c_all + F * non_all)
+    res = {"set": which, **n, "false_accept_rate_nonC": round(F, 3),
+           "precision_reweighted_to_half": round(est, 3), "precision_vs_C": round(n["tp"] / max(1, n["tested"]), 3),
            "recall_of_C": round(n["tp"] / max(1, n["C"]), 3), "rejections": reasons.most_common(12)}
     print(json.dumps(res, indent=1))
     (out / f"score_{which}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")

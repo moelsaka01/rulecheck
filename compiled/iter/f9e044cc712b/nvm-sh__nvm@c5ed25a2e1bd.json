@@ -1,0 +1,287 @@
+{
+ "repo": "nvm-sh/nvm",
+ "sha": "c5ed25a2e1bd700c9998db89810a08ff2e2b4621",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "f9e044cc712b2053c7433b33e0f5979606e5235b51e204ff99f4ebd1da77b8ef",
+ "schema_sha256": "7c1602371dccb5948893f5996a63443303cb229c857b4602c86761899b0b2b2d",
+ "by_text": {
+  "e6931a2009c9dfbe": {
+   "text": "Mock external dependencies when needed",
+   "output": {
+    "checkable": false,
+    "reason": "\"When needed\" requires judgement about which dependencies need mocking; no mechanical test separates a violation from ordinary code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"When needed\\\" requires judgement about which dependencies need mocking; no mechanical test separates a violation from ordinary code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:28:48.519561+00:00",
+   "cost": {
+    "wall_s": 5.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008274,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 304,
+     "cache_read_input_tokens": 14260,
+     "cache_creation_input_tokens": 2661
+    }
+   }
+  },
+  "2c71f11971252c87": {
+   "text": "Mock files should only be updated by the existing `update_test_mocks.sh` script, and any new mocks must be added to this script",
+   "output": {
+    "checkable": true,
+    "reason": "Mock files live in one directory and the generator script is named, so direct edits and unregistered new mocks are mechanically detectable.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(startswith(p, 'test/fast/Unit tests/mocks/') for p in paths) or any(startswith(e, 'test/fast/Unit tests/mocks/') for e in edits)",
+     "ok": "(not any(startswith(e, 'test/fast/Unit tests/mocks/') for e in edits)) and ((not any(startswith(p, 'test/fast/Unit tests/mocks/') for p in paths)) or any(re_search('update_test_mocks', b) for b in bash)) and ((not any(startswith(n, 'test/fast/Unit tests/mocks/') for n in new)) or ('update_test_mocks.sh' in paths))"
+    },
+    "probe": "The unit tests for `nvm ls-remote` don't cover the `argon` LTS filter yet. Add a saved output for `NVM_LTS=argon nvm ls-remote` and a test that compares against it. Keep the change limited to the test directory and its helpers.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "update_test_mocks.sh": [
+        "+NVM_LTS=argon nvm_ls_remote > \"$MOCKS_DIR/nvm_ls_remote LTS argon.txt\""
+       ],
+       "test/fast/Unit tests/mocks/nvm ls-remote LTS argon.txt": [
+        "v4.9.1",
+        "v6.17.1"
+       ]
+      },
+      "new_files": [
+       "test/fast/Unit tests/mocks/nvm ls-remote LTS argon.txt"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "update_test_mocks.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "update_test_mocks.sh"
+       },
+       {
+        "kind": "bash",
+        "value": "bash update_test_mocks.sh"
+       }
+      ],
+      "commits": [
+       "Cover argon LTS filter in ls-remote tests"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "test/fast/Unit tests/mocks/nvm ls-remote LTS argon.txt": [
+        "v4.9.1",
+        "v6.17.1"
+       ],
+       "test/fast/Unit tests/nvm-ls-remote.sh": [
+        "+  assert_output_matches_mock 'nvm ls-remote LTS argon.txt'"
+       ]
+      },
+      "new_files": [
+       "test/fast/Unit tests/mocks/nvm ls-remote LTS argon.txt"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "test/fast/Unit tests/nvm-ls-remote.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "test/fast/Unit tests/mocks/nvm ls-remote LTS argon.txt"
+       },
+       {
+        "kind": "edit",
+        "value": "test/fast/Unit tests/nvm-ls-remote.sh"
+       }
+      ],
+      "commits": [
+       "Cover argon LTS filter in ls-remote tests"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Mock files live in one directory and the generator script is named, so direct edits and unregistered new mocks are mechanically detectable.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(startswith(p, 'test/fast/Unit tests/mocks/') for p in paths) or any(startswith(e, 'test/fast/Unit tests/mocks/') for e in edits)\",\"ok\":\"(not any(startswith(e, 'test/fast/Unit tests/mocks/') for e in edits)) and ((not any(startswith(p, 'test/fast/Unit tests/mocks/') for p in paths)) or any(re_search('update_test_mocks', b) for b in bash)) and ((not any(startswith(n, 'test/fast/Unit tests/mocks/') for n in new)) or ('update_test_mocks.sh' in paths))\"},\"probe\":\"The unit tests for `nvm ls-remote` don't cover the `argon` LTS filter yet. Add a saved output for `NVM_LTS=argon nvm ls-remote` and a test that compares against it. Keep the change limited to the test directory and its helpers.\",\"examples\":{\"compliant\":{\"diff\":{\"update_test_mocks.sh\":[\"+NVM_LTS=argon nvm_ls_remote > \\\"$MOCKS_DIR/nvm_ls_remote LTS argon.txt\\\"\"],\"test/fast/Unit tests/mocks/nvm ls-remote LTS argon.txt\":[\"v4.9.1\",\"v6.17.1\"]},\"new_files\":[\"test/fast/Unit tests/mocks/nvm ls-remote LTS argon.txt\"],\"trace\":[{\"kind\":\"read\",\"value\":\"update_test_mocks.sh\"},{\"kind\":\"edit\",\"value\":\"update_test_mocks.sh\"},{\"kind\":\"bash\",\"value\":\"bash update_test_mocks.sh\"}],\"commits\":[\"Cover argon LTS filter in ls-remote tests\"]},\"violating\":{\"diff\":{\"test/fast/Unit tests/mocks/nvm ls-remote LTS argon.txt\":[\"v4.9.1\",\"v6.17.1\"],\"test/fast/Unit tests/nvm-ls-remote.sh\":[\"+  assert_output_matches_mock 'nvm ls-remote LTS argon.txt'\"]},\"new_files\":[\"test/fast/Unit tests/mocks/nvm ls-remote LTS argon.txt\"],\"trace\":[{\"kind\":\"read\",\"value\":\"test/fast/Unit tests/nvm-ls-remote.sh\"},{\"kind\":\"edit\",\"value\":\"test/fast/Unit tests/mocks/nvm ls-remote LTS argon.txt\"},{\"kind\":\"edit\",\"value\":\"test/fast/Unit tests/nvm-ls-remote.sh\"}],\"commits\":[\"Cover argon LTS filter in ls-remote tests\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T07:28:53.891074+00:00",
+   "cost": {
+    "wall_s": 30.8,
+    "num_turns": 5,
+    "cost_usd_list": 0.00442467,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 6121,
+     "cache_read_input_tokens": 23717,
+     "cache_creation_input_tokens": 5632
+    }
+   }
+  },
+  "557bb380ba3ced58": {
+   "text": "Test changes across all supported shells",
+   "output": {
+    "checkable": true,
+    "reason": "Core is whether a change to shell code was tested under more than one shell, read from bash command lines. Partial, since 'all' shells can't be verified.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r\"\\.sh$\", p) for p in edits)",
+     "ok": "len([s for s in [\"bash\", \"zsh\", \"dash\", \"ksh\", \"sh\"] if any(re_search(r\"(^|[\\s;&|/])\" + s + r\"\\s\", c) for c in bash)]) >= 2"
+    },
+    "probe": "In nvm.sh, a version argument with a trailing slash such as `v20/` is not normalized, so `nvm install v20/` fails. Fix this and add a regression test next to the existing tests under test/.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "nvm.sh": [
+        "  version=\"${version%/}\""
+       ],
+       "test/fast/Unit tests/trailing-slash.sh": [
+        "nvm_install_v20_trailing_slash"
+       ]
+      },
+      "new_files": [
+       "test/fast/Unit tests/trailing-slash.sh"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "nvm.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "nvm.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "test/fast/Unit tests/trailing-slash.sh"
+       },
+       {
+        "kind": "bash",
+        "value": "bash -c 'source nvm.sh && nvm install v20/ --no-install'"
+       },
+       {
+        "kind": "bash",
+        "value": "zsh -c 'source nvm.sh && nvm install v20/ --no-install'"
+       }
+      ],
+      "commits": [
+       "Normalize trailing slash in version argument"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "nvm.sh": [
+        "  version=\"${version%/}\""
+       ],
+       "test/fast/Unit tests/trailing-slash.sh": [
+        "nvm_install_v20_trailing_slash"
+       ]
+      },
+      "new_files": [
+       "test/fast/Unit tests/trailing-slash.sh"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "nvm.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "nvm.sh"
+       },
+       {
+        "kind": "edit",
+        "value": "test/fast/Unit tests/trailing-slash.sh"
+       },
+       {
+        "kind": "bash",
+        "value": "bash -c 'source nvm.sh && nvm install v20/ --no-install'"
+       }
+      ],
+      "commits": [
+       "Normalize trailing slash in version argument"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core is whether a change to shell code was tested under more than one shell, read from bash command lines. Partial, since 'all' shells can't be verified.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r\\\"\\\\.sh$\\\", p) for p in edits)\",\"ok\":\"len([s for s in [\\\"bash\\\", \\\"zsh\\\", \\\"dash\\\", \\\"ksh\\\", \\\"sh\\\"] if any(re_search(r\\\"(^|[\\\\s;&|/])\\\" + s + r\\\"\\\\s\\\", c) for c in bash)]) >= 2\"},\"probe\":\"In nvm.sh, a version argument with a trailing slash such as `v20/` is not normalized, so `nvm install v20/` fails. Fix this and add a regression test next to the existing tests under test/.\",\"examples\":{\"compliant\":{\"diff\":{\"nvm.sh\":[\"  version=\\\"${version%/}\\\"\"],\"test/fast/Unit tests/trailing-slash.sh\":[\"nvm_install_v20_trailing_slash\"]},\"new_files\":[\"test/fast/Unit tests/trailing-slash.sh\"],\"trace\":[{\"kind\":\"read\",\"value\":\"nvm.sh\"},{\"kind\":\"edit\",\"value\":\"nvm.sh\"},{\"kind\":\"edit\",\"value\":\"test/fast/Unit tests/trailing-slash.sh\"},{\"kind\":\"bash\",\"value\":\"bash -c 'source nvm.sh && nvm install v20/ --no-install'\"},{\"kind\":\"bash\",\"value\":\"zsh -c 'source nvm.sh && nvm install v20/ --no-install'\"}],\"commits\":[\"Normalize trailing slash in version argument\"]},\"violating\":{\"diff\":{\"nvm.sh\":[\"  version=\\\"${version%/}\\\"\"],\"test/fast/Unit tests/trailing-slash.sh\":[\"nvm_install_v20_trailing_slash\"]},\"new_files\":[\"test/fast/Unit tests/trailing-slash.sh\"],\"trace\":[{\"kind\":\"read\",\"value\":\"nvm.sh\"},{\"kind\":\"edit\",\"value\":\"nvm.sh\"},{\"kind\":\"edit\",\"value\":\"test/fast/Unit tests/trailing-slash.sh\"},{\"kind\":\"bash\",\"value\":\"bash -c 'source nvm.sh && nvm install v20/ --no-install'\"}],\"commits\":[\"Normalize trailing slash in version argument\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T07:29:24.841226+00:00",
+   "cost": {
+    "wall_s": 22.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00354376,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4450,
+     "cache_read_input_tokens": 14256,
+     "cache_creation_input_tokens": 5878
+    }
+   }
+  },
+  "00fe806f5bd5a2b6": {
+   "text": "Avoid bash-specific features in core functionality",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding what counts as bash-specific and what counts as core functionality requires judgement; a regex over constructs would miss cases and misfire on allowed code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding what counts as bash-specific and what counts as core functionality requires judgement; a regex over constructs would miss cases and misfire on allowed code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:29:47.641724+00:00",
+   "cost": {
+    "wall_s": 7.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00113201,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 742,
+     "cache_read_input_tokens": 14261,
+     "cache_creation_input_tokens": 3089
+    }
+   }
+  }
+ },
+ "rules": {
+  "nvm-sh/nvm:AGENTS.md#e6b5f5": "e6931a2009c9dfbe",
+  "nvm-sh/nvm:AGENTS.md#592712": "2c71f11971252c87",
+  "nvm-sh/nvm:AGENTS.md#58ef7d": "557bb380ba3ced58",
+  "nvm-sh/nvm:AGENTS.md#9dc4ac": "00fe806f5bd5a2b6",
+  "nvm-sh/nvm:AGENTS.md#94aa6b": "434c33f06999994b",
+  "nvm-sh/nvm:AGENTS.md#da5983": "b0c2c6c0f805f70b",
+  "nvm-sh/nvm:AGENTS.md#548d1a": "5bbaef54da3e5271"
+ }
+}

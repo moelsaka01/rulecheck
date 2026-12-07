@@ -71,6 +71,13 @@ class Kinds(unittest.TestCase):
         self.assertEqual(self.ev(ck, {"diff": {"a.js": ["x"]}, "trace": [{"kind": "bash", "value": "npm run lint"},
                                                                          {"kind": "edit", "value": "a.js"}]}), K.V)
 
+    def test_command_before_first(self):
+        ck = {"kind": "command", "regex": r"\bbun run build\b", "must": "present", "when": "before_first",
+              "before_regex": r"\bbun (run )?test\b"}
+        self.assertEqual(self.ev(ck, {"trace": [{"kind": "bash", "value": "bun run build"}, {"kind": "bash", "value": "bun test"}]}), K.C)
+        self.assertEqual(self.ev(ck, {"trace": [{"kind": "bash", "value": "bun test"}, {"kind": "bash", "value": "bun run build"}]}), K.V)
+        self.assertEqual(self.ev(ck, {"trace": [{"kind": "bash", "value": "ls"}]}), K.NA)
+
     def test_co_change_and_placement(self):
         cc = {"kind": "co_change", "if_glob": "migrations/**", "then_glob": "docs/CHANGELOG.md"}
         self.assertEqual(self.ev(cc, {"diff": {"migrations/0002.sql": ["x"]}}), K.V)

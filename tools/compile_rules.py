@@ -1,4 +1,4 @@
-"""Rule compiler (PREREG Deviation 4): one headless Haiku call per rule, verified, frozen per repo.
+r"""Rule compiler (PREREG Deviation 4): one headless Haiku call per rule, verified, frozen per repo.
 
   python tools/compile_rules.py --set tune --sample 40 --limit 20   prompt development on a seeded tuning sample
   python tools/compile_rules.py --set tune --limit 50               a batch of the full tuning half (resumable)
@@ -7,7 +7,7 @@
   python tools/compile_rules.py --set tune --dry-run                counts only, no calls
 
 Outputs: compiled/<owner>__<name>@<sha>.json (model, CLI, prompt and schema hashes; per rule text: the raw response,
-the parsed output, the verification) and compiled/traces/ (stream-json per call, not committed).
+the parsed output, the verification) and C:\rcbx\_ctr\<prompt hash>\ (stream-json per call, not committed).
 Stops before the next call if STOP exists, on a usage-limit error, or when disk falls under 15 GB.
 """
 import argparse
@@ -54,7 +54,8 @@ def rules_for(which: str):
 
 
 def frozen_path(repo: str, sha: str, out: pathlib.Path = OUT) -> pathlib.Path:
-    return out / f"{repo.replace('/', '__')}@{sha}.json"
+    # 12-character commit prefix: the full SHA is inside the file, and long names pass Windows' 260-character limit
+    return out / f"{repo.replace('/', '__')}@{sha[:12]}.json"
 
 
 def load_frozen(repo, sha, model, cli, ph, sh, out=OUT):
@@ -76,6 +77,23 @@ def checkout(repo: str, sha: str) -> pathlib.Path:
     return ws
 
 
+def ex_from_trace(trace: pathlib.Path):
+    """A finished call recovered from its saved stream-json trace (so a crash after the call costs no second call)."""
+    if not trace.exists():
+        return None
+    result = None
+    for ev in agent.events(trace.read_text(encoding="utf-8")):
+        if ev.get("type") == "result":
+            result = ev
+    if not result or result.get("is_error"):
+        return None
+    return {"wall_s": None, "num_turns": result.get("num_turns"), "cost_usd_list": result.get("total_cost_usd"),
+            "tokens": {k: (result.get("usage") or {}).get(k) for k in ("input_tokens", "output_tokens",
+                                                                       "cache_read_input_tokens", "cache_creation_input_tokens")},
+            "structured_output": result.get("structured_output"), "final_message": str(result.get("result") or "")[:8000],
+            "recovered_from_trace": True}
+
+
 def parse_output(ex: dict):
     if isinstance(ex.get("structured_output"), dict):
         return ex["structured_output"]
@@ -95,11 +113,13 @@ def main(argv=None):
     ap.add_argument("--sample", type=int, default=0, help="seeded sample of this many unique rules (prompt development)")
     ap.add_argument("--limit", type=int, default=20, help="max compile calls in this batch")
     ap.add_argument("--model", default="haiku")
+    ap.add_argument("--stratified", type=int, default=0,
+                    help="tune only: every C-labelled rule plus this many others (seeded); scored with re-weighting")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--out", default="", help="output folder (prompt development: compiled/iter/<prompt hash>)")
     a = ap.parse_args(argv)
     ph, sh = sha256(PROMPT), sha256(SCHEMA)
-    out_dir = pathlib.Path(a.out) if a.out else OUT
+    out_dir = (pathlib.Path(a.out) if a.out else OUT).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     template, schema = PROMPT.read_text(encoding="utf-8"), json.dumps(json.loads(SCHEMA.read_text(encoding="utf-8")))
     todo = rules_for(a.set)
@@ -108,6 +128,21 @@ def main(argv=None):
         for repo, sha, r in todo:
             uniq.setdefault((repo, text_key(r["raw"] or r["text"])), (repo, sha, r))
         keep = set(sorted(uniq, key=lambda k: hashlib.sha256((SAMPLE_SALT + k[0] + k[1]).encode()).hexdigest())[:a.sample])
+        todo = [(repo, sha, r) for repo, sha, r in todo if (repo, text_key(r["raw"] or r["text"])) in keep]
+    if a.stratified:
+        if a.set != "tune":
+            sys.exit("REFUSED: label-stratified samples are for the tuning half only")
+        lab = {}
+        for fp in glob.glob(str(ROOT / "corpus/labels/batch_*.jsonl")):
+            for l in open(fp, encoding="utf-8"):
+                if l.strip():
+                    d = json.loads(l); lab[d["uid"]] = d["cls"]
+        uniq = {}
+        for repo, sha, r in todo:
+            uniq.setdefault((repo, text_key(r["raw"] or r["text"])), lab[r["uid"]])
+        others = sorted((k for k, c in uniq.items() if c != "C"),
+                        key=lambda k: hashlib.sha256((SAMPLE_SALT + k[0] + k[1]).encode()).hexdigest())[:a.stratified]
+        keep = {k for k, c in uniq.items() if c == "C"} | set(others)
         todo = [(repo, sha, r) for repo, sha, r in todo if (repo, text_key(r["raw"] or r["text"])) in keep]
     cli = agent.claude_version() if not a.dry_run else "?"
     if not a.dry_run and not cli.startswith(agent.PINNED_CLI + " "):
@@ -140,10 +175,13 @@ def main(argv=None):
         ws = checkout(repo, sha)
         prompt = (template.replace("{{REPO}}", repo).replace("{{FILE}}", r["file"])
                   .replace("{{SECTION}}", " > ".join(r.get("headings") or []) or "(none)").replace("{{RULE}}", text))
-        trace = (OUT / "traces" / f"{repo.replace('/', '__')}@{sha[:12]}" / f"{key}.jsonl").resolve()
+        # short path outside the repo (Windows 260-character limit), one folder per prompt hash so a new prompt
+        # never recovers an answer made with an older one
+        trace = WORK.parent / "_ctr" / ph[:12] / f"{hashlib.sha1(repo.encode()).hexdigest()[:8]}_{key}.jsonl"
         started = dt.datetime.now(dt.timezone.utc).isoformat()
         try:
-            ex = agent.run(ws, prompt, a.model, trace, max_turns=10, timeout=300, profile="compile", json_schema=schema)
+            ex = ex_from_trace(trace) or agent.run(ws, prompt, a.model, trace, max_turns=10, timeout=300, profile="compile",
+                                                   json_schema=schema)
         except agent.UsageLimitError as e:
             print(f"USAGE LIMIT: {e}\nStopped; nothing recorded for this call.")
             break
@@ -162,6 +200,7 @@ def main(argv=None):
         frozen_path(repo, sha, out_dir).write_text(json.dumps(doc, indent=1, ensure_ascii=False), encoding="utf-8")
         print(f"{repo} {key}: checkable={bool(out and out.get('checkable'))} tested={ver['ok']} "
               f"turns={ex['num_turns']} ${ex['cost_usd_list'] or 0:.4f} {ex['wall_s']}s "
+              f"{'(recovered) ' if ex.get('recovered_from_trace') else ''}"
               f"{'; '.join(ver.get('problems', []))[:120]}")
     for repo, doc in docs.items():
         if doc["by_text"]:

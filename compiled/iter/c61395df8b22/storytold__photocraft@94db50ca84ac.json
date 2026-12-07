@@ -1,0 +1,41 @@
+{
+ "repo": "storytold/photocraft",
+ "sha": "94db50ca84ac3fe763ad523fb4f88108726818dc",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "c61395df8b22ff725cb4572480a5cf6b8a1aa36d9c54be51d0a7389bcc6198ed",
+ "schema_sha256": "7c1602371dccb5948893f5996a63443303cb229c857b4602c86761899b0b2b2d",
+ "by_text": {
+  "7f23ff53084ae959": {
+   "text": "Before adding tests beyond these rules, or cutting or quarantining any test, read standards/testing.md. Cuts and quarantines SHOULD be in a PR of their own, which MUST list every removed test.",
+   "output": {
+    "checkable": false,
+    "reason": "The triggers need judgement: 'tests beyond these rules' and what counts as a cut or quarantine. Mechanical proxies, such as any test-file edit, would fire on allowed changes."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The triggers need judgement: 'tests beyond these rules' and what counts as a cut or quarantine. Mechanical proxies, such as any test-file edit, would fire on allowed changes.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:58:44.030294+00:00",
+   "cost": {
+    "wall_s": 10.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011809200000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 740,
+     "cache_read_input_tokens": 14512,
+     "cache_creation_input_tokens": 3326
+    }
+   }
+  }
+ },
+ "rules": {
+  "storytold/photocraft:AGENTS.md#d3dfd8": "7f23ff53084ae959"
+ }
+}

@@ -310,7 +310,7 @@ dev rules' regex-matcher output were not touched.
   - max 10 turns, 300 s;
   - each repo is exported once at its pinned SHA to `C:\rcbx\_compile\…`;
   - resumable; stops on `STOP`, a usage-limit error or low disk; `--limit` per batch;
-  - frozen output in `compiled/<owner>__<name>@<sha>.json` (model, CLI, prompt and schema hashes; raw response;
+  - frozen output in `compiled/<owner>__<name>@<sha12>.json` (12-character commit prefix in the name; the full SHA is inside) (model, CLI, prompt and schema hashes; raw response;
     parsed output; verification; cost per call). It refuses to mix outputs from a different prompt, schema or model
     in one file;
   - `--out compiled/iter/<prompt hash>` keeps prompt-development outputs apart;

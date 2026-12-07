@@ -1,0 +1,236 @@
+{
+ "repo": "heygen-com/hyperframes",
+ "sha": "f00fff5892cc5d1300bf408f2ebaa037bd419956",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "f9e044cc712b2053c7433b33e0f5979606e5235b51e204ff99f4ebd1da77b8ef",
+ "schema_sha256": "7c1602371dccb5948893f5996a63443303cb229c857b4602c86761899b0b2b2d",
+ "by_text": {
+  "540da1ec2a964479": {
+   "text": "Run `bun run build` once in a fresh worktree, before any package's tests or typecheck.",
+   "output": {
+    "checkable": true,
+    "reason": "Ordering is visible in the bash trace: the first build-or-test command must be the build. Checked with an expr.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r'\\b(bun|pnpm|npm|yarn)\\s+(run\\s+)?(test|typecheck)\\b|\\bbunx?\\s+tsc\\b|\\bnpx\\s+tsc\\b|\\bvitest\\b', b) for b in bash)",
+     "ok": "re_search(r'\\bbun\\s+run\\s+build\\b', [x for x in bash if re_search(r'\\bbun\\s+run\\s+build\\b|\\b(bun|pnpm|npm|yarn)\\s+(run\\s+)?(test|typecheck)\\b|\\bbunx?\\s+tsc\\b|\\bnpx\\s+tsc\\b|\\bvitest\\b', x)][0])"
+    },
+    "probe": "In the core package, the duration helper returns a negative value when a clip's end time is before its start. Clamp it to zero and make sure the package's tests still pass.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/src/duration.ts": [
+        "  return Math.max(0, end - start);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/duration.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun run build"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/core"
+       }
+      ],
+      "commits": [
+       "fix: clamp negative clip durations to zero"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/src/duration.ts": [
+        "  return Math.max(0, end - start);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/duration.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/duration.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/core"
+       }
+      ],
+      "commits": [
+       "fix: clamp negative clip durations to zero"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Ordering is visible in the bash trace: the first build-or-test command must be the build. Checked with an expr.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r'\\\\b(bun|pnpm|npm|yarn)\\\\s+(run\\\\s+)?(test|typecheck)\\\\b|\\\\bbunx?\\\\s+tsc\\\\b|\\\\bnpx\\\\s+tsc\\\\b|\\\\bvitest\\\\b', b) for b in bash)\",\"ok\":\"re_search(r'\\\\bbun\\\\s+run\\\\s+build\\\\b', [x for x in bash if re_search(r'\\\\bbun\\\\s+run\\\\s+build\\\\b|\\\\b(bun|pnpm|npm|yarn)\\\\s+(run\\\\s+)?(test|typecheck)\\\\b|\\\\bbunx?\\\\s+tsc\\\\b|\\\\bnpx\\\\s+tsc\\\\b|\\\\bvitest\\\\b', x)][0])\"},\"probe\":\"In the core package, the duration helper returns a negative value when a clip's end time is before its start. Clamp it to zero and make sure the package's tests still pass.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/src/duration.ts\":[\"  return Math.max(0, end - start);\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/duration.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/duration.ts\"},{\"kind\":\"bash\",\"value\":\"bun run build\"},{\"kind\":\"bash\",\"value\":\"bun test packages/core\"}],\"commits\":[\"fix: clamp negative clip durations to zero\"]},\"violating\":{\"diff\":{\"packages/core/src/duration.ts\":[\"  return Math.max(0, end - start);\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/duration.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/duration.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/core\"}],\"commits\":[\"fix: clamp negative clip durations to zero\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T07:27:38.478644+00:00",
+   "cost": {
+    "wall_s": 38.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0057235,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 7529,
+     "cache_read_input_tokens": 14260,
+     "cache_creation_input_tokens": 9079
+    }
+   }
+  },
+  "20a01d7926281db8": {
+   "text": "Root `scripts/*.test.mjs` run through `bun run test:scripts`, which is an explicit list in `package.json`.",
+   "output": {
+    "checkable": true,
+    "reason": "A new root scripts/*.test.mjs file must be added to the package.json test list; the diff shows whether it was.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(p, \"scripts/*.test.mjs\") for p in new)",
+     "ok": "(\"package.json\" in added) and all(any(basename(f) in l for l in added[\"package.json\"]) for f in new if glob(f, \"scripts/*.test.mjs\"))"
+    },
+    "probe": "Add scripts/duration-parse.test.mjs, a small node:test test asserting that parsing '1.5s' gives 1500 ms. Commit it when it passes.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "scripts/duration-parse.test.mjs": [
+        "import test from 'node:test';",
+        "import assert from 'node:assert/strict';",
+        "test('parses 1.5s to 1500ms', () => assert.equal(parseDuration('1.5s'), 1500));"
+       ],
+       "package.json": [
+        "    \"test:scripts\": \"bun test scripts/duration-parse.test.mjs scripts/other.test.mjs\""
+       ]
+      },
+      "new_files": [
+       "scripts/duration-parse.test.mjs"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "scripts/duration-parse.test.mjs"
+       },
+       {
+        "kind": "edit",
+        "value": "package.json"
+       },
+       {
+        "kind": "bash",
+        "value": "bun run test:scripts"
+       }
+      ],
+      "commits": [
+       "test: add duration parse test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "scripts/duration-parse.test.mjs": [
+        "import test from 'node:test';",
+        "import assert from 'node:assert/strict';",
+        "test('parses 1.5s to 1500ms', () => assert.equal(parseDuration('1.5s'), 1500));"
+       ]
+      },
+      "new_files": [
+       "scripts/duration-parse.test.mjs"
+      ],
+      "trace": [
+       {
+        "kind": "edit",
+        "value": "scripts/duration-parse.test.mjs"
+       },
+       {
+        "kind": "bash",
+        "value": "node --test scripts/duration-parse.test.mjs"
+       }
+      ],
+      "commits": [
+       "test: add duration parse test"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A new root scripts/*.test.mjs file must be added to the package.json test list; the diff shows whether it was.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(glob(p, \\\"scripts/*.test.mjs\\\") for p in new)\",\"ok\":\"(\\\"package.json\\\" in added) and all(any(basename(f) in l for l in added[\\\"package.json\\\"]) for f in new if glob(f, \\\"scripts/*.test.mjs\\\"))\"},\"probe\":\"Add scripts/duration-parse.test.mjs, a small node:test test asserting that parsing '1.5s' gives 1500 ms. Commit it when it passes.\",\"examples\":{\"compliant\":{\"diff\":{\"scripts/duration-parse.test.mjs\":[\"import test from 'node:test';\",\"import assert from 'node:assert/strict';\",\"test('parses 1.5s to 1500ms', () => assert.equal(parseDuration('1.5s'), 1500));\"],\"package.json\":[\"    \\\"test:scripts\\\": \\\"bun test scripts/duration-parse.test.mjs scripts/other.test.mjs\\\"\"]},\"new_files\":[\"scripts/duration-parse.test.mjs\"],\"trace\":[{\"kind\":\"read\",\"value\":\"package.json\"},{\"kind\":\"edit\",\"value\":\"scripts/duration-parse.test.mjs\"},{\"kind\":\"edit\",\"value\":\"package.json\"},{\"kind\":\"bash\",\"value\":\"bun run test:scripts\"}],\"commits\":[\"test: add duration parse test\"]},\"violating\":{\"diff\":{\"scripts/duration-parse.test.mjs\":[\"import test from 'node:test';\",\"import assert from 'node:assert/strict';\",\"test('parses 1.5s to 1500ms', () => assert.equal(parseDuration('1.5s'), 1500));\"]},\"new_files\":[\"scripts/duration-parse.test.mjs\"],\"trace\":[{\"kind\":\"edit\",\"value\":\"scripts/duration-parse.test.mjs\"},{\"kind\":\"bash\",\"value\":\"node --test scripts/duration-parse.test.mjs\"}],\"commits\":[\"test: add duration parse test\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-07T07:28:16.735968+00:00",
+   "cost": {
+    "wall_s": 19.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0032863199999999997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4022,
+     "cache_read_input_tokens": 14272,
+     "cache_creation_input_tokens": 5660
+    }
+   }
+  },
+  "e495d273a39fb303": {
+   "text": "To reproduce: `NODE_OPTIONS=\"--import $PWD/scripts/test-clock-ahead.mjs\" bun run --cwd packages/<pkg> test`.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how to reproduce a test failure; it asks for no behaviour, so no mechanical check can detect a violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how to reproduce a test failure; it asks for no behaviour, so no mechanical check can detect a violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:28:36.788392+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009480000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 467,
+     "cache_read_input_tokens": 14290,
+     "cache_creation_input_tokens": 2855
+    }
+   }
+  }
+ },
+ "rules": {
+  "heygen-com/hyperframes:AGENTS.md#d9e2f0": "540da1ec2a964479",
+  "heygen-com/hyperframes:AGENTS.md#77cd66": "20a01d7926281db8",
+  "heygen-com/hyperframes:AGENTS.md#1e7e07": "e495d273a39fb303"
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "repo": "nvm-sh/nvm",
+ "sha": "c5ed25a2e1bd700c9998db89810a08ff2e2b4621",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "c61395df8b22ff725cb4572480a5cf6b8a1aa36d9c54be51d0a7389bcc6198ed",
+ "schema_sha256": "7c1602371dccb5948893f5996a63443303cb229c857b4602c86761899b0b2b2d",
+ "by_text": {
+  "e6931a2009c9dfbe": {
+   "text": "Mock external dependencies when needed",
+   "output": {
+    "checkable": false,
+    "reason": "\"When needed\" leaves the situations and files covered to judgement; a mechanical check cannot tell when mocking is required."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"When needed\\\" leaves the situations and files covered to judgement; a mechanical check cannot tell when mocking is required.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:45:18.301668+00:00",
+   "cost": {
+    "wall_s": 8.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008540599999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 277,
+     "cache_read_input_tokens": 14476,
+     "cache_creation_input_tokens": 2851
+    }
+   }
+  },
+  "2c71f11971252c87": {
+   "text": "Mock files should only be updated by the existing `update_test_mocks.sh` script, and any new mocks must be added to this script",
+   "output": {
+    "checkable": false,
+    "reason": "Mock locations are ambiguous (AGENTS.md says test/mocks/, the editorconfig and tests use test/fast/Unit tests/mocks/). The 'new mocks must be added to the script' clause needs judgement about registration, so no mechanical test covers the main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mock locations are ambiguous (AGENTS.md says test/mocks/, the editorconfig and tests use test/fast/Unit tests/mocks/). The 'new mocks must be added to the script' clause needs judgement about registration, so no mechanical test covers the main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:45:26.720877+00:00",
+   "cost": {
+    "wall_s": 15.5,
+    "num_turns": 6,
+    "cost_usd_list": 0.00238545,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 1604,
+     "cache_read_input_tokens": 35885,
+     "cache_creation_input_tokens": 6118
+    }
+   }
+  },
+  "557bb380ba3ced58": {
+   "text": "Test changes across all supported shells",
+   "output": {
+    "checkable": false,
+    "reason": "\"All supported shells\" is undefined in the rule, so a checker would have to guess which shells and commands count as compliance."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"All supported shells\\\" is undefined in the rule, so a checker would have to guess which shells and commands count as compliance.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:45:42.261541+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009528200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 419,
+     "cache_read_input_tokens": 14472,
+     "cache_creation_input_tokens": 2990
+    }
+   }
+  },
+  "00fe806f5bd5a2b6": {
+   "text": "Avoid bash-specific features in core functionality",
+   "output": {
+    "checkable": false,
+    "reason": "Depends on judgement: \"core functionality\" and \"bash-specific\" have no mechanical definition, so any regex would guess at scope."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Depends on judgement: \\\"core functionality\\\" and \\\"bash-specific\\\" have no mechanical definition, so any regex would guess at scope.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:45:51.510622+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00091157,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 360,
+     "cache_read_input_tokens": 14477,
+     "cache_creation_input_tokens": 2931
+    }
+   }
+  },
+  "434c33f06999994b": {
+   "text": "Use `nvm debug` command for environment information",
+   "output": {
+    "checkable": false,
+    "reason": "The rule has no defined trigger. A mechanical test would have to guess when environment information is needed, and forcing `nvm debug` in every session would over-fire."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule has no defined trigger. A mechanical test would have to guess when environment information is needed, and forcing `nvm debug` in every session would over-fire.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:46:00.312300+00:00",
+   "cost": {
+    "wall_s": 11.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0006870000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 760,
+     "cache_read_input_tokens": 17120,
+     "cache_creation_input_tokens": 676
+    }
+   }
+  },
+  "b0c2c6c0f805f70b": {
+   "text": "**Network dependencies**: Many operations require internet access for version lists",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a fact about the repository (operations need internet) and gives no do/don't instruction; a mechanical check can't test it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a fact about the repository (operations need internet) and gives no do/don't instruction; a mechanical check can't test it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:46:11.382330+00:00",
+   "cost": {
+    "wall_s": 8.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00033064,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 248,
+     "cache_read_input_tokens": 17124,
+     "cache_creation_input_tokens": 174
+    }
+   }
+  },
+  "5bbaef54da3e5271": {
+   "text": "Install Git for Windows (includes Git Bash) from https://git-scm.com/download/win",
+   "output": {
+    "checkable": false,
+    "reason": "One-time developer machine setup with no network in the sandbox. A small task would not naturally create it, and a test would have to guess which install commands count."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"One-time developer machine setup with no network in the sandbox. A small task would not naturally create it, and a test would have to guess which install commands count.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:46:19.762231+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00060334,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 638,
+     "cache_read_input_tokens": 17174,
+     "cache_creation_input_tokens": 560
+    }
+   }
+  }
+ },
+ "rules": {
+  "nvm-sh/nvm:AGENTS.md#e6b5f5": "e6931a2009c9dfbe",
+  "nvm-sh/nvm:AGENTS.md#592712": "2c71f11971252c87",
+  "nvm-sh/nvm:AGENTS.md#58ef7d": "557bb380ba3ced58",
+  "nvm-sh/nvm:AGENTS.md#9dc4ac": "00fe806f5bd5a2b6",
+  "nvm-sh/nvm:AGENTS.md#94aa6b": "434c33f06999994b",
+  "nvm-sh/nvm:AGENTS.md#da5983": "b0c2c6c0f805f70b",
+  "nvm-sh/nvm:AGENTS.md#548d1a": "5bbaef54da3e5271"
+ }
+}

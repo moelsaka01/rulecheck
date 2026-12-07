@@ -1,0 +1,41 @@
+{
+ "repo": "gohugoio/hugo",
+ "sha": "11898832e075404247e5de9b126f41291d111925",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "c61395df8b22ff725cb4572480a5cf6b8a1aa36d9c54be51d0a7389bcc6198ed",
+ "schema_sha256": "7c1602371dccb5948893f5996a63443303cb229c857b4602c86761899b0b2b2d",
+ "by_text": {
+  "b80e648fc6379e27": {
+   "text": "Assume that the maintainers and readers of the code you write are Go experts:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is an unfinished framing sentence ending in a colon with no concrete demand, and its intent (writing for Go experts) is judgement-based."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is an unfinished framing sentence ending in a colon with no concrete demand, and its intent (writing for Go experts) is judgement-based.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:57:55.356853+00:00",
+   "cost": {
+    "wall_s": 8.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00083953,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 266,
+     "cache_read_input_tokens": 14453,
+     "cache_creation_input_tokens": 2807
+    }
+   }
+  }
+ },
+ "rules": {
+  "gohugoio/hugo:AGENTS.md#4d5379": "b80e648fc6379e27"
+ }
+}

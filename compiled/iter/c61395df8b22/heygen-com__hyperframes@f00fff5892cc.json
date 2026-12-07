@@ -1,0 +1,99 @@
+{
+ "repo": "heygen-com/hyperframes",
+ "sha": "f00fff5892cc5d1300bf408f2ebaa037bd419956",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "c61395df8b22ff725cb4572480a5cf6b8a1aa36d9c54be51d0a7389bcc6198ed",
+ "schema_sha256": "7c1602371dccb5948893f5996a63443303cb229c857b4602c86761899b0b2b2d",
+ "by_text": {
+  "540da1ec2a964479": {
+   "text": "Run `bun run build` once in a fresh worktree, before any package's tests or typecheck.",
+   "output": {
+    "checkable": false,
+    "reason": "The core demand is ordering (build before tests or typecheck), which the checker language cannot express. The 'fresh worktree' and 'once' qualifiers cannot be observed in a sandbox session."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The core demand is ordering (build before tests or typecheck), which the checker language cannot express. The 'fresh worktree' and 'once' qualifiers cannot be observed in a sandbox session.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:44:46.158824+00:00",
+   "cost": {
+    "wall_s": 13.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00148186,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1181,
+     "cache_read_input_tokens": 14476,
+     "cache_creation_input_tokens": 3730
+    }
+   }
+  },
+  "20a01d7926281db8": {
+   "text": "Root `scripts/*.test.mjs` run through `bun run test:scripts`, which is an explicit list in `package.json`.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive only: it says where tests live and how they run, with no do/don't instruction; the implied demand to register new tests would be inferred."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive only: it says where tests live and how they run, with no do/don't instruction; the implied demand to register new tests would be inferred.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:44:59.560599+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009876800000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 466,
+     "cache_read_input_tokens": 14488,
+     "cache_creation_input_tokens": 3046
+    }
+   }
+  },
+  "e495d273a39fb303": {
+   "text": "To reproduce: `NODE_OPTIONS=\"--import $PWD/scripts/test-clock-ahead.mjs\" bun run --cwd packages/<pkg> test`.",
+   "output": {
+    "checkable": false,
+    "reason": "A reproduction recipe with no do/don't/must wording; `<pkg>` is a placeholder, so the covered command is a guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A reproduction recipe with no do/don't/must wording; `<pkg>` is a placeholder, so the covered command is a guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:45:08.865550+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098746,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 460,
+     "cache_read_input_tokens": 14506,
+     "cache_creation_input_tokens": 3059
+    }
+   }
+  }
+ },
+ "rules": {
+  "heygen-com/hyperframes:AGENTS.md#d9e2f0": "540da1ec2a964479",
+  "heygen-com/hyperframes:AGENTS.md#77cd66": "20a01d7926281db8",
+  "heygen-com/hyperframes:AGENTS.md#1e7e07": "e495d273a39fb303"
+ }
+}

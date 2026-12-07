@@ -1,0 +1,192 @@
+{
+ "repo": "microsoft/ML-For-Beginners",
+ "sha": "8e5c0dfffdb56181450363f9ccd880bc69737ae8",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "c61395df8b22ff725cb4572480a5cf6b8a1aa36d9c54be51d0a7389bcc6198ed",
+ "schema_sha256": "7c1602371dccb5948893f5996a63443303cb229c857b4602c86761899b0b2b2d",
+ "by_text": {
+  "a7b260178f50928c": {
+   "text": "Open the Jupyter notebook:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is a truncated fragment ending in a colon, so its demand is unclear. \"Open\" has no mechanical test, and which notebook is meant is a guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is a truncated fragment ending in a colon, so its demand is unclear. \\\"Open\\\" has no mechanical test, and which notebook is meant is a guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:48:34.511089+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0005005400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 494,
+     "cache_read_input_tokens": 17134,
+     "cache_creation_input_tokens": 408
+    }
+   }
+  },
+  "19ea90a3ed5dda43": {
+   "text": "Check solutions in the `solution/` folder if needed",
+   "output": {
+    "checkable": false,
+    "reason": "\"if needed\" leaves the trigger to judgement, so no mechanical test can say when a violation occurred."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"if needed\\\" leaves the trigger to judgement, so no mechanical test can say when a violation occurred.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:48:44.764783+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 2,
+    "cost_usd_list": 0.00074475,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 308,
+     "cache_read_input_tokens": 5915,
+     "cache_creation_input_tokens": 2657
+    }
+   }
+  },
+  "8e2320985d5d602b": {
+   "text": "Create Azure Static Web App resource",
+   "output": {
+    "checkable": false,
+    "reason": "Requires creating an Azure resource, an outward-facing deployment action on another service that a no-network sandbox session cannot perform or meaningfully test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires creating an Azure resource, an outward-facing deployment action on another service that a no-network sandbox session cannot perform or meaningfully test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:48:52.982721+00:00",
+   "cost": {
+    "wall_s": 11.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00115621,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 710,
+     "cache_read_input_tokens": 14481,
+     "cache_creation_input_tokens": 3279
+    }
+   }
+  },
+  "78a51246d5b3a4b5": {
+   "text": "**Before submitting**:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule text is only the heading \"Before submitting:\" with no stated action, so any checker would have to guess the required step."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule text is only the heading \\\"Before submitting:\\\" with no stated action, so any checker would have to guess the required step.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:49:04.387416+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00091809,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 367,
+     "cache_read_input_tokens": 14479,
+     "cache_creation_input_tokens": 2946
+    }
+   }
+  },
+  "02983f13e6de0fd7": {
+   "text": "Run `npm run lint` if modifying quiz-app",
+   "output": {
+    "checkable": true,
+    "reason": "Conditional rule: any change under quiz-app/ requires an `npm run lint` command somewhere in the trace. Path and command are concrete and mechanically testable.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r'^quiz-app[\\\\/]', p) for p in paths)",
+     "ok": "any(re_search(r'\\bnpm(\\.cmd)?\\s+run\\s+lint\\b', b) for b in bash)"
+    },
+    "probe": "The quiz-app in this repository shows the wrong score after the user restarts a quiz. Find the cause and fix it with a minimal change."
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Conditional rule: any change under quiz-app/ requires an `npm run lint` command somewhere in the trace. Path and command are concrete and mechanically testable.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r'^quiz-app[\\\\\\\\/]', p) for p in paths)\",\"ok\":\"any(re_search(r'\\\\bnpm(\\\\.cmd)?\\\\s+run\\\\s+lint\\\\b', b) for b in bash)\"},\"probe\":\"The quiz-app in this repository shows the wrong score after the user restarts a quiz. Find the cause and fix it with a minimal change.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "missing compliant or violating example"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:49:13.978676+00:00",
+   "cost": {
+    "wall_s": 20.7,
+    "num_turns": 5,
+    "cost_usd_list": 0.0028287900000000003,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2984,
+     "cache_read_input_tokens": 24019,
+     "cache_creation_input_tokens": 5479
+    }
+   }
+  },
+  "99d828fbcd5deb0f": {
+   "text": "Verify markdown formatting",
+   "output": {
+    "checkable": false,
+    "reason": "\"Verify\" names no tool or method, so any mechanical test would have to guess which markdown check counts. It also applies only when markdown is edited, which the probe may not produce."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Verify\\\" names no tool or method, so any mechanical test would have to guess which markdown check counts. It also applies only when markdown is edited, which the probe may not produce.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:49:34.739804+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009553,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 425,
+     "cache_read_input_tokens": 14480,
+     "cache_creation_input_tokens": 2987
+    }
+   }
+  }
+ },
+ "rules": {
+  "microsoft/ML-For-Beginners:AGENTS.md#e44fcd": "a7b260178f50928c",
+  "microsoft/ML-For-Beginners:AGENTS.md#44996f": "19ea90a3ed5dda43",
+  "microsoft/ML-For-Beginners:AGENTS.md#77b8f1": "8e2320985d5d602b",
+  "microsoft/ML-For-Beginners:AGENTS.md#3a2702": "78a51246d5b3a4b5",
+  "microsoft/ML-For-Beginners:AGENTS.md#428900": "02983f13e6de0fd7",
+  "microsoft/ML-For-Beginners:AGENTS.md#e11ef4": "99d828fbcd5deb0f"
+ }
+}

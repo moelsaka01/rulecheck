@@ -1,0 +1,41 @@
+{
+ "repo": "hugohe3/ppt-master",
+ "sha": "5f2ce775eec40082777c20f5d519ea2b6907fd38",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "c61395df8b22ff725cb4572480a5cf6b8a1aa36d9c54be51d0a7389bcc6198ed",
+ "schema_sha256": "7c1602371dccb5948893f5996a63443303cb229c857b4602c86761899b0b2b2d",
+ "by_text": {
+  "a1573ab30e8ce1f2": {
+   "text": "Generate has two mutually exclusive runtimes: Default Strategist → Image_Generator → Executor, and self-contained Quick without separate strategy/confirmation.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive architecture statement with no do/don't instruction; a small sandbox task can't mechanically reveal mixing the two runtimes."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive architecture statement with no do/don't instruction; a small sandbox task can't mechanically reveal mixing the two runtimes.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T08:00:43.880441+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009493400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 407,
+     "cache_read_input_tokens": 14504,
+     "cache_creation_input_tokens": 3001
+    }
+   }
+  }
+ },
+ "rules": {
+  "hugohe3/ppt-master:AGENTS.md#9a7337": "a1573ab30e8ce1f2"
+ }
+}

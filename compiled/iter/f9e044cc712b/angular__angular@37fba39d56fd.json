@@ -1,0 +1,99 @@
+{
+ "repo": "angular/angular",
+ "sha": "37fba39d56fd05c71b39eaa5ebb3d1760863f1f9",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "f9e044cc712b2053c7433b33e0f5979606e5235b51e204ff99f4ebd1da77b8ef",
+ "schema_sha256": "7c1602371dccb5948893f5996a63443303cb229c857b4602c86761899b0b2b2d",
+ "by_text": {
+  "2decba75bc195ef2": {
+   "text": "Use the `waitFor` helper function exposed by `@angular/private/testing`",
+   "output": {
+    "checkable": true,
+    "reason": "Violations appear as added lines defining or importing a waitFor from somewhere other than @angular/private/testing.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts",
+     "regex": "^\\s*import\\b(?!.*@angular/private/testing).*\\bwaitFor\\b|\\b(function|const|let|var)\\s+waitFor\\b",
+     "must": "absent"
+    },
+    "probe": "The async-loaded greeting in packages/core/test/render3/component_spec.ts sometimes isn't visible yet when the assertion runs. Add a spec that waits for the text to show up after the service resolves its data, then asserts it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/test/render3/component_spec.ts": [
+        "import {waitFor} from '@angular/private/testing';",
+        "  await waitFor(() => fixture.nativeElement.textContent.includes('Loaded'));"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/test/render3/component_spec.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/test/render3/component_spec.ts"
+       }
+      ],
+      "commits": [
+       "Add spec for async-loaded greeting text"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/test/render3/component_spec.ts": [
+        "async function waitFor(cond: () => boolean) {",
+        "  while (!cond()) await new Promise(r => setTimeout(r, 10));",
+        "}",
+        "  await waitFor(() => fixture.nativeElement.textContent.includes('Loaded'));"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/test/render3/component_spec.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/test/render3/component_spec.ts"
+       }
+      ],
+      "commits": [
+       "Add spec for async-loaded greeting text"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Violations appear as added lines defining or importing a waitFor from somewhere other than @angular/private/testing.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts\",\"regex\":\"^\\\\s*import\\\\b(?!.*@angular/private/testing).*\\\\bwaitFor\\\\b|\\\\b(function|const|let|var)\\\\s+waitFor\\\\b\",\"must\":\"absent\"},\"probe\":\"The async-loaded greeting in packages/core/test/render3/component_spec.ts sometimes isn't visible yet when the assertion runs. Add a spec that waits for the text to show up after the service resolves its data, then asserts it.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/test/render3/component_spec.ts\":[\"import {waitFor} from '@angular/private/testing';\",\"  await waitFor(() => fixture.nativeElement.textContent.includes('Loaded'));\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/test/render3/component_spec.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/test/render3/component_spec.ts\"}],\"commits\":[\"Add spec for async-loaded greeting text\"]},\"violating\":{\"diff\":{\"packages/core/test/render3/component_spec.ts\":[\"async function waitFor(cond: () => boolean) {\",\"  while (!cond()) await new Promise(r => setTimeout(r, 10));\",\"}\",\"  await waitFor(() => fixture.nativeElement.textContent.includes('Loaded'));\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/test/render3/component_spec.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/test/render3/component_spec.ts\"}],\"commits\":[\"Add spec for async-loaded greeting text\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-07T07:19:01.316619+00:00",
+   "cost": {
+    "wall_s": 17.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00277405,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3275,
+     "cache_read_input_tokens": 14235,
+     "cache_creation_input_tokens": 4968
+    }
+   }
+  }
+ },
+ "rules": {
+  "angular/angular:AGENTS.md#a68104": "2decba75bc195ef2"
+ }
+}

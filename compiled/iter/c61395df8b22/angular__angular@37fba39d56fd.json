@@ -1,0 +1,41 @@
+{
+ "repo": "angular/angular",
+ "sha": "37fba39d56fd05c71b39eaa5ebb3d1760863f1f9",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "c61395df8b22ff725cb4572480a5cf6b8a1aa36d9c54be51d0a7389bcc6198ed",
+ "schema_sha256": "7c1602371dccb5948893f5996a63443303cb229c857b4602c86761899b0b2b2d",
+ "by_text": {
+  "2decba75bc195ef2": {
+   "text": "Use the `waitFor` helper function exposed by `@angular/private/testing`",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a test needs waiting is a judgement call. No mechanical test separates a correct waitFor use from a missed one without guessing at the agent's intent."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a test needs waiting is a judgement call. No mechanical test separates a correct waitFor use from a missed one without guessing at the agent's intent.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-07T07:44:35.038541+00:00",
+   "cost": {
+    "wall_s": 11.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011649100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 732,
+     "cache_read_input_tokens": 14451,
+     "cache_creation_input_tokens": 3269
+    }
+   }
+  }
+ },
+ "rules": {
+  "angular/angular:AGENTS.md#a68104": "2decba75bc195ef2"
+ }
+}
