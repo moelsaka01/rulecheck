@@ -4,8 +4,9 @@ Does your coding agent actually follow your `AGENTS.md` / `CLAUDE.md`? RuleCheck
 small probe task, runs a headless agent on it several times **with and without** the instruction file, and
 reports per-rule compliance. For rules the agent ignores, it writes a hook and a CI check, and tests both first.
 
-Status: research, design and pre-registration are done. The prototype has the parser, type matchers, probes,
-checkers with controls, and the harness. **No agent run has happened yet** (BUILD_LOG.md).
+Status: research, design and pre-registration are done. The prototype has the parser, two matchers (hand-written
+regex checks, and compiled checks made by a model and verified deterministically), probes, checkers with controls,
+an approval step, and the harness. Only pipeline and cost runs so far; no study result yet (BUILD_LOG.md).
 
 - `RESEARCH.md`: prior art and the gap
 - `TAXONOMY.md`: 1,068 rules from 30 repos; about 20–33% deterministically checkable
@@ -16,6 +17,10 @@ checkers with controls, and the harness. **No agent run has happened yet** (BUIL
 ```
 python -m rulecheck.cli selftest
 python -m rulecheck.cli parse path/to/repo
+python -m rulecheck.cli plan OWNER/NAME SHA -o plan.json [--compiled compiled/<repo>@<sha12>.json [--votes FILE]]
+python -m rulecheck.cli approve plan.json          # see each rule, check and probe; approve or reject
+python -m rulecheck.cli run plan.json -r results.jsonl --model sonnet --runs 3   # approved checks only
+python -m rulecheck.cli report plan.json -r results.jsonl -o out/                # records every approval
 ```
 
 Third-party instruction files in `corpus/` are excerpts from MIT, Apache-2.0 and BSD licensed repositories,
