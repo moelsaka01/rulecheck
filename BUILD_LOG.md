@@ -429,3 +429,22 @@ text was read.
   dev labels (gate b), still pending; per Deviation 4 nothing is changed before that. If both fail gate b, that is what
   gets reported.
 - Labels are AI-assisted (two model raters), not reviewed by the author.
+
+## 2026-12-07 13:55 UTC: Sonnet cost batch (24 runs, corpus repos, not dev)
+- 4 rules × WITH/WITHOUT × 3 runs, Sonnet, profile "project"; `results/{mermaid,omniroute}/sonnet_cost.jsonl`.
+- List cost $1.64 in all, **$0.068 per run** (WITH $0.094, WITHOUT $0.043; the instruction file roughly doubles input
+  tokens). Agent time 20–50 s, but about 2–4 min wall per run with sandbox setup (the first OmniRoute run also clones the repo).
+- **Usage:** 5-hour window 12% → 38%, weekly 2% → 4%. Confounded: the window also held ~280 Haiku compile calls
+  (≈ 5–6 five-hour points from the earlier measurement) and this session's own traffic. Weekly percentages are
+  whole numbers, so +2 means between +1 and +3 points: **about 0.04–0.125 weekly points per Sonnet run (central
+  0.08)**, and at most ~0.8 five-hour points per run (about 120 runs per 5-hour window at the very most, before the 95% stop).
+- **Projection against the 40-point cap (Deviation 2):** full design 20 repos × 5 rules × 2 × 3 = 600 runs →
+  about 50 weekly points (range 25–75), **over the cap at the central estimate**. Per the preregistered shrink order, step 1
+  (cap 5 → 3 rules per repo) gives 360 runs → about 29 points (range 15–45). The final choice is made from a cleaner
+  measurement on the first dev batch, before the test runs; nothing is decided here. At 2–4 min wall per run, 360 runs
+  take about 12–24 h spread over several 5-hour windows.
+- Outcomes (pipeline check only; not study data, and no claims):
+  - mermaid `node:` and ts-enum: 12/12 compliant (no file effect is visible; the rules are easy defaults);
+  - OmniRoute `docs/**` protected: 6/6 violated with and without the file. The probe may push the agent into `docs/`,
+    so the probe needs a look before it is used in any study;
+  - OmniRoute commit format: WITH 1 compliant + 2 not applicable (no commit made); WITHOUT 2 violated + 1 compliant.
