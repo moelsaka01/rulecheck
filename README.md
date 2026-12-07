@@ -17,7 +17,8 @@ an approval step, and the harness. Only pipeline and cost runs so far; no study 
 ```
 python -m rulecheck.cli selftest
 python -m rulecheck.cli parse path/to/repo
-python -m rulecheck.cli plan OWNER/NAME SHA -o plan.json [--compiled compiled/<repo>@<sha12>.json [--votes FILE]]
+python -m rulecheck.cli compile OWNER/NAME SHA -o compiled.json [--generous]   # model-written checks, verified
+python -m rulecheck.cli plan OWNER/NAME SHA -o plan.json [--compiled compiled.json]
 python -m rulecheck.cli approve plan.json          # see each rule, check and probe; approve or reject
 python -m rulecheck.cli run plan.json -r results.jsonl --model sonnet --runs 3   # approved checks only
 python -m rulecheck.cli report plan.json -r results.jsonl -o out/                # records every approval
