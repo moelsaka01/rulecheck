@@ -518,3 +518,26 @@ text was read.
   - v3 loses the author's testable rules at the compiler's checkability decision (84 of 113 "not checkable"),
     not in verification (1 of 113). Against the author's standard every matcher is precise but narrow. Against the
     corpus standard v3 was the reverse (held-out precision 0.595).
+
+## 2026-12-07 ~17:45 UTC: author labels vs AI labels on the same dev rules; disagreement review sheet
+- Backup: the 7 commits and tag `compiled-v4` were pushed to the private GitHub repo.
+- No AI labels existed for the dev rules (the 1,529 AI-labelled rules come from 30 corpus repos, none of them dev).
+  `tools/ai_label_dev.py` labelled all 179 by the corpus protocol (`docs/TAXONOMY_PROTOCOL.md`, tie-breaks C/J → J,
+  J/U → U): Sonnet, one no-tool call per repo, as rater 1 did, seeing item, file, section and rule text only (not the
+  author's labels). 5 calls, $0.20 list. Output `rater/ai_dev_labels.jsonl`.
+- **Agreement** (`tools/label_agreement.py` → `results/label_agreement.json`): four classes 55.3%, **κ = 0.34**;
+  C vs rest 60.3%, **κ = 0.30**. The author has 113 C, the AI 46.
+
+  | author \ AI | C | J | U | NR | total |
+  |---|---|---|---|---|---|
+  | C | 44 | 48 | 11 | 10 | 113 |
+  | J | 1 | 44 | 6 | 0 | 51 |
+  | U | 1 | 2 | 7 | 1 | 11 |
+  | NR | 0 | 0 | 0 | 4 | 4 |
+
+  69 of the 80 disagreements are author C / AI not-C. The AI applies the conservative C/J tie-break far more often.
+  (For comparison: on the corpus, AI rater 1 vs this session gave κ = 0.69.)
+- **Review sheet** (`tools/review_sheet.py`, seeded): `rater/disagreement_review_sheet.csv`, 40 rows. 34 are
+  author-C / AI-not-C (J 24, U 5, NR 5, in proportion), 6 are other disagreements. Columns: rule text, the author's
+  label, the AI label; no matcher output. Instructions in `rater/REVIEW_INSTRUCTIONS.md`. The author's original labels
+  file is unchanged (sha256 `4fe2a9c9…`).
