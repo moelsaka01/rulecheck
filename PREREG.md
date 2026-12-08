@@ -324,3 +324,21 @@ compiler was tuned to the AI standard.
 `rater/gate_rules_sheet.csv`, **sha256 `02612705482a05393ba7cd5d55edf2cc3aa899bf0c0290540ee6755fcb11c2af`**. Sources
 are in `gate/SOURCES.json`. Only counts were printed; Claude has not read the rule texts. The author labels a copy,
 `rater/gate_rules_labelled.csv` (`rater/GATE_INSTRUCTIONS.md`).
+
+### Deviation 7, 2026-12-08 (written before any retuning): the author's reviewed dev labels become the standard
+1. **File.** `rater/disagreement_reviewed.csv`, the author's review of the 40-row disagreement sheet
+   (`rater/disagreement_review_sheet.csv`, sha256 `6d1ec67d…`). **sha256
+   `cd571b610a111da23fc1bd7104a202e0313be1a373d02267da418a1fd52aa631`.** The author moved the decision column to the
+   front and dropped `review_id`; rows are matched to the dev labels by `item`. Checked on receipt: the same 40 items,
+   in the same order, with rule text and both original labels unchanged. Every row has a reason, and every decision
+   agrees with its final label.
+2. **Outcome.** 35 confirmed, **5 changed**: 3 C→J, 1 C→NR, 1 J→U. All five moved to the AI label. Reasons, in short:
+   - C→J (3): opening a guide can be checked, but whether its advice was followed needs reading the code or decision
+     against the guidance; whether a runtime check is needed depends on where the value comes from.
+   - C→NR (1): the text explains which flags are on by default; it is background, not a rule.
+   - J→U (1): the required retry needs host permission, which the agent's sandbox does not give.
+3. **The standard.** The original 179 labels (`rater/dev_rules_labelled.csv`, sha256 `4fe2a9c9…`, committed and
+   unchanged) with those 5 items replaced by their `final_label`. Class counts go from C 113 / J 51 / U 11 / NR 4 to
+   **C 109 / J 53 / U 12 / NR 5**. Deviation 6's retune is tuned and scored against this standard only.
+4. **Order (the author's instruction).** The v5 retune does not start until the author has finished labelling the gate
+   sheet and its sha256 has been recorded here. Everything else in Deviation 6 is unchanged.
