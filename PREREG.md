@@ -408,3 +408,51 @@ the whole remaining budget at the measured upper-bound rate. The registered stop
 stops and the incomplete repo is reported as lost. Repos with fewer than 3 tested rules after compile would lower the
 real cost, but the decision is made on the planned maximum, before compile. Nothing about the test repos has been
 compiled or run.
+
+### Deviation 8, 2026-12-09 (written before any test repo is compiled or run): budget 60 points, the test plan, probe step
+Decided by the author after the shrink note above. Made for **cost reasons only, with no test data seen**: no test repo
+has been compiled, planned or run.
+
+1. **Dev stops after run index 1.** Dev runs 2–3 are dropped. The dev runs were for pipeline checks and cost only.
+2. **The Sonnet cap goes from 40 to 60 weekly points.** It still counts every Sonnet run of the study: cost batch, dev
+   and test. Spent so far: about 18 (cost batch ≈2, dev run index 1 = 8, dev probe re-run ≈8; the last two include this
+   session's own use, so they are upper bounds).
+3. **The test plan is the shrink order's minimum:**
+   - **Repos:** the first 10 in the hash order of Deviation 2, fixed now: affaan-m/ECC, axios/axios,
+     langchain-ai/langchain, paperclipai/paperclip, tt-a1i/archify, Graphify-Labs/graphify, langflow-ai/langflow,
+     vercel/next.js, huggingface/transformers, yangshun/tech-interview-handbook.
+   - **Size:** 3 rules per repo × WITH/WITHOUT × 3 runs = at most **180 Sonnet runs**.
+   - **Projected cost:** 0.14–0.17 points per run gives 25–30 points, about 43–48 in all, under 60.
+   - **No replacement:** a repo with fewer than 3 tested checks runs the ones it has. A repo with none is reported under
+     "no testable rules" and is not replaced.
+   - **"No testable rules" share:** all 15 test repos are compiled (Haiku), so this share is reported over the full test
+     set. Only the 10 above are run.
+4. **Pacing and stops:**
+   - The test runs over two weekly windows, in batches of **40 runs or fewer per 5-hour window**, one repo at a time,
+     with usage checked between repos.
+   - Stop at 95% of the 5-hour window and 95% weekly.
+   - The registered stop rule still applies: if the cap is reached, the run stops, only complete repos are analysed, and
+     an unfinished repo is reported as lost.
+5. **Probe step** (a probe-only change, BUILD_LOG 2026-12-08/09):
+   - Every planned test check gets its probe rewritten by `rulecheck/reprobe.py` with `compiled/PROBE_PROMPT.md`
+     (sha256 `3a1326de4fb4044cdf8437a12da3bcc8a4b445d6a545ce1d9ae2fc2bdf4e9deb`, Haiku) before review.
+   - Checkers, compiled v5 (`5f9788593d86…`) and the gate result are unchanged.
+   - On dev it cut NOT_APPLICABLE from 48% to 15% (48 runs each).
+   - Trace capture is unchanged: an agent that writes files through the shell records no `edit`, so edit-dependent
+     checks can come out NOT_APPLICABLE. This is reported, not fixed.
+6. **Review before any run** (as in the original approval step):
+   - The author sees each planned check: rule, checker, probe. They may reject a check **only** if it is broken (for
+     example a wrong path, or a probe that gives the rule away), with a written reason. They may not reject one for an
+     expected result.
+   - To avoid a second round, each repo's sheet also lists up to 2 **reserves**: the next checks in the plan's fixed
+     round-robin order. A rejected check is replaced by the first unrejected reserve, in order.
+   - The decisions and the hash of the decisions file are recorded here before any test run. A freeze tag is set before
+     the first test run.
+7. **Reported whatever it shows** (Deviations 2 and 3):
+   - the share of tested rules ignored (P1);
+   - the WITH − WITHOUT difference (P2), with cluster bootstrap CIs;
+   - "never loaded";
+   - "no testable rules";
+   - per-repo coverage and the type mix;
+   - NOT_APPLICABLE counts;
+   - checks lost to review or to the cap.
