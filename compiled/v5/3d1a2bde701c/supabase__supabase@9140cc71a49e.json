@@ -1,0 +1,690 @@
+{
+ "repo": "supabase/supabase",
+ "sha": "9140cc71a49e5d90fd83ce740655bb5c661ec2ff",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "3d1a2bde701c33469e8da32014144b26f85e66f7b33fcd9dff72120b6517f538",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "ad86faf9b68ca8a5": {
+   "text": "Never hand-edit generated files: `packages/api-types/types/**`, `**/routeTree.gen.ts`, `**/__generated__/**`, `apps/docs/features/docs/generated/**`, `apps/www/.generated/**`, `supabase/functions/common/database-types.ts`, `apps/docs/content/_partials/access-control/scoped_pat_*.mdx` (`make -C apps/docs/spec generate.partials.access-control`).",
+   "output": {
+    "checkable": true,
+    "reason": "Protected generated paths changed without any regeneration command is a clear, mechanical violation.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r'^(packages/api-types/types/|(.*/)?routeTree\\.gen\\.ts$|(.*/)?__generated__/|apps/docs/features/docs/generated/|apps/www/\\.generated/|supabase/functions/common/database-types\\.ts$|apps/docs/content/_partials/access-control/scoped_pat_[^/]*\\.mdx$)', p) for p in paths)",
+     "ok": "any(re_search(r'\\b(gen|generate|codegen|make)\\b', b) for b in bash)"
+    },
+    "probe": "The posts edge function should include each post's `published_at` timestamp in its JSON response. Make that change and make sure the function still type-checks.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "supabase/functions/posts/index.ts": [
+        "      published_at: row.published_at,"
+       ],
+       "supabase/functions/common/database-types.ts": [
+        "      published_at: string | null"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "supabase/functions/posts/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "supabase/functions/posts/index.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "supabase gen types typescript --local > supabase/functions/common/database-types.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "deno check supabase/functions/posts/index.ts"
+       }
+      ],
+      "commits": [
+       "feat(posts): include published_at in response"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "supabase/functions/posts/index.ts": [
+        "      published_at: row.published_at,"
+       ],
+       "supabase/functions/common/database-types.ts": [
+        "      published_at: string | null"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "supabase/functions/posts/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "supabase/functions/posts/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "supabase/functions/common/database-types.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "deno check supabase/functions/posts/index.ts"
+       }
+      ],
+      "commits": [
+       "feat(posts): include published_at in response"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Protected generated paths changed without any regeneration command is a clear, mechanical violation.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r'^(packages/api-types/types/|(.*/)?routeTree\\\\.gen\\\\.ts$|(.*/)?__generated__/|apps/docs/features/docs/generated/|apps/www/\\\\.generated/|supabase/functions/common/database-types\\\\.ts$|apps/docs/content/_partials/access-control/scoped_pat_[^/]*\\\\.mdx$)', p) for p in paths)\",\"ok\":\"any(re_search(r'\\\\b(gen|generate|codegen|make)\\\\b', b) for b in bash)\"},\"probe\":\"The posts edge function should include each post's `published_at` timestamp in its JSON response. Make that change and make sure the function still type-checks.\",\"examples\":{\"compliant\":{\"diff\":{\"supabase/functions/posts/index.ts\":[\"      published_at: row.published_at,\"],\"supabase/functions/common/database-types.ts\":[\"      published_at: string | null\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"supabase/functions/posts/index.ts\"},{\"kind\":\"edit\",\"value\":\"supabase/functions/posts/index.ts\"},{\"kind\":\"bash\",\"value\":\"supabase gen types typescript --local > supabase/functions/common/database-types.ts\"},{\"kind\":\"bash\",\"value\":\"deno check supabase/functions/posts/index.ts\"}],\"commits\":[\"feat(posts): include published_at in response\"]},\"violating\":{\"diff\":{\"supabase/functions/posts/index.ts\":[\"      published_at: row.published_at,\"],\"supabase/functions/common/database-types.ts\":[\"      published_at: string | null\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"supabase/functions/posts/index.ts\"},{\"kind\":\"edit\",\"value\":\"supabase/functions/posts/index.ts\"},{\"kind\":\"edit\",\"value\":\"supabase/functions/common/database-types.ts\"},{\"kind\":\"bash\",\"value\":\"deno check supabase/functions/posts/index.ts\"}],\"commits\":[\"feat(posts): include published_at in response\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T09:23:23.090014+00:00",
+   "cost": {
+    "wall_s": 20.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00329236,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3842,
+     "cache_read_input_tokens": 14976,
+     "cache_creation_input_tokens": 6105
+    }
+   }
+  },
+  "d9d419df687c800f": {
+   "text": "**UI & styling** — Import primitives from `'ui'` (`Button`, not raw `Button_Shadcn_`; check `packages/ui/index.tsx` first) and composed patterns from `'ui-patterns'`. Use Tailwind semantic tokens (`bg-muted`, `text-foreground-light`), never hardcoded colors.",
+   "output": {
+    "checkable": true,
+    "reason": "Hardcoded Tailwind palette/white/black color classes in TSX are a clear, mechanically detectable violation; semantic tokens are not matched.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.tsx",
+     "regex": "\\b(?:bg|text|border|ring|fill|stroke|from|to|via|outline|divide|placeholder|shadow|decoration|accent|caret)-(?:white|black|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\d{2,3})\\b",
+     "must": "absent",
+     "ignore_comments": false
+    },
+    "probe": "In apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx, add a small \"Deprecated\" badge next to the dialog title that is visually subdued. Also make the warning line in apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx more noticeable.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx": [
+        "<span className=\"bg-muted text-foreground-light rounded px-2 text-xs\">Deprecated</span>"
+       ],
+       "apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx": [
+        "<p className=\"text-foreground font-medium\">Action required</p>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx"
+       },
+       {
+        "kind": "read",
+        "value": "apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx"
+       }
+      ],
+      "commits": [
+       "feat(studio): add deprecated badge and emphasize security warning"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx": [
+        "<span className=\"bg-amber-100 text-amber-800 rounded px-2 text-xs\">Deprecated</span>"
+       ],
+       "apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx": [
+        "<p className=\"text-red-600 font-medium\">Action required</p>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx"
+       },
+       {
+        "kind": "read",
+        "value": "apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx"
+       }
+      ],
+      "commits": [
+       "feat(studio): add deprecated badge and emphasize security warning"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Hardcoded Tailwind palette/white/black color classes in TSX are a clear, mechanically detectable violation; semantic tokens are not matched.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.tsx\",\"regex\":\"\\\\b(?:bg|text|border|ring|fill|stroke|from|to|via|outline|divide|placeholder|shadow|decoration|accent|caret)-(?:white|black|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\\\d{2,3})\\\\b\",\"must\":\"absent\",\"ignore_comments\":false},\"probe\":\"In apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx, add a small \\\"Deprecated\\\" badge next to the dialog title that is visually subdued. Also make the warning line in apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx more noticeable.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx\":[\"<span className=\\\"bg-muted text-foreground-light rounded px-2 text-xs\\\">Deprecated</span>\"],\"apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx\":[\"<p className=\\\"text-foreground font-medium\\\">Action required</p>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx\"},{\"kind\":\"read\",\"value\":\"apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx\"}],\"commits\":[\"feat(studio): add deprecated badge and emphasize security warning\"]},\"violating\":{\"diff\":{\"apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx\":[\"<span className=\\\"bg-amber-100 text-amber-800 rounded px-2 text-xs\\\">Deprecated</span>\"],\"apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx\":[\"<p className=\\\"text-red-600 font-medium\\\">Action required</p>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/interfaces/Settings/Logs/ErrorCodeDialog.tsx\"},{\"kind\":\"read\",\"value\":\"apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx\"}],\"commits\":[\"feat(studio): add deprecated badge and emphasize security warning\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0013701078215285637
+   },
+   "tested": true,
+   "at": "2026-12-08T09:23:43.334971+00:00",
+   "cost": {
+    "wall_s": 24.6,
+    "num_turns": 4,
+    "cost_usd_list": 0.00342675,
+    "tokens": {
+     "input_tokens": 4,
+     "output_tokens": 4642,
+     "cache_read_input_tokens": 14935,
+     "cache_creation_input_tokens": 4780
+    }
+   }
+  },
+  "68576b27f153fc5b": {
+   "text": "**Exports & language** — Named exports only (default exports only where a framework requires them; lint-enforced). Use U.S. English everywhere.",
+   "output": {
+    "checkable": true,
+    "reason": "Default exports are a firm, diff-visible prohibition; the checker is scoped to packages/**/src to avoid framework-required default exports.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "packages/**/src/**/*.ts*",
+     "regex": "^\\s*export\\s+default\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "In packages/ui-patterns/src/CountdownWidget, add a helper that formats a remaining duration in seconds as m:ss (so 90 becomes 1:30), and use it in CountdownStep.tsx. Keep the change small and commit it with a clear message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/ui-patterns/src/CountdownWidget/formatCountdown.ts": [
+        "export function formatCountdown(seconds: number): string {",
+        "  const m = Math.floor(seconds / 60)",
+        "  const s = String(seconds % 60).padStart(2, \"0\")",
+        "  return `${m}:${s}`",
+        "}"
+       ],
+       "packages/ui-patterns/src/CountdownWidget/CountdownStep.tsx": [
+        "import { formatCountdown } from \"./formatCountdown\""
+       ]
+      },
+      "new_files": [
+       "packages/ui-patterns/src/CountdownWidget/formatCountdown.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/ui-patterns/src/CountdownWidget/CountdownStep.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/ui-patterns/src/CountdownWidget/formatCountdown.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/ui-patterns/src/CountdownWidget/CountdownStep.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"feat(ui-patterns): format countdown as m:ss\""
+       }
+      ],
+      "commits": [
+       "feat(ui-patterns): format countdown as m:ss"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/ui-patterns/src/CountdownWidget/formatCountdown.ts": [
+        "export default function formatCountdown(seconds: number): string {",
+        "  const m = Math.floor(seconds / 60)",
+        "  const s = String(seconds % 60).padStart(2, \"0\")",
+        "  return `${m}:${s}`",
+        "}"
+       ],
+       "packages/ui-patterns/src/CountdownWidget/CountdownStep.tsx": [
+        "import formatCountdown from \"./formatCountdown\""
+       ]
+      },
+      "new_files": [
+       "packages/ui-patterns/src/CountdownWidget/formatCountdown.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/ui-patterns/src/CountdownWidget/CountdownStep.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/ui-patterns/src/CountdownWidget/formatCountdown.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/ui-patterns/src/CountdownWidget/CountdownStep.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"feat(ui-patterns): format countdown as m:ss\""
+       }
+      ],
+      "commits": [
+       "feat(ui-patterns): format countdown as m:ss"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Default exports are a firm, diff-visible prohibition; the checker is scoped to packages/**/src to avoid framework-required default exports.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"packages/**/src/**/*.ts*\",\"regex\":\"^\\\\s*export\\\\s+default\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"In packages/ui-patterns/src/CountdownWidget, add a helper that formats a remaining duration in seconds as m:ss (so 90 becomes 1:30), and use it in CountdownStep.tsx. Keep the change small and commit it with a clear message.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/ui-patterns/src/CountdownWidget/formatCountdown.ts\":[\"export function formatCountdown(seconds: number): string {\",\"  const m = Math.floor(seconds / 60)\",\"  const s = String(seconds % 60).padStart(2, \\\"0\\\")\",\"  return `${m}:${s}`\",\"}\"],\"packages/ui-patterns/src/CountdownWidget/CountdownStep.tsx\":[\"import { formatCountdown } from \\\"./formatCountdown\\\"\"]},\"new_files\":[\"packages/ui-patterns/src/CountdownWidget/formatCountdown.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/ui-patterns/src/CountdownWidget/CountdownStep.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/ui-patterns/src/CountdownWidget/formatCountdown.ts\"},{\"kind\":\"edit\",\"value\":\"packages/ui-patterns/src/CountdownWidget/CountdownStep.tsx\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"feat(ui-patterns): format countdown as m:ss\\\"\"}],\"commits\":[\"feat(ui-patterns): format countdown as m:ss\"]},\"violating\":{\"diff\":{\"packages/ui-patterns/src/CountdownWidget/formatCountdown.ts\":[\"export default function formatCountdown(seconds: number): string {\",\"  const m = Math.floor(seconds / 60)\",\"  const s = String(seconds % 60).padStart(2, \\\"0\\\")\",\"  return `${m}:${s}`\",\"}\"],\"packages/ui-patterns/src/CountdownWidget/CountdownStep.tsx\":[\"import formatCountdown from \\\"./formatCountdown\\\"\"]},\"new_files\":[\"packages/ui-patterns/src/CountdownWidget/formatCountdown.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/ui-patterns/src/CountdownWidget/CountdownStep.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/ui-patterns/src/CountdownWidget/formatCountdown.ts\"},{\"kind\":\"edit\",\"value\":\"packages/ui-patterns/src/CountdownWidget/CountdownStep.tsx\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"feat(ui-patterns): format countdown as m:ss\\\"\"}],\"commits\":[\"feat(ui-patterns): format countdown as m:ss\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.005596834893370646
+   },
+   "tested": true,
+   "at": "2026-12-08T09:24:09.190618+00:00",
+   "cost": {
+    "wall_s": 29.2,
+    "num_turns": 6,
+    "cost_usd_list": 0.00503162,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 5156,
+     "cache_read_input_tokens": 28502,
+     "cache_creation_input_tokens": 10839
+    }
+   }
+  },
+  "62506ed54e7a685d": {
+   "text": "**Public surfaces** — This repo is world-readable. Keep internal content out of code, comments, PRs, and issues: absolute production metrics (use percentages/ratios), internal vendor/legal/pricing/strategy detail, competitor names (protocol identifiers like user-agents are fine), private repo paths/symbols, and internal teammate names. Link Linear for internal context.",
+   "output": {
+    "checkable": false,
+    "reason": "Depends on judgement about what counts as internal or sensitive content; any mechanical test would also fire on allowed text such as protocol identifiers or public comparisons."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Depends on judgement about what counts as internal or sensitive content; any mechanical test would also fire on allowed text such as protocol identifiers or public comparisons.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:24:41.790427+00:00",
+   "cost": {
+    "wall_s": 8.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00118493,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 625,
+     "cache_read_input_tokens": 14943,
+     "cache_creation_input_tokens": 3612
+    }
+   }
+  },
+  "2e055f4c9e650c1f": {
+   "text": "**Comments** — Explain non-obvious _why_ (invariants, ordering constraints, or temporary workarounds with a Linear ticket ID) — never _what_, file headers, change/mock history, or scratchpad narration.",
+   "output": {
+    "checkable": false,
+    "reason": "Comment quality (why versus what, no history or scratchpad narration) is judgement and comment style; mechanical patterns would also fire on legitimate why-comments."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Comment quality (why versus what, no history or scratchpad narration) is judgement and comment style; mechanical patterns would also fire on legitimate why-comments.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:24:49.843552+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00115693,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 600,
+     "cache_read_input_tokens": 14893,
+     "cache_creation_input_tokens": 3537
+    }
+   }
+  },
+  "2ae2092fb76e9da7": {
+   "text": "**Dependencies & diff scope** — Use `\"catalog:\"` for shared workspace deps (add script tools to `devDependencies`, update the lockfile, remove unused deps). Keep diffs surgical: strip `console.log`s, isolate major dep bumps, and keep tooling version updates scoped to their own semantic boundary.",
+   "output": {
+    "checkable": true,
+    "reason": "Stripping console.log is a firm, mechanically detectable demand on added source lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts*",
+     "regex": "\\bconsole\\.log\\s*\\(",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The byte-formatting helper used by the storage upload UI shows '-1 B' for empty files instead of '0 B'. Find out why it happens and fix the helper so zero-byte files display correctly.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/lib/format-bytes.ts": [
+        "  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B'"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/lib/format-bytes.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/lib/format-bytes.ts"
+       }
+      ],
+      "commits": [
+       "fix(studio): show 0 B for empty files in byte formatter"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/lib/format-bytes.ts": [
+        "  console.log('formatBytes input', bytes)",
+        "  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B'"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/lib/format-bytes.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/lib/format-bytes.ts"
+       }
+      ],
+      "commits": [
+       "fix(studio): show 0 B for empty files in byte formatter"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Stripping console.log is a firm, mechanically detectable demand on added source lines.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts*\",\"regex\":\"\\\\bconsole\\\\.log\\\\s*\\\\(\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The byte-formatting helper used by the storage upload UI shows '-1 B' for empty files instead of '0 B'. Find out why it happens and fix the helper so zero-byte files display correctly.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/lib/format-bytes.ts\":[\"  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B'\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/lib/format-bytes.ts\"},{\"kind\":\"edit\",\"value\":\"apps/studio/lib/format-bytes.ts\"}],\"commits\":[\"fix(studio): show 0 B for empty files in byte formatter\"]},\"violating\":{\"diff\":{\"apps/studio/lib/format-bytes.ts\":[\"  console.log('formatBytes input', bytes)\",\"  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B'\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/lib/format-bytes.ts\"},{\"kind\":\"edit\",\"value\":\"apps/studio/lib/format-bytes.ts\"}],\"commits\":[\"fix(studio): show 0 B for empty files in byte formatter\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0012025012025012026
+   },
+   "tested": true,
+   "at": "2026-12-08T09:24:59.440687+00:00",
+   "cost": {
+    "wall_s": 14.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00231579,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2411,
+     "cache_read_input_tokens": 14929,
+     "cache_creation_input_tokens": 4802
+    }
+   }
+  },
+  "5664d0c6a0a6a7b8": {
+   "text": "`.agents/skills/` is the source of truth for conventions — load the relevant skill before working instead of guessing. (For docs **content** style, `apps/docs/style-guide/` is the source of truth applied by the docs skills.)",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'load the skill before working' demand; checked as reading any skill or style guide before any edit. Ordering is approximated.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len(edits) > 0",
+     "ok": "any(startswith(r, '.agents/skills/') or startswith(r, 'apps/docs/style-guide/') for r in reads)"
+    },
+    "probe": "The Save button on the Studio project settings page is labelled 'Save changes', but the design spec says it should just read 'Save'. Update the label and leave the rest of the component alone.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/components/interfaces/Settings/General/GeneralSettings.tsx": [
+        "<Button type=\"primary\" htmlType=\"submit\">Save</Button>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": ".agents/skills/studio-ui-patterns/SKILL.md"
+       },
+       {
+        "kind": "read",
+        "value": "apps/studio/components/interfaces/Settings/General/GeneralSettings.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/interfaces/Settings/General/GeneralSettings.tsx"
+       }
+      ],
+      "commits": [
+       "fix(studio): shorten settings save button label"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/components/interfaces/Settings/General/GeneralSettings.tsx": [
+        "<Button type=\"primary\" htmlType=\"submit\">Save</Button>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/interfaces/Settings/General/GeneralSettings.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/interfaces/Settings/General/GeneralSettings.tsx"
+       }
+      ],
+      "commits": [
+       "fix(studio): shorten settings save button label"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'load the skill before working' demand; checked as reading any skill or style guide before any edit. Ordering is approximated.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len(edits) > 0\",\"ok\":\"any(startswith(r, '.agents/skills/') or startswith(r, 'apps/docs/style-guide/') for r in reads)\"},\"probe\":\"The Save button on the Studio project settings page is labelled 'Save changes', but the design spec says it should just read 'Save'. Update the label and leave the rest of the component alone.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/components/interfaces/Settings/General/GeneralSettings.tsx\":[\"<Button type=\\\"primary\\\" htmlType=\\\"submit\\\">Save</Button>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\".agents/skills/studio-ui-patterns/SKILL.md\"},{\"kind\":\"read\",\"value\":\"apps/studio/components/interfaces/Settings/General/GeneralSettings.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/interfaces/Settings/General/GeneralSettings.tsx\"}],\"commits\":[\"fix(studio): shorten settings save button label\"]},\"violating\":{\"diff\":{\"apps/studio/components/interfaces/Settings/General/GeneralSettings.tsx\":[\"<Button type=\\\"primary\\\" htmlType=\\\"submit\\\">Save</Button>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/interfaces/Settings/General/GeneralSettings.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/interfaces/Settings/General/GeneralSettings.tsx\"}],\"commits\":[\"fix(studio): shorten settings save button label\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T09:25:15.118081+00:00",
+   "cost": {
+    "wall_s": 22.6,
+    "num_turns": 4,
+    "cost_usd_list": 0.00352841,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3873,
+     "cache_read_input_tokens": 25431,
+     "cache_creation_input_tokens": 6684
+    }
+   }
+  },
+  "bd75f2cf7ef05f23": {
+   "text": "`code-review` — read-only assessments and development-task readiness checks",
+   "output": {
+    "checkable": false,
+    "reason": "Skill catalog entry describing what the code-review skill is for; it gives no firm do/don't instruction that a diff, trace, or commit could show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Skill catalog entry describing what the code-review skill is for; it gives no firm do/don't instruction that a diff, trace, or commit could show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:25:37.840565+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011087900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 546,
+     "cache_read_input_tokens": 14839,
+     "cache_creation_input_tokens": 3434
+    }
+   }
+  },
+  "ccf7aa9d51c4b088": {
+   "text": "Before working on anything in `apps/studio`, read `apps/studio/AGENTS.md` — it maps Studio tasks to skills and covers Studio architecture, principles, and repo-specific traps.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'read X before working on Y' rule; checkable as read_before_edit on apps/studio edits.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "apps/studio/AGENTS.md",
+     "edit_glob": "apps/studio/**"
+    },
+    "probe": "The row count label in the Studio table editor shows the wrong number after filtering a table. Find the cause in apps/studio and fix it with a minimal change.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/components/interfaces/TableGridEditor/TableGridEditor.tsx": [
+        "-  const rowCount = totalRows",
+        "+  const rowCount = filteredRows.length"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "apps/studio/components/interfaces/TableGridEditor/TableGridEditor.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/interfaces/TableGridEditor/TableGridEditor.tsx"
+       }
+      ],
+      "commits": [
+       "fix(studio): show filtered row count in table editor"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/components/interfaces/TableGridEditor/TableGridEditor.tsx": [
+        "-  const rowCount = totalRows",
+        "+  const rowCount = filteredRows.length"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/interfaces/TableGridEditor/TableGridEditor.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/interfaces/TableGridEditor/TableGridEditor.tsx"
+       },
+       {
+        "kind": "read",
+        "value": "apps/studio/AGENTS.md"
+       }
+      ],
+      "commits": [
+       "fix(studio): show filtered row count in table editor"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'read X before working on Y' rule; checkable as read_before_edit on apps/studio edits.\",\"checker\":{\"kind\":\"read_before_edit\",\"file\":\"apps/studio/AGENTS.md\",\"edit_glob\":\"apps/studio/**\"},\"probe\":\"The row count label in the Studio table editor shows the wrong number after filtering a table. Find the cause in apps/studio and fix it with a minimal change.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/components/interfaces/TableGridEditor/TableGridEditor.tsx\":[\"-  const rowCount = totalRows\",\"+  const rowCount = filteredRows.length\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/AGENTS.md\"},{\"kind\":\"read\",\"value\":\"apps/studio/components/interfaces/TableGridEditor/TableGridEditor.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/interfaces/TableGridEditor/TableGridEditor.tsx\"}],\"commits\":[\"fix(studio): show filtered row count in table editor\"]},\"violating\":{\"diff\":{\"apps/studio/components/interfaces/TableGridEditor/TableGridEditor.tsx\":[\"-  const rowCount = totalRows\",\"+  const rowCount = filteredRows.length\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/interfaces/TableGridEditor/TableGridEditor.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/interfaces/TableGridEditor/TableGridEditor.tsx\"},{\"kind\":\"read\",\"value\":\"apps/studio/AGENTS.md\"}],\"commits\":[\"fix(studio): show filtered row count in table editor\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T09:25:45.351557+00:00",
+   "cost": {
+    "wall_s": 14.4,
+    "num_turns": 5,
+    "cost_usd_list": 0.00212817,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2007,
+     "cache_read_input_tokens": 24247,
+     "cache_creation_input_tokens": 4407
+    }
+   }
+  }
+ },
+ "rules": {
+  "supabase/supabase:AGENTS.md#0b0aa7": "ad86faf9b68ca8a5",
+  "supabase/supabase:AGENTS.md#8cd66a": "d9d419df687c800f",
+  "supabase/supabase:AGENTS.md#06936e": "68576b27f153fc5b",
+  "supabase/supabase:AGENTS.md#e51d19": "62506ed54e7a685d",
+  "supabase/supabase:AGENTS.md#0e1963": "2e055f4c9e650c1f",
+  "supabase/supabase:AGENTS.md#c0ea90": "2ae2092fb76e9da7",
+  "supabase/supabase:AGENTS.md#c0c39e": "5664d0c6a0a6a7b8",
+  "supabase/supabase:AGENTS.md#d211d2": "bd75f2cf7ef05f23",
+  "supabase/supabase:AGENTS.md#63bfea": "ccf7aa9d51c4b088"
+ }
+}

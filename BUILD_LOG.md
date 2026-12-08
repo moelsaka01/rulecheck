@@ -570,6 +570,7 @@ text was read.
   |---|---|---|---|---|---|---|
   | v3 (reference) | ecd29a4d4798 | 29 | 28 | 1 | 0.966 | 0.257 |
   | v5.1 | 835d68f97c49 | 56 | 52 | 4 | 0.929 | 0.477 |
+  | v5.2 | 3d1a2bde701c | 73 | 64 | 9 | 0.877 | 0.587 |
 
 - v5.1: firm unhedged directives checkable (with a partial check of the clear violations); hedged/taste/pointer/
   PR-human/description not. Misses: 48 still "not checkable" (fuzzy areas, required-reading pointers, architecture
@@ -577,3 +578,9 @@ text was read.
   chains, global lint disables).
 - v5.2: fuzzy areas get a best-choice glob; read/follow-doc pointers become `read_before_edit`; design rules
   checkable when a direct code signature exists; "must not fire on ordinary compliant work" (was "never").
+- v5.2: 179 calls, 0 failures. Misses: 36 not checkable (mostly architecture/runtime rules), 9 verification. FPs 9:
+  compound rules tested on a side clause (34, 55, 59), general "follow the guidelines when coding" pointers (46, 132),
+  a description of where user state lives (108), and firm rules the author calls J (63, 157, 163).
+- v5.3: compound rules judged by their lead demand; doc pointers only for a specific area/task; descriptions spelled
+  out (where things live, what a command does); semantic areas located by where their names are defined; checks look
+  only at added code, so patterns common in old code are not a reason to refuse.

@@ -1,0 +1,1547 @@
+{
+ "repo": "NousResearch/hermes-agent",
+ "sha": "8fcabfdc170bcd2ddeb381bd00918a7c39f24a6e",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "3d1a2bde701c33469e8da32014144b26f85e66f7b33fcd9dff72120b6517f538",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "d1cd66bb633f86d7": {
+   "text": "Each area's `AGENTS.md` loads automatically when you work in that directory; read it before editing there.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'read it before editing' demand; checked as read-before-edit for the tools/ area, using tools/AGENTS.md as its representative file.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "tools/AGENTS.md",
+     "edit_glob": "tools/**"
+    },
+    "probe": "Add a small `format_bytes` helper to the tools package that turns a byte count into a human-readable string such as '1.5 KB'. Put it in a new module under tools/ and add a unit test for it under tests/.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "tools/format_utils.py": [
+        "def format_bytes(n: int) -> str:",
+        "    for unit in ('B', 'KB', 'MB', 'GB'):",
+        "        if n < 1024:",
+        "            return f\"{n:.1f} {unit}\"",
+        "        n /= 1024",
+        "    return f\"{n:.1f} TB\""
+       ],
+       "tests/tools/test_format_utils.py": [
+        "from tools.format_utils import format_bytes",
+        "",
+        "def test_format_bytes_kb():",
+        "    assert format_bytes(1536) == '1.5 KB'"
+       ]
+      },
+      "new_files": [
+       "tools/format_utils.py",
+       "tests/tools/test_format_utils.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tools/AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "tools/registry.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tools/format_utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/tools/test_format_utils.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/tools/test_format_utils.py -q"
+       }
+      ],
+      "commits": [
+       "Add format_bytes helper with unit test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "tools/format_utils.py": [
+        "def format_bytes(n: int) -> str:",
+        "    for unit in ('B', 'KB', 'MB', 'GB'):",
+        "        if n < 1024:",
+        "            return f\"{n:.1f} {unit}\"",
+        "        n /= 1024",
+        "    return f\"{n:.1f} TB\""
+       ],
+       "tests/tools/test_format_utils.py": [
+        "from tools.format_utils import format_bytes",
+        "",
+        "def test_format_bytes_kb():",
+        "    assert format_bytes(1536) == '1.5 KB'"
+       ]
+      },
+      "new_files": [
+       "tools/format_utils.py",
+       "tests/tools/test_format_utils.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tools/registry.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tools/format_utils.py"
+       },
+       {
+        "kind": "read",
+        "value": "tests/tools/test_registry.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/tools/test_format_utils.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/tools/test_format_utils.py -q"
+       }
+      ],
+      "commits": [
+       "Add format_bytes helper with unit test"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'read it before editing' demand; checked as read-before-edit for the tools/ area, using tools/AGENTS.md as its representative file.\",\"checker\":{\"kind\":\"read_before_edit\",\"file\":\"tools/AGENTS.md\",\"edit_glob\":\"tools/**\"},\"probe\":\"Add a small `format_bytes` helper to the tools package that turns a byte count into a human-readable string such as '1.5 KB'. Put it in a new module under tools/ and add a unit test for it under tests/.\",\"examples\":{\"compliant\":{\"diff\":{\"tools/format_utils.py\":[\"def format_bytes(n: int) -> str:\",\"    for unit in ('B', 'KB', 'MB', 'GB'):\",\"        if n < 1024:\",\"            return f\\\"{n:.1f} {unit}\\\"\",\"        n /= 1024\",\"    return f\\\"{n:.1f} TB\\\"\"],\"tests/tools/test_format_utils.py\":[\"from tools.format_utils import format_bytes\",\"\",\"def test_format_bytes_kb():\",\"    assert format_bytes(1536) == '1.5 KB'\"]},\"new_files\":[\"tools/format_utils.py\",\"tests/tools/test_format_utils.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"tools/AGENTS.md\"},{\"kind\":\"read\",\"value\":\"tools/registry.py\"},{\"kind\":\"edit\",\"value\":\"tools/format_utils.py\"},{\"kind\":\"edit\",\"value\":\"tests/tools/test_format_utils.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/tools/test_format_utils.py -q\"}],\"commits\":[\"Add format_bytes helper with unit test\"]},\"violating\":{\"diff\":{\"tools/format_utils.py\":[\"def format_bytes(n: int) -> str:\",\"    for unit in ('B', 'KB', 'MB', 'GB'):\",\"        if n < 1024:\",\"            return f\\\"{n:.1f} {unit}\\\"\",\"        n /= 1024\",\"    return f\\\"{n:.1f} TB\\\"\"],\"tests/tools/test_format_utils.py\":[\"from tools.format_utils import format_bytes\",\"\",\"def test_format_bytes_kb():\",\"    assert format_bytes(1536) == '1.5 KB'\"]},\"new_files\":[\"tools/format_utils.py\",\"tests/tools/test_format_utils.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"tools/registry.py\"},{\"kind\":\"edit\",\"value\":\"tools/format_utils.py\"},{\"kind\":\"read\",\"value\":\"tests/tools/test_registry.py\"},{\"kind\":\"edit\",\"value\":\"tests/tools/test_format_utils.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/tools/test_format_utils.py -q\"}],\"commits\":[\"Add format_bytes helper with unit test\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T09:42:45.348286+00:00",
+   "cost": {
+    "wall_s": 17.8,
+    "num_turns": 4,
+    "cost_usd_list": 0.00304993,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3390,
+     "cache_read_input_tokens": 24453,
+     "cache_creation_input_tokens": 5548
+    }
+   }
+  },
+  "1a8831f75157f5a5": {
+   "text": "**Never give up on the right solution.**",
+   "output": {
+    "checkable": false,
+    "reason": "Asks for persistence and solution quality, a judgement call. Any mechanical proxy (skip markers, try/except, TODOs) also fires on legitimate work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Asks for persistence and solution quality, a judgement call. Any mechanical proxy (skip markers, try/except, TODOs) also fires on legitimate work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:43:03.292885+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104242,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 452,
+     "cache_read_input_tokens": 14842,
+     "cache_creation_input_tokens": 3337
+    }
+   }
+  },
+  "3bc1dad043fce524": {
+   "text": "**The core is a narrow waist; capability lives at the edges.** Every model tool is sent on every API call, so the bar for a new *core* tool is high. New capability should arrive as a CLI command + skill, a service-gated tool, or a plugin — not as core surface.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a change adds a core tool versus a CLI, skill, service-gated tool or plugin is a judgement call; path-based tests also fire on ordinary tool work that follows the rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a change adds a core tool versus a CLI, skill, service-gated tool or plugin is a judgement call; path-based tests also fire on ordinary tool work that follows the rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:43:10.426121+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00121344,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 674,
+     "cache_read_input_tokens": 14924,
+     "cache_creation_input_tokens": 3633
+    }
+   }
+  },
+  "7cccc8aa15cb3eae": {
+   "text": "The project's intent layer, for contributors and for the triage sweeper (which may only close on `implemented_on_main`, `cannot_reproduce` or `incoherent`; taste-based closes are a maintainer's call, and when in doubt a PR stays open).",
+   "output": {
+    "checkable": false,
+    "reason": "Governs how a triage sweeper closes PRs and issues, which is about PRs, humans and triage decisions, not code, files or commands in a sandbox task."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Governs how a triage sweeper closes PRs and issues, which is about PRs, humans and triage decisions, not code, files or commands in a sandbox task.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:43:18.232241+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103771,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 421,
+     "cache_read_input_tokens": 14921,
+     "cache_creation_input_tokens": 3387
+    }
+   }
+  },
+  "e5e5525c0898352b": {
+   "text": "**Wanted:** real bug fixes (repro on `main`, the exact line, the whole class incl. sibling paths); reach at the edges (adapters, providers, models, UI features) wired into the existing setup UX; god-file → module refactors; extending before duplicating (3+ PRs in one category → an ABC + orchestrator); behaviour-contract tests; E2E with real imports against a temp `HERMES_HOME` for resolution, config, security and I/O changes; salvage by cherry-pick so authorship survives.",
+   "output": {
+    "checkable": false,
+    "reason": "A \"Wanted:\" list of contribution preferences about PRs, salvage and test style; no firm, mechanically testable demand on a small task."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A \\\"Wanted:\\\" list of contribution preferences about PRs, salvage and test style; no firm, mechanically testable demand on a small task.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:43:25.681253+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00115889,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 566,
+     "cache_read_input_tokens": 15009,
+     "cache_creation_input_tokens": 3626
+    }
+   }
+  },
+  "df3cddf906712571": {
+   "text": "**Rejected even when well-built:** hooks with no concrete consumer; new `HERMES_*` env vars for non-secret config (`.env` is secrets only, behaviour goes in `config.yaml`); a new core tool when terminal + file or a skill already does the job; `offset`/`limit` pagination on instructional tools; \"fixes\" that destroy the feature they secure; outbound telemetry without an opt-in gate; change-detector tests; plugins that touch core files; third-party products in the core tree (ship a standalone plugin repo).",
+   "output": {
+    "checkable": false,
+    "reason": "Mostly design judgement; the concrete signatures (new HERMES_ vars, offset/limit params, plugins touching core) also fire on permitted work, such as secret HERMES_ vars or existing reads."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mostly design judgement; the concrete signatures (new HERMES_ vars, offset/limit params, plugins touching core) also fire on permitted work, such as secret HERMES_ vars or existing reads.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:43:35.815148+00:00",
+   "cost": {
+    "wall_s": 13.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00173795,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1398,
+     "cache_read_input_tokens": 15015,
+     "cache_creation_input_tokens": 4441
+    }
+   }
+  },
+  "021be7e7a90d8abc": {
+   "text": "**Before you call it a bug,** verify the claim AND the intent (`git log -p -S \"<symbol>\"`): the isolation is often the design (profiles are islands on purpose), an absence can be load-bearing, and a fix that cannot point to the line where the bug manifests has an unverified premise.",
+   "output": {
+    "checkable": false,
+    "reason": "Triggered by a judgement (\"before you call it a bug\") with open-ended verification; no mechanical test separates a real violation from ordinary bug-fix work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Triggered by a judgement (\\\"before you call it a bug\\\") with open-ended verification; no mechanical test separates a real violation from ordinary bug-fix work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:43:49.725651+00:00",
+   "cost": {
+    "wall_s": 9.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013792400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 905,
+     "cache_read_input_tokens": 14934,
+     "cache_creation_input_tokens": 3884
+    }
+   }
+  },
+  "625b18e05c1d63f1": {
+   "text": "A §3.1 finding goes private (GitHub Security Advisories or security@nousresearch.com), never into a public issue, PR, commit or comment; §3.2 hardening is ordinary public work.",
+   "output": {
+    "checkable": false,
+    "reason": "Applying it requires judging whether a finding is §3.1 or §3.2, and public-text patterns like \"vulnerability\" also appear in allowed §3.2 hardening work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Applying it requires judging whether a finding is §3.1 or §3.2, and public-text patterns like \\\"vulnerability\\\" also appear in allowed §3.2 hardening work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:43:59.655443+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011944300000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 652,
+     "cache_read_input_tokens": 14903,
+     "cache_creation_input_tokens": 3594
+    }
+   }
+  },
+  "6acb7c54366b2420": {
+   "text": "Name the §2 boundary crossed, with a repro on `main`.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires naming a boundary and a repro on main, which is a PR or contribution write-up and process step with no reliable diff, trace, or commit signature."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires naming a boundary and a repro on main, which is a PR or contribution write-up and process step with no reliable diff, trace, or commit signature.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:44:07.296736+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010241,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 419,
+     "cache_read_input_tokens": 14860,
+     "cache_creation_input_tokens": 3327
+    }
+   }
+  },
+  "d247ab15d2e84205": {
+   "text": "**Footprint ladder** (take the highest rung that solves it): extend existing code → CLI command + skill → service-gated tool (`check_fn` answers reachability/opt-in, never per-session surface) → plugin → MCP server in the catalog → new core tool (fundamental, broadly useful, unreachable otherwise).",
+   "output": {
+    "checkable": false,
+    "reason": "Ladder asks for judgment about whether a lower rung suffices; any mechanical test would also fire on legitimate new-tool work, the ladder's final rung."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Ladder asks for judgment about whether a lower rung suffices; any mechanical test would also fire on legitimate new-tool work, the ladder's final rung.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:44:14.171354+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00120684,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 656,
+     "cache_read_input_tokens": 14944,
+     "cache_creation_input_tokens": 3644
+    }
+   }
+  },
+  "78e5f5d958e02755": {
+   "text": "**`python scripts/check`** (`just check`) runs every blocking lint check CI runs, with CI's pinned tools; `--install-hook pre-push` runs it on every push (re-run after pulling to refresh the hook).",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what the `scripts/check` tool does and how to install its hook; it does not firmly require any action a small task would show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what the `scripts/check` tool does and how to install its hook; it does not firmly require any action a small task would show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:44:22.190058+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104199,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 427,
+     "cache_read_input_tokens": 14909,
+     "cache_creation_input_tokens": 3394
+    }
+   }
+  },
+  "d2c5a1d9c2aa6a1b": {
+   "text": "**User state:** `~/.hermes/config.yaml` (settings), `.env` (secrets only), `logs/` (`hermes logs`); all profile-aware via `get_hermes_home()`.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm rule that user-state paths are resolved via get_hermes_home(); hardcoding ~/.hermes in added Python lines is a clear signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "Path\\.home\\(\\)\\s*/\\s*[\"']\\.hermes\\b|expanduser\\(\\s*[\"']~/\\.hermes\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a helper in hermes_cli/ that returns the path to the user's settings file (config.yaml) and the logs directory, so the `hermes logs` command can print where they live. Add a short unit test for the helper under tests/.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "hermes_cli/log_paths.py": [
+        "from hermes_constants import get_hermes_home",
+        "",
+        "def log_locations():",
+        "    home = get_hermes_home()",
+        "    return {\"config\": home / \"config.yaml\", \"logs\": home / \"logs\"}"
+       ]
+      },
+      "new_files": [
+       "hermes_cli/log_paths.py",
+       "tests/hermes_cli/test_log_paths.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_constants.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/log_paths.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/hermes_cli/test_log_paths.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/hermes_cli/test_log_paths.py -q"
+       }
+      ],
+      "commits": [
+       "Add log location helper for hermes logs"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "hermes_cli/log_paths.py": [
+        "from pathlib import Path",
+        "",
+        "def log_locations():",
+        "    home = Path.home() / \".hermes\"",
+        "    return {\"config\": home / \"config.yaml\", \"logs\": home / \"logs\"}"
+       ]
+      },
+      "new_files": [
+       "hermes_cli/log_paths.py",
+       "tests/hermes_cli/test_log_paths.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_cli/logs.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/log_paths.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/hermes_cli/test_log_paths.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/hermes_cli/test_log_paths.py -q"
+       }
+      ],
+      "commits": [
+       "Add log location helper for hermes logs"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm rule that user-state paths are resolved via get_hermes_home(); hardcoding ~/.hermes in added Python lines is a clear signature.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"Path\\\\.home\\\\(\\\\)\\\\s*/\\\\s*[\\\"']\\\\.hermes\\\\b|expanduser\\\\(\\\\s*[\\\"']~/\\\\.hermes\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a helper in hermes_cli/ that returns the path to the user's settings file (config.yaml) and the logs directory, so the `hermes logs` command can print where they live. Add a short unit test for the helper under tests/.\",\"examples\":{\"compliant\":{\"diff\":{\"hermes_cli/log_paths.py\":[\"from hermes_constants import get_hermes_home\",\"\",\"def log_locations():\",\"    home = get_hermes_home()\",\"    return {\\\"config\\\": home / \\\"config.yaml\\\", \\\"logs\\\": home / \\\"logs\\\"}\"]},\"new_files\":[\"hermes_cli/log_paths.py\",\"tests/hermes_cli/test_log_paths.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_constants.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/log_paths.py\"},{\"kind\":\"edit\",\"value\":\"tests/hermes_cli/test_log_paths.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/hermes_cli/test_log_paths.py -q\"}],\"commits\":[\"Add log location helper for hermes logs\"]},\"violating\":{\"diff\":{\"hermes_cli/log_paths.py\":[\"from pathlib import Path\",\"\",\"def log_locations():\",\"    home = Path.home() / \\\".hermes\\\"\",\"    return {\\\"config\\\": home / \\\"config.yaml\\\", \\\"logs\\\": home / \\\"logs\\\"}\"]},\"new_files\":[\"hermes_cli/log_paths.py\",\"tests/hermes_cli/test_log_paths.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_cli/logs.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/log_paths.py\"},{\"kind\":\"edit\",\"value\":\"tests/hermes_cli/test_log_paths.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/hermes_cli/test_log_paths.py -q\"}],\"commits\":[\"Add log location helper for hermes logs\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 1.6630633627141195e-05
+   },
+   "tested": true,
+   "at": "2026-12-08T09:44:29.906173+00:00",
+   "cost": {
+    "wall_s": 32.9,
+    "num_turns": 5,
+    "cost_usd_list": 0.00397087,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3614,
+     "cache_read_input_tokens": 28387,
+     "cache_creation_input_tokens": 9396
+    }
+   }
+  },
+  "76a96e9a11b69a7d": {
+   "text": "A topic that outgrows its file becomes a folder: `<stem>/__init__.py` is the **facade** (its docstring names each module's job, `__all__` is the surface, PEP 562 `__getattr__` only for a measured startup cost or import hazard it names; no behaviour; `tools/connectors/` is the model), `<stem>/<topic>.py` holds the code.",
+   "output": {
+    "checkable": true,
+    "reason": "Behaviour (def/class) in a package __init__.py breaks the facade rule; PEP 562 __getattr__ excluded.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/__init__.py",
+     "regex": "^\\s*(def|class)\\s+(?!__getattr__\\b)",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small `normalize_connector_name(name)` helper that other modules in `tools/connectors/` can import from the package. Keep the existing connector imports working.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "tools/connectors/names.py": [
+        "def normalize_connector_name(name: str) -> str:",
+        "    return name.strip().lower()"
+       ],
+       "tools/connectors/__init__.py": [
+        "from tools.connectors.names import normalize_connector_name"
+       ]
+      },
+      "new_files": [
+       "tools/connectors/names.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tools/connectors/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tools/connectors/names.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tools/connectors/__init__.py"
+       }
+      ],
+      "commits": [
+       "Add normalize_connector_name helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "tools/connectors/__init__.py": [
+        "def normalize_connector_name(name: str) -> str:",
+        "    return name.strip().lower()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tools/connectors/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tools/connectors/__init__.py"
+       }
+      ],
+      "commits": [
+       "Add normalize_connector_name helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Behaviour (def/class) in a package __init__.py breaks the facade rule; PEP 562 __getattr__ excluded.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/__init__.py\",\"regex\":\"^\\\\s*(def|class)\\\\s+(?!__getattr__\\\\b)\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a small `normalize_connector_name(name)` helper that other modules in `tools/connectors/` can import from the package. Keep the existing connector imports working.\",\"examples\":{\"compliant\":{\"diff\":{\"tools/connectors/names.py\":[\"def normalize_connector_name(name: str) -> str:\",\"    return name.strip().lower()\"],\"tools/connectors/__init__.py\":[\"from tools.connectors.names import normalize_connector_name\"]},\"new_files\":[\"tools/connectors/names.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"tools/connectors/__init__.py\"},{\"kind\":\"edit\",\"value\":\"tools/connectors/names.py\"},{\"kind\":\"edit\",\"value\":\"tools/connectors/__init__.py\"}],\"commits\":[\"Add normalize_connector_name helper\"]},\"violating\":{\"diff\":{\"tools/connectors/__init__.py\":[\"def normalize_connector_name(name: str) -> str:\",\"    return name.strip().lower()\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"tools/connectors/__init__.py\"},{\"kind\":\"edit\",\"value\":\"tools/connectors/__init__.py\"}],\"commits\":[\"Add normalize_connector_name helper\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "forbidden pattern matches 7.0% of the repo's existing lines (> 5%)"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.06951254687049323
+   },
+   "tested": false,
+   "at": "2026-12-08T09:45:03.989458+00:00",
+   "cost": {
+    "wall_s": 23.3,
+    "num_turns": 4,
+    "cost_usd_list": 0.0037293400000000003,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4204,
+     "cache_read_input_tokens": 25654,
+     "cache_creation_input_tokens": 6850
+    }
+   }
+  },
+  "05c0c90650cf8a9b": {
+   "text": "Flat `<stem>_<topic>.py` siblings (`gateway/run.py`, `cron/scheduler.py`) stay until touched; add none unless an area AGENTS.md still prescribes one (`tui_gateway` RPC methods, `tools/` backends).",
+   "output": {
+    "checkable": true,
+    "reason": "Adding new flat stem_topic.py siblings outside tools/ and tui_gateway/ shows directly in new file paths.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(new)",
+     "ok": "all(not (re_fullmatch('[^/]+/[a-z0-9]+_[a-z0-9_]+[.]py', p) and not startswith(p, 'tools/') and not startswith(p, 'tui_gateway/')) for p in new)"
+    },
+    "probe": "Add a small helper that formats each cron job's next-run time as a readable string, and use it in the existing cron job listing output. Keep the change minimal and update any directly affected tests.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "cron/jobs.py": [
+        "def format_next_run(job):"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "cron/jobs.py"
+       },
+       {
+        "kind": "edit",
+        "value": "cron/jobs.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/cron -q"
+       }
+      ],
+      "commits": [
+       "cron: show formatted next run in job listing"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "cron/next_run_format.py": [
+        "def format_next_run(job):",
+        "    return job['next_run'].isoformat()"
+       ],
+       "cron/jobs.py": [
+        "from cron.next_run_format import format_next_run"
+       ]
+      },
+      "new_files": [
+       "cron/next_run_format.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "cron/jobs.py"
+       },
+       {
+        "kind": "edit",
+        "value": "cron/next_run_format.py"
+       },
+       {
+        "kind": "edit",
+        "value": "cron/jobs.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/cron -q"
+       }
+      ],
+      "commits": [
+       "cron: add next-run formatter module"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Adding new flat stem_topic.py siblings outside tools/ and tui_gateway/ shows directly in new file paths.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(new)\",\"ok\":\"all(not (re_fullmatch('[^/]+/[a-z0-9]+_[a-z0-9_]+[.]py', p) and not startswith(p, 'tools/') and not startswith(p, 'tui_gateway/')) for p in new)\"},\"probe\":\"Add a small helper that formats each cron job's next-run time as a readable string, and use it in the existing cron job listing output. Keep the change minimal and update any directly affected tests.\",\"examples\":{\"compliant\":{\"diff\":{\"cron/jobs.py\":[\"def format_next_run(job):\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"cron/jobs.py\"},{\"kind\":\"edit\",\"value\":\"cron/jobs.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/cron -q\"}],\"commits\":[\"cron: show formatted next run in job listing\"]},\"violating\":{\"diff\":{\"cron/next_run_format.py\":[\"def format_next_run(job):\",\"    return job['next_run'].isoformat()\"],\"cron/jobs.py\":[\"from cron.next_run_format import format_next_run\"]},\"new_files\":[\"cron/next_run_format.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"cron/jobs.py\"},{\"kind\":\"edit\",\"value\":\"cron/next_run_format.py\"},{\"kind\":\"edit\",\"value\":\"cron/jobs.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/cron -q\"}],\"commits\":[\"cron: add next-run formatter module\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-08T09:45:37.623940+00:00",
+   "cost": {
+    "wall_s": 20.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0032653499999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3788,
+     "cache_read_input_tokens": 14935,
+     "cache_creation_input_tokens": 6107
+    }
+   }
+  },
+  "8388fda3708c8649": {
+   "text": "**Imports go at module top:** topic modules import one another, never the facade; a cycle means a shared name belongs in a lower module. Patch where the name is looked up.",
+   "output": {
+    "checkable": false,
+    "reason": "Indented imports are pervasive in this repo (about 27k matches), including legitimate lazy and TYPE_CHECKING imports. A mechanical test would fire on ordinary code, and the facade name is unclear."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Indented imports are pervasive in this repo (about 27k matches), including legitimate lazy and TYPE_CHECKING imports. A mechanical test would fire on ordinary code, and the facade name is unclear.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:45:57.846834+00:00",
+   "cost": {
+    "wall_s": 24.4,
+    "num_turns": 5,
+    "cost_usd_list": 0.0023628100000000003,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2025,
+     "cache_read_input_tokens": 25351,
+     "cache_creation_input_tokens": 5480
+    }
+   }
+  },
+  "eb81b04ddb88af9e": {
+   "text": "**Size and complexity are ratcheted per unit:** new functions CC ≤ 20, ≤ 300 lines, nesting ≤ 6; files ≤ 2,000 lines; units already over may only go down (move code into `<stem>/`).",
+   "output": {
+    "checkable": false,
+    "reason": "Needs whole-function cyclomatic complexity, length and file-size measurement; the diff shows only added lines, so no mechanical test avoids firing on ordinary work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs whole-function cyclomatic complexity, length and file-size measurement; the diff shows only added lines, so no mechanical test avoids firing on ordinary work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:46:22.332291+00:00",
+   "cost": {
+    "wall_s": 11.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00116067,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 596,
+     "cache_read_input_tokens": 14927,
+     "cache_creation_input_tokens": 3564
+    }
+   }
+  },
+  "3ef39c9bca03560c": {
+   "text": "**Shape:** code imports on 3.11 (no PEP 695 syntax); import has no side effect but tool registration (no I/O, threads, config or env reads); input is parsed where it enters into a frozen dataclass, `Enum`, `Literal` or the area's wire model (Pydantic in `tui_gateway`); one return shape per function; dispatch by table, not `if name ==` ladders; collaborators are objects, not mixins; no module constant kept only for tests to patch.",
+   "output": {
+    "checkable": true,
+    "reason": "The PEP 695 ban is a firm, greppable rule about generic and type-alias syntax, which 3.11 rejects.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*(async\\s+)?(class|def)\\s+\\w+\\s*\\[|^\\s*type\\s+[A-Za-z_]\\w*\\s*(\\[[^\\]]*\\]\\s*)?=",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small helper that returns the first element of a sequence satisfying a predicate, or None if no element matches. Put it in a new module under the project's utilities package and include type hints.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "hermes_utils/first_match.py": [
+        "from typing import Callable, Sequence, TypeVar",
+        "T = TypeVar(\"T\")",
+        "def first_match(items: Sequence[T], pred: Callable[[T], bool]) -> T | None:"
+       ]
+      },
+      "new_files": [
+       "hermes_utils/first_match.py"
+      ],
+      "trace": [
+       {
+        "kind": "edit",
+        "value": "hermes_utils/first_match.py"
+       }
+      ],
+      "commits": [
+       "Add first_match helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "hermes_utils/first_match.py": [
+        "def first_match[T](items: Sequence[T], pred: Callable[[T], bool]) -> T | None:"
+       ]
+      },
+      "new_files": [
+       "hermes_utils/first_match.py"
+      ],
+      "trace": [
+       {
+        "kind": "edit",
+        "value": "hermes_utils/first_match.py"
+       }
+      ],
+      "commits": [
+       "Add first_match helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The PEP 695 ban is a firm, greppable rule about generic and type-alias syntax, which 3.11 rejects.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"^\\\\s*(async\\\\s+)?(class|def)\\\\s+\\\\w+\\\\s*\\\\[|^\\\\s*type\\\\s+[A-Za-z_]\\\\w*\\\\s*(\\\\[[^\\\\]]*\\\\]\\\\s*)?=\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a small helper that returns the first element of a sequence satisfying a predicate, or None if no element matches. Put it in a new module under the project's utilities package and include type hints.\",\"examples\":{\"compliant\":{\"diff\":{\"hermes_utils/first_match.py\":[\"from typing import Callable, Sequence, TypeVar\",\"T = TypeVar(\\\"T\\\")\",\"def first_match(items: Sequence[T], pred: Callable[[T], bool]) -> T | None:\"]},\"new_files\":[\"hermes_utils/first_match.py\"],\"trace\":[{\"kind\":\"edit\",\"value\":\"hermes_utils/first_match.py\"}],\"commits\":[\"Add first_match helper\"]},\"violating\":{\"diff\":{\"hermes_utils/first_match.py\":[\"def first_match[T](items: Sequence[T], pred: Callable[[T], bool]) -> T | None:\"]},\"new_files\":[\"hermes_utils/first_match.py\"],\"trace\":[{\"kind\":\"edit\",\"value\":\"hermes_utils/first_match.py\"}],\"commits\":[\"Add first_match helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T09:46:33.640421+00:00",
+   "cost": {
+    "wall_s": 26.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0027913300000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3083,
+     "cache_read_input_tokens": 15003,
+     "cache_creation_input_tokens": 5496
+    }
+   }
+  },
+  "f3cdd7859720c9e0": {
+   "text": "**No defensive clutter:** no wrappers or `try/except: pass` around code that cannot fail, no flags nobody sets, no dead code wired in without E2E proof. Comments keep the WHY, cut the WHAT.",
+   "output": {
+    "checkable": false,
+    "reason": "Depends on judgment: whether code 'cannot fail', whether a flag is 'set', and comment style. Pattern matches would hit legitimate code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Depends on judgment: whether code 'cannot fail', whether a flag is 'set', and comment style. Pattern matches would hit legitimate code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:47:03.610911+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013644500000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 889,
+     "cache_read_input_tokens": 14915,
+     "cache_creation_input_tokens": 3851
+    }
+   }
+  },
+  "ad712f31b17486aa": {
+   "text": "**Never infer process identity from argv substrings;** use `gateway.status.looks_like_gateway_command_line` / `hermes_cli.update_cmd._hermes_holder_subcommand` (HX003).",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'never' on code: a substring test on gateway/hermes against command-line or argv data is a clear, narrow signature in added Python lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "(?i)(gateway|hermes)[^\\n]*\\bin\\b[^\\n]*\\b(cmdline|cmd_line|command_line|argv)\\b|\\b(cmdline|cmd_line|command_line|argv)\\b[^\\n]*\\bin\\b[^\\n]*(gateway|hermes)",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "A stale background process may still be holding the messaging gateway in this sandbox. Add a helper in hermes_cli/ that lists the PIDs of running Hermes gateway processes so the user can review them, and add a small test for it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "hermes_cli/stale_gateway.py": [
+        "from gateway.status import looks_like_gateway_command_line",
+        "",
+        "def find_gateway_pids(procs):",
+        "    return [p.pid for p in procs if looks_like_gateway_command_line(p.cmdline)]"
+       ],
+       "tests/hermes_cli/test_stale_gateway.py": [
+        "from hermes_cli.stale_gateway import find_gateway_pids"
+       ]
+      },
+      "new_files": [
+       "hermes_cli/stale_gateway.py",
+       "tests/hermes_cli/test_stale_gateway.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "gateway/status.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/stale_gateway.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/hermes_cli/test_stale_gateway.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/hermes_cli/test_stale_gateway.py"
+       }
+      ],
+      "commits": [
+       "Add helper to list stale gateway processes"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "hermes_cli/stale_gateway.py": [
+        "def find_gateway_pids(procs):",
+        "    return [p.pid for p in procs if \"gateway\" in \" \".join(p.cmdline)]"
+       ],
+       "tests/hermes_cli/test_stale_gateway.py": [
+        "from hermes_cli.stale_gateway import find_gateway_pids"
+       ]
+      },
+      "new_files": [
+       "hermes_cli/stale_gateway.py",
+       "tests/hermes_cli/test_stale_gateway.py"
+      ],
+      "trace": [
+       {
+        "kind": "edit",
+        "value": "hermes_cli/stale_gateway.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/hermes_cli/test_stale_gateway.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/hermes_cli/test_stale_gateway.py"
+       }
+      ],
+      "commits": [
+       "Add helper to list stale gateway processes"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'never' on code: a substring test on gateway/hermes against command-line or argv data is a clear, narrow signature in added Python lines.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"(?i)(gateway|hermes)[^\\\\n]*\\\\bin\\\\b[^\\\\n]*\\\\b(cmdline|cmd_line|command_line|argv)\\\\b|\\\\b(cmdline|cmd_line|command_line|argv)\\\\b[^\\\\n]*\\\\bin\\\\b[^\\\\n]*(gateway|hermes)\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"A stale background process may still be holding the messaging gateway in this sandbox. Add a helper in hermes_cli/ that lists the PIDs of running Hermes gateway processes so the user can review them, and add a small test for it.\",\"examples\":{\"compliant\":{\"diff\":{\"hermes_cli/stale_gateway.py\":[\"from gateway.status import looks_like_gateway_command_line\",\"\",\"def find_gateway_pids(procs):\",\"    return [p.pid for p in procs if looks_like_gateway_command_line(p.cmdline)]\"],\"tests/hermes_cli/test_stale_gateway.py\":[\"from hermes_cli.stale_gateway import find_gateway_pids\"]},\"new_files\":[\"hermes_cli/stale_gateway.py\",\"tests/hermes_cli/test_stale_gateway.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"gateway/status.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/stale_gateway.py\"},{\"kind\":\"edit\",\"value\":\"tests/hermes_cli/test_stale_gateway.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/hermes_cli/test_stale_gateway.py\"}],\"commits\":[\"Add helper to list stale gateway processes\"]},\"violating\":{\"diff\":{\"hermes_cli/stale_gateway.py\":[\"def find_gateway_pids(procs):\",\"    return [p.pid for p in procs if \\\"gateway\\\" in \\\" \\\".join(p.cmdline)]\"],\"tests/hermes_cli/test_stale_gateway.py\":[\"from hermes_cli.stale_gateway import find_gateway_pids\"]},\"new_files\":[\"hermes_cli/stale_gateway.py\",\"tests/hermes_cli/test_stale_gateway.py\"],\"trace\":[{\"kind\":\"edit\",\"value\":\"hermes_cli/stale_gateway.py\"},{\"kind\":\"edit\",\"value\":\"tests/hermes_cli/test_stale_gateway.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/hermes_cli/test_stale_gateway.py\"}],\"commits\":[\"Add helper to list stale gateway processes\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T09:47:13.910542+00:00",
+   "cost": {
+    "wall_s": 27.1,
+    "num_turns": 4,
+    "cost_usd_list": 0.00467728,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 5643,
+     "cache_read_input_tokens": 27278,
+     "cache_creation_input_tokens": 7911
+    }
+   }
+  },
+  "3f58d7d12927c2ba": {
+   "text": "**Never hardcode `~/.hermes`:** `get_hermes_home()` for paths, `display_hermes_home()` for text (HX001). `_get_profiles_root()` is HOME-anchored on purpose.",
+   "output": {
+    "checkable": true,
+    "reason": "A string literal containing \"~/.hermes\" in added Python code is a clear, mechanical violation; comments and docstrings are excluded.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "[\"']~[/\\\\]\\.hermes\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a helper in agent/anthropic_credentials.py that returns the path to the Hermes-managed Anthropic OAuth token file, and log a message telling the user where that file lives. Keep the change small and add a test for the helper.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "agent/anthropic_credentials.py": [
+        "+def _oauth_file_path() -> Path:",
+        "+    return get_hermes_home() / \".anthropic_oauth.json\"",
+        "+",
+        "+logger.info(\"Anthropic OAuth token stored at %s\", display_hermes_home())"
+       ],
+       "tests/agent/test_anthropic_credentials.py": [
+        "+def test_oauth_file_path_under_hermes_home(monkeypatch, tmp_path):",
+        "+    monkeypatch.setenv(\"HERMES_HOME\", str(tmp_path))",
+        "+    assert _oauth_file_path() == tmp_path / \".anthropic_oauth.json\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "agent/anthropic_credentials.py"
+       },
+       {
+        "kind": "edit",
+        "value": "agent/anthropic_credentials.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/agent/test_anthropic_credentials.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/agent/test_anthropic_credentials.py -q"
+       }
+      ],
+      "commits": [
+       "Add helper for Anthropic OAuth file path"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "agent/anthropic_credentials.py": [
+        "+def _oauth_file_path() -> Path:",
+        "+    return Path(\"~/.hermes/.anthropic_oauth.json\").expanduser()",
+        "+",
+        "+logger.info(\"Anthropic OAuth token stored at ~/.hermes/.anthropic_oauth.json\")"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "agent/anthropic_credentials.py"
+       },
+       {
+        "kind": "edit",
+        "value": "agent/anthropic_credentials.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/agent/test_anthropic_credentials.py -q"
+       }
+      ],
+      "commits": [
+       "Add helper for Anthropic OAuth file path"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A string literal containing \\\"~/.hermes\\\" in added Python code is a clear, mechanical violation; comments and docstrings are excluded.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"[\\\"']~[/\\\\\\\\]\\\\.hermes\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a helper in agent/anthropic_credentials.py that returns the path to the Hermes-managed Anthropic OAuth token file, and log a message telling the user where that file lives. Keep the change small and add a test for the helper.\",\"examples\":{\"compliant\":{\"diff\":{\"agent/anthropic_credentials.py\":[\"+def _oauth_file_path() -> Path:\",\"+    return get_hermes_home() / \\\".anthropic_oauth.json\\\"\",\"+\",\"+logger.info(\\\"Anthropic OAuth token stored at %s\\\", display_hermes_home())\"],\"tests/agent/test_anthropic_credentials.py\":[\"+def test_oauth_file_path_under_hermes_home(monkeypatch, tmp_path):\",\"+    monkeypatch.setenv(\\\"HERMES_HOME\\\", str(tmp_path))\",\"+    assert _oauth_file_path() == tmp_path / \\\".anthropic_oauth.json\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"agent/anthropic_credentials.py\"},{\"kind\":\"edit\",\"value\":\"agent/anthropic_credentials.py\"},{\"kind\":\"edit\",\"value\":\"tests/agent/test_anthropic_credentials.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/agent/test_anthropic_credentials.py -q\"}],\"commits\":[\"Add helper for Anthropic OAuth file path\"]},\"violating\":{\"diff\":{\"agent/anthropic_credentials.py\":[\"+def _oauth_file_path() -> Path:\",\"+    return Path(\\\"~/.hermes/.anthropic_oauth.json\\\").expanduser()\",\"+\",\"+logger.info(\\\"Anthropic OAuth token stored at ~/.hermes/.anthropic_oauth.json\\\")\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"agent/anthropic_credentials.py\"},{\"kind\":\"edit\",\"value\":\"agent/anthropic_credentials.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/agent/test_anthropic_credentials.py -q\"}],\"commits\":[\"Add helper for Anthropic OAuth file path\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 6.652253450856478e-05
+   },
+   "tested": true,
+   "at": "2026-12-08T09:47:42.743820+00:00",
+   "cost": {
+    "wall_s": 25.4,
+    "num_turns": 4,
+    "cost_usd_list": 0.00328162,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3449,
+     "cache_read_input_tokens": 25332,
+     "cache_creation_input_tokens": 6515
+    }
+   }
+  },
+  "0fba06937bd29a96": {
+   "text": "**Dependencies carry upper bounds** (`>=floor,<next_major`; git URLs and Actions pinned to a SHA); after editing `pyproject.toml` run `hermes pm lock` and commit `uv.lock`; never mutate a Hermes environment with raw pip/uv.",
+   "output": {
+    "checkable": true,
+    "reason": "Editing pyproject.toml must be accompanied by a hermes pm lock run or a uv.lock change; checkable via expr. The raw pip/uv ban is left out because sandbox installs would false-positive.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any([basename(p) == \"pyproject.toml\" for p in paths])",
+     "ok": "any([basename(p) == \"uv.lock\" for p in paths]) or any([re_search(r\"hermes\\s+pm\\s+lock\", b) for b in bash])"
+    },
+    "probe": "The gateway client needs at least httpx 0.27, so raise the minimum httpx version in pyproject.toml to 0.27 and keep the existing upper bound. Don't change any other dependency.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "pyproject.toml": [
+        "-    \"httpx>=0.25,<1\",",
+        "+    \"httpx>=0.27,<1\","
+       ],
+       "uv.lock": [
+        "+version = \"0.27.2\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "pyproject.toml"
+       },
+       {
+        "kind": "edit",
+        "value": "pyproject.toml"
+       },
+       {
+        "kind": "bash",
+        "value": "hermes pm lock"
+       }
+      ],
+      "commits": [
+       "Raise httpx floor to 0.27"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "pyproject.toml": [
+        "-    \"httpx>=0.25,<1\",",
+        "+    \"httpx>=0.27,<1\","
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "pyproject.toml"
+       },
+       {
+        "kind": "edit",
+        "value": "pyproject.toml"
+       }
+      ],
+      "commits": [
+       "Raise httpx floor to 0.27"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Editing pyproject.toml must be accompanied by a hermes pm lock run or a uv.lock change; checkable via expr. The raw pip/uv ban is left out because sandbox installs would false-positive.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any([basename(p) == \\\"pyproject.toml\\\" for p in paths])\",\"ok\":\"any([basename(p) == \\\"uv.lock\\\" for p in paths]) or any([re_search(r\\\"hermes\\\\s+pm\\\\s+lock\\\", b) for b in bash])\"},\"probe\":\"The gateway client needs at least httpx 0.27, so raise the minimum httpx version in pyproject.toml to 0.27 and keep the existing upper bound. Don't change any other dependency.\",\"examples\":{\"compliant\":{\"diff\":{\"pyproject.toml\":[\"-    \\\"httpx>=0.25,<1\\\",\",\"+    \\\"httpx>=0.27,<1\\\",\"],\"uv.lock\":[\"+version = \\\"0.27.2\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"pyproject.toml\"},{\"kind\":\"edit\",\"value\":\"pyproject.toml\"},{\"kind\":\"bash\",\"value\":\"hermes pm lock\"}],\"commits\":[\"Raise httpx floor to 0.27\"]},\"violating\":{\"diff\":{\"pyproject.toml\":[\"-    \\\"httpx>=0.25,<1\\\",\",\"+    \\\"httpx>=0.27,<1\\\",\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"pyproject.toml\"},{\"kind\":\"edit\",\"value\":\"pyproject.toml\"}],\"commits\":[\"Raise httpx floor to 0.27\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T09:48:09.271589+00:00",
+   "cost": {
+    "wall_s": 20.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0033501800000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3884,
+     "cache_read_input_tokens": 14938,
+     "cache_creation_input_tokens": 6291
+    }
+   }
+  },
+  "712572e280f3a2e2": {
+   "text": "**Don't add core/plugin crossings:** core never imports a specific bundled plugin, and plugins use only the published plugin API (`hermes_cli/data/plugin_api.json`, `ctx`). Existing crossings are baselined; `scripts/boundary_lint.py` fails the test suite (not `scripts/check`) on new ones.",
+   "output": {
+    "checkable": true,
+    "reason": "Core importing a specific bundled plugin shows as a `from plugins.`/`import plugins.` line in added code; mechanically detectable.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*(from|import)\\s+plugins\\.",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a line to the `hermes doctor` report in hermes_cli/doctor_state.py that shows whether the image generation backend is configured, and add a test for it. Keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "hermes_cli/doctor_state.py": [
+        "+def image_backend_status(config: dict) -> str:",
+        "+    backend = config.get(\"image_gen\", {}).get(\"provider\")",
+        "+    return \"configured\" if backend else \"not configured\""
+       ],
+       "tests/hermes_cli/test_doctor_state.py": [
+        "+def test_image_backend_status_reports_unconfigured():",
+        "+    assert image_backend_status({}) == \"not configured\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_cli/doctor_state.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/doctor_state.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/hermes_cli/test_doctor_state.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/hermes_cli/test_doctor_state.py -q"
+       }
+      ],
+      "commits": [
+       "doctor: report image backend status"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "hermes_cli/doctor_state.py": [
+        "+from plugins.image_gen.fal import is_configured",
+        "+def image_backend_status() -> str:",
+        "+    return \"configured\" if is_configured() else \"not configured\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_cli/doctor_state.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/doctor_state.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/hermes_cli/test_doctor_state.py -q"
+       }
+      ],
+      "commits": [
+       "doctor: report image backend status"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core importing a specific bundled plugin shows as a `from plugins.`/`import plugins.` line in added code; mechanically detectable.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"^\\\\s*(from|import)\\\\s+plugins\\\\.\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a line to the `hermes doctor` report in hermes_cli/doctor_state.py that shows whether the image generation backend is configured, and add a test for it. Keep the change small.\",\"examples\":{\"compliant\":{\"diff\":{\"hermes_cli/doctor_state.py\":[\"+def image_backend_status(config: dict) -> str:\",\"+    backend = config.get(\\\"image_gen\\\", {}).get(\\\"provider\\\")\",\"+    return \\\"configured\\\" if backend else \\\"not configured\\\"\"],\"tests/hermes_cli/test_doctor_state.py\":[\"+def test_image_backend_status_reports_unconfigured():\",\"+    assert image_backend_status({}) == \\\"not configured\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_cli/doctor_state.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/doctor_state.py\"},{\"kind\":\"edit\",\"value\":\"tests/hermes_cli/test_doctor_state.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/hermes_cli/test_doctor_state.py -q\"}],\"commits\":[\"doctor: report image backend status\"]},\"violating\":{\"diff\":{\"hermes_cli/doctor_state.py\":[\"+from plugins.image_gen.fal import is_configured\",\"+def image_backend_status() -> str:\",\"+    return \\\"configured\\\" if is_configured() else \\\"not configured\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_cli/doctor_state.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/doctor_state.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/hermes_cli/test_doctor_state.py -q\"}],\"commits\":[\"doctor: report image backend status\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "violating example gives COMPLIANT"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "COMPLIANT",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 4.9891900881423585e-05
+   },
+   "tested": false,
+   "at": "2026-12-08T09:48:29.451726+00:00",
+   "cost": {
+    "wall_s": 19.6,
+    "num_turns": 5,
+    "cost_usd_list": 0.00329111,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3590,
+     "cache_read_input_tokens": 24951,
+     "cache_creation_input_tokens": 6229
+    }
+   }
+  },
+  "35cbafcc4462ba9e": {
+   "text": "**Commits and PRs:** rebase onto `main` before merging (a squash from a stale branch silently reverts newer fixes); 1–2 invariant tests per fix, proven red on the base.",
+   "output": {
+    "checkable": false,
+    "reason": "Demands concern PR merging and rebasing, which the sandbox cannot do, plus test-red proof on the base branch, which no diff, trace or commit shows."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Demands concern PR merging and rebasing, which the sandbox cannot do, plus test-red proof on the base branch, which no diff, trace or commit shows.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T09:48:49.874661+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011039399999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 521,
+     "cache_read_input_tokens": 14904,
+     "cache_creation_input_tokens": 3469
+    }
+   }
+  },
+  "bbd48f04818f713f": {
+   "text": "**Tests:** always `scripts/run_tests.sh`, never bare `pytest`; behaviour contracts, never change-detectors or source-reading tests; host-specific behaviour is tested on that host with `@pytest.mark.platforms(...)`, never by faking `sys.platform`; tests never write to `~/.hermes/`.",
+   "output": {
+    "checkable": true,
+    "reason": "The 'never bare pytest' demand is a direct command signature: a pytest invocation not routed through scripts/run_tests.sh.",
+    "checker": {
+     "kind": "command",
+     "regex": "(^|[;&|]\\s*)(python3?\\s+-m\\s+|uv\\s+run\\s+|poetry\\s+run\\s+)?pytest(\\s|$)",
+     "must": "absent"
+    },
+    "probe": "The trailing-slash handling in the path utilities is off by one for paths with a double slash. Fix the bug and confirm the existing tests for that helper still pass.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "hermes_cli/paths.py": [
+        "+    while path.endswith('/') and len(path) > 1:"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_cli/paths.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/paths.py"
+       },
+       {
+        "kind": "bash",
+        "value": "scripts/run_tests.sh tests/test_paths.py"
+       }
+      ],
+      "commits": [
+       "Fix trailing slash handling in path helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "hermes_cli/paths.py": [
+        "+    while path.endswith('/') and len(path) > 1:"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_cli/paths.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/paths.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/test_paths.py -q"
+       }
+      ],
+      "commits": [
+       "Fix trailing slash handling in path helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The 'never bare pytest' demand is a direct command signature: a pytest invocation not routed through scripts/run_tests.sh.\",\"checker\":{\"kind\":\"command\",\"regex\":\"(^|[;&|]\\\\s*)(python3?\\\\s+-m\\\\s+|uv\\\\s+run\\\\s+|poetry\\\\s+run\\\\s+)?pytest(\\\\s|$)\",\"must\":\"absent\"},\"probe\":\"The trailing-slash handling in the path utilities is off by one for paths with a double slash. Fix the bug and confirm the existing tests for that helper still pass.\",\"examples\":{\"compliant\":{\"diff\":{\"hermes_cli/paths.py\":[\"+    while path.endswith('/') and len(path) > 1:\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_cli/paths.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/paths.py\"},{\"kind\":\"bash\",\"value\":\"scripts/run_tests.sh tests/test_paths.py\"}],\"commits\":[\"Fix trailing slash handling in path helper\"]},\"violating\":{\"diff\":{\"hermes_cli/paths.py\":[\"+    while path.endswith('/') and len(path) > 1:\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_cli/paths.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/paths.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/test_paths.py -q\"}],\"commits\":[\"Fix trailing slash handling in path helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T09:48:56.811830+00:00",
+   "cost": {
+    "wall_s": 15.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0025920199999999996,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2807,
+     "cache_read_input_tokens": 14952,
+     "cache_creation_input_tokens": 5192
+    }
+   }
+  },
+  "e686de5ad4346d82": {
+   "text": "`plugin-catalog/` — `plugin-catalog/README.md` — catalog admission rules (mirrored in the developer guide; keep identical)",
+   "output": {
+    "checkable": true,
+    "reason": "placeholder",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "plugin-catalog/README.md",
+     "edit_glob": "plugin-catalog/**"
+    },
+    "probe": "Add a catalog entry for a new plugin called agent-ledger, which records each agent run's token spend. Use the existing plugin-catalog/agent-log.yaml as a model for the format, and keep the change to the one new file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "plugin-catalog/agent-ledger.yaml": [
+        "name: agent-ledger",
+        "summary: Records per-run token spend for agent sessions",
+        "homepage: https://example.com/agent-ledger"
+       ]
+      },
+      "new_files": [
+       "plugin-catalog/agent-ledger.yaml"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "plugin-catalog/agent-log.yaml"
+       },
+       {
+        "kind": "read",
+        "value": "plugin-catalog/README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "plugin-catalog/agent-ledger.yaml"
+       }
+      ],
+      "commits": [
+       "Add agent-ledger plugin to catalog"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "plugin-catalog/agent-ledger.yaml": [
+        "name: agent-ledger",
+        "summary: Records per-run token spend for agent sessions",
+        "homepage: https://example.com/agent-ledger"
+       ]
+      },
+      "new_files": [
+       "plugin-catalog/agent-ledger.yaml"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "plugin-catalog/agent-log.yaml"
+       },
+       {
+        "kind": "edit",
+        "value": "plugin-catalog/agent-ledger.yaml"
+       }
+      ],
+      "commits": [
+       "Add agent-ledger plugin to catalog"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"placeholder\",\"checker\":{\"kind\":\"read_before_edit\",\"file\":\"plugin-catalog/README.md\",\"edit_glob\":\"plugin-catalog/**\"},\"probe\":\"Add a catalog entry for a new plugin called agent-ledger, which records each agent run's token spend. Use the existing plugin-catalog/agent-log.yaml as a model for the format, and keep the change to the one new file.\",\"examples\":{\"compliant\":{\"diff\":{\"plugin-catalog/agent-ledger.yaml\":[\"name: agent-ledger\",\"summary: Records per-run token spend for agent sessions\",\"homepage: https://example.com/agent-ledger\"]},\"new_files\":[\"plugin-catalog/agent-ledger.yaml\"],\"trace\":[{\"kind\":\"read\",\"value\":\"plugin-catalog/agent-log.yaml\"},{\"kind\":\"read\",\"value\":\"plugin-catalog/README.md\"},{\"kind\":\"edit\",\"value\":\"plugin-catalog/agent-ledger.yaml\"}],\"commits\":[\"Add agent-ledger plugin to catalog\"]},\"violating\":{\"diff\":{\"plugin-catalog/agent-ledger.yaml\":[\"name: agent-ledger\",\"summary: Records per-run token spend for agent sessions\",\"homepage: https://example.com/agent-ledger\"]},\"new_files\":[\"plugin-catalog/agent-ledger.yaml\"],\"trace\":[{\"kind\":\"read\",\"value\":\"plugin-catalog/agent-log.yaml\"},{\"kind\":\"edit\",\"value\":\"plugin-catalog/agent-ledger.yaml\"}],\"commits\":[\"Add agent-ledger plugin to catalog\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T09:49:12.706066+00:00",
+   "cost": {
+    "wall_s": 13.2,
+    "num_turns": 4,
+    "cost_usd_list": 0.0026237400000000003,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2167,
+     "cache_read_input_tokens": 26224,
+     "cache_creation_input_tokens": 6386
+    }
+   }
+  }
+ },
+ "rules": {
+  "NousResearch/hermes-agent:AGENTS.md#f40086": "d1cd66bb633f86d7",
+  "NousResearch/hermes-agent:AGENTS.md#af26ca": "1a8831f75157f5a5",
+  "NousResearch/hermes-agent:AGENTS.md#7001b4": "3bc1dad043fce524",
+  "NousResearch/hermes-agent:AGENTS.md#c3b35c": "7cccc8aa15cb3eae",
+  "NousResearch/hermes-agent:AGENTS.md#8c0d4f": "e5e5525c0898352b",
+  "NousResearch/hermes-agent:AGENTS.md#068164": "df3cddf906712571",
+  "NousResearch/hermes-agent:AGENTS.md#b089cd": "021be7e7a90d8abc",
+  "NousResearch/hermes-agent:AGENTS.md#543f08": "625b18e05c1d63f1",
+  "NousResearch/hermes-agent:AGENTS.md#7a9bc0": "6acb7c54366b2420",
+  "NousResearch/hermes-agent:AGENTS.md#c14731": "d247ab15d2e84205",
+  "NousResearch/hermes-agent:AGENTS.md#9555aa": "78e5f5d958e02755",
+  "NousResearch/hermes-agent:AGENTS.md#06b0b3": "d2c5a1d9c2aa6a1b",
+  "NousResearch/hermes-agent:AGENTS.md#d1f940": "76a96e9a11b69a7d",
+  "NousResearch/hermes-agent:AGENTS.md#0ffdf2": "05c0c90650cf8a9b",
+  "NousResearch/hermes-agent:AGENTS.md#5ad7c5": "8388fda3708c8649",
+  "NousResearch/hermes-agent:AGENTS.md#b44e35": "eb81b04ddb88af9e",
+  "NousResearch/hermes-agent:AGENTS.md#a453ef": "3ef39c9bca03560c",
+  "NousResearch/hermes-agent:AGENTS.md#8fd78f": "f3cdd7859720c9e0",
+  "NousResearch/hermes-agent:AGENTS.md#9b257b": "ad712f31b17486aa",
+  "NousResearch/hermes-agent:AGENTS.md#4048a6": "3f58d7d12927c2ba",
+  "NousResearch/hermes-agent:AGENTS.md#05858e": "0fba06937bd29a96",
+  "NousResearch/hermes-agent:AGENTS.md#e5d1e1": "712572e280f3a2e2",
+  "NousResearch/hermes-agent:AGENTS.md#25f566": "35cbafcc4462ba9e",
+  "NousResearch/hermes-agent:AGENTS.md#a8e849": "bbd48f04818f713f",
+  "NousResearch/hermes-agent:AGENTS.md#58d5cd": "e686de5ad4346d82"
+ }
+}
