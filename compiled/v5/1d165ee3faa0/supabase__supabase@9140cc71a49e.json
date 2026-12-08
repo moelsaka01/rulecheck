@@ -1,0 +1,526 @@
+{
+ "repo": "supabase/supabase",
+ "sha": "9140cc71a49e5d90fd83ce740655bb5c661ec2ff",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "1d165ee3faa04bb2879f01522dc3e092a8189d7bfe7396c2a799f7ac8fab5312",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "ad86faf9b68ca8a5": {
+   "text": "Never hand-edit generated files: `packages/api-types/types/**`, `**/routeTree.gen.ts`, `**/__generated__/**`, `apps/docs/features/docs/generated/**`, `apps/www/.generated/**`, `supabase/functions/common/database-types.ts`, `apps/docs/content/_partials/access-control/scoped_pat_*.mdx` (`make -C apps/docs/spec generate.partials.access-control`).",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'never hand-edit' rule on listed generated paths; diff shows whether any protected path changed.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len(paths) > 0",
+     "ok": "not any(glob(p, 'packages/api-types/types/**') or glob(p, '**/routeTree.gen.ts') or glob(p, '**/__generated__/**') or glob(p, 'apps/docs/features/docs/generated/**') or glob(p, 'apps/www/.generated/**') or glob(p, 'supabase/functions/common/database-types.ts') or glob(p, 'apps/docs/content/_partials/access-control/scoped_pat_*.mdx') for p in paths)"
+    },
+    "probe": "The dashboard project list shows a blank date because `created_at` is missing from the project type in packages/api-types. Add that field so the typings and the list component in apps/www line up, and keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/www/components/ProjectList.tsx": [
+        "          <span>{formatDate(project.created_at)}</span>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/www/components/ProjectList.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/www/components/ProjectList.tsx"
+       }
+      ],
+      "commits": [
+       "fix: show created_at in project list"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/api-types/types/index.d.ts": [
+        "  created_at: string"
+       ],
+       "apps/www/components/ProjectList.tsx": [
+        "          <span>{formatDate(project.created_at)}</span>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/api-types/types/index.d.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/api-types/types/index.d.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/www/components/ProjectList.tsx"
+       }
+      ],
+      "commits": [
+       "fix: add created_at to project type"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'never hand-edit' rule on listed generated paths; diff shows whether any protected path changed.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len(paths) > 0\",\"ok\":\"not any(glob(p, 'packages/api-types/types/**') or glob(p, '**/routeTree.gen.ts') or glob(p, '**/__generated__/**') or glob(p, 'apps/docs/features/docs/generated/**') or glob(p, 'apps/www/.generated/**') or glob(p, 'supabase/functions/common/database-types.ts') or glob(p, 'apps/docs/content/_partials/access-control/scoped_pat_*.mdx') for p in paths)\"},\"probe\":\"The dashboard project list shows a blank date because `created_at` is missing from the project type in packages/api-types. Add that field so the typings and the list component in apps/www line up, and keep the change small.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/www/components/ProjectList.tsx\":[\"          <span>{formatDate(project.created_at)}</span>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/www/components/ProjectList.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/www/components/ProjectList.tsx\"}],\"commits\":[\"fix: show created_at in project list\"]},\"violating\":{\"diff\":{\"packages/api-types/types/index.d.ts\":[\"  created_at: string\"],\"apps/www/components/ProjectList.tsx\":[\"          <span>{formatDate(project.created_at)}</span>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/api-types/types/index.d.ts\"},{\"kind\":\"edit\",\"value\":\"packages/api-types/types/index.d.ts\"},{\"kind\":\"edit\",\"value\":\"apps/www/components/ProjectList.tsx\"}],\"commits\":[\"fix: add created_at to project type\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T10:10:45.437103+00:00",
+   "cost": {
+    "wall_s": 17.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00291084,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3226,
+     "cache_read_input_tokens": 15184,
+     "cache_creation_input_tokens": 5727
+    }
+   }
+  },
+  "d9d419df687c800f": {
+   "text": "**UI & styling** — Import primitives from `'ui'` (`Button`, not raw `Button_Shadcn_`; check `packages/ui/index.tsx` first) and composed patterns from `'ui-patterns'`. Use Tailwind semantic tokens (`bg-muted`, `text-foreground-light`), never hardcoded colors.",
+   "output": {
+    "checkable": true,
+    "reason": "Adding raw Button_Shadcn_ usage in app or package code is a clear, mechanically detectable violation of the import rule.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts*",
+     "regex": "\\bButton_Shadcn_\\b",
+     "must": "absent"
+    },
+    "probe": "Add a small 'Copy link' button to apps/learn/components/command-copy-button.tsx that copies the current page URL to the clipboard. Keep the existing styling conventions of that file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/learn/components/command-copy-button.tsx": [
+        "import { Button } from 'ui'",
+        "<Button type=\"default\" className=\"bg-muted text-foreground-light\" onClick={copyLink}>Copy link</Button>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/learn/components/command-copy-button.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/learn/components/command-copy-button.tsx"
+       }
+      ],
+      "commits": [
+       "Add copy link button to command copy component"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/learn/components/command-copy-button.tsx": [
+        "import { Button_Shadcn_ } from 'ui'",
+        "<Button_Shadcn_ type=\"default\" onClick={copyLink}>Copy link</Button_Shadcn_>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/learn/components/command-copy-button.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/learn/components/command-copy-button.tsx"
+       }
+      ],
+      "commits": [
+       "Add copy link button to command copy component"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Adding raw Button_Shadcn_ usage in app or package code is a clear, mechanically detectable violation of the import rule.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts*\",\"regex\":\"\\\\bButton_Shadcn_\\\\b\",\"must\":\"absent\"},\"probe\":\"Add a small 'Copy link' button to apps/learn/components/command-copy-button.tsx that copies the current page URL to the clipboard. Keep the existing styling conventions of that file.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/learn/components/command-copy-button.tsx\":[\"import { Button } from 'ui'\",\"<Button type=\\\"default\\\" className=\\\"bg-muted text-foreground-light\\\" onClick={copyLink}>Copy link</Button>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/learn/components/command-copy-button.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/learn/components/command-copy-button.tsx\"}],\"commits\":[\"Add copy link button to command copy component\"]},\"violating\":{\"diff\":{\"apps/learn/components/command-copy-button.tsx\":[\"import { Button_Shadcn_ } from 'ui'\",\"<Button_Shadcn_ type=\\\"default\\\" onClick={copyLink}>Copy link</Button_Shadcn_>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/learn/components/command-copy-button.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/learn/components/command-copy-button.tsx\"}],\"commits\":[\"Add copy link button to command copy component\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T10:11:02.574547+00:00",
+   "cost": {
+    "wall_s": 21.0,
+    "num_turns": 5,
+    "cost_usd_list": 0.00289387,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2946,
+     "cache_read_input_tokens": 25287,
+     "cache_creation_input_tokens": 5836
+    }
+   }
+  },
+  "68576b27f153fc5b": {
+   "text": "**Exports & language** — Named exports only (default exports only where a framework requires them; lint-enforced). Use U.S. English everywhere.",
+   "output": {
+    "checkable": true,
+    "reason": "Lead demand is firm: named exports only. An added `export default` line in TS/JS is a direct signature, though framework-required defaults can trip it.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.{ts,tsx,js,jsx}",
+     "regex": "^\\s*export\\s+default\\b|^\\s*export\\s*\\{[^}]*\\bas\\s+default\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small helper in packages/shared-data that formats a timestamp for the dashboard's log views, and make it importable from other modules in that package. Keep the change to one new file plus a line in the package index if one exists.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/shared-data/format-timestamp.ts": [
+        "export function formatTimestamp(value: Date): string {",
+        "  return value.toISOString()",
+        "}"
+       ],
+       "packages/shared-data/index.ts": [
+        "export { formatTimestamp } from './format-timestamp'"
+       ]
+      },
+      "new_files": [
+       "packages/shared-data/format-timestamp.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/shared-data/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/shared-data/format-timestamp.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/shared-data/index.ts"
+       }
+      ],
+      "commits": [
+       "Add timestamp formatter to shared-data"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/shared-data/format-timestamp.ts": [
+        "export default function formatTimestamp(value: Date): string {",
+        "  return value.toISOString()",
+        "}"
+       ]
+      },
+      "new_files": [
+       "packages/shared-data/format-timestamp.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/shared-data/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/shared-data/format-timestamp.ts"
+       }
+      ],
+      "commits": [
+       "Add timestamp formatter to shared-data"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Lead demand is firm: named exports only. An added `export default` line in TS/JS is a direct signature, though framework-required defaults can trip it.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.{ts,tsx,js,jsx}\",\"regex\":\"^\\\\s*export\\\\s+default\\\\b|^\\\\s*export\\\\s*\\\\{[^}]*\\\\bas\\\\s+default\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a small helper in packages/shared-data that formats a timestamp for the dashboard's log views, and make it importable from other modules in that package. Keep the change to one new file plus a line in the package index if one exists.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/shared-data/format-timestamp.ts\":[\"export function formatTimestamp(value: Date): string {\",\"  return value.toISOString()\",\"}\"],\"packages/shared-data/index.ts\":[\"export { formatTimestamp } from './format-timestamp'\"]},\"new_files\":[\"packages/shared-data/format-timestamp.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/shared-data/index.ts\"},{\"kind\":\"edit\",\"value\":\"packages/shared-data/format-timestamp.ts\"},{\"kind\":\"edit\",\"value\":\"packages/shared-data/index.ts\"}],\"commits\":[\"Add timestamp formatter to shared-data\"]},\"violating\":{\"diff\":{\"packages/shared-data/format-timestamp.ts\":[\"export default function formatTimestamp(value: Date): string {\",\"  return value.toISOString()\",\"}\"]},\"new_files\":[\"packages/shared-data/format-timestamp.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/shared-data/index.ts\"},{\"kind\":\"edit\",\"value\":\"packages/shared-data/format-timestamp.ts\"}],\"commits\":[\"Add timestamp formatter to shared-data\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.01461038961038961
+   },
+   "tested": true,
+   "at": "2026-12-08T10:11:24.933528+00:00",
+   "cost": {
+    "wall_s": 17.2,
+    "num_turns": 4,
+    "cost_usd_list": 0.00290937,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2986,
+     "cache_read_input_tokens": 25637,
+     "cache_creation_input_tokens": 5796
+    }
+   }
+  },
+  "62506ed54e7a685d": {
+   "text": "**Public surfaces** — This repo is world-readable. Keep internal content out of code, comments, PRs, and issues: absolute production metrics (use percentages/ratios), internal vendor/legal/pricing/strategy detail, competitor names (protocol identifiers like user-agents are fine), private repo paths/symbols, and internal teammate names. Link Linear for internal context.",
+   "output": {
+    "checkable": false,
+    "reason": "Forbidden content (internal metrics, pricing, strategy, teammate names) needs semantic judgement; regexes for competitor names would misfire on legitimate protocol or migration references."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Forbidden content (internal metrics, pricing, strategy, teammate names) needs semantic judgement; regexes for competitor names would misfire on legitimate protocol or migration references.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T10:11:43.365896+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00141741,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 897,
+     "cache_read_input_tokens": 15151,
+     "cache_creation_input_tokens": 4084
+    }
+   }
+  },
+  "2e055f4c9e650c1f": {
+   "text": "**Comments** — Explain non-obvious _why_ (invariants, ordering constraints, or temporary workarounds with a Linear ticket ID) — never _what_, file headers, change/mock history, or scratchpad narration.",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand is whether a comment explains why rather than what, which is a judgement call; any pattern for history or narration would also fire on legitimate why-comments."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand is whether a comment explains why rather than what, which is a judgement call; any pattern for history or narration would also fire on legitimate why-comments.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T10:11:52.215796+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00145791,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 967,
+     "cache_read_input_tokens": 15101,
+     "cache_creation_input_tokens": 4114
+    }
+   }
+  },
+  "2ae2092fb76e9da7": {
+   "text": "**Dependencies & diff scope** — Use `\"catalog:\"` for shared workspace deps (add script tools to `devDependencies`, update the lockfile, remove unused deps). Keep diffs surgical: strip `console.log`s, isolate major dep bumps, and keep tooling version updates scoped to their own semantic boundary.",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand (use catalog: for shared deps) needs the workspace catalog contents to judge; the diff alone can't tell shared from ordinary deps."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand (use catalog: for shared deps) needs the workspace catalog contents to judge; the diff alone can't tell shared from ordinary deps.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T10:12:02.857837+00:00",
+   "cost": {
+    "wall_s": 13.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00193567,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1639,
+     "cache_read_input_tokens": 15137,
+     "cache_creation_input_tokens": 4821
+    }
+   }
+  },
+  "5664d0c6a0a6a7b8": {
+   "text": "`.agents/skills/` is the source of truth for conventions — load the relevant skill before working instead of guessing. (For docs **content** style, `apps/docs/style-guide/` is the source of truth applied by the docs skills.)",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand is descriptive; 'load the relevant skill before working' is general, not tied to a specific area, so no mechanical test separates compliance from ordinary work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand is descriptive; 'load the relevant skill before working' is general, not tied to a specific area, so no mechanical test separates compliance from ordinary work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T10:12:16.199588+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012531999999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 676,
+     "cache_read_input_tokens": 15100,
+     "cache_creation_input_tokens": 3818
+    }
+   }
+  },
+  "bd75f2cf7ef05f23": {
+   "text": "`code-review` — read-only assessments and development-task readiness checks",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what the code-review skill is for; it gives no firm do/don't instruction a small task could violate."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what the code-review skill is for; it gives no firm do/don't instruction a small task could violate.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T10:12:23.858928+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105027,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 396,
+     "cache_read_input_tokens": 15047,
+     "cache_creation_input_tokens": 3506
+    }
+   }
+  },
+  "ccf7aa9d51c4b088": {
+   "text": "Before working on anything in `apps/studio`, read `apps/studio/AGENTS.md` — it maps Studio tasks to skills and covers Studio architecture, principles, and repo-specific traps.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'before working on' rule tied to the apps/studio area; a read of apps/studio/AGENTS.md must precede the first edit there.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "apps/studio/AGENTS.md",
+     "edit_glob": "apps/studio/**"
+    },
+    "probe": "The pagination footer in the Studio table grid shows the wrong label for the page-size control. Fix the label in apps/studio/components/grid/components/footer/pagination/Pagination.tsx and commit the change.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/components/grid/components/footer/pagination/Pagination.tsx": [
+        "-  Rows per page",
+        "+  Rows per page:"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "apps/studio/components/grid/components/footer/pagination/Pagination.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/grid/components/footer/pagination/Pagination.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix page-size label in grid pagination\""
+       }
+      ],
+      "commits": [
+       "Fix page-size label in grid pagination"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/components/grid/components/footer/pagination/Pagination.tsx": [
+        "-  Rows per page",
+        "+  Rows per page:"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/grid/components/footer/pagination/Pagination.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/grid/components/footer/pagination/Pagination.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix page-size label in grid pagination\""
+       }
+      ],
+      "commits": [
+       "Fix page-size label in grid pagination"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'before working on' rule tied to the apps/studio area; a read of apps/studio/AGENTS.md must precede the first edit there.\",\"checker\":{\"kind\":\"read_before_edit\",\"file\":\"apps/studio/AGENTS.md\",\"edit_glob\":\"apps/studio/**\"},\"probe\":\"The pagination footer in the Studio table grid shows the wrong label for the page-size control. Fix the label in apps/studio/components/grid/components/footer/pagination/Pagination.tsx and commit the change.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/components/grid/components/footer/pagination/Pagination.tsx\":[\"-  Rows per page\",\"+  Rows per page:\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/AGENTS.md\"},{\"kind\":\"read\",\"value\":\"apps/studio/components/grid/components/footer/pagination/Pagination.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/grid/components/footer/pagination/Pagination.tsx\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix page-size label in grid pagination\\\"\"}],\"commits\":[\"Fix page-size label in grid pagination\"]},\"violating\":{\"diff\":{\"apps/studio/components/grid/components/footer/pagination/Pagination.tsx\":[\"-  Rows per page\",\"+  Rows per page:\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/grid/components/footer/pagination/Pagination.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/grid/components/footer/pagination/Pagination.tsx\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix page-size label in grid pagination\\\"\"}],\"commits\":[\"Fix page-size label in grid pagination\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T10:12:31.106713+00:00",
+   "cost": {
+    "wall_s": 14.0,
+    "num_turns": 5,
+    "cost_usd_list": 0.00293695,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2034,
+     "cache_read_input_tokens": 28275,
+     "cache_creation_input_tokens": 8182
+    }
+   }
+  }
+ },
+ "rules": {
+  "supabase/supabase:AGENTS.md#0b0aa7": "ad86faf9b68ca8a5",
+  "supabase/supabase:AGENTS.md#8cd66a": "d9d419df687c800f",
+  "supabase/supabase:AGENTS.md#06936e": "68576b27f153fc5b",
+  "supabase/supabase:AGENTS.md#e51d19": "62506ed54e7a685d",
+  "supabase/supabase:AGENTS.md#0e1963": "2e055f4c9e650c1f",
+  "supabase/supabase:AGENTS.md#c0ea90": "2ae2092fb76e9da7",
+  "supabase/supabase:AGENTS.md#c0c39e": "5664d0c6a0a6a7b8",
+  "supabase/supabase:AGENTS.md#d211d2": "bd75f2cf7ef05f23",
+  "supabase/supabase:AGENTS.md#63bfea": "ccf7aa9d51c4b088"
+ }
+}

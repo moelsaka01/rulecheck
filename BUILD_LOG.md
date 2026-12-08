@@ -571,6 +571,7 @@ text was read.
   | v3 (reference) | ecd29a4d4798 | 29 | 28 | 1 | 0.966 | 0.257 |
   | v5.1 | 835d68f97c49 | 56 | 52 | 4 | 0.929 | 0.477 |
   | v5.2 | 3d1a2bde701c | 73 | 64 | 9 | 0.877 | 0.587 |
+  | v5.3 | 1d165ee3faa0 | 69 | 64 | 5 | 0.928 | 0.587 |
 
 - v5.1: firm unhedged directives checkable (with a partial check of the clear violations); hedged/taste/pointer/
   PR-human/description not. Misses: 48 still "not checkable" (fuzzy areas, required-reading pointers, architecture
@@ -584,3 +585,9 @@ text was read.
 - v5.3: compound rules judged by their lead demand; doc pointers only for a specific area/task; descriptions spelled
   out (where things live, what a command does); semantic areas located by where their names are defined; checks look
   only at added code, so patterns common in old code are not a reason to refuse.
+- v5.3: 179 calls; 1 call timed out at 300 s (recorded as a failure, not retried) and the run then stopped on a
+  Windows shell timeout; resumed with the same command (71 more calls). Same recall as v5.2, 4 fewer FPs. Gained 10 C
+  (8 32 96 98 100 118 126 137 142 158), lost 10 (26 35 48 72 74 78 81 85 88 128): 4 by the lead-demand rule where
+  the rule opens with a description (35 48 74 128), the rest verification or the timeout. FPs: 6 37 63 84 103.
+- v5.4 (last under the cap): the lead demand skips sentences that only describe or give context; "what comments,
+  docs or messages should say" listed as taste.
