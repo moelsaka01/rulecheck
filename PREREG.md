@@ -367,3 +367,16 @@ recall tuning target. `compiled/PROMPT.md` is now v5.4, **sha256
 `compiled/V5.json`; tag `compiled-v5`. Frozen v3 is kept as `compiled/prompt_versions/PROMPT_v3_ecd29a4d4798.md`. The
 gate scorer (`tools/gate6_score.py`) is committed with the freeze. The gate rules are compiled next, with v5 and v3 once
 each, and scored once.
+
+### Result note, 2026-12-08: new blind gate (Deviation 6), scored once: compiled v5 passes
+Order kept: gate labels hashed (380f6e5) → v5 frozen and tagged `compiled-v5` with the scorer committed (21cc86e) → gate
+rules compiled once with v5 and v3 (162 calls each, 0 failures; 8bb9544) → labels opened and scored once
+(`tools/gate6_score.py`, sha256 `d07854c2…` checked). Labels: C 76 / J 48 / NR 26 / U 12 (162, none unlabelled).
+
+| matcher | tested | TP | FP | precision | recall | gate (0.8 / 0.5) |
+|---|---|---|---|---|---|---|
+| compiled v5 | 47 | 41 | 6 | 0.872 | 0.539 | **pass** |
+| compiled v3 | 28 | 26 | 2 | 0.929 | 0.342 | fail (recall) |
+
+**Per Deviation 6 item 5, compiled v5 is the matcher.** Descriptive only (not a gate): Wilson 95% intervals for v5 are
+precision 0.75–0.94 and recall 0.43–0.65, so the recall margin over 0.5 is small. Nothing was changed after scoring.

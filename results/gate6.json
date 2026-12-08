@@ -1,0 +1,41 @@
+{
+ "labels_sha256": "d07854c251353aa1e23a9f185e32c83f5052945fef48d5d19d589df0e6bcda44",
+ "label_counts": {
+  "C": 76,
+  "J": 48,
+  "NR": 26,
+  "U": 12
+ },
+ "unlabelled_items": [],
+ "not_compiled_items": {
+  "v5": [],
+  "v3": []
+ },
+ "gates": {
+  "precision": 0.8,
+  "recall": 0.5
+ },
+ "matchers": {
+  "v5": {
+   "tp": 41,
+   "fp": 6,
+   "fn": 35,
+   "failed_calls": 0,
+   "tested": 47,
+   "precision": 0.872,
+   "recall": 0.539,
+   "passes": true
+  },
+  "v3": {
+   "tp": 26,
+   "fp": 2,
+   "fn": 50,
+   "failed_calls": 0,
+   "tested": 28,
+   "precision": 0.929,
+   "recall": 0.342,
+   "passes": false
+  }
+ },
+ "chosen": "v5"
+}

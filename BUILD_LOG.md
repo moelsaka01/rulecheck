@@ -572,6 +572,7 @@ text was read.
   | v5.1 | 835d68f97c49 | 56 | 52 | 4 | 0.929 | 0.477 |
   | v5.2 | 3d1a2bde701c | 73 | 64 | 9 | 0.877 | 0.587 |
   | v5.3 | 1d165ee3faa0 | 69 | 64 | 5 | 0.928 | 0.587 |
+  | v5.4 | 5f9788593d86 | 71 | 65 | 6 | 0.915 | 0.596 |
 
 - v5.1: firm unhedged directives checkable (with a partial check of the clear violations); hedged/taste/pointer/
   PR-human/description not. Misses: 48 still "not checkable" (fuzzy areas, required-reading pointers, architecture
@@ -591,3 +592,20 @@ text was read.
   the rule opens with a description (35 48 74 128), the rest verification or the timeout. FPs: 6 37 63 84 103.
 - v5.4 (last under the cap): the lead demand skips sentences that only describe or give context; "what comments,
   docs or messages should say" listed as taste.
+- v5.4: 179 calls, 1 failure (structured-output retries, recorded, not retried). Highest recall with P ≥ 0.85, so
+  frozen by the Deviation 6 rule: `compiled/PROMPT.md` = v5.4 (sha256 `5f978859…`), `compiled/V5.json`, tag
+  `compiled-v5` (21cc86e). The product's standard compile mode now uses this prompt too; `--generous` still differs
+  from it in step 1 only (test passes).
+
+## 2026-12-08: new blind gate scored once (Deviation 6): compiled v5 passes
+- Gate rules (162, 12 repos) compiled once with frozen v5 and frozen v3 (162 calls each, 0 failures), committed
+  (8bb9544) before the labels were opened; scored once with `tools/gate6_score.py` → `results/gate6.json`.
+
+  | gate, author's blind labels (C 76 / J 48 / NR 26 / U 12) | tested | TP | FP | precision | recall | gate |
+  |---|---|---|---|---|---|---|
+  | compiled v5 | 47 | 41 | 6 | 0.872 | 0.539 | pass |
+  | compiled v3 | 28 | 26 | 2 | 0.929 | 0.342 | fail (recall) |
+
+- v5 is the matcher (Deviation 6 item 5). Wilson 95%: v5 precision 0.75–0.94, recall 0.43–0.65 (descriptive).
+- Dev → gate: v5 precision 0.915 → 0.872, recall 0.596 → 0.539; the expected in-sample optimism, both still above
+  the bars.
