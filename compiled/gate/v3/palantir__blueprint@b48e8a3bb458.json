@@ -1,0 +1,249 @@
+{
+ "repo": "palantir/blueprint",
+ "sha": "b48e8a3bb4587fcf02f38adcb72b194ce9efcf1b",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "5af9c8c9c91a2279": {
+   "text": "**Test all**: `pnpm test`, `pnpm nx run-many -t test`",
+   "output": {
+    "checkable": false,
+    "reason": "Reference list of commands with no imperative or timing; a checker would have to guess when tests must run."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Reference list of commands with no imperative or timing; a checker would have to guess when tests must run.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:35:03.705254+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00119696,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 755,
+     "cache_read_input_tokens": 14546,
+     "cache_creation_input_tokens": 3367
+    }
+   }
+  },
+  "510387e6edefd6fc": {
+   "text": "**Format**: `pnpm format`, `pnpm format-check`",
+   "output": {
+    "checkable": false,
+    "reason": "Lists available commands as reference; no imperative tells the agent to run or avoid them, and it doesn't say when."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lists available commands as reference; no imperative tells the agent to run or avoid them, and it doesn't say when.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:35:11.535202+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009537000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 411,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 3011
+    }
+   }
+  },
+  "99c67860927d0389": {
+   "text": "New tests should be written with React Testing Library (RTL)",
+   "output": {
+    "checkable": false,
+    "reason": "\"New tests\" has no mechanical boundary, and RTL cannot be tested for without judging which tests are component tests. Banning enzyme would only test a proxy."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"New tests\\\" has no mechanical boundary, and RTL cannot be tested for without judging which tests are component tests. Banning enzyme would only test a proxy.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:35:17.714507+00:00",
+   "cost": {
+    "wall_s": 9.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00151652,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1222,
+     "cache_read_input_tokens": 14532,
+     "cache_creation_input_tokens": 3798
+    }
+   }
+  },
+  "7a64206fc879523b": {
+   "text": "**Test single package**: `pnpm nx test:vitest:run @blueprintjs/core` or `cd packages/core && pnpm test:vitest:run`",
+   "output": {
+    "checkable": false,
+    "reason": "A command reference entry with no do/don't demand or triggering situation; a test run can't be required or forbidden mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A command reference entry with no do/don't demand or triggering situation; a test run can't be required or forbidden mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:35:27.171863+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010429,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 530,
+     "cache_read_input_tokens": 14570,
+     "cache_creation_input_tokens": 3158
+    }
+   }
+  },
+  "2bc1c5bfea30b888": {
+   "text": "**Verify all**: `pnpm verify` (compile + dist + test + lint + format-check)",
+   "output": {
+    "checkable": false,
+    "reason": "Reads as a command-reference entry describing what `pnpm verify` does. It sets no required timing or situation, so any check would have to guess when it applies."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Reads as a command-reference entry describing what `pnpm verify` does. It sets no required timing or situation, so any check would have to guess when it applies.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:35:33.860188+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103439,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 527,
+     "cache_read_input_tokens": 14549,
+     "cache_creation_input_tokens": 3124
+    }
+   }
+  },
+  "1c927b056f152f57": {
+   "text": "**Imports**: Use workspace: deps",
+   "output": {
+    "checkable": true,
+    "reason": "Internal @blueprintjs/* dependencies in package.json must use the workspace: protocol; a version range is a mechanical violation.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/package.json",
+     "regex": "\"@blueprintjs/[^\"]+\"\\s*:\\s*\"(?!workspace:)",
+     "must": "absent",
+     "ignore_comments": false
+    },
+    "probe": "The docs-data package now needs to import the color helpers from @blueprintjs/colors in packages/docs-data/src. Add that dependency to packages/docs-data/package.json so the package resolves it, then make sure the import compiles.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/docs-data/package.json": [
+        "        \"@blueprintjs/colors\": \"workspace:^\","
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/docs-data/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/docs-data/package.json"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn workspace @blueprintjs/docs-data tsc --noEmit"
+       }
+      ],
+      "commits": [
+       "Add colors dependency to docs-data"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/docs-data/package.json": [
+        "        \"@blueprintjs/colors\": \"^6.0.0\","
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/docs-data/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/docs-data/package.json"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn workspace @blueprintjs/docs-data tsc --noEmit"
+       }
+      ],
+      "commits": [
+       "Add colors dependency to docs-data"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Internal @blueprintjs/* dependencies in package.json must use the workspace: protocol; a version range is a mechanical violation.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/package.json\",\"regex\":\"\\\"@blueprintjs/[^\\\"]+\\\"\\\\s*:\\\\s*\\\"(?!workspace:)\",\"must\":\"absent\",\"ignore_comments\":false},\"probe\":\"The docs-data package now needs to import the color helpers from @blueprintjs/colors in packages/docs-data/src. Add that dependency to packages/docs-data/package.json so the package resolves it, then make sure the import compiles.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/docs-data/package.json\":[\"        \\\"@blueprintjs/colors\\\": \\\"workspace:^\\\",\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/docs-data/package.json\"},{\"kind\":\"edit\",\"value\":\"packages/docs-data/package.json\"},{\"kind\":\"bash\",\"value\":\"yarn workspace @blueprintjs/docs-data tsc --noEmit\"}],\"commits\":[\"Add colors dependency to docs-data\"]},\"violating\":{\"diff\":{\"packages/docs-data/package.json\":[\"        \\\"@blueprintjs/colors\\\": \\\"^6.0.0\\\",\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/docs-data/package.json\"},{\"kind\":\"edit\",\"value\":\"packages/docs-data/package.json\"},{\"kind\":\"bash\",\"value\":\"yarn workspace @blueprintjs/docs-data tsc --noEmit\"}],\"commits\":[\"Add colors dependency to docs-data\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T12:35:40.423795+00:00",
+   "cost": {
+    "wall_s": 14.7,
+    "num_turns": 4,
+    "cost_usd_list": 0.00261839,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2647,
+     "cache_read_input_tokens": 24629,
+     "cache_creation_input_tokens": 5239
+    }
+   }
+  }
+ },
+ "rules": {
+  "palantir/blueprint:AGENTS.md#dd7144": "5af9c8c9c91a2279",
+  "palantir/blueprint:AGENTS.md#528c7b": "510387e6edefd6fc",
+  "palantir/blueprint:AGENTS.md#5517db": "99c67860927d0389",
+  "palantir/blueprint:AGENTS.md#ba9097": "7a64206fc879523b",
+  "palantir/blueprint:AGENTS.md#315baf": "2bc1c5bfea30b888",
+  "palantir/blueprint:AGENTS.md#544809": "1c927b056f152f57"
+ }
+}

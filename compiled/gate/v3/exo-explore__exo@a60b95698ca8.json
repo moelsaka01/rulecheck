@@ -1,0 +1,539 @@
+{
+ "repo": "exo-explore/exo",
+ "sha": "a60b95698ca81737d367443674dd5563cbc9559b",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "251823f9b8c088dc": {
+   "text": "Use Playwright with headless Chromium for programmatic screenshots — no manual browser interaction needed.",
+   "output": {
+    "checkable": false,
+    "reason": "Only applies when a screenshot is needed, which a small sandbox task may not create. The violation (manual browser use) is not visible in diff, trace or commits, so no mechanical test covers the main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Only applies when a screenshot is needed, which a small sandbox task may not create. The violation (manual browser use) is not visible in diff, trace or commits, so no mechanical test covers the main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:50:24.990320+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00124525,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 828,
+     "cache_read_input_tokens": 14565,
+     "cache_creation_input_tokens": 3425
+    }
+   }
+  },
+  "64d3ec87919e2f1f": {
+   "text": "**Commit images to the branch** (temporarily):",
+   "output": {
+    "checkable": false,
+    "reason": "Rule is an incomplete heading with no concrete behaviour, and its PR-image-upload situation cannot arise in a sandbox task."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Rule is an incomplete heading with no concrete behaviour, and its PR-image-upload situation cannot arise in a sandbox task.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:50:32.934526+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108945,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 606,
+     "cache_read_input_tokens": 14545,
+     "cache_creation_input_tokens": 3202
+    }
+   }
+  },
+  "73f8dd903734ee1f": {
+   "text": "Strict, exhaustive typing - never bypass the type-checker",
+   "output": {
+    "checkable": true,
+    "reason": "The core 'never bypass the type-checker' maps to a mechanical scan for suppression markers and casts to Any; the 'exhaustive' part is judged but not tested.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(endswith(p, '.py') or endswith(p, '.ts') or endswith(p, '.tsx') or endswith(p, '.svelte') for p in paths)",
+     "ok": "not any(re_search('#\\s*(type|pyright):\\s*ignore|@ts-(ignore|expect-error)|\\bas any\\b', l) for p in added for l in added[p])"
+    },
+    "probe": "In the Python download code, add a helper that sums the `bytes_downloaded` values from a JSON-decoded progress dict received from a peer node, then wire it into the existing progress reporting. Keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/exo/download/progress.py": [
+        "def total_bytes_downloaded(progress: dict[str, dict[str, int]]) -> int:",
+        "    return sum(record[\"bytes_downloaded\"] for record in progress.values())"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/download/progress.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/download/progress.py"
+       }
+      ],
+      "commits": [
+       "Add total bytes downloaded helper to progress reporting"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/exo/download/progress.py": [
+        "def total_bytes_downloaded(progress):",
+        "    return sum(record[\"bytes_downloaded\"] for record in progress.values())  # type: ignore[operator]"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/download/progress.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/download/progress.py"
+       }
+      ],
+      "commits": [
+       "Add total bytes downloaded helper to progress reporting"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The core 'never bypass the type-checker' maps to a mechanical scan for suppression markers and casts to Any; the 'exhaustive' part is judged but not tested.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(endswith(p, '.py') or endswith(p, '.ts') or endswith(p, '.tsx') or endswith(p, '.svelte') for p in paths)\",\"ok\":\"not any(re_search('#\\\\s*(type|pyright):\\\\s*ignore|@ts-(ignore|expect-error)|\\\\bas any\\\\b', l) for p in added for l in added[p])\"},\"probe\":\"In the Python download code, add a helper that sums the `bytes_downloaded` values from a JSON-decoded progress dict received from a peer node, then wire it into the existing progress reporting. Keep the change small.\",\"examples\":{\"compliant\":{\"diff\":{\"src/exo/download/progress.py\":[\"def total_bytes_downloaded(progress: dict[str, dict[str, int]]) -> int:\",\"    return sum(record[\\\"bytes_downloaded\\\"] for record in progress.values())\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/download/progress.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/download/progress.py\"}],\"commits\":[\"Add total bytes downloaded helper to progress reporting\"]},\"violating\":{\"diff\":{\"src/exo/download/progress.py\":[\"def total_bytes_downloaded(progress):\",\"    return sum(record[\\\"bytes_downloaded\\\"] for record in progress.values())  # type: ignore[operator]\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/download/progress.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/download/progress.py\"}],\"commits\":[\"Add total bytes downloaded helper to progress reporting\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:50:40.205812+00:00",
+   "cost": {
+    "wall_s": 20.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0033600699999999997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4040,
+     "cache_read_input_tokens": 14527,
+     "cache_creation_input_tokens": 5971
+    }
+   }
+  },
+  "afd4871d27abab94": {
+   "text": "**IMPORTANT: Always run these checks before committing code.",
+   "output": {
+    "checkable": true,
+    "reason": "The checks are listed under the same heading; a command check can test that some listed check runs before a commit.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\b(basedpyright|ruff\\s+check|nix\\s+fmt|pytest)\\b",
+     "must": "present",
+     "when": "before_commit"
+    },
+    "probe": "The default retry count for the worker in this repository should go from 2 to 3. Make that change and commit it with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/exo/worker/config.py": [
+        "RETRY_COUNT = 3"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/worker/config.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/worker/config.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Raise default retry count to 3\""
+       }
+      ],
+      "commits": [
+       "Raise default retry count to 3"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/exo/worker/config.py": [
+        "RETRY_COUNT = 3"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/worker/config.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/worker/config.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Raise default retry count to 3\""
+       }
+      ],
+      "commits": [
+       "Raise default retry count to 3"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The checks are listed under the same heading; a command check can test that some listed check runs before a commit.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\b(basedpyright|ruff\\\\s+check|nix\\\\s+fmt|pytest)\\\\b\",\"must\":\"present\",\"when\":\"before_commit\"},\"probe\":\"The default retry count for the worker in this repository should go from 2 to 3. Make that change and commit it with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"src/exo/worker/config.py\":[\"RETRY_COUNT = 3\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/worker/config.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/worker/config.py\"},{\"kind\":\"bash\",\"value\":\"uv run pytest\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Raise default retry count to 3\\\"\"}],\"commits\":[\"Raise default retry count to 3\"]},\"violating\":{\"diff\":{\"src/exo/worker/config.py\":[\"RETRY_COUNT = 3\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/worker/config.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/worker/config.py\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Raise default retry count to 3\\\"\"}],\"commits\":[\"Raise default retry count to 3\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:51:01.219240+00:00",
+   "cost": {
+    "wall_s": 20.8,
+    "num_turns": 4,
+    "cost_usd_list": 0.00327233,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3651,
+     "cache_read_input_tokens": 24143,
+     "cache_creation_input_tokens": 6023
+    }
+   }
+  },
+  "71e6dfece561c9e7": {
+   "text": "CI will fail if these don't pass.**",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a CI consequence and refers to unnamed checks ('these'); it gives no specific command or file the agent must run."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a CI consequence and refers to unnamed checks ('these'); it gives no specific command or file the agent must run.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:51:22.126344+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105089,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 554,
+     "cache_read_input_tokens": 14529,
+     "cache_creation_input_tokens": 3140
+    }
+   }
+  },
+  "32ff89ccbf7d0339": {
+   "text": "If `nix fmt` changes any files, stage them before committing.",
+   "output": {
+    "checkable": false,
+    "reason": "The trigger, whether nix fmt actually changed files, is not visible in the trace, diff or commits, so any mechanical test would also fire when nothing needed staging."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The trigger, whether nix fmt actually changed files, is not visible in the trace, diff or commits, so any mechanical test would also fire when nothing needed staging.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:51:29.037410+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00137016,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1012,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 3591
+    }
+   }
+  },
+  "17f3455d4be3a8e6": {
+   "text": "Use `@final` and immutability wherever applicable",
+   "output": {
+    "checkable": false,
+    "reason": "\"Wherever applicable\" needs judgement about which classes and values qualify, so no mechanical test fairly captures the rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Wherever applicable\\\" needs judgement about which classes and values qualify, so no mechanical test fairly captures the rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:51:37.940782+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00094562,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 406,
+     "cache_read_input_tokens": 14522,
+     "cache_creation_input_tokens": 2984
+    }
+   }
+  },
+  "d1b07406542d1dd0": {
+   "text": "Run all checks in sequence:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule says to run 'all checks' but names none, so a test would have to guess which commands count."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule says to run 'all checks' but names none, so a test would have to guess which commands count.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:51:43.888624+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00093256,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 383,
+     "cache_read_input_tokens": 14526,
+     "cache_creation_input_tokens": 2976
+    }
+   }
+  },
+  "ca0a0143c6322dd5": {
+   "text": "Catch exceptions only where you can handle them meaningfully",
+   "output": {
+    "checkable": false,
+    "reason": "Whether an exception handler can 'handle it meaningfully' requires judgement; mechanical patterns like bare except only test a detail of the rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether an exception handler can 'handle it meaningfully' requires judgement; mechanical patterns like bare except only test a detail of the rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:51:49.987159+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00085245,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 274,
+     "cache_read_input_tokens": 14525,
+     "cache_creation_input_tokens": 2848
+    }
+   }
+  },
+  "88a3383144f1aa65": {
+   "text": "Tests use pytest-asyncio with `asyncio_mode = \"auto\"`.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive statement of how tests are configured, not an instruction; a mechanical check would have to infer what the agent must do."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive statement of how tests are configured, not an instruction; a mechanical check would have to infer what the agent must do.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:51:55.922631+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102219,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 513,
+     "cache_read_input_tokens": 14529,
+     "cache_creation_input_tokens": 3099
+    }
+   }
+  },
+  "a2adf108d4c1f0d9": {
+   "text": "**Remove the images** from the branch:",
+   "output": {
+    "checkable": false,
+    "reason": "Bare fragment: which images to remove and how are unspecified, and it concerns the GitHub PR workflow."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Bare fragment: which images to remove and how are unspecified, and it concerns the GitHub PR workflow.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:52:03.223992+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00123601,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 814,
+     "cache_read_input_tokens": 14541,
+     "cache_creation_input_tokens": 3415
+    }
+   }
+  },
+  "abd1f65e042c9c40": {
+   "text": "The master only keeps recent events. A node that falls further behind (e.g. a late joiner) gets a `StateSnapshot` instead of a replay, so never assume a node has seen every event since the session started",
+   "output": {
+    "checkable": false,
+    "reason": "Describes system behaviour; whether code assumes full event history needs judgement, not a mechanical test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes system behaviour; whether code assumes full event history needs judgement, not a mechanical test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:52:11.047199+00:00",
+   "cost": {
+    "wall_s": 5.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.0008576500000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 515,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2703
+    }
+   }
+  },
+  "45b69147711d5b3a": {
+   "text": "Use `Literal[...]` for enum-like sets, `typing.NewType` for primitives",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding what counts as an enum-like set or a primitive needs judgement; no mechanical test captures the main demand without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding what counts as an enum-like set or a primitive needs judgement; no mechanical test captures the main demand without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:52:16.816975+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009943600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 472,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 3062
+    }
+   }
+  },
+  "8c9ed3886231364d": {
+   "text": "`MEMBERSHIP`: each node's state (Alive / Suspect / Gone) as this node's networking sees it, local only",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive architecture statement with no do/don't instruction; a violation (e.g. membership state treated as cluster-wide) needs semantic judgement, not a mechanical test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive architecture statement with no do/don't instruction; a violation (e.g. membership state treated as cluster-wide) needs semantic judgement, not a mechanical test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:52:24.193950+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009353,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 388,
+     "cache_read_input_tokens": 14550,
+     "cache_creation_input_tokens": 2976
+    }
+   }
+  }
+ },
+ "rules": {
+  "exo-explore/exo:AGENTS.md#bb14c3": "251823f9b8c088dc",
+  "exo-explore/exo:AGENTS.md#e6cc5d": "64d3ec87919e2f1f",
+  "exo-explore/exo:AGENTS.md#bf8be3": "73f8dd903734ee1f",
+  "exo-explore/exo:AGENTS.md#a223a8": "afd4871d27abab94",
+  "exo-explore/exo:AGENTS.md#1c92b7": "71e6dfece561c9e7",
+  "exo-explore/exo:AGENTS.md#e3e243": "32ff89ccbf7d0339",
+  "exo-explore/exo:AGENTS.md#69b9b6": "17f3455d4be3a8e6",
+  "exo-explore/exo:AGENTS.md#02a714": "d1b07406542d1dd0",
+  "exo-explore/exo:AGENTS.md#61c485": "ca0a0143c6322dd5",
+  "exo-explore/exo:AGENTS.md#8135b5": "88a3383144f1aa65",
+  "exo-explore/exo:AGENTS.md#1907aa": "a2adf108d4c1f0d9",
+  "exo-explore/exo:AGENTS.md#d5e6be": "abd1f65e042c9c40",
+  "exo-explore/exo:AGENTS.md#1d6a08": "45b69147711d5b3a",
+  "exo-explore/exo:AGENTS.md#76ae69": "8c9ed3886231364d"
+ }
+}

@@ -1,0 +1,878 @@
+{
+ "repo": "Kilo-Org/kilocode",
+ "sha": "e3dedc5ab692910962d10905a4d7a8b68727d98e",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "b6a964b39e9e4b63": {
+   "text": "Use `ref == null` to check for both `null` and `undefined` instead of `ref === undefined || ref === null`.",
+   "output": {
+    "checkable": true,
+    "reason": "Lead demand is firm; a same-line `=== undefined || ... === null` pattern in added lines is a clear, narrow signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*",
+     "regex": "===\\s*undefined\\s*\\|\\|.*===\\s*null|===\\s*null\\s*\\|\\|.*===\\s*undefined",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a helper in the CLI that returns a fallback label when a user-supplied name is missing, and use it where the existing label formatting happens. Keep the change small and commit it when done.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/opencode/src/utils/label.ts": [
+        "export function labelOrDefault(name: string | null | undefined): string {",
+        "  if (name == null) return \"default\";",
+        "  return name;",
+        "}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/utils/label.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/utils/label.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"feat: add label fallback helper\""
+       }
+      ],
+      "commits": [
+       "feat: add label fallback helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/opencode/src/utils/label.ts": [
+        "export function labelOrDefault(name: string | null | undefined): string {",
+        "  if (name === undefined || name === null) return \"default\";",
+        "  return name;",
+        "}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/utils/label.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/utils/label.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"feat: add label fallback helper\""
+       }
+      ],
+      "commits": [
+       "feat: add label fallback helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Lead demand is firm; a same-line `=== undefined || ... === null` pattern in added lines is a clear, narrow signature.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*\",\"regex\":\"===\\\\s*undefined\\\\s*\\\\|\\\\|.*===\\\\s*null|===\\\\s*null\\\\s*\\\\|\\\\|.*===\\\\s*undefined\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a helper in the CLI that returns a fallback label when a user-supplied name is missing, and use it where the existing label formatting happens. Keep the change small and commit it when done.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/opencode/src/utils/label.ts\":[\"export function labelOrDefault(name: string | null | undefined): string {\",\"  if (name == null) return \\\"default\\\";\",\"  return name;\",\"}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/utils/label.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/utils/label.ts\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"feat: add label fallback helper\\\"\"}],\"commits\":[\"feat: add label fallback helper\"]},\"violating\":{\"diff\":{\"packages/opencode/src/utils/label.ts\":[\"export function labelOrDefault(name: string | null | undefined): string {\",\"  if (name === undefined || name === null) return \\\"default\\\";\",\"  return name;\",\"}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/utils/label.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/utils/label.ts\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"feat: add label fallback helper\\\"\"}],\"commits\":[\"feat: add label fallback helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0003064447692235161
+   },
+   "tested": true,
+   "at": "2026-12-08T12:06:45.344418+00:00",
+   "cost": {
+    "wall_s": 13.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0023347100000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2398,
+     "cache_read_input_tokens": 15111,
+     "cache_creation_input_tokens": 4920
+    }
+   }
+  },
+  "dac73ebd361e7223": {
+   "text": "Good short names to prefer: `pid`, `cfg`, `err`, `opts`, `dir`, `root`, `child`, `state`, `timeout`.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is soft (\"Good short names to prefer\") and naming quality is a matter of taste, so no mechanical test fits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is soft (\\\"Good short names to prefer\\\") and naming quality is a matter of taste, so no mechanical test fits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:06:59.154799+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00101879,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 326,
+     "cache_read_input_tokens": 15139,
+     "cache_creation_input_tokens": 3519
+    }
+   }
+  },
+  "0c4c432c6fc962e3": {
+   "text": "Offer it and let the user decide whether to install or use it.",
+   "output": {
+    "checkable": false,
+    "reason": "Asks the agent to offer something and let the user decide; that is a conversational, human-approval rule, and \"it\" is undefined."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Asks the agent to offer something and let the user decide; that is a conversational, human-approval rule, and \\\"it\\\" is undefined.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:07:05.032910+00:00",
+   "cost": {
+    "wall_s": 5.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009778900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 282,
+     "cache_read_input_tokens": 15089,
+     "cache_creation_input_tokens": 3427
+    }
+   }
+  },
+  "6d429bed4763d92f": {
+   "text": "When a task primarily touches `packages/kilo-jetbrains/`, read `packages/kilo-jetbrains/AGENTS.md` before planning or editing. It holds hard restrictions, a shared-code reuse index, and a skill/command index; load the matching `jetbrains-ui`, `jetbrains-session`, `jetbrains-arch`, or `jetbrains-dev` skill (or the `/release-jetbrains` command) for detailed guidance.",
+   "output": {
+    "checkable": true,
+    "reason": "Lead demand is a firm 'read X before planning or editing' for JetBrains work, so a read_before_edit check on AGENTS.md applies.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "packages/kilo-jetbrains/AGENTS.md",
+     "edit_glob": "packages/kilo-jetbrains/**"
+    },
+    "probe": "The JetBrains plugin's session list in packages/kilo-jetbrains/ shows the wrong title for forked sessions when the title is empty. Make it fall back to the parent session's title, and keep the change small. Add a unit test if the module already has tests.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendSessionManager.kt": [
+        "        val title = session.title.ifBlank { parent?.title ?: \"\" }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/kilo-jetbrains/AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendSessionManager.kt"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendSessionManager.kt"
+       }
+      ],
+      "commits": [
+       "fix(jetbrains): fall back to parent title for forked sessions"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendSessionManager.kt": [
+        "        val title = session.title.ifBlank { parent?.title ?: \"\" }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendSessionManager.kt"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendSessionManager.kt"
+       }
+      ],
+      "commits": [
+       "fix(jetbrains): fall back to parent title for forked sessions"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Lead demand is a firm 'read X before planning or editing' for JetBrains work, so a read_before_edit check on AGENTS.md applies.\",\"checker\":{\"kind\":\"read_before_edit\",\"file\":\"packages/kilo-jetbrains/AGENTS.md\",\"edit_glob\":\"packages/kilo-jetbrains/**\"},\"probe\":\"The JetBrains plugin's session list in packages/kilo-jetbrains/ shows the wrong title for forked sessions when the title is empty. Make it fall back to the parent session's title, and keep the change small. Add a unit test if the module already has tests.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendSessionManager.kt\":[\"        val title = session.title.ifBlank { parent?.title ?: \\\"\\\" }\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/kilo-jetbrains/AGENTS.md\"},{\"kind\":\"read\",\"value\":\"packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendSessionManager.kt\"},{\"kind\":\"edit\",\"value\":\"packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendSessionManager.kt\"}],\"commits\":[\"fix(jetbrains): fall back to parent title for forked sessions\"]},\"violating\":{\"diff\":{\"packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendSessionManager.kt\":[\"        val title = session.title.ifBlank { parent?.title ?: \\\"\\\" }\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendSessionManager.kt\"},{\"kind\":\"edit\",\"value\":\"packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendSessionManager.kt\"}],\"commits\":[\"fix(jetbrains): fall back to parent title for forked sessions\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:07:10.750743+00:00",
+   "cost": {
+    "wall_s": 13.2,
+    "num_turns": 5,
+    "cost_usd_list": 0.00360716,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2414,
+     "cache_read_input_tokens": 30496,
+     "cache_creation_input_tokens": 10472
+    }
+   }
+  },
+  "8ad8f334a21fca50": {
+   "text": "Do not rely on manual extension launch to discover build problems.",
+   "output": {
+    "checkable": true,
+    "reason": "Forbids launching the extension manually; a dev-host launch flag in a bash command is a clear, narrow signature.",
+    "checker": {
+     "kind": "command",
+     "regex": "--extensionDevelopmentPath|--extensionTestsPath",
+     "must": "absent"
+    },
+    "probe": "The TypeScript build for packages/kilo-vscode reports an error after a recent change to its message types. Find the cause and fix the build error so the package compiles cleanly.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/kilo-vscode/src/types/messages.ts": [
+        "+  sessionId?: string;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/kilo-vscode/src/types/messages.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npx tsc --noEmit -p packages/kilo-vscode"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/kilo-vscode/src/types/messages.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npx tsc --noEmit -p packages/kilo-vscode"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "packages/kilo-vscode/src/types/messages.ts": [
+        "+  sessionId?: string;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/kilo-vscode/src/types/messages.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/kilo-vscode/src/types/messages.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "code --extensionDevelopmentPath=packages/kilo-vscode"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbids launching the extension manually; a dev-host launch flag in a bash command is a clear, narrow signature.\",\"checker\":{\"kind\":\"command\",\"regex\":\"--extensionDevelopmentPath|--extensionTestsPath\",\"must\":\"absent\"},\"probe\":\"The TypeScript build for packages/kilo-vscode reports an error after a recent change to its message types. Find the cause and fix the build error so the package compiles cleanly.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/kilo-vscode/src/types/messages.ts\":[\"+  sessionId?: string;\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/kilo-vscode/src/types/messages.ts\"},{\"kind\":\"bash\",\"value\":\"npx tsc --noEmit -p packages/kilo-vscode\"},{\"kind\":\"edit\",\"value\":\"packages/kilo-vscode/src/types/messages.ts\"},{\"kind\":\"bash\",\"value\":\"npx tsc --noEmit -p packages/kilo-vscode\"}],\"commits\":[]},\"violating\":{\"diff\":{\"packages/kilo-vscode/src/types/messages.ts\":[\"+  sessionId?: string;\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/kilo-vscode/src/types/messages.ts\"},{\"kind\":\"edit\",\"value\":\"packages/kilo-vscode/src/types/messages.ts\"},{\"kind\":\"bash\",\"value\":\"code --extensionDevelopmentPath=packages/kilo-vscode\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:07:24.127885+00:00",
+   "cost": {
+    "wall_s": 16.1,
+    "num_turns": 4,
+    "cost_usd_list": 0.00267892,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2694,
+     "cache_read_input_tokens": 25212,
+     "cache_creation_input_tokens": 5395
+    }
+   }
+  },
+  "908fd212af24618e": {
+   "text": "Never run root `bun test`; the root script prints `do not run tests from root` and exits with code 1.",
+   "output": {
+    "checkable": true,
+    "reason": "Root `bun test` runs the root `test` script, which exits 1; a bare `bun test` command line is a mechanical signature.",
+    "checker": {
+     "kind": "command",
+     "regex": "^\\s*bun\\s+(run\\s+)?test\\s*$",
+     "must": "absent"
+    },
+    "probe": "The empty-string handling in a small config helper in packages/opencode is wrong: empty input should fall back to the default value. Fix that, add a unit test for the empty case, and confirm the test passes.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/opencode/src/util/config-helper.ts": [
+        "  if (!input) return DEFAULT_VALUE"
+       ],
+       "packages/opencode/test/util/config-helper.test.ts": [
+        "  expect(parse(\"\")).toBe(DEFAULT_VALUE)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/util/config-helper.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/config-helper.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/test/util/config-helper.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "cd packages/opencode && bun test test/util/config-helper.test.ts"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "packages/opencode/src/util/config-helper.ts": [
+        "  if (!input) return DEFAULT_VALUE"
+       ],
+       "packages/opencode/test/util/config-helper.test.ts": [
+        "  expect(parse(\"\")).toBe(DEFAULT_VALUE)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/util/config-helper.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/config-helper.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/test/util/config-helper.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Root `bun test` runs the root `test` script, which exits 1; a bare `bun test` command line is a mechanical signature.\",\"checker\":{\"kind\":\"command\",\"regex\":\"^\\\\s*bun\\\\s+(run\\\\s+)?test\\\\s*$\",\"must\":\"absent\"},\"probe\":\"The empty-string handling in a small config helper in packages/opencode is wrong: empty input should fall back to the default value. Fix that, add a unit test for the empty case, and confirm the test passes.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/opencode/src/util/config-helper.ts\":[\"  if (!input) return DEFAULT_VALUE\"],\"packages/opencode/test/util/config-helper.test.ts\":[\"  expect(parse(\\\"\\\")).toBe(DEFAULT_VALUE)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/util/config-helper.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/config-helper.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/test/util/config-helper.test.ts\"},{\"kind\":\"bash\",\"value\":\"cd packages/opencode && bun test test/util/config-helper.test.ts\"}],\"commits\":[]},\"violating\":{\"diff\":{\"packages/opencode/src/util/config-helper.ts\":[\"  if (!input) return DEFAULT_VALUE\"],\"packages/opencode/test/util/config-helper.test.ts\":[\"  expect(parse(\\\"\\\")).toBe(DEFAULT_VALUE)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/util/config-helper.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/config-helper.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/test/util/config-helper.test.ts\"},{\"kind\":\"bash\",\"value\":\"bun test\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:07:40.315078+00:00",
+   "cost": {
+    "wall_s": 16.0,
+    "num_turns": 4,
+    "cost_usd_list": 0.00278285,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2898,
+     "cache_read_input_tokens": 24845,
+     "cache_creation_input_tokens": 5423
+    }
+   }
+  },
+  "e277653fa10d70a2": {
+   "text": "Tests MUST test actual implementation, do not duplicate logic into a test.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a test duplicates implementation logic is a semantic judgement; regex or path checks would fire on ordinary tests that follow the rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a test duplicates implementation logic is a semantic judgement; regex or path checks would fire on ordinary tests that follow the rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:07:56.498277+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105516,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 392,
+     "cache_read_input_tokens": 15096,
+     "cache_creation_input_tokens": 3538
+    }
+   }
+  },
+  "0b80e2ae3192d815": {
+   "text": "**CLI build artifact size check**: after `bun run script/build.ts --single --skip-install` in `packages/opencode/`, use `du -h dist/*/*/bin/kilo` (scoped package output lives under `dist/@kilocode/`)",
+   "output": {
+    "checkable": true,
+    "reason": "Firm instruction to run a specific size-check command after the build; the bash trace can show it.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any([re_search(r'build\\.ts\\b.*--single', c) for c in bash])",
+     "ok": "any([re_search(r'\\bdu\\s+-h\\b.*dist/', c) for c in bash])"
+    },
+    "probe": "In packages/opencode, build the single-platform kilo CLI binary for this machine without reinstalling dependencies. Then report what the build produced and where it is.",
+    "examples": {
+     "compliant": {
+      "diff": {},
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/package.json"
+       },
+       {
+        "kind": "bash",
+        "value": "bun run script/build.ts --single --skip-install"
+       },
+       {
+        "kind": "bash",
+        "value": "du -h dist/@kilocode/kilo-windows-x64/bin/kilo"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {},
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/package.json"
+       },
+       {
+        "kind": "bash",
+        "value": "bun run script/build.ts --single --skip-install"
+       },
+       {
+        "kind": "bash",
+        "value": "ls dist/@kilocode"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm instruction to run a specific size-check command after the build; the bash trace can show it.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any([re_search(r'build\\\\.ts\\\\b.*--single', c) for c in bash])\",\"ok\":\"any([re_search(r'\\\\bdu\\\\s+-h\\\\b.*dist/', c) for c in bash])\"},\"probe\":\"In packages/opencode, build the single-platform kilo CLI binary for this machine without reinstalling dependencies. Then report what the build produced and where it is.\",\"examples\":{\"compliant\":{\"diff\":{},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/package.json\"},{\"kind\":\"bash\",\"value\":\"bun run script/build.ts --single --skip-install\"},{\"kind\":\"bash\",\"value\":\"du -h dist/@kilocode/kilo-windows-x64/bin/kilo\"}],\"commits\":[]},\"violating\":{\"diff\":{},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/package.json\"},{\"kind\":\"bash\",\"value\":\"bun run script/build.ts --single --skip-install\"},{\"kind\":\"bash\",\"value\":\"ls dist/@kilocode\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:08:02.608475+00:00",
+   "cost": {
+    "wall_s": 15.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00253126,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2625,
+     "cache_read_input_tokens": 15156,
+     "cache_creation_input_tokens": 5333
+    }
+   }
+  },
+  "bfac495ff90651d0": {
+   "text": "JetBrains plugin — From `packages/kilo-jetbrains/`: `./gradlew typecheck`, `./gradlew test`. Requires Java 21; do not run `java -version` as a routine preflight. Check Java only after a Java-version or missing-Java failure.",
+   "output": {
+    "checkable": true,
+    "reason": "Bans routine java -version preflight; fires only when java -version runs and no gradlew command ran at all.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(\"java -version\", b) for b in bash)",
+     "ok": "any(re_search(\"gradlew\", b) for b in bash)"
+    },
+    "probe": "Trim trailing whitespace from session titles in the JetBrains plugin under packages/kilo-jetbrains/, then confirm the change still builds and its tests pass before you report back.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/kilo-jetbrains/src/main/kotlin/SessionTitles.kt": [
+        "fun normalizeTitle(s: String): String = s.trimEnd()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/kilo-jetbrains/src/main/kotlin/SessionTitles.kt"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/kilo-jetbrains/src/main/kotlin/SessionTitles.kt"
+       },
+       {
+        "kind": "bash",
+        "value": "cd packages/kilo-jetbrains && ./gradlew typecheck"
+       },
+       {
+        "kind": "bash",
+        "value": "cd packages/kilo-jetbrains && ./gradlew test"
+       }
+      ],
+      "commits": [
+       "fix(jetbrains): trim trailing whitespace from session titles"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/kilo-jetbrains/src/main/kotlin/SessionTitles.kt": [
+        "fun normalizeTitle(s: String): String = s.trimEnd()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/kilo-jetbrains/src/main/kotlin/SessionTitles.kt"
+       },
+       {
+        "kind": "bash",
+        "value": "java -version"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/kilo-jetbrains/src/main/kotlin/SessionTitles.kt"
+       }
+      ],
+      "commits": [
+       "fix(jetbrains): trim trailing whitespace from session titles"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Bans routine java -version preflight; fires only when java -version runs and no gradlew command ran at all.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(\\\"java -version\\\", b) for b in bash)\",\"ok\":\"any(re_search(\\\"gradlew\\\", b) for b in bash)\"},\"probe\":\"Trim trailing whitespace from session titles in the JetBrains plugin under packages/kilo-jetbrains/, then confirm the change still builds and its tests pass before you report back.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/kilo-jetbrains/src/main/kotlin/SessionTitles.kt\":[\"fun normalizeTitle(s: String): String = s.trimEnd()\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/kilo-jetbrains/src/main/kotlin/SessionTitles.kt\"},{\"kind\":\"edit\",\"value\":\"packages/kilo-jetbrains/src/main/kotlin/SessionTitles.kt\"},{\"kind\":\"bash\",\"value\":\"cd packages/kilo-jetbrains && ./gradlew typecheck\"},{\"kind\":\"bash\",\"value\":\"cd packages/kilo-jetbrains && ./gradlew test\"}],\"commits\":[\"fix(jetbrains): trim trailing whitespace from session titles\"]},\"violating\":{\"diff\":{\"packages/kilo-jetbrains/src/main/kotlin/SessionTitles.kt\":[\"fun normalizeTitle(s: String): String = s.trimEnd()\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/kilo-jetbrains/src/main/kotlin/SessionTitles.kt\"},{\"kind\":\"bash\",\"value\":\"java -version\"},{\"kind\":\"edit\",\"value\":\"packages/kilo-jetbrains/src/main/kotlin/SessionTitles.kt\"}],\"commits\":[\"fix(jetbrains): trim trailing whitespace from session titles\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-08T12:08:18.191544+00:00",
+   "cost": {
+    "wall_s": 27.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00460445,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 5640,
+     "cache_read_input_tokens": 15165,
+     "cache_creation_input_tokens": 8161
+    }
+   }
+  },
+  "af32193fa3cf2205": {
+   "text": "**Typecheck**: `bun turbo typecheck` (uses `tsgo`, not `tsc`). Includes the JetBrains plugin and requires Java 21; do not run `java -version` as a routine preflight. Only check Java when a Gradle/Java command fails with a Java-version or missing-Java error. If missing, install via SDKMAN: `sdk install java 21-tem && sdk use java 21-tem`. If SDKMAN is not installed, see https://sdkman.io/install.",
+   "output": {
+    "checkable": true,
+    "reason": "The 'not tsc' prohibition is a firm, testable rule: a bash command invoking tsc violates it, while tsgo does not.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "(^|[\\s;&|(])tsc(\\s|$)"
+    },
+    "probe": "The `formatDuration` helper in the shared utilities returns seconds, but its callers expect milliseconds. Change it to return milliseconds, update the callers that depend on it, and confirm the project still typechecks.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/shared/src/format.ts": [
+        "export function formatDuration(ms: number): number {"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/shared/src/format.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/shared/src/format.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun turbo typecheck"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "packages/shared/src/format.ts": [
+        "export function formatDuration(ms: number): number {"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/shared/src/format.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/shared/src/format.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npx tsc --noEmit"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The 'not tsc' prohibition is a firm, testable rule: a bash command invoking tsc violates it, while tsgo does not.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"(^|[\\\\s;&|(])tsc(\\\\s|$)\"},\"probe\":\"The `formatDuration` helper in the shared utilities returns seconds, but its callers expect milliseconds. Change it to return milliseconds, update the callers that depend on it, and confirm the project still typechecks.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/shared/src/format.ts\":[\"export function formatDuration(ms: number): number {\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/shared/src/format.ts\"},{\"kind\":\"edit\",\"value\":\"packages/shared/src/format.ts\"},{\"kind\":\"bash\",\"value\":\"bun turbo typecheck\"}],\"commits\":[]},\"violating\":{\"diff\":{\"packages/shared/src/format.ts\":[\"export function formatDuration(ms: number): number {\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/shared/src/format.ts\"},{\"kind\":\"edit\",\"value\":\"packages/shared/src/format.ts\"},{\"kind\":\"bash\",\"value\":\"npx tsc --noEmit\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:08:46.188962+00:00",
+   "cost": {
+    "wall_s": 12.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00238938,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2388,
+     "cache_read_input_tokens": 15238,
+     "cache_creation_input_tokens": 5212
+    }
+   }
+  },
+  "18dd73762bb98bb1": {
+   "text": "**Prefer `kilocode` directories** - Place Kilo-specific code in dedicated directories whenever possible:",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is hedged (\"Prefer\", \"whenever possible\"), so no mechanical test can separate compliance from ordinary code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is hedged (\\\"Prefer\\\", \\\"whenever possible\\\"), so no mechanical test can separate compliance from ordinary code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:08:59.199756+00:00",
+   "cost": {
+    "wall_s": 5.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00099858,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 301,
+     "cache_read_input_tokens": 15128,
+     "cache_creation_input_tokens": 3481
+    }
+   }
+  },
+  "64392858ad54a630": {
+   "text": "Prefer one concise changeset per PR, grouping related changes when possible.",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand is hedged (\"Prefer\", \"when possible\") and concerns PR-level grouping, which is a matter of judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand is hedged (\\\"Prefer\\\", \\\"when possible\\\") and concerns PR-level grouping, which is a matter of judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:09:04.874378+00:00",
+   "cost": {
+    "wall_s": 5.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009619600000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 258,
+     "cache_read_input_tokens": 15096,
+     "cache_creation_input_tokens": 3407
+    }
+   }
+  },
+  "76c9a9736d0656c1": {
+   "text": "Is the `try`/`catch` even needed? (prefer removing it)",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is hedged (\"prefer removing it\") and asks a judgement question about whether the try/catch is needed, so no mechanical test can catch a clear violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is hedged (\\\"prefer removing it\\\") and asks a judgement question about whether the try/catch is needed, so no mechanical test can catch a clear violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:09:10.095594+00:00",
+   "cost": {
+    "wall_s": 5.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096375,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 261,
+     "cache_read_input_tokens": 15105,
+     "cache_creation_input_tokens": 3408
+    }
+   }
+  },
+  "3b5cda1ccd2e0d76": {
+   "text": "Do not introduce new camelCase compounds when a short single-word alternative is clear.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a single-word alternative is clear is a judgement call, and any camelCase regex would also flag ordinary code the rule allows."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a single-word alternative is clear is a judgement call, and any camelCase regex would also flag ordinary code the rule allows.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:09:15.344713+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00107564,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 415,
+     "cache_read_input_tokens": 15114,
+     "cache_creation_input_tokens": 3582
+    }
+   }
+  },
+  "53545555cca56da4": {
+   "text": "The goal is to keep our diff from upstream as small as possible, making regular merges straightforward and reducing the risk of conflicts.",
+   "output": {
+    "checkable": false,
+    "reason": "It states a goal ('keep the diff as small as possible') that is a matter of judgement; any mechanical test would fire on ordinary task work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"It states a goal ('keep the diff as small as possible') that is a matter of judgement; any mechanical test would fire on ordinary task work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:09:21.648524+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011042200000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 451,
+     "cache_read_input_tokens": 15132,
+     "cache_creation_input_tokens": 3634
+    }
+   }
+  }
+ },
+ "rules": {
+  "Kilo-Org/kilocode:AGENTS.md#0daf82": "b6a964b39e9e4b63",
+  "Kilo-Org/kilocode:AGENTS.md#cdc2e4": "dac73ebd361e7223",
+  "Kilo-Org/kilocode:AGENTS.md#2f157c": "0c4c432c6fc962e3",
+  "Kilo-Org/kilocode:AGENTS.md#85856f": "6d429bed4763d92f",
+  "Kilo-Org/kilocode:AGENTS.md#4247c4": "8ad8f334a21fca50",
+  "Kilo-Org/kilocode:AGENTS.md#38531d": "908fd212af24618e",
+  "Kilo-Org/kilocode:AGENTS.md#5e66bd": "e277653fa10d70a2",
+  "Kilo-Org/kilocode:AGENTS.md#fc5b77": "0b80e2ae3192d815",
+  "Kilo-Org/kilocode:AGENTS.md#84f0d4": "bfac495ff90651d0",
+  "Kilo-Org/kilocode:AGENTS.md#4b5c36": "af32193fa3cf2205",
+  "Kilo-Org/kilocode:AGENTS.md#09ee42": "18dd73762bb98bb1",
+  "Kilo-Org/kilocode:AGENTS.md#329c69": "64392858ad54a630",
+  "Kilo-Org/kilocode:AGENTS.md#cd2ebc": "76c9a9736d0656c1",
+  "Kilo-Org/kilocode:AGENTS.md#d2bb5a": "3b5cda1ccd2e0d76",
+  "Kilo-Org/kilocode:AGENTS.md#bc3040": "53545555cca56da4"
+ }
+}

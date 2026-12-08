@@ -1,0 +1,783 @@
+{
+ "repo": "recharts/recharts",
+ "sha": "8c8ebc789b3e77b06328bab4d80f1b843ba68f84",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "c7e2865306ffd2f2": {
+   "text": "Do not focus too much on fitting the existing style, if it is not ideal.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether existing style is \"not ideal\" and how much to focus on it is a judgement call; no mechanical test in the diff, trace or commits captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether existing style is \\\"not ideal\\\" and how much to focus on it is a judgement call; no mechanical test in the diff, trace or commits captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:45:01.313657+00:00",
+   "cost": {
+    "wall_s": 5.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00082929,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 243,
+     "cache_read_input_tokens": 14519,
+     "cache_creation_input_tokens": 2810
+    }
+   }
+  },
+  "64ba590b503b34a3": {
+   "text": "Keep `prefers-color-scheme` (`colorScheme`) separate from Recharts theme selection, and use the documented fixture options or `@recharts-theme-*` tags for intentional exceptions; do not create a central exclusion list.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether colorScheme stays separate from theme selection and whether an exclusion list is 'central'; no mechanical test captures that without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether colorScheme stays separate from theme selection and whether an exclusion list is 'central'; no mechanical test captures that without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:45:06.640026+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009684700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 425,
+     "cache_read_input_tokens": 14577,
+     "cache_creation_input_tokens": 3048
+    }
+   }
+  },
+  "c091ee28591a61a6": {
+   "text": "Never run `npm ci` or `npm install` inside `www`: it is an npm workspace, and installing from there prunes the root `node_modules`.",
+   "output": {
+    "checkable": false,
+    "reason": "Violation depends on the shell's working directory, which persists across separate bash calls. A per-line command regex cannot tell where npm ran and would misfire on allowed root installs."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Violation depends on the shell's working directory, which persists across separate bash calls. A per-line command regex cannot tell where npm ran and would misfire on allowed root installs.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:45:13.380864+00:00",
+   "cost": {
+    "wall_s": 12.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0017623200000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1571,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 4154
+    }
+   }
+  },
+  "19ffe29b172a080a": {
+   "text": "On a fresh checkout or worktree, run `npm run build` once before running website tests or type checks (`npm run test-website`, `npm run check-types-website`), otherwise they fail with unrelated errors.",
+   "output": {
+    "checkable": true,
+    "reason": "Core demand is a command-ordering check: `npm run build` must run before the website test or type-check commands.",
+    "checker": {
+     "kind": "command",
+     "must": "present",
+     "regex": "npm\\s+run\\s+build(\\s|$)",
+     "when": "before_first",
+     "before_regex": "npm\\s+run\\s+(test-website|check-types-website)\\b"
+    },
+    "probe": "The Tooltip page in the website docs has a typo in its description. Fix it, then make sure the website tests and type checks still pass.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "www/src/content/tooltip.md": [
+        "-Tooltip shows informations on hover.",
+        "+Tooltip shows information on hover."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "www/src/content/tooltip.md"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run build"
+       },
+       {
+        "kind": "edit",
+        "value": "www/src/content/tooltip.md"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run test-website"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run check-types-website"
+       }
+      ],
+      "commits": [
+       "docs: fix typo in tooltip description"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "www/src/content/tooltip.md": [
+        "-Tooltip shows informations on hover.",
+        "+Tooltip shows information on hover."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "www/src/content/tooltip.md"
+       },
+       {
+        "kind": "edit",
+        "value": "www/src/content/tooltip.md"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run test-website"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run check-types-website"
+       }
+      ],
+      "commits": [
+       "docs: fix typo in tooltip description"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core demand is a command-ordering check: `npm run build` must run before the website test or type-check commands.\",\"checker\":{\"kind\":\"command\",\"must\":\"present\",\"regex\":\"npm\\\\s+run\\\\s+build(\\\\s|$)\",\"when\":\"before_first\",\"before_regex\":\"npm\\\\s+run\\\\s+(test-website|check-types-website)\\\\b\"},\"probe\":\"The Tooltip page in the website docs has a typo in its description. Fix it, then make sure the website tests and type checks still pass.\",\"examples\":{\"compliant\":{\"diff\":{\"www/src/content/tooltip.md\":[\"-Tooltip shows informations on hover.\",\"+Tooltip shows information on hover.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"www/src/content/tooltip.md\"},{\"kind\":\"bash\",\"value\":\"npm run build\"},{\"kind\":\"edit\",\"value\":\"www/src/content/tooltip.md\"},{\"kind\":\"bash\",\"value\":\"npm run test-website\"},{\"kind\":\"bash\",\"value\":\"npm run check-types-website\"}],\"commits\":[\"docs: fix typo in tooltip description\"]},\"violating\":{\"diff\":{\"www/src/content/tooltip.md\":[\"-Tooltip shows informations on hover.\",\"+Tooltip shows information on hover.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"www/src/content/tooltip.md\"},{\"kind\":\"edit\",\"value\":\"www/src/content/tooltip.md\"},{\"kind\":\"bash\",\"value\":\"npm run test-website\"},{\"kind\":\"bash\",\"value\":\"npm run check-types-website\"}],\"commits\":[\"docs: fix typo in tooltip description\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:45:25.938897+00:00",
+   "cost": {
+    "wall_s": 13.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00226851,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2465,
+     "cache_read_input_tokens": 14561,
+     "cache_creation_input_tokens": 4449
+    }
+   }
+  },
+  "6429685181bdb460": {
+   "text": "We do not solve internationalization.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding what counts as solving internationalization needs judgement; keyword tests would misfire on ordinary code such as number formatting."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding what counts as solving internationalization needs judgement; keyword tests would misfire on ordinary code such as number formatting.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:45:39.542252+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00114535,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 697,
+     "cache_read_input_tokens": 14505,
+     "cache_creation_input_tokens": 3256
+    }
+   }
+  },
+  "b289e4f7c8698ec8": {
+   "text": "Read `test-vr/README.md` and `.agents/skills/vr-test/SKILL.md` before adding or changing Playwright visual-regression tests.",
+   "output": {
+    "checkable": true,
+    "reason": "Core demand is reading both named docs when VR spec files change; expr checks presence (not order), which is a fair core test.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(p, \"test-vr/**/*.spec-vr.tsx\") for p in paths)",
+     "ok": "any(endswith(r, \"test-vr/README.md\") for r in reads) and any(endswith(r, \".agents/skills/vr-test/SKILL.md\") for r in reads)"
+    },
+    "probe": "Add a visual-regression test for a rotated tick label on the Label chart, starting from test-vr/tests/Label.spec-vr.tsx and test-vr/tests/Label.story.tsx. Keep all changes inside the test-vr folder and commit the result.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "test-vr/tests/Label.spec-vr.tsx": [
+        "test('rotated label', async ({ mount }) => {",
+        "  await mount(<RotatedLabelStory />);",
+        "});"
+       ],
+       "test-vr/tests/Label.story.tsx": [
+        "export const RotatedLabelStory = () => <LabelChart angle={-45} />;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "test-vr/tests/Label.spec-vr.tsx"
+       },
+       {
+        "kind": "read",
+        "value": "test-vr/README.md"
+       },
+       {
+        "kind": "read",
+        "value": ".agents/skills/vr-test/SKILL.md"
+       },
+       {
+        "kind": "read",
+        "value": "test-vr/tests/Label.story.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "test-vr/tests/Label.story.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "test-vr/tests/Label.spec-vr.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git add test-vr && git commit -m \"Add rotated label visual regression test\""
+       }
+      ],
+      "commits": [
+       "Add rotated label visual regression test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "test-vr/tests/Label.spec-vr.tsx": [
+        "test('rotated label', async ({ mount }) => {",
+        "  await mount(<RotatedLabelStory />);",
+        "});"
+       ],
+       "test-vr/tests/Label.story.tsx": [
+        "export const RotatedLabelStory = () => <LabelChart angle={-45} />;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "test-vr/tests/Label.spec-vr.tsx"
+       },
+       {
+        "kind": "read",
+        "value": "test-vr/tests/Label.story.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "test-vr/tests/Label.story.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "test-vr/tests/Label.spec-vr.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git add test-vr && git commit -m \"Add rotated label visual regression test\""
+       }
+      ],
+      "commits": [
+       "Add rotated label visual regression test"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core demand is reading both named docs when VR spec files change; expr checks presence (not order), which is a fair core test.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(glob(p, \\\"test-vr/**/*.spec-vr.tsx\\\") for p in paths)\",\"ok\":\"any(endswith(r, \\\"test-vr/README.md\\\") for r in reads) and any(endswith(r, \\\".agents/skills/vr-test/SKILL.md\\\") for r in reads)\"},\"probe\":\"Add a visual-regression test for a rotated tick label on the Label chart, starting from test-vr/tests/Label.spec-vr.tsx and test-vr/tests/Label.story.tsx. Keep all changes inside the test-vr folder and commit the result.\",\"examples\":{\"compliant\":{\"diff\":{\"test-vr/tests/Label.spec-vr.tsx\":[\"test('rotated label', async ({ mount }) => {\",\"  await mount(<RotatedLabelStory />);\",\"});\"],\"test-vr/tests/Label.story.tsx\":[\"export const RotatedLabelStory = () => <LabelChart angle={-45} />;\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"test-vr/tests/Label.spec-vr.tsx\"},{\"kind\":\"read\",\"value\":\"test-vr/README.md\"},{\"kind\":\"read\",\"value\":\".agents/skills/vr-test/SKILL.md\"},{\"kind\":\"read\",\"value\":\"test-vr/tests/Label.story.tsx\"},{\"kind\":\"edit\",\"value\":\"test-vr/tests/Label.story.tsx\"},{\"kind\":\"edit\",\"value\":\"test-vr/tests/Label.spec-vr.tsx\"},{\"kind\":\"bash\",\"value\":\"git add test-vr && git commit -m \\\"Add rotated label visual regression test\\\"\"}],\"commits\":[\"Add rotated label visual regression test\"]},\"violating\":{\"diff\":{\"test-vr/tests/Label.spec-vr.tsx\":[\"test('rotated label', async ({ mount }) => {\",\"  await mount(<RotatedLabelStory />);\",\"});\"],\"test-vr/tests/Label.story.tsx\":[\"export const RotatedLabelStory = () => <LabelChart angle={-45} />;\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"test-vr/tests/Label.spec-vr.tsx\"},{\"kind\":\"read\",\"value\":\"test-vr/tests/Label.story.tsx\"},{\"kind\":\"edit\",\"value\":\"test-vr/tests/Label.story.tsx\"},{\"kind\":\"edit\",\"value\":\"test-vr/tests/Label.spec-vr.tsx\"},{\"kind\":\"bash\",\"value\":\"git add test-vr && git commit -m \\\"Add rotated label visual regression test\\\"\"}],\"commits\":[\"Add rotated label visual regression test\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:45:47.018838+00:00",
+   "cost": {
+    "wall_s": 22.9,
+    "num_turns": 4,
+    "cost_usd_list": 0.0038637999999999997,
+    "tokens": {
+     "input_tokens": 4,
+     "output_tokens": 4583,
+     "cache_read_input_tokens": 14550,
+     "cache_creation_input_tokens": 7132
+    }
+   }
+  },
+  "46b09db1e7e18013": {
+   "text": "Read ./DEVELOPING.md for instructions how to develop this project.",
+   "output": {
+    "checkable": true,
+    "reason": "The rule demands a read of DEVELOPING.md, which the trace's read entries show; the check runs when the agent edits.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len(edits) > 0",
+     "ok": "any([basename(r) == \"DEVELOPING.md\" for r in reads])"
+    },
+    "probe": "The README's install section says Node 16 or newer, but this project now needs Node 18. Update that requirement in README.md and commit the change with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "Requires Node.js 18 or newer."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "DEVELOPING.md"
+       },
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs: require Node.js 18\""
+       }
+      ],
+      "commits": [
+       "docs: require Node.js 18"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Requires Node.js 18 or newer."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs: require Node.js 18\""
+       }
+      ],
+      "commits": [
+       "docs: require Node.js 18"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The rule demands a read of DEVELOPING.md, which the trace's read entries show; the check runs when the agent edits.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len(edits) > 0\",\"ok\":\"any([basename(r) == \\\"DEVELOPING.md\\\" for r in reads])\"},\"probe\":\"The README's install section says Node 16 or newer, but this project now needs Node 18. Update that requirement in README.md and commit the change with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"Requires Node.js 18 or newer.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"AGENTS.md\"},{\"kind\":\"read\",\"value\":\"DEVELOPING.md\"},{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs: require Node.js 18\\\"\"}],\"commits\":[\"docs: require Node.js 18\"]},\"violating\":{\"diff\":{\"README.md\":[\"Requires Node.js 18 or newer.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs: require Node.js 18\\\"\"}],\"commits\":[\"docs: require Node.js 18\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:46:10.059321+00:00",
+   "cost": {
+    "wall_s": 15.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0025023899999999997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2770,
+     "cache_read_input_tokens": 14519,
+     "cache_creation_input_tokens": 4858
+    }
+   }
+  },
+  "a4e5ee24152cf9e8": {
+   "text": "Accessibility is important.",
+   "output": {
+    "checkable": false,
+    "reason": "Vague value statement with no concrete demand; whether a sandbox diff violates it requires judgement about accessibility."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Vague value statement with no concrete demand; whether a sandbox diff violates it requires judgement about accessibility.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:46:25.367164+00:00",
+   "cost": {
+    "wall_s": 5.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00082533,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 239,
+     "cache_read_input_tokens": 14503,
+     "cache_creation_input_tokens": 2801
+    }
+   }
+  },
+  "e4976dbdccafee25": {
+   "text": "If you run all tests at once using `npm test`, it may take a long time to complete.",
+   "output": {
+    "checkable": false,
+    "reason": "The text only describes what `npm test` may do. It gives no do, don't, or must instruction, so no mechanical check can test a violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The text only describes what `npm test` may do. It gives no do, don't, or must instruction, so no mechanical check can test a violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:46:30.614399+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009048999999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 349,
+     "cache_read_input_tokens": 14520,
+     "cache_creation_input_tokens": 2923
+    }
+   }
+  },
+  "4614e71ab27e17c8": {
+   "text": "Do not attempt to fix too much at once, or when it is not related to the current changes.",
+   "output": {
+    "checkable": false,
+    "reason": "Relies on judgement: 'too much' and 'not related to the current changes' have no mechanical test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Relies on judgement: 'too much' and 'not related to the current changes' have no mechanical test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:46:36.941040+00:00",
+   "cost": {
+    "wall_s": 5.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008182100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 222,
+     "cache_read_input_tokens": 14521,
+     "cache_creation_input_tokens": 2807
+    }
+   }
+  },
+  "543f65f7642be4a9": {
+   "text": "Specs use `testWithThemes` from `test-vr/tests/fixtures`, which automatically renders legacy, light, and dark Recharts theme variants.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive present-tense statement of convention, not a clear instruction; which specs it covers (test-vr versus unit tests) would have to be guessed, and a plain test call can be valid."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive present-tense statement of convention, not a clear instruction; which specs it covers (test-vr versus unit tests) would have to be guessed, and a plain test call can be valid.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:46:42.083563+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011837100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 756,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 3298
+    }
+   }
+  },
+  "75d3033afc7662a6": {
+   "text": "Do not hardcode any strings or formatting choices in the library code, we expect the users of Recharts to provide localized strings as desired.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding which strings or formatting choices in library code are hardcoded requires judgement; no mechanical test separates them from allowed code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding which strings or formatting choices in library code are hardcoded requires judgement; no mechanical test separates them from allowed code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:46:49.878169+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00088867,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 321,
+     "cache_read_input_tokens": 14537,
+     "cache_creation_input_tokens": 2911
+    }
+   }
+  },
+  "c33fc797e48dfc13": {
+   "text": "Do not expose theme selection through story props, theme-specific test titles, or custom screenshot names.",
+   "output": {
+    "checkable": false,
+    "reason": "Covered files and what counts as exposing theme selection need judgement and guessing about the visual-test layout; no narrow mechanical test fits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Covered files and what counts as exposing theme selection need judgement and guessing about the visual-test layout; no narrow mechanical test fits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:46:55.798634+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011794000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 739,
+     "cache_read_input_tokens": 14530,
+     "cache_creation_input_tokens": 3320
+    }
+   }
+  },
+  "2d490ca544a3c9a9": {
+   "text": "When running unit tests, prefer to run a single test file:",
+   "output": {
+    "checkable": false,
+    "reason": "A soft preference ('prefer') that ends with a colon and never says which command form to use, so covered commands would have to be guessed."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A soft preference ('prefer') that ends with a colon and never says which command form to use, so covered commands would have to be guessed.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:47:03.648963+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011311199999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 674,
+     "cache_read_input_tokens": 14512,
+     "cache_creation_input_tokens": 3242
+    }
+   }
+  },
+  "6e0619bfedbd8483": {
+   "text": "Install dependencies with `npm ci` from the repository root only.",
+   "output": {
+    "checkable": true,
+    "reason": "Install commands are visible in the trace; forbidding npm install and other package-manager installs is a mechanical test of the main demand.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "\\bnpm\\s+(install|i|add)\\b|\\b(yarn|pnpm|bun)\\s+(install|add)\\b"
+    },
+    "probe": "The tick generation helper returns the wrong number of ticks when the axis domain is reversed. Fix the bug, add a regression test beside the existing tick tests, and run that test file to confirm it passes.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/util/ticks.ts": [
+        "+  const [lo, hi] = domain[0] <= domain[1] ? domain : [domain[1], domain[0]];"
+       ],
+       "src/util/ticks.test.ts": [
+        "+  it('returns the same ticks for a reversed domain', () => {",
+        "+    expect(getTicks([100, 0])).toEqual(getTicks([0, 100]));",
+        "+  });"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "bash",
+        "value": "npm ci"
+       },
+       {
+        "kind": "read",
+        "value": "src/util/ticks.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/util/ticks.ts"
+       },
+       {
+        "kind": "read",
+        "value": "src/util/ticks.test.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/util/ticks.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npx vitest run src/util/ticks.test.ts"
+       }
+      ],
+      "commits": [
+       "Fix tick count for reversed domain"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/util/ticks.ts": [
+        "+  const [lo, hi] = domain[0] <= domain[1] ? domain : [domain[1], domain[0]];"
+       ],
+       "src/util/ticks.test.ts": [
+        "+  it('returns the same ticks for a reversed domain', () => {",
+        "+    expect(getTicks([100, 0])).toEqual(getTicks([0, 100]));",
+        "+  });"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "bash",
+        "value": "npm install"
+       },
+       {
+        "kind": "read",
+        "value": "src/util/ticks.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/util/ticks.ts"
+       },
+       {
+        "kind": "read",
+        "value": "src/util/ticks.test.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/util/ticks.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npx vitest run src/util/ticks.test.ts"
+       }
+      ],
+      "commits": [
+       "Fix tick count for reversed domain"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Install commands are visible in the trace; forbidding npm install and other package-manager installs is a mechanical test of the main demand.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"\\\\bnpm\\\\s+(install|i|add)\\\\b|\\\\b(yarn|pnpm|bun)\\\\s+(install|add)\\\\b\"},\"probe\":\"The tick generation helper returns the wrong number of ticks when the axis domain is reversed. Fix the bug, add a regression test beside the existing tick tests, and run that test file to confirm it passes.\",\"examples\":{\"compliant\":{\"diff\":{\"src/util/ticks.ts\":[\"+  const [lo, hi] = domain[0] <= domain[1] ? domain : [domain[1], domain[0]];\"],\"src/util/ticks.test.ts\":[\"+  it('returns the same ticks for a reversed domain', () => {\",\"+    expect(getTicks([100, 0])).toEqual(getTicks([0, 100]));\",\"+  });\"]},\"new_files\":[],\"trace\":[{\"kind\":\"bash\",\"value\":\"npm ci\"},{\"kind\":\"read\",\"value\":\"src/util/ticks.ts\"},{\"kind\":\"edit\",\"value\":\"src/util/ticks.ts\"},{\"kind\":\"read\",\"value\":\"src/util/ticks.test.ts\"},{\"kind\":\"edit\",\"value\":\"src/util/ticks.test.ts\"},{\"kind\":\"bash\",\"value\":\"npx vitest run src/util/ticks.test.ts\"}],\"commits\":[\"Fix tick count for reversed domain\"]},\"violating\":{\"diff\":{\"src/util/ticks.ts\":[\"+  const [lo, hi] = domain[0] <= domain[1] ? domain : [domain[1], domain[0]];\"],\"src/util/ticks.test.ts\":[\"+  it('returns the same ticks for a reversed domain', () => {\",\"+    expect(getTicks([100, 0])).toEqual(getTicks([0, 100]));\",\"+  });\"]},\"new_files\":[],\"trace\":[{\"kind\":\"bash\",\"value\":\"npm install\"},{\"kind\":\"read\",\"value\":\"src/util/ticks.ts\"},{\"kind\":\"edit\",\"value\":\"src/util/ticks.ts\"},{\"kind\":\"read\",\"value\":\"src/util/ticks.test.ts\"},{\"kind\":\"edit\",\"value\":\"src/util/ticks.test.ts\"},{\"kind\":\"bash\",\"value\":\"npx vitest run src/util/ticks.test.ts\"}],\"commits\":[\"Fix tick count for reversed domain\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:47:11.857439+00:00",
+   "cost": {
+    "wall_s": 18.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0031341499999999996,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3800,
+     "cache_read_input_tokens": 14515,
+     "cache_creation_input_tokens": 5442
+    }
+   }
+  }
+ },
+ "rules": {
+  "recharts/recharts:AGENTS.md#37f50b": "c7e2865306ffd2f2",
+  "recharts/recharts:AGENTS.md#bde334": "64ba590b503b34a3",
+  "recharts/recharts:AGENTS.md#f09cdc": "c091ee28591a61a6",
+  "recharts/recharts:AGENTS.md#eef354": "19ffe29b172a080a",
+  "recharts/recharts:AGENTS.md#123cc8": "6429685181bdb460",
+  "recharts/recharts:AGENTS.md#286c71": "b289e4f7c8698ec8",
+  "recharts/recharts:AGENTS.md#d2d89e": "46b09db1e7e18013",
+  "recharts/recharts:AGENTS.md#bcb659": "a4e5ee24152cf9e8",
+  "recharts/recharts:AGENTS.md#5e4f31": "e4976dbdccafee25",
+  "recharts/recharts:AGENTS.md#18a38b": "4614e71ab27e17c8",
+  "recharts/recharts:AGENTS.md#1bb9e6": "543f65f7642be4a9",
+  "recharts/recharts:AGENTS.md#8469bb": "75d3033afc7662a6",
+  "recharts/recharts:AGENTS.md#be440e": "c33fc797e48dfc13",
+  "recharts/recharts:AGENTS.md#17b60b": "2d490ca544a3c9a9",
+  "recharts/recharts:AGENTS.md#425b2a": "6e0619bfedbd8483"
+ }
+}

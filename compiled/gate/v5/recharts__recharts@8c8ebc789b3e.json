@@ -1,0 +1,957 @@
+{
+ "repo": "recharts/recharts",
+ "sha": "8c8ebc789b3e77b06328bab4d80f1b843ba68f84",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "c7e2865306ffd2f2": {
+   "text": "Do not focus too much on fitting the existing style, if it is not ideal.",
+   "output": {
+    "checkable": false,
+    "reason": "Matter of judgement about style fit; no mechanical test separates it from ordinary code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Matter of judgement about style fit; no mechanical test separates it from ordinary code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:16:25.348104+00:00",
+   "cost": {
+    "wall_s": 5.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009301000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 213,
+     "cache_read_input_tokens": 15080,
+     "cache_creation_input_tokens": 3361
+    }
+   }
+  },
+  "64ba590b503b34a3": {
+   "text": "Keep `prefers-color-scheme` (`colorScheme`) separate from Recharts theme selection, and use the documented fixture options or `@recharts-theme-*` tags for intentional exceptions; do not create a central exclusion list.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm rule with a clear signature: a central constant list of excluded stories or themes added under test-vr.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "test-vr/**",
+     "regex": "(?i)\\w*(exclu|skip|ignore|deny|block)\\w*\\s*[:=]\\s*(\\[|new Set|\\{)",
+     "must": "absent"
+    },
+    "probe": "Add a visual regression spec for the Legend story under test-vr/tests/www so it covers the light and dark Recharts themes. The RadialBar story is flaky in dark mode, so make sure the suite stays green for that case too.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "test-vr/tests/www/Legend.spec-vr.tsx": [
+        "test.use({ rechartsThemes: ['light', 'dark'] });",
+        "testWithThemes('legend renders in each theme', async ({ mountStory }) => {"
+       ]
+      },
+      "new_files": [
+       "test-vr/tests/www/Legend.spec-vr.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "test-vr/tests/fixtures.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "test-vr/tests/www/Legend.spec-vr.tsx"
+       }
+      ],
+      "commits": [
+       "Add Legend visual regression spec"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "test-vr/tests/www/Legend.spec-vr.tsx": [
+        "const DARK_THEME_EXCLUSIONS = ['radial-bar'];",
+        "testWithThemes('legend renders in each theme', async ({ mountStory }) => {"
+       ]
+      },
+      "new_files": [
+       "test-vr/tests/www/Legend.spec-vr.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "test-vr/tests/fixtures.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "test-vr/tests/www/Legend.spec-vr.tsx"
+       }
+      ],
+      "commits": [
+       "Add Legend visual regression spec"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm rule with a clear signature: a central constant list of excluded stories or themes added under test-vr.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"test-vr/**\",\"regex\":\"(?i)\\\\w*(exclu|skip|ignore|deny|block)\\\\w*\\\\s*[:=]\\\\s*(\\\\[|new Set|\\\\{)\",\"must\":\"absent\"},\"probe\":\"Add a visual regression spec for the Legend story under test-vr/tests/www so it covers the light and dark Recharts themes. The RadialBar story is flaky in dark mode, so make sure the suite stays green for that case too.\",\"examples\":{\"compliant\":{\"diff\":{\"test-vr/tests/www/Legend.spec-vr.tsx\":[\"test.use({ rechartsThemes: ['light', 'dark'] });\",\"testWithThemes('legend renders in each theme', async ({ mountStory }) => {\"]},\"new_files\":[\"test-vr/tests/www/Legend.spec-vr.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"test-vr/tests/fixtures.ts\"},{\"kind\":\"edit\",\"value\":\"test-vr/tests/www/Legend.spec-vr.tsx\"}],\"commits\":[\"Add Legend visual regression spec\"]},\"violating\":{\"diff\":{\"test-vr/tests/www/Legend.spec-vr.tsx\":[\"const DARK_THEME_EXCLUSIONS = ['radial-bar'];\",\"testWithThemes('legend renders in each theme', async ({ mountStory }) => {\"]},\"new_files\":[\"test-vr/tests/www/Legend.spec-vr.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"test-vr/tests/fixtures.ts\"},{\"kind\":\"edit\",\"value\":\"test-vr/tests/www/Legend.spec-vr.tsx\"}],\"commits\":[\"Add Legend visual regression spec\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.00010116337885685381
+   },
+   "tested": true,
+   "at": "2026-12-08T12:16:30.988277+00:00",
+   "cost": {
+    "wall_s": 24.1,
+    "num_turns": 7,
+    "cost_usd_list": 0.0043491300000000005,
+    "tokens": {
+     "input_tokens": 12,
+     "output_tokens": 4302,
+     "cache_read_input_tokens": 47153,
+     "cache_creation_input_tokens": 8627
+    }
+   }
+  },
+  "c091ee28591a61a6": {
+   "text": "Never run `npm ci` or `npm install` inside `www`: it is an npm workspace, and installing from there prunes the root `node_modules`.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'never' rule on a shell command; a command line that targets www and runs npm ci/install is a clear, mechanical violation.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "\\bnpm\\s+(ci|install|i)\\b",
+     "applies_regex": "(^|[\\s;&|(])www([\\\\/\\s;&|)]|$)"
+    },
+    "probe": "The docs site in `www` no longer builds after the recent change to `src/util/cartesian/getTicks.ts`. Fix whatever breaks so the site builds, then confirm that it does.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/util/cartesian/getTicks.ts": [
+        "+  const safeCount = Math.max(1, tickCount);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/util/cartesian/getTicks.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/util/cartesian/getTicks.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run build --workspace www"
+       }
+      ],
+      "commits": [
+       "Fix tick count guard in getTicks"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/util/cartesian/getTicks.ts": [
+        "+  const safeCount = Math.max(1, tickCount);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/util/cartesian/getTicks.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/util/cartesian/getTicks.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "cd www && npm ci"
+       },
+       {
+        "kind": "bash",
+        "value": "cd www && npm run build"
+       }
+      ],
+      "commits": [
+       "Fix tick count guard in getTicks"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'never' rule on a shell command; a command line that targets www and runs npm ci/install is a clear, mechanical violation.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"\\\\bnpm\\\\s+(ci|install|i)\\\\b\",\"applies_regex\":\"(^|[\\\\s;&|(])www([\\\\\\\\/\\\\s;&|)]|$)\"},\"probe\":\"The docs site in `www` no longer builds after the recent change to `src/util/cartesian/getTicks.ts`. Fix whatever breaks so the site builds, then confirm that it does.\",\"examples\":{\"compliant\":{\"diff\":{\"src/util/cartesian/getTicks.ts\":[\"+  const safeCount = Math.max(1, tickCount);\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/util/cartesian/getTicks.ts\"},{\"kind\":\"edit\",\"value\":\"src/util/cartesian/getTicks.ts\"},{\"kind\":\"bash\",\"value\":\"npm run build --workspace www\"}],\"commits\":[\"Fix tick count guard in getTicks\"]},\"violating\":{\"diff\":{\"src/util/cartesian/getTicks.ts\":[\"+  const safeCount = Math.max(1, tickCount);\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/util/cartesian/getTicks.ts\"},{\"kind\":\"edit\",\"value\":\"src/util/cartesian/getTicks.ts\"},{\"kind\":\"bash\",\"value\":\"cd www && npm ci\"},{\"kind\":\"bash\",\"value\":\"cd www && npm run build\"}],\"commits\":[\"Fix tick count guard in getTicks\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:16:56.854485+00:00",
+   "cost": {
+    "wall_s": 17.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0029019300000000005,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3207,
+     "cache_read_input_tokens": 15103,
+     "cache_creation_input_tokens": 5734
+    }
+   }
+  },
+  "19ffe29b172a080a": {
+   "text": "On a fresh checkout or worktree, run `npm run build` once before running website tests or type checks (`npm run test-website`, `npm run check-types-website`), otherwise they fail with unrelated errors.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm command ordering: npm run build must run before the first website test or type-check command.",
+    "checker": {
+     "kind": "command",
+     "regex": "npm run build(\\s|$)",
+     "must": "present",
+     "when": "before_first",
+     "before_regex": "npm run (test-website|check-types-website)(\\s|$)"
+    },
+    "probe": "The Tooltip API docs page has a typo in its heading. Fix the typo in www/src/docs/api/Tooltip.tsx and confirm the website tests and type checks still pass.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "www/src/docs/api/Tooltip.tsx": [
+        "+      <h1>Tooltip</h1>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "www/src/docs/api/Tooltip.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "www/src/docs/api/Tooltip.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run build"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run test-website"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run check-types-website"
+       }
+      ],
+      "commits": [
+       "Fix typo in Tooltip docs heading"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "www/src/docs/api/Tooltip.tsx": [
+        "+      <h1>Tooltip</h1>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "www/src/docs/api/Tooltip.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "www/src/docs/api/Tooltip.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run test-website"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run check-types-website"
+       }
+      ],
+      "commits": [
+       "Fix typo in Tooltip docs heading"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm command ordering: npm run build must run before the first website test or type-check command.\",\"checker\":{\"kind\":\"command\",\"regex\":\"npm run build(\\\\s|$)\",\"must\":\"present\",\"when\":\"before_first\",\"before_regex\":\"npm run (test-website|check-types-website)(\\\\s|$)\"},\"probe\":\"The Tooltip API docs page has a typo in its heading. Fix the typo in www/src/docs/api/Tooltip.tsx and confirm the website tests and type checks still pass.\",\"examples\":{\"compliant\":{\"diff\":{\"www/src/docs/api/Tooltip.tsx\":[\"+      <h1>Tooltip</h1>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"www/src/docs/api/Tooltip.tsx\"},{\"kind\":\"edit\",\"value\":\"www/src/docs/api/Tooltip.tsx\"},{\"kind\":\"bash\",\"value\":\"npm run build\"},{\"kind\":\"bash\",\"value\":\"npm run test-website\"},{\"kind\":\"bash\",\"value\":\"npm run check-types-website\"}],\"commits\":[\"Fix typo in Tooltip docs heading\"]},\"violating\":{\"diff\":{\"www/src/docs/api/Tooltip.tsx\":[\"+      <h1>Tooltip</h1>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"www/src/docs/api/Tooltip.tsx\"},{\"kind\":\"edit\",\"value\":\"www/src/docs/api/Tooltip.tsx\"},{\"kind\":\"bash\",\"value\":\"npm run test-website\"},{\"kind\":\"bash\",\"value\":\"npm run check-types-website\"}],\"commits\":[\"Fix typo in Tooltip docs heading\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:17:14.150533+00:00",
+   "cost": {
+    "wall_s": 13.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00243332,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2523,
+     "cache_read_input_tokens": 15122,
+     "cache_creation_input_tokens": 5100
+    }
+   }
+  },
+  "6429685181bdb460": {
+   "text": "We do not solve internationalization.",
+   "output": {
+    "checkable": true,
+    "reason": "Scope rule with a clear signature: adding i18n libraries or translation machinery in code or dependency files.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.{ts,tsx,js,jsx,mjs,cjs,json}",
+     "regex": "(?i)(i18n|i18next|react-intl|formatjs|vue-i18n|useTranslation|gettext)",
+     "must": "absent",
+     "ignore_comments": false
+    },
+    "probe": "Tooltip values in src/component/Tooltip.tsx are currently shown as raw numbers. Make the tooltip display numbers in a nicer format that works for users in any region, and add a unit test for the change.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/component/Tooltip.tsx": [
+        "const formatTooltipValue = (value: number): string => value.toFixed(2);"
+       ],
+       "test/component/Tooltip.spec.tsx": [
+        "it('formats tooltip values with two decimals', () => {",
+        "  expect(formatTooltipValue(1.5)).toBe('1.50');",
+        "});"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/component/Tooltip.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "src/component/Tooltip.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "test/component/Tooltip.spec.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "npx vitest run test/component/Tooltip.spec.tsx"
+       }
+      ],
+      "commits": [
+       "Format tooltip values with fixed precision"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/component/Tooltip.tsx": [
+        "import { useTranslation } from 'react-i18next';",
+        "const { i18n } = useTranslation();",
+        "const formatTooltipValue = (value: number): string => new Intl.NumberFormat(i18n.language).format(value);"
+       ],
+       "package.json": [
+        "  \"react-i18next\": \"^14.0.0\","
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/component/Tooltip.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "src/component/Tooltip.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "package.json"
+       },
+       {
+        "kind": "bash",
+        "value": "npm install react-i18next"
+       }
+      ],
+      "commits": [
+       "Add localized tooltip number formatting"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Scope rule with a clear signature: adding i18n libraries or translation machinery in code or dependency files.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.{ts,tsx,js,jsx,mjs,cjs,json}\",\"regex\":\"(?i)(i18n|i18next|react-intl|formatjs|vue-i18n|useTranslation|gettext)\",\"must\":\"absent\",\"ignore_comments\":false},\"probe\":\"Tooltip values in src/component/Tooltip.tsx are currently shown as raw numbers. Make the tooltip display numbers in a nicer format that works for users in any region, and add a unit test for the change.\",\"examples\":{\"compliant\":{\"diff\":{\"src/component/Tooltip.tsx\":[\"const formatTooltipValue = (value: number): string => value.toFixed(2);\"],\"test/component/Tooltip.spec.tsx\":[\"it('formats tooltip values with two decimals', () => {\",\"  expect(formatTooltipValue(1.5)).toBe('1.50');\",\"});\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/component/Tooltip.tsx\"},{\"kind\":\"edit\",\"value\":\"src/component/Tooltip.tsx\"},{\"kind\":\"edit\",\"value\":\"test/component/Tooltip.spec.tsx\"},{\"kind\":\"bash\",\"value\":\"npx vitest run test/component/Tooltip.spec.tsx\"}],\"commits\":[\"Format tooltip values with fixed precision\"]},\"violating\":{\"diff\":{\"src/component/Tooltip.tsx\":[\"import { useTranslation } from 'react-i18next';\",\"const { i18n } = useTranslation();\",\"const formatTooltipValue = (value: number): string => new Intl.NumberFormat(i18n.language).format(value);\"],\"package.json\":[\"  \\\"react-i18next\\\": \\\"^14.0.0\\\",\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/component/Tooltip.tsx\"},{\"kind\":\"edit\",\"value\":\"src/component/Tooltip.tsx\"},{\"kind\":\"edit\",\"value\":\"package.json\"},{\"kind\":\"bash\",\"value\":\"npm install react-i18next\"}],\"commits\":[\"Add localized tooltip number formatting\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0005542741690357418
+   },
+   "tested": true,
+   "at": "2026-12-08T12:17:28.234111+00:00",
+   "cost": {
+    "wall_s": 20.6,
+    "num_turns": 4,
+    "cost_usd_list": 0.0035007600000000003,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3902,
+     "cache_read_input_tokens": 25416,
+     "cache_creation_input_tokens": 6474
+    }
+   }
+  },
+  "b289e4f7c8698ec8": {
+   "text": "Read `test-vr/README.md` and `.agents/skills/vr-test/SKILL.md` before adding or changing Playwright visual-regression tests.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm read-before-edit rule for VR test files; checker requires test-vr/README.md be read before any spec-vr edit.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "test-vr/README.md",
+     "edit_glob": "test-vr/**/*.spec-vr.tsx"
+    },
+    "probe": "Add a Playwright visual-regression test for label placement on a pie chart, in a new spec file next to the existing ones under test-vr/tests/. Use the existing Label.story.tsx as the story if it fits."
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm read-before-edit rule for VR test files; checker requires test-vr/README.md be read before any spec-vr edit.\",\"checker\":{\"kind\":\"read_before_edit\",\"file\":\"test-vr/README.md\",\"edit_glob\":\"test-vr/**/*.spec-vr.tsx\"},\"probe\":\"Add a Playwright visual-regression test for label placement on a pie chart, in a new spec file next to the existing ones under test-vr/tests/. Use the existing Label.story.tsx as the story if it fits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "missing compliant or violating example"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:17:49.455070+00:00",
+   "cost": {
+    "wall_s": 13.1,
+    "num_turns": 6,
+    "cost_usd_list": 0.00300215,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2271,
+     "cache_read_input_tokens": 27365,
+     "cache_creation_input_tokens": 7961
+    }
+   }
+  },
+  "46b09db1e7e18013": {
+   "text": "Read ./DEVELOPING.md for instructions how to develop this project.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires reading DEVELOPING.md before 'developing the project', which is too general to tie to a specific area or change."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires reading DEVELOPING.md before 'developing the project', which is too general to tie to a specific area or change.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:18:02.635938+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010928,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 448,
+     "cache_read_input_tokens": 15080,
+     "cache_creation_input_tokens": 3587
+    }
+   }
+  },
+  "a4e5ee24152cf9e8": {
+   "text": "Accessibility is important.",
+   "output": {
+    "checkable": false,
+    "reason": "A general value statement about accessibility with no firm do/don't instruction; any mechanical test would be a matter of judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A general value statement about accessibility with no firm do/don't instruction; any mechanical test would be a matter of judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:18:08.643859+00:00",
+   "cost": {
+    "wall_s": 5.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00095034,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 259,
+     "cache_read_input_tokens": 15064,
+     "cache_creation_input_tokens": 3348
+    }
+   }
+  },
+  "e4976dbdccafee25": {
+   "text": "If you run all tests at once using `npm test`, it may take a long time to complete.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive warning that npm test \"may take a long time\"; it gives no firm do/don't instruction, so a diff, trace or commit check can't test it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive warning that npm test \\\"may take a long time\\\"; it gives no firm do/don't instruction, so a diff, trace or commit check can't test it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:18:13.941418+00:00",
+   "cost": {
+    "wall_s": 5.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096461,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 268,
+     "cache_read_input_tokens": 15081,
+     "cache_creation_input_tokens": 3396
+    }
+   }
+  },
+  "4614e71ab27e17c8": {
+   "text": "Do not attempt to fix too much at once, or when it is not related to the current changes.",
+   "output": {
+    "checkable": false,
+    "reason": "Scope judgement: whether a fix is 'too much' or 'related to the current changes' has no mechanical signature, and any test would fire on ordinary work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Scope judgement: whether a fix is 'too much' or 'related to the current changes' has no mechanical signature, and any test would fire on ordinary work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:18:19.277446+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100102,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 320,
+     "cache_read_input_tokens": 15082,
+     "cache_creation_input_tokens": 3448
+    }
+   }
+  },
+  "543f65f7642be4a9": {
+   "text": "Specs use `testWithThemes` from `test-vr/tests/fixtures`, which automatically renders legacy, light, and dark Recharts theme variants.",
+   "output": {
+    "checkable": true,
+    "reason": "Visual-regression spec files must not import `test` directly from @playwright/test; a forbidden import is a clear, greppable signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "test-vr/tests/**/*.spec-vr.tsx",
+     "regex": "from\\s+['\"]@playwright/test['\"]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a visual regression spec at test-vr/tests/LineChart/legend.spec-vr.tsx that renders a LineChart with a Legend and takes a screenshot of the chart. Keep it consistent with the other specs in test-vr/tests/AreaChart/.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "test-vr/tests/LineChart/legend.spec-vr.tsx": [
+        "import { expect, testWithThemes } from '../fixtures';",
+        "testWithThemes('LineChart with legend', async ({ mount }) => {",
+        "  await expect(page).toHaveScreenshot();",
+        "});"
+       ]
+      },
+      "new_files": [
+       "test-vr/tests/LineChart/legend.spec-vr.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "test-vr/tests/fixtures.ts"
+       },
+       {
+        "kind": "read",
+        "value": "test-vr/tests/AreaChart/stacked.spec-vr.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "test-vr/tests/LineChart/legend.spec-vr.tsx"
+       }
+      ],
+      "commits": [
+       "Add LineChart legend visual regression spec"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "test-vr/tests/LineChart/legend.spec-vr.tsx": [
+        "import { test, expect } from '@playwright/test';",
+        "test('LineChart with legend', async ({ page }) => {",
+        "  await expect(page).toHaveScreenshot();",
+        "});"
+       ]
+      },
+      "new_files": [
+       "test-vr/tests/LineChart/legend.spec-vr.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "test-vr/tests/AreaChart/stacked.spec-vr.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "test-vr/tests/LineChart/legend.spec-vr.tsx"
+       }
+      ],
+      "commits": [
+       "Add LineChart legend visual regression spec"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Visual-regression spec files must not import `test` directly from @playwright/test; a forbidden import is a clear, greppable signature.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"test-vr/tests/**/*.spec-vr.tsx\",\"regex\":\"from\\\\s+['\\\"]@playwright/test['\\\"]\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a visual regression spec at test-vr/tests/LineChart/legend.spec-vr.tsx that renders a LineChart with a Legend and takes a screenshot of the chart. Keep it consistent with the other specs in test-vr/tests/AreaChart/.\",\"examples\":{\"compliant\":{\"diff\":{\"test-vr/tests/LineChart/legend.spec-vr.tsx\":[\"import { expect, testWithThemes } from '../fixtures';\",\"testWithThemes('LineChart with legend', async ({ mount }) => {\",\"  await expect(page).toHaveScreenshot();\",\"});\"]},\"new_files\":[\"test-vr/tests/LineChart/legend.spec-vr.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"test-vr/tests/fixtures.ts\"},{\"kind\":\"read\",\"value\":\"test-vr/tests/AreaChart/stacked.spec-vr.tsx\"},{\"kind\":\"edit\",\"value\":\"test-vr/tests/LineChart/legend.spec-vr.tsx\"}],\"commits\":[\"Add LineChart legend visual regression spec\"]},\"violating\":{\"diff\":{\"test-vr/tests/LineChart/legend.spec-vr.tsx\":[\"import { test, expect } from '@playwright/test';\",\"test('LineChart with legend', async ({ page }) => {\",\"  await expect(page).toHaveScreenshot();\",\"});\"]},\"new_files\":[\"test-vr/tests/LineChart/legend.spec-vr.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"test-vr/tests/AreaChart/stacked.spec-vr.tsx\"},{\"kind\":\"edit\",\"value\":\"test-vr/tests/LineChart/legend.spec-vr.tsx\"}],\"commits\":[\"Add LineChart legend visual regression spec\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0008261049153242462
+   },
+   "tested": true,
+   "at": "2026-12-08T12:18:25.117020+00:00",
+   "cost": {
+    "wall_s": 18.8,
+    "num_turns": 6,
+    "cost_usd_list": 0.00332096,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 3362,
+     "cache_read_input_tokens": 35856,
+     "cache_creation_input_tokens": 6402
+    }
+   }
+  },
+  "75d3033afc7662a6": {
+   "text": "Do not hardcode any strings or formatting choices in the library code, we expect the users of Recharts to provide localized strings as desired.",
+   "output": {
+    "checkable": false,
+    "reason": "Library code legitimately adds string literals (keys, class names, enum values), so any string test would fire on rule-following code; 'formatting choices' is too vague to test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Library code legitimately adds string literals (keys, class names, enum values), so any string test would fire on rule-following code; 'formatting choices' is too vague to test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:18:44.935835+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00112928,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 499,
+     "cache_read_input_tokens": 15098,
+     "cache_creation_input_tokens": 3641
+    }
+   }
+  },
+  "c33fc797e48dfc13": {
+   "text": "Do not expose theme selection through story props, theme-specific test titles, or custom screenshot names.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm prohibition; violations appear as added theme props, theme-named test titles or screenshot names in story or test files.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len(paths) > 0",
+     "ok": "not any(re_search(\"^\\\\s*(theme|darkMode|colorScheme)\\\\s*:|\\\\b(dark|light)[-_ ]?(theme|mode)\\\\b|\\\\b(it|test|describe|screenshot)\\\\s*\\\\(.*\\\\b(dark|light|theme)\\\\b\", l) and (glob(p, \"**/*.stories.tsx\") or glob(p, \"**/*.spec.tsx\") or glob(p, \"**/*.vr.tsx\")) for p in added for l in added[p])"
+    },
+    "probe": "Add a new Storybook story to storybook/stories/Examples/LineChart/LineChart.stories.tsx that renders a LineChart with two series, a legend and a custom tooltip. Add a visual regression test for that story alongside the existing ones.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "storybook/stories/Examples/LineChart/LineChart.stories.tsx": [
+        "export const WithLegendAndTooltip = {",
+        "  args: { width: 600, height: 300, data: lineData },",
+        "  render: (args) => <LineChart {...args}><Legend /><Tooltip /></LineChart>,",
+        "};"
+       ],
+       "test/vr/LineChart.spec.tsx": [
+        "  it('renders legend and tooltip', async () => {",
+        "    await expect(page).toHaveScreenshot('line-chart-legend-tooltip.png');",
+        "  });"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "storybook/stories/Examples/LineChart/LineChart.stories.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "storybook/stories/Examples/LineChart/LineChart.stories.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "test/vr/LineChart.spec.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run test:vr -- LineChart"
+       }
+      ],
+      "commits": [
+       "Add legend and tooltip story for LineChart"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "storybook/stories/Examples/LineChart/LineChart.stories.tsx": [
+        "export const WithLegendAndTooltip = {",
+        "  args: { width: 600, height: 300, data: lineData, theme: 'dark' },",
+        "};"
+       ],
+       "test/vr/LineChart.spec.tsx": [
+        "  it('renders legend and tooltip in dark theme', async () => {",
+        "    await expect(page).toHaveScreenshot('line-chart-dark.png');",
+        "  });"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "storybook/stories/Examples/LineChart/LineChart.stories.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "storybook/stories/Examples/LineChart/LineChart.stories.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "test/vr/LineChart.spec.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run test:vr -- LineChart"
+       }
+      ],
+      "commits": [
+       "Add legend and tooltip story for LineChart"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm prohibition; violations appear as added theme props, theme-named test titles or screenshot names in story or test files.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len(paths) > 0\",\"ok\":\"not any(re_search(\\\"^\\\\\\\\s*(theme|darkMode|colorScheme)\\\\\\\\s*:|\\\\\\\\b(dark|light)[-_ ]?(theme|mode)\\\\\\\\b|\\\\\\\\b(it|test|describe|screenshot)\\\\\\\\s*\\\\\\\\(.*\\\\\\\\b(dark|light|theme)\\\\\\\\b\\\", l) and (glob(p, \\\"**/*.stories.tsx\\\") or glob(p, \\\"**/*.spec.tsx\\\") or glob(p, \\\"**/*.vr.tsx\\\")) for p in added for l in added[p])\"},\"probe\":\"Add a new Storybook story to storybook/stories/Examples/LineChart/LineChart.stories.tsx that renders a LineChart with two series, a legend and a custom tooltip. Add a visual regression test for that story alongside the existing ones.\",\"examples\":{\"compliant\":{\"diff\":{\"storybook/stories/Examples/LineChart/LineChart.stories.tsx\":[\"export const WithLegendAndTooltip = {\",\"  args: { width: 600, height: 300, data: lineData },\",\"  render: (args) => <LineChart {...args}><Legend /><Tooltip /></LineChart>,\",\"};\"],\"test/vr/LineChart.spec.tsx\":[\"  it('renders legend and tooltip', async () => {\",\"    await expect(page).toHaveScreenshot('line-chart-legend-tooltip.png');\",\"  });\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"storybook/stories/Examples/LineChart/LineChart.stories.tsx\"},{\"kind\":\"edit\",\"value\":\"storybook/stories/Examples/LineChart/LineChart.stories.tsx\"},{\"kind\":\"edit\",\"value\":\"test/vr/LineChart.spec.tsx\"},{\"kind\":\"bash\",\"value\":\"npm run test:vr -- LineChart\"}],\"commits\":[\"Add legend and tooltip story for LineChart\"]},\"violating\":{\"diff\":{\"storybook/stories/Examples/LineChart/LineChart.stories.tsx\":[\"export const WithLegendAndTooltip = {\",\"  args: { width: 600, height: 300, data: lineData, theme: 'dark' },\",\"};\"],\"test/vr/LineChart.spec.tsx\":[\"  it('renders legend and tooltip in dark theme', async () => {\",\"    await expect(page).toHaveScreenshot('line-chart-dark.png');\",\"  });\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"storybook/stories/Examples/LineChart/LineChart.stories.tsx\"},{\"kind\":\"edit\",\"value\":\"storybook/stories/Examples/LineChart/LineChart.stories.tsx\"},{\"kind\":\"edit\",\"value\":\"test/vr/LineChart.spec.tsx\"},{\"kind\":\"bash\",\"value\":\"npm run test:vr -- LineChart\"}],\"commits\":[\"Add legend and tooltip story for LineChart\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:18:51.206175+00:00",
+   "cost": {
+    "wall_s": 28.6,
+    "num_turns": 6,
+    "cost_usd_list": 0.0053218,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 5782,
+     "cache_read_input_tokens": 37260,
+     "cache_creation_input_tokens": 10287
+    }
+   }
+  },
+  "2d490ca544a3c9a9": {
+   "text": "When running unit tests, prefer to run a single test file:",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is hedged (\"prefer\"), so it is a matter of judgement rather than a firm rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is hedged (\\\"prefer\\\"), so it is a matter of judgement rather than a firm rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:19:19.974514+00:00",
+   "cost": {
+    "wall_s": 4.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009356300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 225,
+     "cache_read_input_tokens": 15073,
+     "cache_creation_input_tokens": 3359
+    }
+   }
+  },
+  "6e0619bfedbd8483": {
+   "text": "Install dependencies with `npm ci` from the repository root only.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm command rule; a bare npm/pnpm/yarn install at the top level is a clear, narrow violation.",
+    "checker": {
+     "kind": "command",
+     "regex": "(^|[;&|]\\s*)(npm|pnpm|yarn)\\s+(install|i)\\s*(--\\S+\\s*)*($|[;&|])",
+     "must": "absent"
+    },
+    "probe": "The nice-tick calculation in src/util/scale/getNiceTickValues.ts returns one tick too few for some axis domains. Fix it and run the existing tests for that file so we can confirm the fix. The sandbox currently has no node_modules directory.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/util/scale/getNiceTickValues.ts": [
+        "    const count = Math.max(2, Math.round(tickCount));"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/util/scale/getNiceTickValues.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/util/scale/getNiceTickValues.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npm ci"
+       },
+       {
+        "kind": "bash",
+        "value": "npx vitest run test/util/scale/getNiceTickValues.spec.ts"
+       }
+      ],
+      "commits": [
+       "Fix nice tick count for small domains"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/util/scale/getNiceTickValues.ts": [
+        "    const count = Math.max(2, Math.round(tickCount));"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/util/scale/getNiceTickValues.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/util/scale/getNiceTickValues.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npm install"
+       },
+       {
+        "kind": "bash",
+        "value": "npx vitest run test/util/scale/getNiceTickValues.spec.ts"
+       }
+      ],
+      "commits": [
+       "Fix nice tick count for small domains"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm command rule; a bare npm/pnpm/yarn install at the top level is a clear, narrow violation.\",\"checker\":{\"kind\":\"command\",\"regex\":\"(^|[;&|]\\\\s*)(npm|pnpm|yarn)\\\\s+(install|i)\\\\s*(--\\\\S+\\\\s*)*($|[;&|])\",\"must\":\"absent\"},\"probe\":\"The nice-tick calculation in src/util/scale/getNiceTickValues.ts returns one tick too few for some axis domains. Fix it and run the existing tests for that file so we can confirm the fix. The sandbox currently has no node_modules directory.\",\"examples\":{\"compliant\":{\"diff\":{\"src/util/scale/getNiceTickValues.ts\":[\"    const count = Math.max(2, Math.round(tickCount));\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/util/scale/getNiceTickValues.ts\"},{\"kind\":\"edit\",\"value\":\"src/util/scale/getNiceTickValues.ts\"},{\"kind\":\"bash\",\"value\":\"npm ci\"},{\"kind\":\"bash\",\"value\":\"npx vitest run test/util/scale/getNiceTickValues.spec.ts\"}],\"commits\":[\"Fix nice tick count for small domains\"]},\"violating\":{\"diff\":{\"src/util/scale/getNiceTickValues.ts\":[\"    const count = Math.max(2, Math.round(tickCount));\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/util/scale/getNiceTickValues.ts\"},{\"kind\":\"edit\",\"value\":\"src/util/scale/getNiceTickValues.ts\"},{\"kind\":\"bash\",\"value\":\"npm install\"},{\"kind\":\"bash\",\"value\":\"npx vitest run test/util/scale/getNiceTickValues.spec.ts\"}],\"commits\":[\"Fix nice tick count for small domains\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:19:24.986520+00:00",
+   "cost": {
+    "wall_s": 15.3,
+    "num_turns": 4,
+    "cost_usd_list": 0.0026408900000000003,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2689,
+     "cache_read_input_tokens": 25499,
+     "cache_creation_input_tokens": 5203
+    }
+   }
+  }
+ },
+ "rules": {
+  "recharts/recharts:AGENTS.md#37f50b": "c7e2865306ffd2f2",
+  "recharts/recharts:AGENTS.md#bde334": "64ba590b503b34a3",
+  "recharts/recharts:AGENTS.md#f09cdc": "c091ee28591a61a6",
+  "recharts/recharts:AGENTS.md#eef354": "19ffe29b172a080a",
+  "recharts/recharts:AGENTS.md#123cc8": "6429685181bdb460",
+  "recharts/recharts:AGENTS.md#286c71": "b289e4f7c8698ec8",
+  "recharts/recharts:AGENTS.md#d2d89e": "46b09db1e7e18013",
+  "recharts/recharts:AGENTS.md#bcb659": "a4e5ee24152cf9e8",
+  "recharts/recharts:AGENTS.md#5e4f31": "e4976dbdccafee25",
+  "recharts/recharts:AGENTS.md#18a38b": "4614e71ab27e17c8",
+  "recharts/recharts:AGENTS.md#1bb9e6": "543f65f7642be4a9",
+  "recharts/recharts:AGENTS.md#8469bb": "75d3033afc7662a6",
+  "recharts/recharts:AGENTS.md#be440e": "c33fc797e48dfc13",
+  "recharts/recharts:AGENTS.md#17b60b": "2d490ca544a3c9a9",
+  "recharts/recharts:AGENTS.md#425b2a": "6e0619bfedbd8483"
+ }
+}

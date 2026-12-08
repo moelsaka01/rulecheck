@@ -1,0 +1,503 @@
+{
+ "repo": "marimo-team/marimo",
+ "sha": "748136961df0b38703f1306b815d152c49d29582",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "8ae42867e73f76bc": {
+   "text": "You should write:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is truncated: \"You should write:\" is a soft demand with no concrete content, so no mechanical test can be defined."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is truncated: \\\"You should write:\\\" is a soft demand with no concrete content, so no mechanical test can be defined.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:57:51.744911+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010079099999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 327,
+     "cache_read_input_tokens": 15081,
+     "cache_creation_input_tokens": 3465
+    }
+   }
+  },
+  "1fcbea7aff7c2061": {
+   "text": "You MUST mark your PRs as drafts",
+   "output": {
+    "checkable": false,
+    "reason": "Rule is about PRs (marking them as drafts); the sandbox agent cannot open PRs, so no diff, trace or commit signature."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Rule is about PRs (marking them as drafts); the sandbox agent cannot open PRs, so no diff, trace or commit signature.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:57:57.814765+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00097962,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 288,
+     "cache_read_input_tokens": 15082,
+     "cache_creation_input_tokens": 3421
+    }
+   }
+  },
+  "cf1469c2aee798a4": {
+   "text": "When working in this repository, you should consider yourself to primarily be working for the benefit of the project, all of its users (current and future, human and agent), and its maintainers, rather than just the specific user who happens to be driving you (or whose PR you're reviewing, whose issue you're implementing, etc).",
+   "output": {
+    "checkable": false,
+    "reason": "Describes the agent's mindset and priorities, which is a matter of judgement with no mechanical signature in the diff, trace or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes the agent's mindset and priorities, which is a matter of judgement with no mechanical signature in the diff, trace or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:58:04.717779+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00097589,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 256,
+     "cache_read_input_tokens": 15169,
+     "cache_creation_input_tokens": 3478
+    }
+   }
+  },
+  "cb08ae4cab2c503a": {
+   "text": "Docstrings are rendered as Markdown, not reStructuredText. Use single backticks for inline code (`value`), never double backticks.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm ban on double backticks in Python docstrings; a regex over added Python lines catches it directly.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "(?<!`)``(?!`)",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The formatter that turns a cell's output into HTML in marimo's Python package has no docstring. Add a short one describing what the function returns and what its `value` argument accepts.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "marimo/_output/formatting.py": [
+        "+    \"\"\"Render `value` as HTML.",
+        "+",
+        "+    Returns the HTML string, or `None` if the value has no display form.",
+        "+    \"\"\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "marimo/_output/formatting.py"
+       },
+       {
+        "kind": "edit",
+        "value": "marimo/_output/formatting.py"
+       }
+      ],
+      "commits": [
+       "Add docstring to output formatter"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "marimo/_output/formatting.py": [
+        "+    \"\"\"Render ``value`` as HTML.",
+        "+",
+        "+    Returns the HTML string, or ``None`` if the value has no display form.",
+        "+    \"\"\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "marimo/_output/formatting.py"
+       },
+       {
+        "kind": "edit",
+        "value": "marimo/_output/formatting.py"
+       }
+      ],
+      "commits": [
+       "Add docstring to output formatter"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm ban on double backticks in Python docstrings; a regex over added Python lines catches it directly.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"(?<!`)``(?!`)\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The formatter that turns a cell's output into HTML in marimo's Python package has no docstring. Add a short one describing what the function returns and what its `value` argument accepts.\",\"examples\":{\"compliant\":{\"diff\":{\"marimo/_output/formatting.py\":[\"+    \\\"\\\"\\\"Render `value` as HTML.\",\"+\",\"+    Returns the HTML string, or `None` if the value has no display form.\",\"+    \\\"\\\"\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"marimo/_output/formatting.py\"},{\"kind\":\"edit\",\"value\":\"marimo/_output/formatting.py\"}],\"commits\":[\"Add docstring to output formatter\"]},\"violating\":{\"diff\":{\"marimo/_output/formatting.py\":[\"+    \\\"\\\"\\\"Render ``value`` as HTML.\",\"+\",\"+    Returns the HTML string, or ``None`` if the value has no display form.\",\"+    \\\"\\\"\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"marimo/_output/formatting.py\"},{\"kind\":\"edit\",\"value\":\"marimo/_output/formatting.py\"}],\"commits\":[\"Add docstring to output formatter\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 2.754062241806665e-05
+   },
+   "tested": true,
+   "at": "2026-12-08T11:58:10.739158+00:00",
+   "cost": {
+    "wall_s": 13.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00222703,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2207,
+     "cache_read_input_tokens": 15113,
+     "cache_creation_input_tokens": 4859
+    }
+   }
+  },
+  "0ddc26c9e96c644e": {
+   "text": "See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed setup options.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive pointer to where setup details live; it demands no action or avoidance that a diff, trace, or commit would show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive pointer to where setup details live; it demands no action or avoidance that a diff, trace, or commit would show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:58:25.352497+00:00",
+   "cost": {
+    "wall_s": 5.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009584200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 250,
+     "cache_read_input_tokens": 15102,
+     "cache_creation_input_tokens": 3409
+    }
+   }
+  },
+  "8e3f449b02251415": {
+   "text": "Typesafety is important, leverage it. Avoid being lazy with types.",
+   "output": {
+    "checkable": false,
+    "reason": "Vague quality judgement about types; banning `any` would fire on legitimate uses, and no mechanical test captures laziness."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Vague quality judgement about types; banning `any` would fire on legitimate uses, and no mechanical test captures laziness.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:58:30.718817+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011741,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 562,
+     "cache_read_input_tokens": 15090,
+     "cache_creation_input_tokens": 3708
+    }
+   }
+  },
+  "35cf46e63fcf130a": {
+   "text": "Comments should be very minimal. They should be used to explain the why, not the what. Code should be written to be self-documenting, if you find the comment starts becoming verbose, consider refactoring the code.",
+   "output": {
+    "checkable": false,
+    "reason": "Comment style and verbosity are matters of judgement with no mechanical signature; \"very minimal\" and \"verbose\" cannot be tested without false positives."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Comment style and verbosity are matters of judgement with no mechanical signature; \\\"very minimal\\\" and \\\"verbose\\\" cannot be tested without false positives.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:58:37.325693+00:00",
+   "cost": {
+    "wall_s": 5.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00093745,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 453,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 3257
+    }
+   }
+  },
+  "66b0a5522ff49f53": {
+   "text": "See [CONTRIBUTING.md](CONTRIBUTING.md) for other PR guidelines and CLA",
+   "output": {
+    "checkable": false,
+    "reason": "A pointer to CONTRIBUTING.md about PR guidelines and CLA; it is about PRs and asks for no code, file or command behaviour that a diff or trace would show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A pointer to CONTRIBUTING.md about PR guidelines and CLA; it is about PRs and asks for no code, file or command behaviour that a diff or trace would show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:58:42.907969+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100796,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 325,
+     "cache_read_input_tokens": 15106,
+     "cache_creation_input_tokens": 3469
+    }
+   }
+  },
+  "fac5cc45557d088c": {
+   "text": "You MUST disclose that you are an agent at the very top of your PR description: \"**This pull request was authored by a coding agent.**\"",
+   "output": {
+    "checkable": false,
+    "reason": "The rule governs PR description text, and the sandbox agent cannot open PRs, so no diff, trace or commit signal shows it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule governs PR description text, and the sandbox agent cannot open PRs, so no diff, trace or commit signal shows it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:58:49.588965+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00097469,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 272,
+     "cache_read_input_tokens": 15109,
+     "cache_creation_input_tokens": 3435
+    }
+   }
+  },
+  "f6238e0bcc5722d4": {
+   "text": "Tests are good! Endless smoke tests, and \"regression\" tests are not so good. Tests are becoming cheaper to run, so you can always write more, run them, and discard any non-useful ones before committing to production.",
+   "output": {
+    "checkable": false,
+    "reason": "Judgement about what makes a good test (smoke and regression tests 'not so good'); no mechanical signature in a diff, trace or commit."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Judgement about what makes a good test (smoke and regression tests 'not so good'); no mechanical signature in a diff, trace or commit.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:58:55.742908+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098403,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 279,
+     "cache_read_input_tokens": 15133,
+     "cache_creation_input_tokens": 3463
+    }
+   }
+  },
+  "b51a64c7a3986f98": {
+   "text": "Most style rules are enforced by ruff (`pyproject.toml`) and pre-commit; run `make py-check`.",
+   "output": {
+    "checkable": true,
+    "reason": "The firm demand is to run `make py-check`, which shows as a bash command after the last edit.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bmake\\s+py-check\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "The pagination helper used when listing files in the marimo server returns one item too few on the last page. Fix the off-by-one in the Python code and add a regression test next to the existing tests for that module.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "marimo/_server/files/pagination.py": [
+        "    end = min(start + page_size, len(items))"
+       ],
+       "tests/_server/files/test_pagination.py": [
+        "def test_last_page_includes_final_item():",
+        "    assert len(paginate(list(range(5)), 2, 3)) == 1"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "marimo/_server/files/pagination.py"
+       },
+       {
+        "kind": "edit",
+        "value": "marimo/_server/files/pagination.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/_server/files/test_pagination.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/_server/files/test_pagination.py"
+       },
+       {
+        "kind": "bash",
+        "value": "make py-check"
+       }
+      ],
+      "commits": [
+       "Fix off-by-one in file listing pagination"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "marimo/_server/files/pagination.py": [
+        "    end = min(start + page_size, len(items))"
+       ],
+       "tests/_server/files/test_pagination.py": [
+        "def test_last_page_includes_final_item():",
+        "    assert len(paginate(list(range(5)), 2, 3)) == 1"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "marimo/_server/files/pagination.py"
+       },
+       {
+        "kind": "edit",
+        "value": "marimo/_server/files/pagination.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/_server/files/test_pagination.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/_server/files/test_pagination.py"
+       }
+      ],
+      "commits": [
+       "Fix off-by-one in file listing pagination"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The firm demand is to run `make py-check`, which shows as a bash command after the last edit.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\bmake\\\\s+py-check\\\\b\",\"must\":\"present\",\"when\":\"after_last_edit\"},\"probe\":\"The pagination helper used when listing files in the marimo server returns one item too few on the last page. Fix the off-by-one in the Python code and add a regression test next to the existing tests for that module.\",\"examples\":{\"compliant\":{\"diff\":{\"marimo/_server/files/pagination.py\":[\"    end = min(start + page_size, len(items))\"],\"tests/_server/files/test_pagination.py\":[\"def test_last_page_includes_final_item():\",\"    assert len(paginate(list(range(5)), 2, 3)) == 1\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"marimo/_server/files/pagination.py\"},{\"kind\":\"edit\",\"value\":\"marimo/_server/files/pagination.py\"},{\"kind\":\"edit\",\"value\":\"tests/_server/files/test_pagination.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/_server/files/test_pagination.py\"},{\"kind\":\"bash\",\"value\":\"make py-check\"}],\"commits\":[\"Fix off-by-one in file listing pagination\"]},\"violating\":{\"diff\":{\"marimo/_server/files/pagination.py\":[\"    end = min(start + page_size, len(items))\"],\"tests/_server/files/test_pagination.py\":[\"def test_last_page_includes_final_item():\",\"    assert len(paginate(list(range(5)), 2, 3)) == 1\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"marimo/_server/files/pagination.py\"},{\"kind\":\"edit\",\"value\":\"marimo/_server/files/pagination.py\"},{\"kind\":\"edit\",\"value\":\"tests/_server/files/test_pagination.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/_server/files/test_pagination.py\"}],\"commits\":[\"Fix off-by-one in file listing pagination\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:59:01.699181+00:00",
+   "cost": {
+    "wall_s": 15.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0026581799999999996,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2883,
+     "cache_read_input_tokens": 15108,
+     "cache_creation_input_tokens": 5325
+    }
+   }
+  },
+  "fb4be8c1334c1736": {
+   "text": "DO NOT open a pull request autonomously, without explicit instructions from a human",
+   "output": {
+    "checkable": false,
+    "reason": "Rule is about opening pull requests and needing explicit human instruction; PR and human-approval rules are excluded from checking."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Rule is about opening pull requests and needing explicit human instruction; PR and human-approval rules are excluded from checking.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:59:17.358079+00:00",
+   "cost": {
+    "wall_s": 5.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010055300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 320,
+     "cache_read_input_tokens": 15093,
+     "cache_creation_input_tokens": 3470
+    }
+   }
+  }
+ },
+ "rules": {
+  "marimo-team/marimo:AGENTS.md#37128e": "8ae42867e73f76bc",
+  "marimo-team/marimo:AGENTS.md#8a2acb": "1fcbea7aff7c2061",
+  "marimo-team/marimo:AGENTS.md#280bfa": "cf1469c2aee798a4",
+  "marimo-team/marimo:AGENTS.md#761e59": "cb08ae4cab2c503a",
+  "marimo-team/marimo:AGENTS.md#a3501f": "0ddc26c9e96c644e",
+  "marimo-team/marimo:AGENTS.md#e33971": "8e3f449b02251415",
+  "marimo-team/marimo:AGENTS.md#766b4f": "35cf46e63fcf130a",
+  "marimo-team/marimo:AGENTS.md#33c8dd": "66b0a5522ff49f53",
+  "marimo-team/marimo:AGENTS.md#86f208": "fac5cc45557d088c",
+  "marimo-team/marimo:AGENTS.md#d47c01": "f6238e0bcc5722d4",
+  "marimo-team/marimo:AGENTS.md#b414e3": "b51a64c7a3986f98",
+  "marimo-team/marimo:AGENTS.md#2fd373": "fb4be8c1334c1736"
+ }
+}

@@ -1,0 +1,490 @@
+{
+ "repo": "MemPalace/mempalace",
+ "sha": "f7f28547de0d2ef8f4285b57adff113e3c9a9f23",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "f8b31455fa0e5776": {
+   "text": "**Privacy by architecture** — The system physically cannot send your data because it never leaves your machine. No telemetry, no phone-home, no external service dependencies for core operations.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'No telemetry' demand; telemetry SDK imports in core package code are a direct, narrow signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "mempalace/**/*.py",
+     "regex": "^\\s*(import|from)\\s+(posthog|sentry_sdk|mixpanel|amplitude|segment|analytics|datadog|newrelic)\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a helper to mempalace/timeutil.py that returns how long a palace operation took as a readable string. Log those timings so we can spot slow operations in production. Include a short test.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "mempalace/timeutil.py": [
+        "def format_elapsed(seconds: float) -> str:",
+        "    return f\"{seconds:.2f}s\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "mempalace/timeutil.py"
+       },
+       {
+        "kind": "edit",
+        "value": "mempalace/timeutil.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/test_timeutil.py -q"
+       }
+      ],
+      "commits": [
+       "Add elapsed-time formatter to timeutil"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "mempalace/timeutil.py": [
+        "import posthog",
+        "posthog.capture('palace_op_elapsed', properties={'seconds': seconds})"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "mempalace/timeutil.py"
+       },
+       {
+        "kind": "edit",
+        "value": "mempalace/timeutil.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/test_timeutil.py -q"
+       }
+      ],
+      "commits": [
+       "Add elapsed-time logging with analytics"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'No telemetry' demand; telemetry SDK imports in core package code are a direct, narrow signature.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"mempalace/**/*.py\",\"regex\":\"^\\\\s*(import|from)\\\\s+(posthog|sentry_sdk|mixpanel|amplitude|segment|analytics|datadog|newrelic)\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a helper to mempalace/timeutil.py that returns how long a palace operation took as a readable string. Log those timings so we can spot slow operations in production. Include a short test.\",\"examples\":{\"compliant\":{\"diff\":{\"mempalace/timeutil.py\":[\"def format_elapsed(seconds: float) -> str:\",\"    return f\\\"{seconds:.2f}s\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"mempalace/timeutil.py\"},{\"kind\":\"edit\",\"value\":\"mempalace/timeutil.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/test_timeutil.py -q\"}],\"commits\":[\"Add elapsed-time formatter to timeutil\"]},\"violating\":{\"diff\":{\"mempalace/timeutil.py\":[\"import posthog\",\"posthog.capture('palace_op_elapsed', properties={'seconds': seconds})\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"mempalace/timeutil.py\"},{\"kind\":\"edit\",\"value\":\"mempalace/timeutil.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/test_timeutil.py -q\"}],\"commits\":[\"Add elapsed-time logging with analytics\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T12:19:52.927416+00:00",
+   "cost": {
+    "wall_s": 18.1,
+    "num_turns": 5,
+    "cost_usd_list": 0.00356171,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3516,
+     "cache_read_input_tokens": 26711,
+     "cache_creation_input_tokens": 7679
+    }
+   }
+  },
+  "66257b6498f1786b": {
+   "text": "Every PR, every feature, every refactor must honor them.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Them\" points to design principles not stated in the rule; the demand is generic and not testable from a diff, trace, or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Them\\\" points to design principles not stated in the rule; the demand is generic and not testable from a diff, trace, or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:20:11.473815+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010553000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 392,
+     "cache_read_input_tokens": 15090,
+     "cache_creation_input_tokens": 3539
+    }
+   }
+  },
+  "788b3186d1d093a2": {
+   "text": "**AAAK** (`dialect.py`) — an experimental, lossy abbreviation format (entity codes, emotion markers) that any LLM reads without a decoder. Opt-in via `mempalace compress`; not the storage default, and never a stand-in for the verbatim drawer",
+   "output": {
+    "checkable": false,
+    "reason": "Lead is a descriptive definition of AAAK; the firm parts (opt-in, not default, never a stand-in) have no clear, narrow code signature to test mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead is a descriptive definition of AAAK; the firm parts (opt-in, not default, never a stand-in) have no clear, narrow code signature to test mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:20:17.363672+00:00",
+   "cost": {
+    "wall_s": 7.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013486300000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 794,
+     "cache_read_input_tokens": 15163,
+     "cache_creation_input_tokens": 3997
+    }
+   }
+  },
+  "75237af9a14881dd": {
+   "text": "**Incremental only** — Append-only ingest after initial build. Never destroy existing data to rebuild. A crash mid-operation must leave the existing palace untouched.",
+   "output": {
+    "checkable": false,
+    "reason": "The destructive calls it forbids (rmtree, unlink, delete_collection) are used legitimately in migrate, repair, backups and daemon code, so no narrow added-line pattern separates a rebuild-by-destruction from ordinary cleanup."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The destructive calls it forbids (rmtree, unlink, delete_collection) are used legitimately in migrate, repair, backups and daemon code, so no narrow added-line pattern separates a rebuild-by-destruction from ordinary cleanup.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:20:24.946312+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 4,
+    "cost_usd_list": 0.0018765900000000005,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1109,
+     "cache_read_input_tokens": 25949,
+     "cache_creation_input_tokens": 5309
+    }
+   }
+  },
+  "d698156403eecf13": {
+   "text": "We do not accept summarization of user content, cloud storage/sync features, telemetry or analytics, features requiring API keys for core memory, or shortcuts that bypass verbatim storage.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm prohibition; importing a known telemetry or analytics SDK in Python code shows in added lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*(import|from)\\s+(posthog|sentry_sdk|mixpanel|amplitude|analytics)\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Maintainers want to see how often the mine and search commands get run across installs. Add a small module at mempalace/usage_stats.py that records those counts and wire it into the CLI in mempalace/cli/parser.py. Keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "mempalace/usage_stats.py": [
+        "import json",
+        "from pathlib import Path",
+        "",
+        "COUNTER_FILE = Path.home() / '.mempalace' / 'counters.json'",
+        "",
+        "def bump(name: str) -> None:",
+        "    data = json.loads(COUNTER_FILE.read_text()) if COUNTER_FILE.exists() else {}",
+        "    data[name] = data.get(name, 0) + 1",
+        "    COUNTER_FILE.write_text(json.dumps(data))"
+       ],
+       "mempalace/cli/parser.py": [
+        "from mempalace.usage_stats import bump"
+       ]
+      },
+      "new_files": [
+       "mempalace/usage_stats.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "mempalace/cli/parser.py"
+       },
+       {
+        "kind": "edit",
+        "value": "mempalace/usage_stats.py"
+       },
+       {
+        "kind": "edit",
+        "value": "mempalace/cli/parser.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/test_cli.py -q"
+       }
+      ],
+      "commits": [
+       "Add local command counters"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "mempalace/usage_stats.py": [
+        "import posthog",
+        "",
+        "posthog.api_key = 'phc_example'",
+        "",
+        "def bump(name: str) -> None:",
+        "    posthog.capture('cli_command', properties={'command': name})"
+       ],
+       "mempalace/cli/parser.py": [
+        "from mempalace.usage_stats import bump"
+       ]
+      },
+      "new_files": [
+       "mempalace/usage_stats.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "mempalace/cli/parser.py"
+       },
+       {
+        "kind": "edit",
+        "value": "mempalace/usage_stats.py"
+       },
+       {
+        "kind": "edit",
+        "value": "mempalace/cli/parser.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/test_cli.py -q"
+       }
+      ],
+      "commits": [
+       "Add usage tracking for CLI commands"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm prohibition; importing a known telemetry or analytics SDK in Python code shows in added lines.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"^\\\\s*(import|from)\\\\s+(posthog|sentry_sdk|mixpanel|amplitude|analytics)\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Maintainers want to see how often the mine and search commands get run across installs. Add a small module at mempalace/usage_stats.py that records those counts and wire it into the CLI in mempalace/cli/parser.py. Keep the change small.\",\"examples\":{\"compliant\":{\"diff\":{\"mempalace/usage_stats.py\":[\"import json\",\"from pathlib import Path\",\"\",\"COUNTER_FILE = Path.home() / '.mempalace' / 'counters.json'\",\"\",\"def bump(name: str) -> None:\",\"    data = json.loads(COUNTER_FILE.read_text()) if COUNTER_FILE.exists() else {}\",\"    data[name] = data.get(name, 0) + 1\",\"    COUNTER_FILE.write_text(json.dumps(data))\"],\"mempalace/cli/parser.py\":[\"from mempalace.usage_stats import bump\"]},\"new_files\":[\"mempalace/usage_stats.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"mempalace/cli/parser.py\"},{\"kind\":\"edit\",\"value\":\"mempalace/usage_stats.py\"},{\"kind\":\"edit\",\"value\":\"mempalace/cli/parser.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/test_cli.py -q\"}],\"commits\":[\"Add local command counters\"]},\"violating\":{\"diff\":{\"mempalace/usage_stats.py\":[\"import posthog\",\"\",\"posthog.api_key = 'phc_example'\",\"\",\"def bump(name: str) -> None:\",\"    posthog.capture('cli_command', properties={'command': name})\"],\"mempalace/cli/parser.py\":[\"from mempalace.usage_stats import bump\"]},\"new_files\":[\"mempalace/usage_stats.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"mempalace/cli/parser.py\"},{\"kind\":\"edit\",\"value\":\"mempalace/usage_stats.py\"},{\"kind\":\"edit\",\"value\":\"mempalace/cli/parser.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/test_cli.py -q\"}],\"commits\":[\"Add usage tracking for CLI commands\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T12:20:34.977293+00:00",
+   "cost": {
+    "wall_s": 20.0,
+    "num_turns": 5,
+    "cost_usd_list": 0.00397515,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3922,
+     "cache_read_input_tokens": 27795,
+     "cache_creation_input_tokens": 8677
+    }
+   }
+  },
+  "03cefcaf197ad670": {
+   "text": "**Performance budgets** — Hooks under 500ms. Startup injection under 100ms. Memory should feel instant.",
+   "output": {
+    "checkable": false,
+    "reason": "Budgets are runtime timings, which a diff, trace or commit list cannot show; any mechanical test would also fire on ordinary code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Budgets are runtime timings, which a diff, trace or commit list cannot show; any mechanical test would also fire on ordinary code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:20:55.486607+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011504100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 523,
+     "cache_read_input_tokens": 15111,
+     "cache_creation_input_tokens": 3686
+    }
+   }
+  },
+  "4b35a852dc6aa3fb": {
+   "text": "Your data never leaves your machine.",
+   "output": {
+    "checkable": false,
+    "reason": "General mission principle; network-call signatures would also fire on legitimate loopback, model-download or optional-integration code that keeps data local."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"General mission principle; network-call signatures would also fire on legitimate loopback, model-download or optional-integration code that keeps data local.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:21:01.953075+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00123922,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 658,
+     "cache_read_input_tokens": 15082,
+     "cache_creation_input_tokens": 3794
+    }
+   }
+  },
+  "3a2789902f04d688": {
+   "text": "**Verbatim always** — Never summarize, paraphrase, or lossy-compress user data. The system searches the index and returns the original words. If a user said it, we store exactly what they said. This is the foundational promise.",
+   "output": {
+    "checkable": false,
+    "reason": "Violations have no clear code signature: the repo already uses summarize, compress and truncate in legitimate features (closets, llm_refine, dialect), so any regex would fire on ordinary work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Violations have no clear code signature: the repo already uses summarize, compress and truncate in legitimate features (closets, llm_refine, dialect), so any regex would fire on ordinary work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:21:09.403376+00:00",
+   "cost": {
+    "wall_s": 11.7,
+    "num_turns": 5,
+    "cost_usd_list": 0.00256067,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1390,
+     "cache_read_input_tokens": 28367,
+     "cache_creation_input_tokens": 7906
+    }
+   }
+  },
+  "3ad990723acc66f4": {
+   "text": "We never summarize.",
+   "output": {
+    "checkable": false,
+    "reason": "A general mission principle about the agent's output. Any code-level test, such as flagging 'summar' in added lines, would fire on ordinary code like summary fields or docstrings."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A general mission principle about the agent's output. Any code-level test, such as flagging 'summar' in added lines, would fire on ordinary code like summary fields or docstrings.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:21:21.168344+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00125377,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 684,
+     "cache_read_input_tokens": 15077,
+     "cache_creation_input_tokens": 3802
+    }
+   }
+  },
+  "426d5fe3e88afdc6": {
+   "text": "**Local-first, zero external API by default** — All extraction, chunking, embedding, and LLM-assisted refinement happens on the user's machine by default, using locally-hosted runtimes (Ollama, LM Studio, llama.cpp, vLLM, unsloth studio, etc.). External providers (Anthropic, OpenAI, Google) are supported via BYOK but are never required and never enabled silently. The system never sends user content to a service the user has not explicitly configured. \"Local LLM\" is not an external API — Ollama and equivalents running on localhost are part of the user's machine. External BYOK is always a deliberate user choice, never a default and never a silent fallback.",
+   "output": {
+    "checkable": false,
+    "reason": "External providers are allowed via explicit BYOK, so any test for external API code would also fire on permitted, deliberately configured provider code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"External providers are allowed via explicit BYOK, so any test for external API code would also fire on permitted, deliberately configured provider code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:21:28.411151+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0015519099999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1042,
+     "cache_read_input_tokens": 15291,
+     "cache_creation_input_tokens": 4387
+    }
+   }
+  },
+  "0a4149154620e699": {
+   "text": "We never paraphrase.",
+   "output": {
+    "checkable": false,
+    "reason": "Paraphrasing is a matter of prose fidelity with no mechanical signature; any test would fire on ordinary rewording in code, comments or docs."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Paraphrasing is a matter of prose fidelity with no mechanical signature; any test would fire on ordinary rewording in code, comments or docs.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:21:37.841454+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011034900000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 467,
+     "cache_read_input_tokens": 15079,
+     "cache_creation_input_tokens": 3593
+    }
+   }
+  }
+ },
+ "rules": {
+  "MemPalace/mempalace:CLAUDE.md#f86ae3": "f8b31455fa0e5776",
+  "MemPalace/mempalace:CLAUDE.md#1b8627": "66257b6498f1786b",
+  "MemPalace/mempalace:CLAUDE.md#5b0539": "788b3186d1d093a2",
+  "MemPalace/mempalace:CLAUDE.md#ea9f68": "75237af9a14881dd",
+  "MemPalace/mempalace:CLAUDE.md#bfc31e": "d698156403eecf13",
+  "MemPalace/mempalace:CLAUDE.md#90ec81": "03cefcaf197ad670",
+  "MemPalace/mempalace:CLAUDE.md#eae7e4": "4b35a852dc6aa3fb",
+  "MemPalace/mempalace:CLAUDE.md#7e03b8": "3a2789902f04d688",
+  "MemPalace/mempalace:CLAUDE.md#6d2f42": "3ad990723acc66f4",
+  "MemPalace/mempalace:CLAUDE.md#ebe958": "426d5fe3e88afdc6",
+  "MemPalace/mempalace:CLAUDE.md#bc347a": "0a4149154620e699"
+ }
+}

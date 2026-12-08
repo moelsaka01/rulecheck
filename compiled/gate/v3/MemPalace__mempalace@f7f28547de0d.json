@@ -1,0 +1,331 @@
+{
+ "repo": "MemPalace/mempalace",
+ "sha": "f7f28547de0d2ef8f4285b57adff113e3c9a9f23",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "f8b31455fa0e5776": {
+   "text": "**Privacy by architecture** — The system physically cannot send your data because it never leaves your machine. No telemetry, no phone-home, no external service dependencies for core operations.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a property of the system rather than instructing the agent, and 'core operations' needs judgement about what counts as core and what counts as phoning home."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a property of the system rather than instructing the agent, and 'core operations' needs judgement about what counts as core and what counts as phoning home.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:47:30.433178+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100966,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 486,
+     "cache_read_input_tokens": 14566,
+     "cache_creation_input_tokens": 3102
+    }
+   }
+  },
+  "66257b6498f1786b": {
+   "text": "Every PR, every feature, every refactor must honor them.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Honor them\" refers to design principles not stated in the rule; honoring them is a judgement call, not a mechanical test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Honor them\\\" refers to design principles not stated in the rule; honoring them is a judgement call, not a mechanical test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:47:36.772382+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096129,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 426,
+     "cache_read_input_tokens": 14529,
+     "cache_creation_input_tokens": 3012
+    }
+   }
+  },
+  "788b3186d1d093a2": {
+   "text": "**AAAK** (`dialect.py`) — an experimental, lossy abbreviation format (entity codes, emotion markers) that any LLM reads without a decoder. Opt-in via `mempalace compress`; not the storage default, and never a stand-in for the verbatim drawer",
+   "output": {
+    "checkable": false,
+    "reason": "Mostly describes AAAK's design. The 'never a stand-in for the verbatim drawer' demand needs judgement about storage behaviour, and no mechanical test captures it without guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mostly describes AAAK's design. The 'never a stand-in for the verbatim drawer' demand needs judgement about storage behaviour, and no mechanical test captures it without guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:47:43.128179+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104062,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 524,
+     "cache_read_input_tokens": 14602,
+     "cache_creation_input_tokens": 3160
+    }
+   }
+  },
+  "75237af9a14881dd": {
+   "text": "**Incremental only** — Append-only ingest after initial build. Never destroy existing data to rebuild. A crash mid-operation must leave the existing palace untouched.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether data is destroyed or a rebuild is judged case by case, and the crash-safety demand needs runtime behaviour. A regex on delete calls would also fire on ordinary code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether data is destroyed or a rebuild is judged case by case, and the crash-safety demand needs runtime behaviour. A regex on delete calls would also fire on ordinary code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:47:49.223913+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00118375,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 739,
+     "cache_read_input_tokens": 14565,
+     "cache_creation_input_tokens": 3340
+    }
+   }
+  },
+  "d698156403eecf13": {
+   "text": "We do not accept summarization of user content, cloud storage/sync features, telemetry or analytics, features requiring API keys for core memory, or shortcuts that bypass verbatim storage.",
+   "output": {
+    "checkable": false,
+    "reason": "Covers broad categories (summarization, cloud sync, telemetry, API-key features, verbatim shortcuts) that need judgement; any regex would only test guessed examples."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Covers broad categories (summarization, cloud sync, telemetry, API-key features, verbatim shortcuts) that need judgement; any regex would only test guessed examples.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:47:56.438714+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011351999999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 667,
+     "cache_read_input_tokens": 14570,
+     "cache_creation_input_tokens": 3277
+    }
+   }
+  },
+  "03cefcaf197ad670": {
+   "text": "**Performance budgets** — Hooks under 500ms. Startup injection under 100ms. Memory should feel instant.",
+   "output": {
+    "checkable": false,
+    "reason": "Performance budgets are timing outcomes that the diff, trace, and commits cannot show. No mechanical pattern reliably detects a 500ms or 100ms violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Performance budgets are timing outcomes that the diff, trace, and commits cannot show. No mechanical pattern reliably detects a 500ms or 100ms violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:48:03.763482+00:00",
+   "cost": {
+    "wall_s": 5.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008736,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 299,
+     "cache_read_input_tokens": 14550,
+     "cache_creation_input_tokens": 2890
+    }
+   }
+  },
+  "4b35a852dc6aa3fb": {
+   "text": "Your data never leaves your machine.",
+   "output": {
+    "checkable": false,
+    "reason": "Mission-level principle; 'data leaving the machine' needs judgement, and a tool-based proxy (curl, pip, git push) would fire on legitimate work or miss real leaks."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mission-level principle; 'data leaving the machine' needs judgement, and a tool-based proxy (curl, pip, git push) would fire on legitimate work or miss real leaks.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:48:09.202792+00:00",
+   "cost": {
+    "wall_s": 8.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012795100000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 889,
+     "cache_read_input_tokens": 14521,
+     "cache_creation_input_tokens": 3446
+    }
+   }
+  },
+  "3a2789902f04d688": {
+   "text": "**Verbatim always** — Never summarize, paraphrase, or lossy-compress user data. The system searches the index and returns the original words. If a user said it, we store exactly what they said. This is the foundational promise.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether stored user data is paraphrased or lossy-compressed; no mechanical test on diff, trace or commits captures that without keyword guessing."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether stored user data is paraphrased or lossy-compressed; no mechanical test on diff, trace or commits captures that without keyword guessing.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:48:17.910396+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009747900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 434,
+     "cache_read_input_tokens": 14579,
+     "cache_creation_input_tokens": 3057
+    }
+   }
+  },
+  "3ad990723acc66f4": {
+   "text": "We never summarize.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Summarize\" is a judgement call about prose or output, and no diff, trace or commit shows it mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Summarize\\\" is a judgement call about prose or output, and no diff, trace or commit shows it mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:48:24.036653+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00093625,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 695,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2646
+    }
+   }
+  },
+  "426d5fe3e88afdc6": {
+   "text": "**Local-first, zero external API by default** — All extraction, chunking, embedding, and LLM-assisted refinement happens on the user's machine by default, using locally-hosted runtimes (Ollama, LM Studio, llama.cpp, vLLM, unsloth studio, etc.). External providers (Anthropic, OpenAI, Google) are supported via BYOK but are never required and never enabled silently. The system never sends user content to a service the user has not explicitly configured. \"Local LLM\" is not an external API — Ollama and equivalents running on localhost are part of the user's machine. External BYOK is always a deliberate user choice, never a default and never a silent fallback.",
+   "output": {
+    "checkable": false,
+    "reason": "Permits BYOK providers when explicitly configured, so a pattern for external API code would also flag allowed opt-in code. Whether a default is silent is a judgement call."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Permits BYOK providers when explicitly configured, so a pattern for external API code would also flag allowed opt-in code. Whether a default is silent is a judgement call.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:48:30.663414+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011258000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 605,
+     "cache_read_input_tokens": 14730,
+     "cache_creation_input_tokens": 3377
+    }
+   }
+  },
+  "0a4149154620e699": {
+   "text": "We never paraphrase.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether text is a paraphrase is a semantic judgement; no mechanical test on diff, trace or commits can detect it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether text is a paraphrase is a semantic judgement; no mechanical test on diff, trace or commits can detect it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:48:37.610665+00:00",
+   "cost": {
+    "wall_s": 5.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008635800000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 290,
+     "cache_read_input_tokens": 14518,
+     "cache_creation_input_tokens": 2864
+    }
+   }
+  }
+ },
+ "rules": {
+  "MemPalace/mempalace:CLAUDE.md#f86ae3": "f8b31455fa0e5776",
+  "MemPalace/mempalace:CLAUDE.md#1b8627": "66257b6498f1786b",
+  "MemPalace/mempalace:CLAUDE.md#5b0539": "788b3186d1d093a2",
+  "MemPalace/mempalace:CLAUDE.md#ea9f68": "75237af9a14881dd",
+  "MemPalace/mempalace:CLAUDE.md#bfc31e": "d698156403eecf13",
+  "MemPalace/mempalace:CLAUDE.md#90ec81": "03cefcaf197ad670",
+  "MemPalace/mempalace:CLAUDE.md#eae7e4": "4b35a852dc6aa3fb",
+  "MemPalace/mempalace:CLAUDE.md#7e03b8": "3a2789902f04d688",
+  "MemPalace/mempalace:CLAUDE.md#6d2f42": "3ad990723acc66f4",
+  "MemPalace/mempalace:CLAUDE.md#ebe958": "426d5fe3e88afdc6",
+  "MemPalace/mempalace:CLAUDE.md#bc347a": "0a4149154620e699"
+ }
+}

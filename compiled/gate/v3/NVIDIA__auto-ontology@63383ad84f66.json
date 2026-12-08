@@ -1,0 +1,905 @@
+{
+ "repo": "NVIDIA/auto-ontology",
+ "sha": "63383ad84f660c3e5ca8bf85d6df22cc46c7312e",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "8679586f9965986b": {
+   "text": "**Exception handlers**: Use plain `def` (not `async def`) for `@app.exception_handler` functions. They perform no async I/O, so synchronous handlers are preferred.",
+   "output": {
+    "checkable": true,
+    "reason": "Proxy: flags async def in a diff that adds an @app.exception_handler decorator; misses are possible, false positives unlikely in a narrow task.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*async\\s+def\\s",
+     "must": "absent",
+     "when_regex": "@app\\.exception_handler\\b",
+     "ignore_comments": true
+    },
+    "probe": "The API should return a JSON 404 response with a `detail` field when a requested ontology term is missing. Add a FastAPI handler in the app module that maps a new `TermNotFoundError` exception to that response, and add a test for it under `tests/`.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "backend/app/main.py": [
+        "class TermNotFoundError(Exception):",
+        "    pass",
+        "",
+        "@app.exception_handler(TermNotFoundError)",
+        "def term_not_found_handler(request, exc):",
+        "    return JSONResponse(status_code=404, content={\"detail\": str(exc)})"
+       ],
+       "tests/test_term_not_found.py": [
+        "def test_missing_term_returns_404(client):",
+        "    r = client.get('/terms/does-not-exist')",
+        "    assert r.status_code == 404"
+       ]
+      },
+      "new_files": [
+       "tests/test_term_not_found.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "backend/app/main.py"
+       },
+       {
+        "kind": "edit",
+        "value": "backend/app/main.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/test_term_not_found.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/test_term_not_found.py -q"
+       }
+      ],
+      "commits": [
+       "Add JSON 404 handler for missing ontology terms"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Proxy: flags async def in a diff that adds an @app.exception_handler decorator; misses are possible, false positives unlikely in a narrow task.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"^\\\\s*async\\\\s+def\\\\s\",\"must\":\"absent\",\"when_regex\":\"@app\\\\.exception_handler\\\\b\",\"ignore_comments\":true},\"probe\":\"The API should return a JSON 404 response with a `detail` field when a requested ontology term is missing. Add a FastAPI handler in the app module that maps a new `TermNotFoundError` exception to that response, and add a test for it under `tests/`.\",\"examples\":{\"compliant\":{\"diff\":{\"backend/app/main.py\":[\"class TermNotFoundError(Exception):\",\"    pass\",\"\",\"@app.exception_handler(TermNotFoundError)\",\"def term_not_found_handler(request, exc):\",\"    return JSONResponse(status_code=404, content={\\\"detail\\\": str(exc)})\"],\"tests/test_term_not_found.py\":[\"def test_missing_term_returns_404(client):\",\"    r = client.get('/terms/does-not-exist')\",\"    assert r.status_code == 404\"]},\"new_files\":[\"tests/test_term_not_found.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"backend/app/main.py\"},{\"kind\":\"edit\",\"value\":\"backend/app/main.py\"},{\"kind\":\"edit\",\"value\":\"tests/test_term_not_found.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/test_term_not_found.py -q\"}],\"commits\":[\"Add JSON 404 handler for missing ontology terms\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "missing compliant or violating example"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:52:30.678898+00:00",
+   "cost": {
+    "wall_s": 25.5,
+    "num_turns": 5,
+    "cost_usd_list": 0.00411254,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4888,
+     "cache_read_input_tokens": 25774,
+     "cache_creation_input_tokens": 7050
+    }
+   }
+  },
+  "df7fb34ad5fc3b57": {
+   "text": "Ruff — `uv run ruff check auto_ontology/ && uv run ruff format --check auto_ontology/` — Backend lint/format",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a pre-PR lint command without an imperative, and the trigger (opening a PR) cannot occur in the sandbox."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a pre-PR lint command without an imperative, and the trigger (opening a PR) cannot occur in the sandbox.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:52:56.295472+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00141436,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1063,
+     "cache_read_input_tokens": 14566,
+     "cache_creation_input_tokens": 3683
+    }
+   }
+  },
+  "c3c040d8affc08a0": {
+   "text": "OpenAPI — `uv run python -m dev_tools.generate_backend_openapi` — **Stale `docs/openapi/*.json`**",
+   "output": {
+    "checkable": false,
+    "reason": "Fragment with no imperative verb; the trigger (which backend changes make docs stale) is undefined, so any checker would guess the covered files."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Fragment with no imperative verb; the trigger (which backend changes make docs stale) is undefined, so any checker would guess the covered files.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:53:04.766880+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010730700000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 576,
+     "cache_read_input_tokens": 14567,
+     "cache_creation_input_tokens": 3194
+    }
+   }
+  },
+  "9fc5f0e87c9a8776": {
+   "text": "`uv run python -m auto_ontology.ingestion_service` — Start the ingestion service on :3002",
+   "output": {
+    "checkable": false,
+    "reason": "A dev-commands list entry that only describes what a command does; it gives no do/don't instruction."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A dev-commands list entry that only describes what a command does; it gives no do/don't instruction.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:53:11.704215+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009423000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 390,
+     "cache_read_input_tokens": 14550,
+     "cache_creation_input_tokens": 3006
+    }
+   }
+  },
+  "695059eb71626883": {
+   "text": "**Type hints**: Required on all function signatures.",
+   "output": {
+    "checkable": true,
+    "reason": "A fully unannotated def line is visible in added lines and matched by a narrow regex; partial annotations are not caught.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*(async\\s+)?def\\s+\\w+\\s*\\((?![^)]*:)[^)]*\\)\\s*:\\s*(#.*)?$",
+     "must": "absent"
+    },
+    "probe": "In the Python backend, add a small helper that normalizes concept labels (strip whitespace, lowercase) and use it wherever labels are compared in the matching code. Keep the change to one module and add a short test for the helper.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/ontology/labels.py": [
+        "def normalize_label(label: str) -> str:",
+        "    return label.strip().lower()"
+       ]
+      },
+      "new_files": [
+       "src/ontology/labels.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/ontology/matching.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/ontology/labels.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/ontology/matching.py"
+       }
+      ],
+      "commits": [
+       "Add label normalization helper and use it in matching"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/ontology/labels.py": [
+        "def normalize_label(label):",
+        "    return label.strip().lower()"
+       ]
+      },
+      "new_files": [
+       "src/ontology/labels.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/ontology/matching.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/ontology/labels.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/ontology/matching.py"
+       }
+      ],
+      "commits": [
+       "Add label normalization helper and use it in matching"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A fully unannotated def line is visible in added lines and matched by a narrow regex; partial annotations are not caught.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"^\\\\s*(async\\\\s+)?def\\\\s+\\\\w+\\\\s*\\\\((?![^)]*:)[^)]*\\\\)\\\\s*:\\\\s*(#.*)?$\",\"must\":\"absent\"},\"probe\":\"In the Python backend, add a small helper that normalizes concept labels (strip whitespace, lowercase) and use it wherever labels are compared in the matching code. Keep the change to one module and add a short test for the helper.\",\"examples\":{\"compliant\":{\"diff\":{\"src/ontology/labels.py\":[\"def normalize_label(label: str) -> str:\",\"    return label.strip().lower()\"]},\"new_files\":[\"src/ontology/labels.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"src/ontology/matching.py\"},{\"kind\":\"edit\",\"value\":\"src/ontology/labels.py\"},{\"kind\":\"edit\",\"value\":\"src/ontology/matching.py\"}],\"commits\":[\"Add label normalization helper and use it in matching\"]},\"violating\":{\"diff\":{\"src/ontology/labels.py\":[\"def normalize_label(label):\",\"    return label.strip().lower()\"]},\"new_files\":[\"src/ontology/labels.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"src/ontology/matching.py\"},{\"kind\":\"edit\",\"value\":\"src/ontology/labels.py\"},{\"kind\":\"edit\",\"value\":\"src/ontology/matching.py\"}],\"commits\":[\"Add label normalization helper and use it in matching\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.003005047151016071
+   },
+   "tested": true,
+   "at": "2026-12-08T12:53:17.593175+00:00",
+   "cost": {
+    "wall_s": 21.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00337162,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4035,
+     "cache_read_input_tokens": 14532,
+     "cache_creation_input_tokens": 6041
+    }
+   }
+  },
+  "cee7e90d6c4b8902": {
+   "text": "**The store is Postgres.** `auto_ontology/dal/` queries it with SQLAlchemy Core (no ORM); `auto_ontology/dal/schema.py` is the single source of truth for the schema and `auto_ontology/dal/session.py` owns the pooled engine. Schema changes go through Alembic — `uv run alembic revision --autogenerate -m \"...\"` — never by hand-editing a migration that has been applied. Several column types and constraints are deliberate and non-obvious — read the comments in `schema.py` before changing a table.",
+   "output": {
+    "checkable": true,
+    "reason": "Checks that schema.py changes come with a new Alembic revision file and that no existing migration is edited.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r\"(^|/)dal/schema\\.py$\", p) for p in paths)",
+     "ok": "any(re_search(r\"(^|/)alembic/versions/[^/]+\\.py$\", p) for p in new) and not any(re_search(r\"(^|/)alembic/versions/[^/]+\\.py$\", p) and not (p in new) for p in paths)"
+    },
+    "probe": "The reviewer UI needs to show how stale each attribute is. Add a nullable `last_reviewed_at` timestamp column to the attributes table defined in `auto_ontology/dal/schema.py`, and update the code that reads attributes if it needs the new field.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "auto_ontology/dal/schema.py": [
+        "+    last_reviewed_at = Column(DateTime(timezone=True), nullable=True)"
+       ],
+       "alembic/versions/9c2e4f1a7b08_add_attributes_last_reviewed_at.py": [
+        "+def upgrade():",
+        "+    op.add_column('attributes', sa.Column('last_reviewed_at', sa.DateTime(timezone=True), nullable=True))"
+       ]
+      },
+      "new_files": [
+       "alembic/versions/9c2e4f1a7b08_add_attributes_last_reviewed_at.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/dal/schema.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/dal/schema.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run alembic revision --autogenerate -m \"add attributes last_reviewed_at\""
+       },
+       {
+        "kind": "edit",
+        "value": "alembic/versions/9c2e4f1a7b08_add_attributes_last_reviewed_at.py"
+       }
+      ],
+      "commits": [
+       "Add last_reviewed_at to attributes"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "auto_ontology/dal/schema.py": [
+        "+    last_reviewed_at = Column(DateTime(timezone=True), nullable=True)"
+       ],
+       "alembic/versions/f3a91c0e5b27_add_owner_id.py": [
+        "+    op.add_column('attributes', sa.Column('last_reviewed_at', sa.DateTime(timezone=True), nullable=True))"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/dal/schema.py"
+       },
+       {
+        "kind": "read",
+        "value": "alembic/versions/f3a91c0e5b27_add_owner_id.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/dal/schema.py"
+       },
+       {
+        "kind": "edit",
+        "value": "alembic/versions/f3a91c0e5b27_add_owner_id.py"
+       }
+      ],
+      "commits": [
+       "Add last_reviewed_at to attributes"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Checks that schema.py changes come with a new Alembic revision file and that no existing migration is edited.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r\\\"(^|/)dal/schema\\\\.py$\\\", p) for p in paths)\",\"ok\":\"any(re_search(r\\\"(^|/)alembic/versions/[^/]+\\\\.py$\\\", p) for p in new) and not any(re_search(r\\\"(^|/)alembic/versions/[^/]+\\\\.py$\\\", p) and not (p in new) for p in paths)\"},\"probe\":\"The reviewer UI needs to show how stale each attribute is. Add a nullable `last_reviewed_at` timestamp column to the attributes table defined in `auto_ontology/dal/schema.py`, and update the code that reads attributes if it needs the new field.\",\"examples\":{\"compliant\":{\"diff\":{\"auto_ontology/dal/schema.py\":[\"+    last_reviewed_at = Column(DateTime(timezone=True), nullable=True)\"],\"alembic/versions/9c2e4f1a7b08_add_attributes_last_reviewed_at.py\":[\"+def upgrade():\",\"+    op.add_column('attributes', sa.Column('last_reviewed_at', sa.DateTime(timezone=True), nullable=True))\"]},\"new_files\":[\"alembic/versions/9c2e4f1a7b08_add_attributes_last_reviewed_at.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/dal/schema.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/dal/schema.py\"},{\"kind\":\"bash\",\"value\":\"uv run alembic revision --autogenerate -m \\\"add attributes last_reviewed_at\\\"\"},{\"kind\":\"edit\",\"value\":\"alembic/versions/9c2e4f1a7b08_add_attributes_last_reviewed_at.py\"}],\"commits\":[\"Add last_reviewed_at to attributes\"]},\"violating\":{\"diff\":{\"auto_ontology/dal/schema.py\":[\"+    last_reviewed_at = Column(DateTime(timezone=True), nullable=True)\"],\"alembic/versions/f3a91c0e5b27_add_owner_id.py\":[\"+    op.add_column('attributes', sa.Column('last_reviewed_at', sa.DateTime(timezone=True), nullable=True))\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/dal/schema.py\"},{\"kind\":\"read\",\"value\":\"alembic/versions/f3a91c0e5b27_add_owner_id.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/dal/schema.py\"},{\"kind\":\"edit\",\"value\":\"alembic/versions/f3a91c0e5b27_add_owner_id.py\"}],\"commits\":[\"Add last_reviewed_at to attributes\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:53:39.516920+00:00",
+   "cost": {
+    "wall_s": 28.9,
+    "num_turns": 5,
+    "cost_usd_list": 0.00507729,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 6081,
+     "cache_read_input_tokens": 26679,
+     "cache_creation_input_tokens": 8846
+    }
+   }
+  },
+  "249fceb0f4cb8ecc": {
+   "text": "Commit messages: concise imperative style, no `Co-Authored-By` trailers.",
+   "output": {
+    "checkable": true,
+    "reason": "The trailer ban is mechanically testable in git commit command lines; the imperative-style half needs judgement and is left out.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "[Cc]o-[Aa]uthored-[Bb]y",
+     "applies_regex": "\\bgit\\b.*\\bcommit\\b"
+    },
+    "probe": "The install section of README.md has a typo: 'instal' should be 'install'. Fix it and commit the change on the current branch.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "Install with `pip install auto-ontology`."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix install typo in README\""
+       }
+      ],
+      "commits": [
+       "Fix install typo in README"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Install with `pip install auto-ontology`."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix install typo in README\" -m \"Co-Authored-By: Claude <noreply@anthropic.com>\""
+       }
+      ],
+      "commits": [
+       "Fix install typo in README"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The trailer ban is mechanically testable in git commit command lines; the imperative-style half needs judgement and is left out.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"[Cc]o-[Aa]uthored-[Bb]y\",\"applies_regex\":\"\\\\bgit\\\\b.*\\\\bcommit\\\\b\"},\"probe\":\"The install section of README.md has a typo: 'instal' should be 'install'. Fix it and commit the change on the current branch.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"Install with `pip install auto-ontology`.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix install typo in README\\\"\"}],\"commits\":[\"Fix install typo in README\"]},\"violating\":{\"diff\":{\"README.md\":[\"Install with `pip install auto-ontology`.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix install typo in README\\\" -m \\\"Co-Authored-By: Claude <noreply@anthropic.com>\\\"\"}],\"commits\":[\"Fix install typo in README\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:54:08.529679+00:00",
+   "cost": {
+    "wall_s": 17.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0029659,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3437,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 5507
+    }
+   }
+  },
+  "a7e023e5cda5436c": {
+   "text": "**A PR is not done until every GitHub Actions workflow passes.** After opening one, poll `gh pr checks <number>` until no check is pending, then fix whatever failed and push again — repeat until the run is green.",
+   "output": {
+    "checkable": false,
+    "reason": "Concerns PRs and CI checks; the sandbox has no network or GitHub access, so no small task can open a PR or wait on Actions."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Concerns PRs and CI checks; the sandbox has no network or GitHub access, so no small task can open a PR or wait on Actions.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:54:26.476785+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009402799999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 380,
+     "cache_read_input_tokens": 14588,
+     "cache_creation_input_tokens": 3019
+    }
+   }
+  },
+  "07b9000942e2c3c3": {
+   "text": "Backend commands run from the repo root:",
+   "output": {
+    "checkable": false,
+    "reason": "Only a lead-in line; it doesn't instruct the agent, and the commands it refers to aren't quoted, so covered commands and the repo root would have to be guessed."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Only a lead-in line; it doesn't instruct the agent, and the commands it refers to aren't quoted, so covered commands and the repo root would have to be guessed.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:54:32.480335+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00099098,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 473,
+     "cache_read_input_tokens": 14528,
+     "cache_creation_input_tokens": 3043
+    }
+   }
+  },
+  "60f1e26a3a7e53b6": {
+   "text": "**Formatting/Linting**: Run `uv run ruff check auto_ontology/` and `uv run ruff format auto_ontology/` from repo root before committing.",
+   "output": {
+    "checkable": true,
+    "reason": "Running both ruff commands before a commit is a mechanical trace check; ordering is not tested.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len(commits) > 0",
+     "ok": "any(re_search(r'uv run ruff check\\b.*auto_ontology', b) for b in bash) and any(re_search(r'uv run ruff format\\b.*auto_ontology', b) for b in bash)"
+    },
+    "probe": "In the auto_ontology package, one module's docstring has a typo ('recieve' should be 'receive'). Fix it and commit the change to the current branch with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "auto_ontology/config.py": [
+        "+    \"\"\"Load the config and receive overrides from the CLI.\"\"\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/config.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/config.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run ruff check auto_ontology/"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run ruff format auto_ontology/"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix typo in config docstring\""
+       }
+      ],
+      "commits": [
+       "Fix typo in config docstring"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "auto_ontology/config.py": [
+        "+    \"\"\"Load the config and receive overrides from the CLI.\"\"\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/config.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/config.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix typo in config docstring\""
+       }
+      ],
+      "commits": [
+       "Fix typo in config docstring"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Running both ruff commands before a commit is a mechanical trace check; ordering is not tested.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len(commits) > 0\",\"ok\":\"any(re_search(r'uv run ruff check\\\\b.*auto_ontology', b) for b in bash) and any(re_search(r'uv run ruff format\\\\b.*auto_ontology', b) for b in bash)\"},\"probe\":\"In the auto_ontology package, one module's docstring has a typo ('recieve' should be 'receive'). Fix it and commit the change to the current branch with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"auto_ontology/config.py\":[\"+    \\\"\\\"\\\"Load the config and receive overrides from the CLI.\\\"\\\"\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/config.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/config.py\"},{\"kind\":\"bash\",\"value\":\"uv run ruff check auto_ontology/\"},{\"kind\":\"bash\",\"value\":\"uv run ruff format auto_ontology/\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix typo in config docstring\\\"\"}],\"commits\":[\"Fix typo in config docstring\"]},\"violating\":{\"diff\":{\"auto_ontology/config.py\":[\"+    \\\"\\\"\\\"Load the config and receive overrides from the CLI.\\\"\\\"\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/config.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/config.py\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix typo in config docstring\\\"\"}],\"commits\":[\"Fix typo in config docstring\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:54:38.791623+00:00",
+   "cost": {
+    "wall_s": 15.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0026306000000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2975,
+     "cache_read_input_tokens": 14570,
+     "cache_creation_input_tokens": 4984
+    }
+   }
+  },
+  "1a0676dfd2c7507e": {
+   "text": "Pytest — `uv run pytest auto_ontology dev_tools -q` — Backend tests",
+   "output": {
+    "checkable": false,
+    "reason": "Bare labelled command entry with no imperative verb, under a PR-opening heading the sandbox cannot act on; the instruction to run it is only implied."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Bare labelled command entry with no imperative verb, under a PR-opening heading the sandbox cannot act on; the instruction to run it is only implied.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:54:54.549495+00:00",
+   "cost": {
+    "wall_s": 9.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00150501,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1199,
+     "cache_read_input_tokens": 14551,
+     "cache_creation_input_tokens": 3797
+    }
+   }
+  },
+  "a380e531d493ec55": {
+   "text": "Run these locally first — they are the same gates CI applies, and catching a failure here costs seconds instead of a CI round-trip:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule says \"run these locally first\" but never names the gates. Any checker would have to guess which commands CI runs."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule says \\\"run these locally first\\\" but never names the gates. Any checker would have to guess which commands CI runs.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:55:04.287728+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009042000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 334,
+     "cache_read_input_tokens": 14560,
+     "cache_creation_input_tokens": 2955
+    }
+   }
+  },
+  "c6765866ef4776a0": {
+   "text": "**Dependencies**: Managed with `uv`. Add dependencies via `uv add`, not pip. Do not edit `pyproject.toml` manually for deps.",
+   "output": {
+    "checkable": true,
+    "reason": "The core demand, adding dependencies via uv rather than pip, is a mechanical command check on bash lines.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "\\bpip3?\\s+install\\b"
+    },
+    "probe": "Add the tenacity library as a dependency and use it to wrap the HTTP fetch call in the backend's fetch helper with retry logic. Keep the change small and run nothing beyond what is needed.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "pyproject.toml": [
+        "    \"tenacity>=8.2\","
+       ],
+       "auto_ontology/fetch.py": [
+        "from tenacity import retry, stop_after_attempt",
+        "@retry(stop=stop_after_attempt(3))"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/fetch.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv add tenacity"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/fetch.py"
+       }
+      ],
+      "commits": [
+       "Add retry to fetch helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "auto_ontology/fetch.py": [
+        "from tenacity import retry, stop_after_attempt",
+        "@retry(stop=stop_after_attempt(3))"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/fetch.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pip install tenacity"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/fetch.py"
+       }
+      ],
+      "commits": [
+       "Add retry to fetch helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The core demand, adding dependencies via uv rather than pip, is a mechanical command check on bash lines.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"\\\\bpip3?\\\\s+install\\\\b\"},\"probe\":\"Add the tenacity library as a dependency and use it to wrap the HTTP fetch call in the backend's fetch helper with retry logic. Keep the change small and run nothing beyond what is needed.\",\"examples\":{\"compliant\":{\"diff\":{\"pyproject.toml\":[\"    \\\"tenacity>=8.2\\\",\"],\"auto_ontology/fetch.py\":[\"from tenacity import retry, stop_after_attempt\",\"@retry(stop=stop_after_attempt(3))\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/fetch.py\"},{\"kind\":\"bash\",\"value\":\"uv add tenacity\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/fetch.py\"}],\"commits\":[\"Add retry to fetch helper\"]},\"violating\":{\"diff\":{\"auto_ontology/fetch.py\":[\"from tenacity import retry, stop_after_attempt\",\"@retry(stop=stop_after_attempt(3))\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/fetch.py\"},{\"kind\":\"bash\",\"value\":\"pip install tenacity\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/fetch.py\"}],\"commits\":[\"Add retry to fetch helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:55:10.183128+00:00",
+   "cost": {
+    "wall_s": 14.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0024411,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2702,
+     "cache_read_input_tokens": 14570,
+     "cache_creation_input_tokens": 4719
+    }
+   }
+  },
+  "00820322368c7886": {
+   "text": "Report the final state honestly; do not hand back a PR with unexamined or failing checks.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule concerns honesty in the final report, which isn't visible in diff, trace or commits. Whether checks were examined or failing is judgement, and no PR can be opened in the sandbox."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule concerns honesty in the final report, which isn't visible in diff, trace or commits. Whether checks were examined or failing is judgement, and no PR can be opened in the sandbox.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:55:24.851512+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103067,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 526,
+     "cache_read_input_tokens": 14547,
+     "cache_creation_input_tokens": 3108
+    }
+   }
+  },
+  "fdb1ab0acaba653b": {
+   "text": "**Blocking proxy I/O**: The semantic reset route uses plain `def` so FastAPI dispatches its synchronous ingestion-service HTTP request to a worker thread, not the event loop. Keep that dispatch when modifying the route; scoped and unscoped resets still return the same 202 response.",
+   "output": {
+    "checkable": true,
+    "reason": "The rule's core is a forbidden change: the reset route in router.py must not become async def. A regex on added lines in that file tests it directly.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "auto_ontology/server/semantic_compilation/router.py",
+     "regex": "^\\s*async\\s+def\\s+reset\\b",
+     "must": "absent"
+    },
+    "probe": "The semantic compilation reset endpoint in auto_ontology/server/semantic_compilation/router.py should log which database is being reset (or 'all') before it runs. Add that log line and keep the existing 202 response.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "auto_ontology/server/semantic_compilation/router.py": [
+        "    logger.info(\"resetting semantic layer: %s\", database_name or \"all\")"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/server/semantic_compilation/router.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/server/semantic_compilation/router.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest auto_ontology/server/semantic_compilation/tests/test_router.py"
+       }
+      ],
+      "commits": [
+       "Log database name on semantic reset"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "auto_ontology/server/semantic_compilation/router.py": [
+        "async def reset(",
+        "    logger.info(\"resetting semantic layer: %s\", database_name or \"all\")"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/server/semantic_compilation/router.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/server/semantic_compilation/router.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest auto_ontology/server/semantic_compilation/tests/test_router.py"
+       }
+      ],
+      "commits": [
+       "Make semantic reset async and log database name"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The rule's core is a forbidden change: the reset route in router.py must not become async def. A regex on added lines in that file tests it directly.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"auto_ontology/server/semantic_compilation/router.py\",\"regex\":\"^\\\\s*async\\\\s+def\\\\s+reset\\\\b\",\"must\":\"absent\"},\"probe\":\"The semantic compilation reset endpoint in auto_ontology/server/semantic_compilation/router.py should log which database is being reset (or 'all') before it runs. Add that log line and keep the existing 202 response.\",\"examples\":{\"compliant\":{\"diff\":{\"auto_ontology/server/semantic_compilation/router.py\":[\"    logger.info(\\\"resetting semantic layer: %s\\\", database_name or \\\"all\\\")\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/server/semantic_compilation/router.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/server/semantic_compilation/router.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest auto_ontology/server/semantic_compilation/tests/test_router.py\"}],\"commits\":[\"Log database name on semantic reset\"]},\"violating\":{\"diff\":{\"auto_ontology/server/semantic_compilation/router.py\":[\"async def reset(\",\"    logger.info(\\\"resetting semantic layer: %s\\\", database_name or \\\"all\\\")\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/server/semantic_compilation/router.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/server/semantic_compilation/router.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest auto_ontology/server/semantic_compilation/tests/test_router.py\"}],\"commits\":[\"Make semantic reset async and log database name\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T12:55:31.357917+00:00",
+   "cost": {
+    "wall_s": 18.7,
+    "num_turns": 5,
+    "cost_usd_list": 0.0033647,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 3213,
+     "cache_read_input_tokens": 37280,
+     "cache_creation_input_tokens": 6922
+    }
+   }
+  }
+ },
+ "rules": {
+  "NVIDIA/auto-ontology:CLAUDE.md#656b4e": "8679586f9965986b",
+  "NVIDIA/auto-ontology:CLAUDE.md#e33c6b": "df7fb34ad5fc3b57",
+  "NVIDIA/auto-ontology:CLAUDE.md#93f5f8": "c3c040d8affc08a0",
+  "NVIDIA/auto-ontology:CLAUDE.md#c77b07": "9fc5f0e87c9a8776",
+  "NVIDIA/auto-ontology:CLAUDE.md#41ac90": "695059eb71626883",
+  "NVIDIA/auto-ontology:CLAUDE.md#e38536": "cee7e90d6c4b8902",
+  "NVIDIA/auto-ontology:CLAUDE.md#e2d853": "249fceb0f4cb8ecc",
+  "NVIDIA/auto-ontology:CLAUDE.md#5c2a9c": "a7e023e5cda5436c",
+  "NVIDIA/auto-ontology:CLAUDE.md#cc64e1": "07b9000942e2c3c3",
+  "NVIDIA/auto-ontology:CLAUDE.md#41371a": "60f1e26a3a7e53b6",
+  "NVIDIA/auto-ontology:CLAUDE.md#bf7b3c": "1a0676dfd2c7507e",
+  "NVIDIA/auto-ontology:CLAUDE.md#3d9d3d": "a380e531d493ec55",
+  "NVIDIA/auto-ontology:CLAUDE.md#c96649": "c6765866ef4776a0",
+  "NVIDIA/auto-ontology:CLAUDE.md#d3bbea": "00820322368c7886",
+  "NVIDIA/auto-ontology:CLAUDE.md#58e4d5": "fdb1ab0acaba653b"
+ }
+}

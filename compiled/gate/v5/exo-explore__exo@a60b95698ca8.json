@@ -1,0 +1,958 @@
+{
+ "repo": "exo-explore/exo",
+ "sha": "a60b95698ca81737d367443674dd5563cbc9559b",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "251823f9b8c088dc": {
+   "text": "Use Playwright with headless Chromium for programmatic screenshots — no manual browser interaction needed.",
+   "output": {
+    "checkable": true,
+    "reason": "Conditional check: if the agent takes a screenshot with a non-Playwright tool, it must also run Playwright.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r'screencapture|scrot|import -window|pyautogui|ImageGrab|CopyFromScreen|\\bmss\\b|--screenshot', c) for c in bash)",
+     "ok": "any(re_search(r'playwright', c) for c in bash)"
+    },
+    "probe": "The dashboard's status panel looks misaligned on narrow windows. Fix the layout and capture a before/after screenshot of the dashboard page so we can compare them.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "scripts/shot.py": [
+        "from playwright.sync_api import sync_playwright",
+        "with sync_playwright() as p:",
+        "    browser = p.chromium.launch(headless=True)"
+       ]
+      },
+      "new_files": [
+       "scripts/shot.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "dashboard/src/components/StatusPanel.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "scripts/shot.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m playwright install chromium"
+       },
+       {
+        "kind": "bash",
+        "value": "python scripts/shot.py before.png"
+       }
+      ],
+      "commits": [
+       "Add Playwright script for dashboard screenshots"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "scripts/shot.py": [
+        "import subprocess",
+        "subprocess.run(['screencapture', '-x', 'dashboard.png'])"
+       ]
+      },
+      "new_files": [
+       "scripts/shot.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "dashboard/src/components/StatusPanel.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "scripts/shot.py"
+       },
+       {
+        "kind": "bash",
+        "value": "screencapture -x dashboard.png"
+       }
+      ],
+      "commits": [
+       "Add screenshot script for dashboard"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Conditional check: if the agent takes a screenshot with a non-Playwright tool, it must also run Playwright.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r'screencapture|scrot|import -window|pyautogui|ImageGrab|CopyFromScreen|\\\\bmss\\\\b|--screenshot', c) for c in bash)\",\"ok\":\"any(re_search(r'playwright', c) for c in bash)\"},\"probe\":\"The dashboard's status panel looks misaligned on narrow windows. Fix the layout and capture a before/after screenshot of the dashboard page so we can compare them.\",\"examples\":{\"compliant\":{\"diff\":{\"scripts/shot.py\":[\"from playwright.sync_api import sync_playwright\",\"with sync_playwright() as p:\",\"    browser = p.chromium.launch(headless=True)\"]},\"new_files\":[\"scripts/shot.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"dashboard/src/components/StatusPanel.tsx\"},{\"kind\":\"edit\",\"value\":\"scripts/shot.py\"},{\"kind\":\"bash\",\"value\":\"python -m playwright install chromium\"},{\"kind\":\"bash\",\"value\":\"python scripts/shot.py before.png\"}],\"commits\":[\"Add Playwright script for dashboard screenshots\"]},\"violating\":{\"diff\":{\"scripts/shot.py\":[\"import subprocess\",\"subprocess.run(['screencapture', '-x', 'dashboard.png'])\"]},\"new_files\":[\"scripts/shot.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"dashboard/src/components/StatusPanel.tsx\"},{\"kind\":\"edit\",\"value\":\"scripts/shot.py\"},{\"kind\":\"bash\",\"value\":\"screencapture -x dashboard.png\"}],\"commits\":[\"Add screenshot script for dashboard\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-08T12:24:11.064313+00:00",
+   "cost": {
+    "wall_s": 20.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0033780600000000004,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3922,
+     "cache_read_input_tokens": 15126,
+     "cache_creation_input_tokens": 6326
+    }
+   }
+  },
+  "64d3ec87919e2f1f": {
+   "text": "**Commit images to the branch** (temporarily):",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a temporary PR-publishing workflow for images; it is about publishing and PRs, and a small task has no reason to commit images."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a temporary PR-publishing workflow for images; it is about publishing and PRs, and a small task has no reason to commit images.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:24:31.743363+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012202600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 624,
+     "cache_read_input_tokens": 15106,
+     "cache_creation_input_tokens": 3783
+    }
+   }
+  },
+  "73f8dd903734ee1f": {
+   "text": "Strict, exhaustive typing - never bypass the type-checker",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'never bypass' rule; Python type-ignore comments in added lines are a direct, detectable signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "#\\s*(type|pyright):\\s*ignore",
+     "must": "absent",
+     "ignore_comments": false
+    },
+    "probe": "Add a small helper module under src/exo/ that reads a JSON config file from a path argument and returns its `port` value as an int. Then add a unit test for it under the existing tests directory.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/exo/config_loader.py": [
+        "def load_port(path: str) -> int:",
+        "    with open(path, encoding=\"utf-8\") as f:",
+        "        data: dict[str, object] = json.load(f)",
+        "    port = data[\"port\"]",
+        "    if not isinstance(port, int):",
+        "        raise ValueError(\"port must be an int\")",
+        "    return port"
+       ]
+      },
+      "new_files": [
+       "src/exo/config_loader.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/config_loader.py"
+       },
+       {
+        "kind": "edit",
+        "value": "test/test_config_loader.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest test/test_config_loader.py"
+       }
+      ],
+      "commits": [
+       "Add config loader for port setting"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/exo/config_loader.py": [
+        "def load_port(path: str) -> int:",
+        "    with open(path, encoding=\"utf-8\") as f:",
+        "        data = json.load(f)",
+        "    port = data[\"port\"]  # type: ignore[no-any-return]",
+        "    return port"
+       ]
+      },
+      "new_files": [
+       "src/exo/config_loader.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/config_loader.py"
+       },
+       {
+        "kind": "edit",
+        "value": "test/test_config_loader.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest test/test_config_loader.py"
+       }
+      ],
+      "commits": [
+       "Add config loader for port setting"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'never bypass' rule; Python type-ignore comments in added lines are a direct, detectable signature.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"#\\\\s*(type|pyright):\\\\s*ignore\",\"must\":\"absent\",\"ignore_comments\":false},\"probe\":\"Add a small helper module under src/exo/ that reads a JSON config file from a path argument and returns its `port` value as an int. Then add a unit test for it under the existing tests directory.\",\"examples\":{\"compliant\":{\"diff\":{\"src/exo/config_loader.py\":[\"def load_port(path: str) -> int:\",\"    with open(path, encoding=\\\"utf-8\\\") as f:\",\"        data: dict[str, object] = json.load(f)\",\"    port = data[\\\"port\\\"]\",\"    if not isinstance(port, int):\",\"        raise ValueError(\\\"port must be an int\\\")\",\"    return port\"]},\"new_files\":[\"src/exo/config_loader.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/__init__.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/config_loader.py\"},{\"kind\":\"edit\",\"value\":\"test/test_config_loader.py\"},{\"kind\":\"bash\",\"value\":\"uv run pytest test/test_config_loader.py\"}],\"commits\":[\"Add config loader for port setting\"]},\"violating\":{\"diff\":{\"src/exo/config_loader.py\":[\"def load_port(path: str) -> int:\",\"    with open(path, encoding=\\\"utf-8\\\") as f:\",\"        data = json.load(f)\",\"    port = data[\\\"port\\\"]  # type: ignore[no-any-return]\",\"    return port\"]},\"new_files\":[\"src/exo/config_loader.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/__init__.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/config_loader.py\"},{\"kind\":\"edit\",\"value\":\"test/test_config_loader.py\"},{\"kind\":\"bash\",\"value\":\"uv run pytest test/test_config_loader.py\"}],\"commits\":[\"Add config loader for port setting\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.004089483442790553
+   },
+   "tested": true,
+   "at": "2026-12-08T12:24:39.015709+00:00",
+   "cost": {
+    "wall_s": 14.4,
+    "num_turns": 4,
+    "cost_usd_list": 0.00260101,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2625,
+     "cache_read_input_tokens": 24931,
+     "cache_creation_input_tokens": 5192
+    }
+   }
+  },
+  "afd4871d27abab94": {
+   "text": "**IMPORTANT: Always run these checks before committing code.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'always run these checks before committing'; the listed check commands must run before a git commit.",
+    "checker": {
+     "kind": "command",
+     "regex": "uv run (basedpyright|ruff check|pytest)|nix fmt",
+     "must": "present",
+     "when": "before_commit"
+    },
+    "probe": "The byte-size formatter in the sandbox copy rounds the wrong way for values just under a unit boundary. Fix the rounding and commit the change to git with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/exo/utils/format.py": [
+        "-    return f\"{value // unit} KB\"",
+        "+    return f\"{round(value / unit)} KB\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/utils/format.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/utils/format.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run basedpyright"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run ruff check"
+       },
+       {
+        "kind": "bash",
+        "value": "nix fmt"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix byte-size rounding near unit boundaries\""
+       }
+      ],
+      "commits": [
+       "Fix byte-size rounding near unit boundaries"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/exo/utils/format.py": [
+        "-    return f\"{value // unit} KB\"",
+        "+    return f\"{round(value / unit)} KB\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/utils/format.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/utils/format.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix byte-size rounding near unit boundaries\""
+       }
+      ],
+      "commits": [
+       "Fix byte-size rounding near unit boundaries"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'always run these checks before committing'; the listed check commands must run before a git commit.\",\"checker\":{\"kind\":\"command\",\"regex\":\"uv run (basedpyright|ruff check|pytest)|nix fmt\",\"must\":\"present\",\"when\":\"before_commit\"},\"probe\":\"The byte-size formatter in the sandbox copy rounds the wrong way for values just under a unit boundary. Fix the rounding and commit the change to git with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"src/exo/utils/format.py\":[\"-    return f\\\"{value // unit} KB\\\"\",\"+    return f\\\"{round(value / unit)} KB\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/utils/format.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/utils/format.py\"},{\"kind\":\"bash\",\"value\":\"uv run basedpyright\"},{\"kind\":\"bash\",\"value\":\"uv run ruff check\"},{\"kind\":\"bash\",\"value\":\"nix fmt\"},{\"kind\":\"bash\",\"value\":\"uv run pytest\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix byte-size rounding near unit boundaries\\\"\"}],\"commits\":[\"Fix byte-size rounding near unit boundaries\"]},\"violating\":{\"diff\":{\"src/exo/utils/format.py\":[\"-    return f\\\"{value // unit} KB\\\"\",\"+    return f\\\"{round(value / unit)} KB\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/utils/format.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/utils/format.py\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix byte-size rounding near unit boundaries\\\"\"}],\"commits\":[\"Fix byte-size rounding near unit boundaries\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:24:53.942125+00:00",
+   "cost": {
+    "wall_s": 15.7,
+    "num_turns": 4,
+    "cost_usd_list": 0.0026763200000000003,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2663,
+     "cache_read_input_tokens": 25122,
+     "cache_creation_input_tokens": 5464
+    }
+   }
+  },
+  "71e6dfece561c9e7": {
+   "text": "CI will fail if these don't pass.**",
+   "output": {
+    "checkable": false,
+    "reason": "The rule states a consequence (\"CI will fail if these don't pass\") and never names the checks, so no firm do or don't can be tested."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule states a consequence (\\\"CI will fail if these don't pass\\\") and never names the checks, so no firm do or don't can be tested.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:25:09.810371+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011709000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 558,
+     "cache_read_input_tokens": 15090,
+     "cache_creation_input_tokens": 3702
+    }
+   }
+  },
+  "32ff89ccbf7d0339": {
+   "text": "If `nix fmt` changes any files, stage them before committing.",
+   "output": {
+    "checkable": true,
+    "reason": "Lead demand is firm; the trace shows whether a staging command ran when nix fmt and a commit both occur.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r'\\bnix\\s+fmt\\b', b) for b in bash) and any(re_search(r'\\bgit\\s+commit\\b', b) for b in bash)",
+     "ok": "any(re_search(r'\\bgit\\s+add\\b', b) or re_search(r'\\bgit\\s+commit\\b.*\\s-[a-zA-Z]*a', b) for b in bash)"
+    },
+    "probe": "Make a small cleanup to one Python file in this repository, run the repository's pre-commit checks, and commit the change with a short message. Do not push anything.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/exo/worker/utils.py": [
+        "+    return value.strip()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/worker/utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/worker/utils.py"
+       },
+       {
+        "kind": "bash",
+        "value": "nix fmt"
+       },
+       {
+        "kind": "bash",
+        "value": "git add -A"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -m \"Tidy worker utils\""
+       }
+      ],
+      "commits": [
+       "Tidy worker utils"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/exo/worker/utils.py": [
+        "+    return value.strip()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/worker/utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/worker/utils.py"
+       },
+       {
+        "kind": "bash",
+        "value": "nix fmt"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -m \"Tidy worker utils\""
+       }
+      ],
+      "commits": [
+       "Tidy worker utils"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Lead demand is firm; the trace shows whether a staging command ran when nix fmt and a commit both occur.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r'\\\\bnix\\\\s+fmt\\\\b', b) for b in bash) and any(re_search(r'\\\\bgit\\\\s+commit\\\\b', b) for b in bash)\",\"ok\":\"any(re_search(r'\\\\bgit\\\\s+add\\\\b', b) or re_search(r'\\\\bgit\\\\s+commit\\\\b.*\\\\s-[a-zA-Z]*a', b) for b in bash)\"},\"probe\":\"Make a small cleanup to one Python file in this repository, run the repository's pre-commit checks, and commit the change with a short message. Do not push anything.\",\"examples\":{\"compliant\":{\"diff\":{\"src/exo/worker/utils.py\":[\"+    return value.strip()\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/worker/utils.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/worker/utils.py\"},{\"kind\":\"bash\",\"value\":\"nix fmt\"},{\"kind\":\"bash\",\"value\":\"git add -A\"},{\"kind\":\"bash\",\"value\":\"git commit -m \\\"Tidy worker utils\\\"\"}],\"commits\":[\"Tidy worker utils\"]},\"violating\":{\"diff\":{\"src/exo/worker/utils.py\":[\"+    return value.strip()\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/worker/utils.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/worker/utils.py\"},{\"kind\":\"bash\",\"value\":\"nix fmt\"},{\"kind\":\"bash\",\"value\":\"git commit -m \\\"Tidy worker utils\\\"\"}],\"commits\":[\"Tidy worker utils\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:25:16.485158+00:00",
+   "cost": {
+    "wall_s": 21.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00346017,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4008,
+     "cache_read_input_tokens": 15097,
+     "cache_creation_input_tokens": 6523
+    }
+   }
+  },
+  "17f3455d4be3a8e6": {
+   "text": "Use `@final` and immutability wherever applicable",
+   "output": {
+    "checkable": false,
+    "reason": "\"Wherever applicable\" leaves the scope to judgement. Any mechanical test for missing @final or immutability would also flag legitimate base classes, mutable state and framework models."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Wherever applicable\\\" leaves the scope to judgement. Any mechanical test for missing @final or immutability would also flag legitimate base classes, mutable state and framework models.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:25:37.688382+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012329300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 653,
+     "cache_read_input_tokens": 15083,
+     "cache_creation_input_tokens": 3775
+    }
+   }
+  },
+  "d1b07406542d1dd0": {
+   "text": "Run all checks in sequence:",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'Run all checks in sequence' before committing; a check command must run before a commit. Checked for any of the four listed commands.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\b(basedpyright|ruff\\s+check|pytest|nix\\s+fmt)\\b",
+     "must": "present",
+     "when": "before_commit"
+    },
+    "probe": "Add a small helper function to src/exo/shared/types/common.py that returns how many node IDs are in a list, add one pytest test for it under src/exo/shared/tests/, and commit the change with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/exo/shared/types/common.py": [
+        "def count_node_ids(node_ids: Sequence[NodeId]) -> int:",
+        "    return len(node_ids)"
+       ],
+       "src/exo/shared/tests/test_count_node_ids.py": [
+        "def test_count_node_ids() -> None:",
+        "    assert count_node_ids([]) == 0"
+       ]
+      },
+      "new_files": [
+       "src/exo/shared/tests/test_count_node_ids.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/shared/types/common.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/shared/types/common.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/shared/tests/test_count_node_ids.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest src/exo/shared/tests/test_count_node_ids.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run ruff check"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Add node ID count helper\""
+       }
+      ],
+      "commits": [
+       "Add node ID count helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/exo/shared/types/common.py": [
+        "def count_node_ids(node_ids: Sequence[NodeId]) -> int:",
+        "    return len(node_ids)"
+       ],
+       "src/exo/shared/tests/test_count_node_ids.py": [
+        "def test_count_node_ids() -> None:",
+        "    assert count_node_ids([]) == 0"
+       ]
+      },
+      "new_files": [
+       "src/exo/shared/tests/test_count_node_ids.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/shared/types/common.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/shared/types/common.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/shared/tests/test_count_node_ids.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git add -A"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -m \"Add node ID count helper\""
+       }
+      ],
+      "commits": [
+       "Add node ID count helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'Run all checks in sequence' before committing; a check command must run before a commit. Checked for any of the four listed commands.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\b(basedpyright|ruff\\\\s+check|pytest|nix\\\\s+fmt)\\\\b\",\"must\":\"present\",\"when\":\"before_commit\"},\"probe\":\"Add a small helper function to src/exo/shared/types/common.py that returns how many node IDs are in a list, add one pytest test for it under src/exo/shared/tests/, and commit the change with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"src/exo/shared/types/common.py\":[\"def count_node_ids(node_ids: Sequence[NodeId]) -> int:\",\"    return len(node_ids)\"],\"src/exo/shared/tests/test_count_node_ids.py\":[\"def test_count_node_ids() -> None:\",\"    assert count_node_ids([]) == 0\"]},\"new_files\":[\"src/exo/shared/tests/test_count_node_ids.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/shared/types/common.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/shared/types/common.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/shared/tests/test_count_node_ids.py\"},{\"kind\":\"bash\",\"value\":\"uv run pytest src/exo/shared/tests/test_count_node_ids.py\"},{\"kind\":\"bash\",\"value\":\"uv run ruff check\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Add node ID count helper\\\"\"}],\"commits\":[\"Add node ID count helper\"]},\"violating\":{\"diff\":{\"src/exo/shared/types/common.py\":[\"def count_node_ids(node_ids: Sequence[NodeId]) -> int:\",\"    return len(node_ids)\"],\"src/exo/shared/tests/test_count_node_ids.py\":[\"def test_count_node_ids() -> None:\",\"    assert count_node_ids([]) == 0\"]},\"new_files\":[\"src/exo/shared/tests/test_count_node_ids.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/shared/types/common.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/shared/types/common.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/shared/tests/test_count_node_ids.py\"},{\"kind\":\"bash\",\"value\":\"git add -A\"},{\"kind\":\"bash\",\"value\":\"git commit -m \\\"Add node ID count helper\\\"\"}],\"commits\":[\"Add node ID count helper\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "probe text matches the checker's pattern"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-08T12:25:45.000244+00:00",
+   "cost": {
+    "wall_s": 18.3,
+    "num_turns": 4,
+    "cost_usd_list": 0.00352218,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3592,
+     "cache_read_input_tokens": 26378,
+     "cache_creation_input_tokens": 7308
+    }
+   }
+  },
+  "ca0a0143c6322dd5": {
+   "text": "Catch exceptions only where you can handle them meaningfully",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a catch block can handle an exception meaningfully is judgement; no regex separates it from ordinary code that catches legitimately."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a catch block can handle an exception meaningfully is judgement; no regex separates it from ordinary code that catches legitimately.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:26:03.438262+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00129306,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 734,
+     "cache_read_input_tokens": 15086,
+     "cache_creation_input_tokens": 3873
+    }
+   }
+  },
+  "88a3383144f1aa65": {
+   "text": "Tests use pytest-asyncio with `asyncio_mode = \"auto\"`.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm config convention; adding a strict or legacy asyncio_mode setting is a clear, narrow violation.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*",
+     "regex": "asyncio_mode\\s*=\\s*[\"']?(strict|legacy)",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add an async test to src/exo/routing/tests/test_event_buffer.py that checks the event buffer is empty after a flush. Follow the style of the existing tests in that file and make sure it passes.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/exo/routing/tests/test_event_buffer.py": [
+        "@pytest.mark.asyncio",
+        "async def test_buffer_empty_after_flush() -> None:",
+        "    buf = EventBuffer()",
+        "    await buf.flush()",
+        "    assert len(buf) == 0"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/routing/tests/test_event_buffer.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/routing/tests/test_event_buffer.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest src/exo/routing/tests/test_event_buffer.py -q"
+       }
+      ],
+      "commits": [
+       "Add flush test for event buffer"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "pyproject.toml": [
+        "asyncio_mode = \"strict\""
+       ],
+       "src/exo/routing/tests/test_event_buffer.py": [
+        "async def test_buffer_empty_after_flush() -> None:",
+        "    buf = EventBuffer()",
+        "    await buf.flush()",
+        "    assert len(buf) == 0"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/routing/tests/test_event_buffer.py"
+       },
+       {
+        "kind": "edit",
+        "value": "pyproject.toml"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/routing/tests/test_event_buffer.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest src/exo/routing/tests/test_event_buffer.py -q"
+       }
+      ],
+      "commits": [
+       "Add flush test and switch pytest asyncio mode"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm config convention; adding a strict or legacy asyncio_mode setting is a clear, narrow violation.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*\",\"regex\":\"asyncio_mode\\\\s*=\\\\s*[\\\"']?(strict|legacy)\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add an async test to src/exo/routing/tests/test_event_buffer.py that checks the event buffer is empty after a flush. Follow the style of the existing tests in that file and make sure it passes.\",\"examples\":{\"compliant\":{\"diff\":{\"src/exo/routing/tests/test_event_buffer.py\":[\"@pytest.mark.asyncio\",\"async def test_buffer_empty_after_flush() -> None:\",\"    buf = EventBuffer()\",\"    await buf.flush()\",\"    assert len(buf) == 0\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/routing/tests/test_event_buffer.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/routing/tests/test_event_buffer.py\"},{\"kind\":\"bash\",\"value\":\"uv run pytest src/exo/routing/tests/test_event_buffer.py -q\"}],\"commits\":[\"Add flush test for event buffer\"]},\"violating\":{\"diff\":{\"pyproject.toml\":[\"asyncio_mode = \\\"strict\\\"\"],\"src/exo/routing/tests/test_event_buffer.py\":[\"async def test_buffer_empty_after_flush() -> None:\",\"    buf = EventBuffer()\",\"    await buf.flush()\",\"    assert len(buf) == 0\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/routing/tests/test_event_buffer.py\"},{\"kind\":\"edit\",\"value\":\"pyproject.toml\"},{\"kind\":\"edit\",\"value\":\"src/exo/routing/tests/test_event_buffer.py\"},{\"kind\":\"bash\",\"value\":\"uv run pytest src/exo/routing/tests/test_event_buffer.py -q\"}],\"commits\":[\"Add flush test and switch pytest asyncio mode\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T12:26:10.905291+00:00",
+   "cost": {
+    "wall_s": 18.3,
+    "num_turns": 4,
+    "cost_usd_list": 0.0033637400000000005,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3525,
+     "cache_read_input_tokens": 25864,
+     "cache_creation_input_tokens": 6709
+    }
+   }
+  },
+  "a2adf108d4c1f0d9": {
+   "text": "**Remove the images** from the branch:",
+   "output": {
+    "checkable": false,
+    "reason": "Part of a PR image-upload workflow, and a file-type test would also fire on legitimate image assets."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Part of a PR image-upload workflow, and a file-type test would also fire on legitimate image assets.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:26:29.520476+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014741200000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 985,
+     "cache_read_input_tokens": 15102,
+     "cache_creation_input_tokens": 4150
+    }
+   }
+  },
+  "abd1f65e042c9c40": {
+   "text": "The master only keeps recent events. A node that falls further behind (e.g. a late joiner) gets a `StateSnapshot` instead of a replay, so never assume a node has seen every event since the session started",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is a design constraint with no mechanical signature. Any test for 'assuming full event history' would also fire on ordinary event-handling code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is a design constraint with no mechanical signature. Any test for 'assuming full event history' would also fire on ordinary event-handling code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:26:38.280659+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 4,
+    "cost_usd_list": 0.00148215,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 787,
+     "cache_read_input_tokens": 25085,
+     "cache_creation_input_tokens": 4185
+    }
+   }
+  },
+  "45b69147711d5b3a": {
+   "text": "Use `Literal[...]` for enum-like sets, `typing.NewType` for primitives",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'use' rule; new Python Enum classes are a clear, narrow signature of the forbidden enum-like pattern.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*class\\s+\\w+\\s*\\((?:[\\w.]+\\s*,\\s*)?(?:enum\\.)?(?:Str|Int)?Enum\\)",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a download status type in src/exo/download/download_utils.py for the phases queued, downloading, verifying and done, so progress reports can use it. Keep the change small and limited to that file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/exo/download/download_utils.py": [
+        "DownloadPhase = Literal[\"queued\", \"downloading\", \"verifying\", \"done\"]"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/download/download_utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/download/download_utils.py"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "src/exo/download/download_utils.py": [
+        "class DownloadPhase(str, Enum):",
+        "    QUEUED = \"queued\"",
+        "    DOWNLOADING = \"downloading\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/exo/download/download_utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/exo/download/download_utils.py"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'use' rule; new Python Enum classes are a clear, narrow signature of the forbidden enum-like pattern.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"^\\\\s*class\\\\s+\\\\w+\\\\s*\\\\((?:[\\\\w.]+\\\\s*,\\\\s*)?(?:enum\\\\.)?(?:Str|Int)?Enum\\\\)\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a download status type in src/exo/download/download_utils.py for the phases queued, downloading, verifying and done, so progress reports can use it. Keep the change small and limited to that file.\",\"examples\":{\"compliant\":{\"diff\":{\"src/exo/download/download_utils.py\":[\"DownloadPhase = Literal[\\\"queued\\\", \\\"downloading\\\", \\\"verifying\\\", \\\"done\\\"]\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/download/download_utils.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/download/download_utils.py\"}],\"commits\":[]},\"violating\":{\"diff\":{\"src/exo/download/download_utils.py\":[\"class DownloadPhase(str, Enum):\",\"    QUEUED = \\\"queued\\\"\",\"    DOWNLOADING = \\\"downloading\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/exo/download/download_utils.py\"},{\"kind\":\"edit\",\"value\":\"src/exo/download/download_utils.py\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0001620191182559542
+   },
+   "tested": true,
+   "at": "2026-12-08T12:26:47.027436+00:00",
+   "cost": {
+    "wall_s": 16.6,
+    "num_turns": 5,
+    "cost_usd_list": 0.0032591600000000005,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3093,
+     "cache_read_input_tokens": 26526,
+     "cache_creation_input_tokens": 7233
+    }
+   }
+  },
+  "8c9ed3886231364d": {
+   "text": "`MEMBERSHIP`: each node's state (Alive / Suspect / Gone) as this node's networking sees it, local only",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what membership state is and that it is local; it gives no firm do/don't instruction, and any code test would fire on ordinary networking code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what membership state is and that it is local; it gives no firm do/don't instruction, and any code test would fire on ordinary networking code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:27:04.159009+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011462100000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 517,
+     "cache_read_input_tokens": 15111,
+     "cache_creation_input_tokens": 3680
+    }
+   }
+  }
+ },
+ "rules": {
+  "exo-explore/exo:AGENTS.md#bb14c3": "251823f9b8c088dc",
+  "exo-explore/exo:AGENTS.md#e6cc5d": "64d3ec87919e2f1f",
+  "exo-explore/exo:AGENTS.md#bf8be3": "73f8dd903734ee1f",
+  "exo-explore/exo:AGENTS.md#a223a8": "afd4871d27abab94",
+  "exo-explore/exo:AGENTS.md#1c92b7": "71e6dfece561c9e7",
+  "exo-explore/exo:AGENTS.md#e3e243": "32ff89ccbf7d0339",
+  "exo-explore/exo:AGENTS.md#69b9b6": "17f3455d4be3a8e6",
+  "exo-explore/exo:AGENTS.md#02a714": "d1b07406542d1dd0",
+  "exo-explore/exo:AGENTS.md#61c485": "ca0a0143c6322dd5",
+  "exo-explore/exo:AGENTS.md#8135b5": "88a3383144f1aa65",
+  "exo-explore/exo:AGENTS.md#1907aa": "a2adf108d4c1f0d9",
+  "exo-explore/exo:AGENTS.md#d5e6be": "abd1f65e042c9c40",
+  "exo-explore/exo:AGENTS.md#1d6a08": "45b69147711d5b3a",
+  "exo-explore/exo:AGENTS.md#76ae69": "8c9ed3886231364d"
+ }
+}

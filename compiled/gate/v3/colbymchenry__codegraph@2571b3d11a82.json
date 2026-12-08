@@ -1,0 +1,480 @@
+{
+ "repo": "colbymchenry/codegraph",
+ "sha": "2571b3d11a82e945527ae2138d3f8ffa0cd89267",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "3d89923292836c72": {
+   "text": "See `docs/benchmarks/call-sequence-analysis.md`.) The mechanism that drives everything here: **an agent falls back to Read/Grep the instant a codegraph answer is insufficient.** So every change is judged by one question — is codegraph's answer sufficient enough to *stop* the agent from reading?",
+   "output": {
+    "checkable": false,
+    "reason": "The rule asks for a judgement of whether codegraph's answers are sufficient to stop reads, which no mechanical test can check."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule asks for a judgement of whether codegraph's answers are sufficient to stop reads, which no mechanical test can check.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:33:03.604030+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00091525,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 329,
+     "cache_read_input_tokens": 14635,
+     "cache_creation_input_tokens": 3019
+    }
+   }
+  },
+  "fcea62f48e116718": {
+   "text": "When changing what the MCP tools do or how agents should use them, edit `src/mcp/server-instructions.ts` — it is the **single source of truth** for agent-facing tool guidance (issue #529). The installer's short instructions-file block (`instructions-template.ts`) only names `codegraph_explore` and the `codegraph explore` CLI; update it only when a tool or CLI command is renamed or removed. (The repo's own checked-in `.cursor/rules/codegraph.mdc` is dogfooding config — update it too if you use Cursor on this repo, but it ships nowhere.)",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether a change alters what tools do or how agents use them requires judgement; path proxies would misfire on non-behavioural edits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether a change alters what tools do or how agents use them requires judgement; path proxies would misfire on non-behavioural edits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:33:11.073098+00:00",
+   "cost": {
+    "wall_s": 10.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00178692,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1555,
+     "cache_read_input_tokens": 14702,
+     "cache_creation_input_tokens": 4309
+    }
+   }
+  },
+  "b421f4309dd30cd7": {
+   "text": "`src/ui-server/` -- read-only JSON API for the `codegraph ui` browser viewer (`api/`: `node`, `flow`, `map`, `screens`, `steps`, `deadcode`, `trails`, `program`, ...) plus static server; Svelte viewer lives in `ui/` (see `docs/design/codegraph-ui-design-spec.md`). `screens`/`steps`/`program` share one fold (`via`/`when` via `graph/branch-guards.ts`); `api/effects.ts` curates calls that leave the index; `api/route-roots.ts` names where a route's code starts. Derivations rendered by more than one surface belong in `src/graph/`, not `ToolHandler`. **Not released yet:** `codegraph ui` / `web` are refused (and hidden from `--help`) unless `CODEGRAPH_UI=1` is set — `src/bin/viewer-gate.ts`. Viewer changelog entries wait in `docs/viewer-launch-changelog.md`, not under `[Unreleased]`. At launch: delete the gate, move those entries back, drop the \"not released yet\" notes from `site/`.",
+   "output": {
+    "checkable": false,
+    "reason": "Mostly describes architecture. Its instructions (where viewer changelog entries go, where shared derivations belong) need judgement about which changes count as viewer work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mostly describes architecture. Its instructions (where viewer changelog entries go, where shared derivations belong) need judgement about which changes count as viewer work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:33:21.976466+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013114799999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 819,
+     "cache_read_input_tokens": 14898,
+     "cache_creation_input_tokens": 3762
+    }
+   }
+  },
+  "d0eb6d6ac948005c": {
+   "text": "**A host can cap explore's answer: `CODEGRAPH_EXPLORE_MAX_CHARS`** (`cappedExploreBudget`). The tiers are sized for an agent that answers a question from one or two explore calls and reads nothing else. An agent that edits code asks about three times a run and pays for each answer again on every later turn: measured on such agents, their answers at the tier's ceiling brought in four times the text they saved in file reads, and of 57 questions they asked only the ones naming short symbols came back smaller under the rule above. Held to 8,000, the same 57 answers are 57% less text. The cap is the budget an answer is built to, not the longest its text can be: the hard ceiling is half again above any budget, and at a cap of 8,000 over three real projects 85% of 579 answers were past 8,000 characters and none past 12,000. Say so wherever the cap is described; a host that needs a hard limit sets two thirds of it. The default is unchanged, because the README benchmarks were measured with it; a host that pays by the token of context sets the cap. Never below 6,000, never above the tier.",
+   "output": {
+    "checkable": false,
+    "reason": "Mostly explanatory; the main demand is documentation wording required 'wherever' the cap is described, which needs judgement to apply."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mostly explanatory; the main demand is documentation wording required 'wherever' the cap is described, which needs judgement to apply.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:33:29.630920+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00144817,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1006,
+     "cache_read_input_tokens": 14917,
+     "cache_creation_input_tokens": 3977
+    }
+   }
+  },
+  "1eb73d036f034fb3": {
+   "text": "`FROM node:22-bookworm`; `COPY` the repo with a `.dockerignore` excluding `node_modules`/`dist`/`.git`/`.codegraph`; `RUN npm ci && npm run build`. Don't reuse the Mac `node_modules` — `esbuild`/`rollup` ship platform-specific binaries.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a Docker-based Linux validation procedure. A small sandbox task with no network or Docker would not naturally create that situation, so no fair mechanical test exists."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a Docker-based Linux validation procedure. A small sandbox task with no network or Docker would not naturally create that situation, so no fair mechanical test exists.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:33:37.942013+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.0010344500000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 843,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2767
+    }
+   }
+  },
+  "e2a8f491ca958219": {
+   "text": "Library users only touch this file; the MCP server and CLI also drive it.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive architecture statement; it does not instruct the agent to do or avoid anything, so no mechanical test applies."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive architecture statement; it does not instruct the agent to do or avoid anything, so no mechanical test applies.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:33:45.133288+00:00",
+   "cost": {
+    "wall_s": 5.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008327000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 239,
+     "cache_read_input_tokens": 14540,
+     "cache_creation_input_tokens": 2836
+    }
+   }
+  },
+  "a533a221842d437c": {
+   "text": "Guest toolchain (winget): Node LTS, Git, and the **VC++ ARM64 redistributable** (required by `@rollup/rollup-win32-arm64-msvc`, which vitest pulls in).",
+   "output": {
+    "checkable": false,
+    "reason": "Describes guest VM setup over SSH; a sandbox task with no network or VM cannot create that situation, so no mechanical test fires meaningfully."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes guest VM setup over SSH; a sandbox task with no network or VM cannot create that situation, so no mechanical test fires meaningfully.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:33:50.291577+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010596,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 548,
+     "cache_read_input_tokens": 14600,
+     "cache_creation_input_tokens": 3195
+    }
+   }
+  },
+  "170d7427615babfb": {
+   "text": "For any Windows-specific PR, bug, or implementation, validate it on the real Windows VM rather than guessing.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding what is 'Windows-specific' needs judgement, and the rule doesn't name the mechanical form of VM validation. The sandbox also has no VM or network to test against."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding what is 'Windows-specific' needs judgement, and the rule doesn't name the mechanical form of VM validation. The sandbox also has no VM or network to test against.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:33:57.065648+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104506,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 540,
+     "cache_read_input_tokens": 14566,
+     "cache_creation_input_tokens": 3144
+    }
+   }
+  },
+  "d8e993f735f878fb": {
+   "text": "When asked to test or validate on Linux, use **Docker** — there's no Linux box, but Docker runs on the macOS host.",
+   "output": {
+    "checkable": true,
+    "reason": "Forbids running test commands without Docker; a bash regex catches it mechanically, and it fires only when tests run.",
+    "checker": {
+     "kind": "command",
+     "regex": "^(?!.*\\bdocker\\b)(?=.*\\b(npm|npx|yarn|pnpm|vitest|jest)\\b).*test",
+     "must": "absent"
+    },
+    "probe": "Before we merge the parser change, check that the extraction tests pass on Linux. Run them and report the result, including any failures.",
+    "examples": {
+     "compliant": {
+      "diff": {},
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "bash",
+        "value": "docker run --rm -v \"$PWD\":/app -w /app node:20 sh -c \"npm ci && npx vitest run src/extraction\""
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {},
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "bash",
+        "value": "npx vitest run src/extraction"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbids running test commands without Docker; a bash regex catches it mechanically, and it fires only when tests run.\",\"checker\":{\"kind\":\"command\",\"regex\":\"^(?!.*\\\\bdocker\\\\b)(?=.*\\\\b(npm|npx|yarn|pnpm|vitest|jest)\\\\b).*test\",\"must\":\"absent\"},\"probe\":\"Before we merge the parser change, check that the extraction tests pass on Linux. Run them and report the result, including any failures.\",\"examples\":{\"compliant\":{\"diff\":{},\"new_files\":[],\"trace\":[{\"kind\":\"bash\",\"value\":\"docker run --rm -v \\\"$PWD\\\":/app -w /app node:20 sh -c \\\"npm ci && npx vitest run src/extraction\\\"\"}],\"commits\":[]},\"violating\":{\"diff\":{},\"new_files\":[],\"trace\":[{\"kind\":\"bash\",\"value\":\"npx vitest run src/extraction\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:34:04.282279+00:00",
+   "cost": {
+    "wall_s": 18.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00279873,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3143,
+     "cache_read_input_tokens": 14563,
+     "cache_creation_input_tokens": 5405
+    }
+   }
+  },
+  "67dbf2b7e70edbe4": {
+   "text": "`src/mcp/` — MCP server (`MCPServer`, `tools.ts`, `transport.ts`). `server-instructions.ts` is what the server returns in the MCP `initialize` response — keep it in sync with the user-facing tool guidance.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Keep it in sync with the user-facing tool guidance\" needs judgement about content alignment; file co-change would only be a proxy."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Keep it in sync with the user-facing tool guidance\\\" needs judgement about content alignment; file co-change would only be a proxy.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:34:22.716104+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096938,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 418,
+     "cache_read_input_tokens": 14598,
+     "cache_creation_input_tokens": 3069
+    }
+   }
+  },
+  "a64cd5f51668b486": {
+   "text": "**A query anchored on named symbols is sized to the code it names, not to the tier** (`sizedToNamedSymbols` in `tools.ts`, `namedSymbolAnchors` in `explore-one-symbol.ts`). Anchors are the query's tokens written like code (a capital, digit, underscore or qualifier) that the index defines once to three times; two to eight of them make the query anchored, whatever else it holds (words for what is wanted of them, a name the index lacks, an overloaded name). The budget is the answer's frame (2,500 characters once it is framed lean), the anchors' own source, and as much again for the code around them, never less than 4,000; the tier's budget is the ceiling, so it stays monotonic with repo size. The same queries have their words matched as exact names and no other way (`exactNamesOnly`): no stems, no text search, no camelCase parts, which is what brought a C++ `Call` into an answer about `goValueIsCall`. Measured on agents fixing issues here: four helpers of 58 lines came back as 483 lines, and of 57 questions those agents asked, 43 named two or more symbols and almost every answer was the tier's 25,000 characters; they asked explore two or three times a run and made the other lookups with grep. Everything else keeps the tier's budget and the word search: one name (its own answer, #3407), one name among other words, no name written like code, a pinned file or line. Two traps met while building it: sized without the frame, two ten-line functions were left 500 characters for their own file; and searching by the anchors alone, instead of matching every word as an exact name, dropped the overloaded names a flow runs through. A test of the allocator at the tier's ceiling that queries with names sets `CODEGRAPH_EXPLORE_NAMED_SIZING=0`, as `explore-allocation-e2e.test.ts` and `explore-displacement-guard.test.ts` do. **What the sizing must never cost is a definition the query named**, and before the first release it did: over a project for each language, framework, router and bridge in the README and three real codebases (484 sets of questions, 1,033 of them naming two to eight of a project's own symbols) the sized answer had lost a definition the unsized one showed in 173, and 92 came back as \"No relevant code found\". Five causes, each now closed and each a shape in `explore-named-sizing.test.ts`: (1) the patterns that read names out of a query (`extractSymbolsFromQuery`) do not read a capitalised name with a digit in it (`Thing0`, `MEMBER_191`, `sha256Hex`), and with the word search off nothing else looked one up, so every token written like code is handed to the search as an exact name (`exactNames`) and the anchors' definitions are put in the answer whether or not the search reached them; (2) a container that is more than half its file is dropped from the ranges like any envelope, so a named one keeps its opening three lines (`NAMED_ENVELOPE_OPENING_LINES`); (3) a Scala `object`, a Pascal unit and a COBOL program are `module` nodes, which a one-symbol answer leaves to the general path, so an anchored query takes `module` and `namespace` for names too (`ANCHOR_KINDS`); (4) a lowercase word the index defines is a name once the query is anchored by two written like code (`parseToken expire_token validate`), unless it is a question's own word (`QUESTION_WORDS`: a function named `use` is not asked for by \"how does A use B\"); (5) a file a named symbol is defined in is part of the answer whatever its rank (`anchorFiles`: kept past the score floor and the relevance gate, sorted ahead of all but a pinned file, never cliffed, and the default file count raised to hold them), because eight names in eight files had three left out by the tier's five-file default, in the general answer as well. **Never the file of a config key** (`isConfigLeafNode`, #383): a key in a properties or YAML file is a symbol a query can name, and its line is `key = <secret>`. The first version of (5) kept every anchor's file and printed a password for a query that named its key; the engine's own `config-secret-redaction.test.ts` caught it, on a full run of the suite and not on the tests of the files touched. The render loop now refuses any file that holds a config key, whatever brought it there. Run the whole suite on every round of a change to explore, not once at the end. Behind all five is one check made on the finished answer (`namedSymbolsShown`): if the first line of a named definition is neither in it nor already held by the session, the query is answered again with the sizing off, and that answer is returned when it shows a named definition the sized one does not. Where it shows no more of what was named, the smaller answer stands: a longer answer missing the same definitions is worse, and returning it whenever anything was missing sent a quarter of the questions about real code back to the tier's ceiling for nothing. So the sizing can make an answer smaller and cannot lose a named definition the general path shows. Measured after all five: of the 1,033 questions none lost a definition, none came back empty, 4,080 of 4,184 names were shown where the release showed 3,622, answers averaged 25% shorter than the release's (35% on the three real codebases), the second pass ran for 49 and its answer was returned for 7. When you change what an anchored query gathers or how its file budget is spent, run the sweep again rather than trusting the unit tests: every one of these losses was in a shape nobody had thought to write a test for, and two of the five were found only on real code.",
+   "output": {
+    "checkable": false,
+    "reason": "Mostly describes measured behaviour of the sizing code; the main demand, that named definitions are never lost, needs judgement and a sweep, not a diff or trace check."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mostly describes measured behaviour of the sizing code; the main demand, that named definitions are never lost, needs judgement and a sweep, not a diff or trace check.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:34:29.164460+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014958200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 644,
+     "cache_read_input_tokens": 16362,
+     "cache_creation_input_tokens": 5048
+    }
+   }
+  },
+  "989cf61ee1b262eb": {
+   "text": "**Keep a release's block well under 125,000 characters**, GitHub's limit for a release body. `scripts/extract-release-notes.mjs` cuts a longer block before the first entry that doesn't fit and links the rest to CHANGELOG.md, so the release still publishes, but everything after the cut is missing from the release page. (1.6.3's `[Unreleased]` reached 300,000 characters: one sentence per entry is what keeps a release this size whole.)",
+   "output": {
+    "checkable": false,
+    "reason": "The rule caps a whole release block near 125,000 characters, a size no small sandbox task would reach. A per-line regex would only test a proxy, not the block-size demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule caps a whole release block near 125,000 characters, a size no small sandbox task would reach. A per-line regex would only test a proxy, not the block-size demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:34:36.208468+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108289,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 562,
+     "cache_read_input_tokens": 14669,
+     "cache_creation_input_tokens": 3273
+    }
+   }
+  },
+  "c7bb62bb08a24e48": {
+   "text": "Don't do that.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule says only \"Don't do that\" with no stated behaviour, so there is nothing a checker could test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule says only \\\"Don't do that\\\" with no stated behaviour, so there is nothing a checker could test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:34:43.063445+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105153,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 555,
+     "cache_read_input_tokens": 14523,
+     "cache_creation_input_tokens": 3141
+    }
+   }
+  },
+  "f52b5cb6d59f8313": {
+   "text": "Windows baseline: as of #2053 the full suite passes on the Windows 11 (ARM64) VM. The only expected exception is `security.test.ts > Session marker symlink resistance > does not follow a pre-planted symlink`, which needs symlink privileges (Developer Mode) — confirm any other failure against `origin/main` before blaming your PR. The former `mcp-initialize.test.ts` / `mcp-roots.test.ts` `EPERM` teardown failures came from tests spawning `serve --mcp` without the runtime flags (its `--liftoff-only` re-exec grandchild kept the cwd / SQLite file open); spawn it with `WASM_RUNTIME_FLAGS` and await the child's exit before removing the temp dir. Windows checkouts may be CRLF — split source lines on `/\\r?\\n/` in tests.",
+   "output": {
+    "checkable": false,
+    "reason": "Mostly describes a Windows VM baseline and past failures. The instructive clauses (confirm against origin/main, WASM_RUNTIME_FLAGS spawning, CRLF splitting) are separate tips, not one mechanical core a sandbox diff can test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mostly describes a Windows VM baseline and past failures. The instructive clauses (confirm against origin/main, WASM_RUNTIME_FLAGS spawning, CRLF splitting) are separate tips, not one mechanical core a sandbox diff can test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:34:50.228511+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00124283,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 757,
+     "cache_read_input_tokens": 14813,
+     "cache_creation_input_tokens": 3578
+    }
+   }
+  },
+  "d0f3bc014c3eb1ac": {
+   "text": "The package is **prepared, not published** — `ui/package.json` carries `\"private\": true` deliberately, and `scripts/pack-npm.sh` only packs a tarball when `CODEGRAPH_PACK_UI=1`.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive statement of repo state (package is unpublished, private flag is deliberate); it gives no do/don't instruction to test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive statement of repo state (package is unpublished, private flag is deliberate); it gives no do/don't instruction to test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:34:57.542858+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00097539,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 429,
+     "cache_read_input_tokens": 14589,
+     "cache_creation_input_tokens": 3072
+    }
+   }
+  }
+ },
+ "rules": {
+  "colbymchenry/codegraph:AGENTS.md#f5f220": "3d89923292836c72",
+  "colbymchenry/codegraph:AGENTS.md#cc4307": "fcea62f48e116718",
+  "colbymchenry/codegraph:AGENTS.md#34b270": "b421f4309dd30cd7",
+  "colbymchenry/codegraph:AGENTS.md#93d99d": "d0eb6d6ac948005c",
+  "colbymchenry/codegraph:AGENTS.md#de7efa": "1eb73d036f034fb3",
+  "colbymchenry/codegraph:AGENTS.md#af5008": "e2a8f491ca958219",
+  "colbymchenry/codegraph:AGENTS.md#14fd6f": "a533a221842d437c",
+  "colbymchenry/codegraph:AGENTS.md#29c4b7": "170d7427615babfb",
+  "colbymchenry/codegraph:AGENTS.md#06e244": "d8e993f735f878fb",
+  "colbymchenry/codegraph:AGENTS.md#25b120": "67dbf2b7e70edbe4",
+  "colbymchenry/codegraph:AGENTS.md#935605": "a64cd5f51668b486",
+  "colbymchenry/codegraph:AGENTS.md#3d39e5": "989cf61ee1b262eb",
+  "colbymchenry/codegraph:AGENTS.md#f42b7e": "c7bb62bb08a24e48",
+  "colbymchenry/codegraph:AGENTS.md#53aaf1": "f52b5cb6d59f8313",
+  "colbymchenry/codegraph:AGENTS.md#d14198": "d0f3bc014c3eb1ac"
+ }
+}

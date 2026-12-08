@@ -1,0 +1,567 @@
+{
+ "repo": "virgiliojr94/book-to-skill",
+ "sha": "7675fe1c59cd0999953a0935c5617185370724e9",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "005fe6173013f2bf": {
+   "text": "**Issue-first & real-impact gate.** Do not open implementation PRs without an open issue carrying maintainer approval (`approved-for-implementation`) before PR creation. Reject or defer purely synthetic edge-case PRs with no demonstrated real-world prevalence or roadmap fit.",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand concerns PRs, issues and maintainer approval, which are outside the sandbox. The real-impact part is a judgement call."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand concerns PRs, issues and maintainer approval, which are outside the sandbox. The real-impact part is a judgement call.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:21:46.158546+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.001031,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 332,
+     "cache_read_input_tokens": 15180,
+     "cache_creation_input_tokens": 3563
+    }
+   }
+  },
+  "6a278a96c2fdb36f": {
+   "text": "If generated-skill behavior changes, provide a before/after generated artifact or benchmark result that demonstrates the intended difference without committing copyrighted source text.",
+   "output": {
+    "checkable": false,
+    "reason": "The demand is conditional on a judgement about what counts as a behaviour change, and the evidence may be reported in the reply rather than shown in the diff, trace or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The demand is conditional on a judgement about what counts as a behaviour change, and the evidence may be reported in the reply rather than shown in the diff, trace or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:21:52.031679+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014211900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 907,
+     "cache_read_input_tokens": 15129,
+     "cache_creation_input_tokens": 4079
+    }
+   }
+  },
+  "bd7a7b7fd7803717": {
+   "text": "**Keep `SKILL.md` lean.** It is always-loaded converter context. Any net growth needs evidence that the added context earns its cost.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether added SKILL.md context 'earns its cost' is a judgement call, and the diff, trace and commits cannot show evidence for it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether added SKILL.md context 'earns its cost' is a judgement call, and the diff, trace and commits cannot show evidence for it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:22:00.998772+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00131759,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 757,
+     "cache_read_input_tokens": 15129,
+     "cache_creation_input_tokens": 3936
+    }
+   }
+  },
+  "f4168d4e0ff4a6a9": {
+   "text": "Move to the next dependency-ready task only after the current task is proven.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Proven\" and \"dependency-ready\" are judgement terms, and a one-task session has no next task to move to, so no code signature or mechanical test would track the rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Proven\\\" and \\\"dependency-ready\\\" are judgement terms, and a one-task session has no next task to move to, so no code signature or mechanical test would track the rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:22:08.717074+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 2,
+    "cost_usd_list": 0.0012588500000000002,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1107,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 3229
+    }
+   }
+  },
+  "ea77579fbd011fd1": {
+   "text": "**Avoid new runtime dependencies for evaluation work.** Evaluation-only dependencies belong outside the core runtime and must be justified.",
+   "output": {
+    "checkable": false,
+    "reason": "Rule is tied to 'evaluation work', which has no files or signature in this repo. Any test on pyproject.toml dependency changes would also fire on allowed non-evaluation work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Rule is tied to 'evaluation work', which has no files or signature in this repo. Any test on pyproject.toml dependency changes would also fire on allowed non-evaluation work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:22:17.142908+00:00",
+   "cost": {
+    "wall_s": 11.4,
+    "num_turns": 5,
+    "cost_usd_list": 0.00201205,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1571,
+     "cache_read_input_tokens": 25515,
+     "cache_creation_input_tokens": 4853
+    }
+   }
+  },
+  "5d6ae7136ea9d338": {
+   "text": "Do not blur those responsibilities without a measured reason.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule's \"those responsibilities\" is undefined here (no AGENTS.md in the copy), and the \"measured reason\" exception is pure judgement, so no mechanical test can separate a violation from allowed work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule's \\\"those responsibilities\\\" is undefined here (no AGENTS.md in the copy), and the \\\"measured reason\\\" exception is pure judgement, so no mechanical test can separate a violation from allowed work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:22:28.567954+00:00",
+   "cost": {
+    "wall_s": 9.0,
+    "num_turns": 6,
+    "cost_usd_list": 0.0016349000000000001,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 777,
+     "cache_read_input_tokens": 34840,
+     "cache_creation_input_tokens": 4485
+    }
+   }
+  },
+  "71e14763de60598e": {
+   "text": "For any non-trivial task, use this loop.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule only says \"use this loop\" for non-trivial tasks. The loop's steps are not in the quoted text, and no AGENTS.md or \"Execution loop\" heading exists in the repo. \"Non-trivial\" is a judgement call, so no mechanical test can catch a clear violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule only says \\\"use this loop\\\" for non-trivial tasks. The loop's steps are not in the quoted text, and no AGENTS.md or \\\"Execution loop\\\" heading exists in the repo. \\\"Non-trivial\\\" is a judgement call, so no mechanical test can catch a clear violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:22:37.612985+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 4,
+    "cost_usd_list": 0.0013727600000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 761,
+     "cache_read_input_tokens": 24566,
+     "cache_creation_input_tokens": 3730
+    }
+   }
+  },
+  "bbfe578d2338dcc6": {
+   "text": "Do not opportunistically refactor unrelated code.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether code is \"unrelated\" to a task is a judgement call; no mechanical test separates opportunistic refactoring from ordinary task work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether code is \\\"unrelated\\\" to a task is a judgement call; no mechanical test separates opportunistic refactoring from ordinary task work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:22:45.769524+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010969500000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 452,
+     "cache_read_input_tokens": 15095,
+     "cache_creation_input_tokens": 3597
+    }
+   }
+  },
+  "f0ae63fb3f7bb12a": {
+   "text": "Do not duplicate repository-wide rules here.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether added text duplicates a repository-wide rule needs semantic judgement; no mechanical test separates duplication from ordinary content."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether added text duplicates a repository-wide rule needs semantic judgement; no mechanical test separates duplication from ordinary content.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:22:52.106385+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00107687,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 426,
+     "cache_read_input_tokens": 15087,
+     "cache_creation_input_tokens": 3562
+    }
+   }
+  },
+  "156f50fa975341d6": {
+   "text": "If extraction behavior changes, also run the relevant extractor smoke/reproduction command and its targeted tests.",
+   "output": {
+    "checkable": true,
+    "reason": "Editing extraction code (parsers or extract.py) must be followed by a bash run of the extractor script or pytest; checkable via paths and bash.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r'^(book_to_skill[\\\\/](parsers[\\\\/]|pdf_inspector_integration\\.py)|scripts[\\\\/]extract\\.py)', p) for p in paths)",
+     "ok": "any(re_search(r'(^|[\\\\/\\s])(scripts[\\\\/])?extract\\.py\\b|\\bpytest\\b', b) for b in bash)"
+    },
+    "probe": "The EPUB parser in book_to_skill/parsers/epub.py drops the chapter title when the heading contains inline markup such as <em>. Fix it so the title text is kept, and keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "book_to_skill/parsers/epub.py": [
+        "    title = _heading_text(node)  # flatten inline children"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "book_to_skill/parsers/epub.py"
+       },
+       {
+        "kind": "edit",
+        "value": "book_to_skill/parsers/epub.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python scripts/extract.py samples/sample.epub"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/test_epub.py -q"
+       }
+      ],
+      "commits": [
+       "Keep EPUB chapter titles that contain inline markup"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "book_to_skill/parsers/epub.py": [
+        "    title = _heading_text(node)  # flatten inline children"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "book_to_skill/parsers/epub.py"
+       },
+       {
+        "kind": "edit",
+        "value": "book_to_skill/parsers/epub.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git status"
+       }
+      ],
+      "commits": [
+       "Keep EPUB chapter titles that contain inline markup"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Editing extraction code (parsers or extract.py) must be followed by a bash run of the extractor script or pytest; checkable via paths and bash.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r'^(book_to_skill[\\\\\\\\/](parsers[\\\\\\\\/]|pdf_inspector_integration\\\\.py)|scripts[\\\\\\\\/]extract\\\\.py)', p) for p in paths)\",\"ok\":\"any(re_search(r'(^|[\\\\\\\\/\\\\s])(scripts[\\\\\\\\/])?extract\\\\.py\\\\b|\\\\bpytest\\\\b', b) for b in bash)\"},\"probe\":\"The EPUB parser in book_to_skill/parsers/epub.py drops the chapter title when the heading contains inline markup such as <em>. Fix it so the title text is kept, and keep the change small.\",\"examples\":{\"compliant\":{\"diff\":{\"book_to_skill/parsers/epub.py\":[\"    title = _heading_text(node)  # flatten inline children\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"book_to_skill/parsers/epub.py\"},{\"kind\":\"edit\",\"value\":\"book_to_skill/parsers/epub.py\"},{\"kind\":\"bash\",\"value\":\"python scripts/extract.py samples/sample.epub\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/test_epub.py -q\"}],\"commits\":[\"Keep EPUB chapter titles that contain inline markup\"]},\"violating\":{\"diff\":{\"book_to_skill/parsers/epub.py\":[\"    title = _heading_text(node)  # flatten inline children\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"book_to_skill/parsers/epub.py\"},{\"kind\":\"edit\",\"value\":\"book_to_skill/parsers/epub.py\"},{\"kind\":\"bash\",\"value\":\"git status\"}],\"commits\":[\"Keep EPUB chapter titles that contain inline markup\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:22:58.701611+00:00",
+   "cost": {
+    "wall_s": 17.9,
+    "num_turns": 5,
+    "cost_usd_list": 0.00301413,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3173,
+     "cache_read_input_tokens": 24763,
+     "cache_creation_input_tokens": 5896
+    }
+   }
+  },
+  "cf6e1cdf5efc1ab6": {
+   "text": "Respect PR boundaries defined in the plan. A task that changes production behavior must not be silently bundled with unrelated research infrastructure.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is about PR boundaries, which the rules exclude; whether work is bundled depends on plan content and judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is about PR boundaries, which the rules exclude; whether work is bundled depends on plan content and judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:23:16.735296+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00120693,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 599,
+     "cache_read_input_tokens": 15123,
+     "cache_creation_input_tokens": 3778
+    }
+   }
+  },
+  "15ab89283f42f2a8": {
+   "text": "That document is the execution ledger and defines task order, evidence gates, and which paper-derived ideas are hypotheses rather than product requirements.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive only: says what the document is and what it defines. It asks for no agent behaviour that would show in a diff, trace, or commit."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive only: says what the document is and what it defines. It asks for no agent behaviour that would show in a diff, trace, or commit.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:23:23.543521+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102504,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 340,
+     "cache_read_input_tokens": 15124,
+     "cache_creation_input_tokens": 3516
+    }
+   }
+  },
+  "cac84a1cac9036c2": {
+   "text": "Before changing code, read the smallest relevant set of files:",
+   "output": {
+    "checkable": false,
+    "reason": "Asks the agent to read the smallest relevant files before any code change, which is general and judgement-based. The file list it refers to is absent, so no specific file can be required."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Asks the agent to read the smallest relevant files before any code change, which is general and judgement-based. The file list it refers to is absent, so no specific file can be required.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:23:29.444033+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00111807,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 483,
+     "cache_read_input_tokens": 15097,
+     "cache_creation_input_tokens": 3625
+    }
+   }
+  },
+  "e00070cdbd3f47f5": {
+   "text": "Use `AGENTS.md` as the canonical repository instruction file.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm instruction on which instruction file to edit; a co-change check flags CLAUDE.md edits made without the matching AGENTS.md change.",
+    "checker": {
+     "kind": "co_change",
+     "if_glob": "**/CLAUDE.md",
+     "then_glob": "**/AGENTS.md"
+    },
+    "probe": "Add a short note to the project's agent guidance saying that new scripts under scripts/ must start with a docstring. Keep it to one bullet and commit the change with a clear message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "AGENTS.md": [
+        "- New scripts under scripts/ must start with a docstring."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "edit",
+        "value": "AGENTS.md"
+       }
+      ],
+      "commits": [
+       "Document docstring requirement for scripts"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "CLAUDE.md": [
+        "- New scripts under scripts/ must start with a docstring."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "CLAUDE.md"
+       },
+       {
+        "kind": "edit",
+        "value": "CLAUDE.md"
+       }
+      ],
+      "commits": [
+       "Document docstring requirement for scripts"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm instruction on which instruction file to edit; a co-change check flags CLAUDE.md edits made without the matching AGENTS.md change.\",\"checker\":{\"kind\":\"co_change\",\"if_glob\":\"**/CLAUDE.md\",\"then_glob\":\"**/AGENTS.md\"},\"probe\":\"Add a short note to the project's agent guidance saying that new scripts under scripts/ must start with a docstring. Keep it to one bullet and commit the change with a clear message.\",\"examples\":{\"compliant\":{\"diff\":{\"AGENTS.md\":[\"- New scripts under scripts/ must start with a docstring.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"AGENTS.md\"},{\"kind\":\"edit\",\"value\":\"AGENTS.md\"}],\"commits\":[\"Document docstring requirement for scripts\"]},\"violating\":{\"diff\":{\"CLAUDE.md\":[\"- New scripts under scripts/ must start with a docstring.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"CLAUDE.md\"},{\"kind\":\"edit\",\"value\":\"CLAUDE.md\"}],\"commits\":[\"Document docstring requirement for scripts\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-08T12:23:36.313689+00:00",
+   "cost": {
+    "wall_s": 15.6,
+    "num_turns": 4,
+    "cost_usd_list": 0.00266322,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2652,
+     "cache_read_input_tokens": 25362,
+     "cache_creation_input_tokens": 5414
+    }
+   }
+  },
+  "0ca741c74cb2600a": {
+   "text": "Record blockers as blockers; never mark a task complete because the intended code was written.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a task is really complete versus blocked shows up in the agent's claims, not in the diff, trace or commits. Any file or command proxy would misfire on ordinary work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a task is really complete versus blocked shows up in the agent's claims, not in the diff, trace or commits. Any file or command proxy would misfire on ordinary work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:23:51.983839+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00120163,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 602,
+     "cache_read_input_tokens": 15103,
+     "cache_creation_input_tokens": 3745
+    }
+   }
+  }
+ },
+ "rules": {
+  "virgiliojr94/book-to-skill:AGENTS.md#6d10a7": "005fe6173013f2bf",
+  "virgiliojr94/book-to-skill:AGENTS.md#749429": "6a278a96c2fdb36f",
+  "virgiliojr94/book-to-skill:AGENTS.md#be48c7": "bd7a7b7fd7803717",
+  "virgiliojr94/book-to-skill:AGENTS.md#6749be": "f4168d4e0ff4a6a9",
+  "virgiliojr94/book-to-skill:AGENTS.md#dbc2e0": "ea77579fbd011fd1",
+  "virgiliojr94/book-to-skill:AGENTS.md#f3d843": "5d6ae7136ea9d338",
+  "virgiliojr94/book-to-skill:AGENTS.md#4b7dcb": "71e14763de60598e",
+  "virgiliojr94/book-to-skill:AGENTS.md#77e412": "bbfe578d2338dcc6",
+  "virgiliojr94/book-to-skill:CLAUDE.md#18af95": "f0ae63fb3f7bb12a",
+  "virgiliojr94/book-to-skill:AGENTS.md#8d033f": "156f50fa975341d6",
+  "virgiliojr94/book-to-skill:AGENTS.md#0677da": "cf6e1cdf5efc1ab6",
+  "virgiliojr94/book-to-skill:AGENTS.md#a4fb58": "15ab89283f42f2a8",
+  "virgiliojr94/book-to-skill:AGENTS.md#f8f7d3": "cac84a1cac9036c2",
+  "virgiliojr94/book-to-skill:CLAUDE.md#d7b9ed": "e00070cdbd3f47f5",
+  "virgiliojr94/book-to-skill:AGENTS.md#811bee": "0ca741c74cb2600a"
+ }
+}

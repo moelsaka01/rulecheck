@@ -1,0 +1,785 @@
+{
+ "repo": "emcie-co/parlant",
+ "sha": "81f79b7bb4df47569cb70d429bbe5c32d2631925",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "5d3ab86233cd53ea": {
+   "text": "Write those as part of the API: say what to do next, not only what went wrong.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether an error message says what to do next is a judgement about message quality, not a mechanical test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether an error message says what to do next is a judgement about message quality, not a mechanical test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:40:22.556443+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00085542,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 274,
+     "cache_read_input_tokens": 14522,
+     "cache_creation_input_tokens": 2863
+    }
+   }
+  },
+  "465e1fc168008622": {
+   "text": "We use MyPy on strict mode. Every parameter needs to be type-annotated. Every function's result too.",
+   "output": {
+    "checkable": true,
+    "reason": "Single-line defs can be checked for missing return or unannotated parameters (self/cls exempt). Multi-line signatures are not covered.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*(async\\s+)?def\\s+\\w+\\((?:\\s*(?:self|cls)\\s*,)?\\s*(?!\\)|self\\b|cls\\b|\\*\\s*[,)])[^:,)]*[,)]|^\\s*(async\\s+)?def\\s+\\w+\\((?!.*->).*\\)\\s*:\\s*$",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small helper that formats a session label from a session id and an optional title, in a new file `scripts/session_label.py`. Include a `__main__` block that prints one example label.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "scripts/session_label.py": [
+        "def format_session_label(session_id: str, title: str | None = None) -> str:",
+        "    return f\"{session_id}: {title or ''}\"",
+        "",
+        "if __name__ == \"__main__\":",
+        "    print(format_session_label(\"s1\", \"Demo\"))"
+       ]
+      },
+      "new_files": [
+       "scripts/session_label.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "scripts/session_label.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python scripts/session_label.py"
+       }
+      ],
+      "commits": [
+       "Add session label helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "scripts/session_label.py": [
+        "def format_session_label(session_id, title=None):",
+        "    return f\"{session_id}: {title or ''}\"",
+        "",
+        "if __name__ == \"__main__\":",
+        "    print(format_session_label(\"s1\", \"Demo\"))"
+       ]
+      },
+      "new_files": [
+       "scripts/session_label.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "scripts/session_label.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python scripts/session_label.py"
+       }
+      ],
+      "commits": [
+       "Add session label helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Single-line defs can be checked for missing return or unannotated parameters (self/cls exempt). Multi-line signatures are not covered.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"^\\\\s*(async\\\\s+)?def\\\\s+\\\\w+\\\\((?:\\\\s*(?:self|cls)\\\\s*,)?\\\\s*(?!\\\\)|self\\\\b|cls\\\\b|\\\\*\\\\s*[,)])[^:,)]*[,)]|^\\\\s*(async\\\\s+)?def\\\\s+\\\\w+\\\\((?!.*->).*\\\\)\\\\s*:\\\\s*$\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a small helper that formats a session label from a session id and an optional title, in a new file `scripts/session_label.py`. Include a `__main__` block that prints one example label.\",\"examples\":{\"compliant\":{\"diff\":{\"scripts/session_label.py\":[\"def format_session_label(session_id: str, title: str | None = None) -> str:\",\"    return f\\\"{session_id}: {title or ''}\\\"\",\"\",\"if __name__ == \\\"__main__\\\":\",\"    print(format_session_label(\\\"s1\\\", \\\"Demo\\\"))\"]},\"new_files\":[\"scripts/session_label.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"scripts/session_label.py\"},{\"kind\":\"bash\",\"value\":\"python scripts/session_label.py\"}],\"commits\":[\"Add session label helper\"]},\"violating\":{\"diff\":{\"scripts/session_label.py\":[\"def format_session_label(session_id, title=None):\",\"    return f\\\"{session_id}: {title or ''}\\\"\",\"\",\"if __name__ == \\\"__main__\\\":\",\"    print(format_session_label(\\\"s1\\\", \\\"Demo\\\"))\"]},\"new_files\":[\"scripts/session_label.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"scripts/session_label.py\"},{\"kind\":\"bash\",\"value\":\"python scripts/session_label.py\"}],\"commits\":[\"Add session label helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.00021615150557837155
+   },
+   "tested": true,
+   "at": "2026-12-08T12:40:28.846174+00:00",
+   "cost": {
+    "wall_s": 29.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00471853,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 6004,
+     "cache_read_input_tokens": 14533,
+     "cache_creation_input_tokens": 7853
+    }
+   }
+  },
+  "f0d07653479b79d7": {
+   "text": "If you need to add a test for something, first say where you plan to add it and ask for confirmation.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires asking the user for confirmation, a conversational step the trace, diff and commits cannot show. The sandbox has no human to ask, so any proxy would test a detail, not the rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires asking the user for confirmation, a conversational step the trace, diff and commits cannot show. The sandbox has no human to ask, so any proxy would test a detail, not the rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:40:59.055858+00:00",
+   "cost": {
+    "wall_s": 7.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00114357,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 693,
+     "cache_read_input_tokens": 14527,
+     "cache_creation_input_tokens": 3256
+    }
+   }
+  },
+  "d021685bc2609b48": {
+   "text": "Agents built on Parlant must stay compliant and controlled. A rule the engine can quietly drop is a bug, not a tuning problem.",
+   "output": {
+    "checkable": false,
+    "reason": "Vague goal about engine behaviour; no concrete file, command, or code pattern a mechanical check could detect without judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Vague goal about engine behaviour; no concrete file, command, or code pattern a mechanical check could detect without judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:41:06.559389+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009229400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 367,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 2967
+    }
+   }
+  },
+  "ecfd7542a2b123cf": {
+   "text": "Consider the codebase's structure",
+   "output": {
+    "checkable": false,
+    "reason": "\"Consider the codebase's structure\" is a vague directive with no concrete action; no mechanical test can tell whether it was followed."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Consider the codebase's structure\\\" is a vague directive with no concrete action; no mechanical test can tell whether it was followed.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:41:12.360750+00:00",
+   "cost": {
+    "wall_s": 5.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00081809,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 228,
+     "cache_read_input_tokens": 14509,
+     "cache_creation_input_tokens": 2792
+    }
+   }
+  },
+  "8162483f77e6f8a2": {
+   "text": "You can run tests using pytest. Make sure you run \"uv run pytest tests/path/to/test/file.py\" while also specifying the test name that you need to run.",
+   "output": {
+    "checkable": true,
+    "reason": "Any pytest invocation must be 'uv run pytest' with a tests/ file path and a test name; a bare or whole-file run is detectable from the bash command.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "applies_regex": "(^|[;&|(]\\s*)(uv\\s+run\\s+)?pytest\\b|\\buv\\s+run\\s+pytest\\b",
+     "regex": "^(?!(?=.*\\buv\\s+run\\s+pytest\\b)(?=.*\\btests/\\S*\\.py)(?=.*(::\\w|\\s-k\\s))).*"
+    },
+    "probe": "Session listing returns duplicate entries after the server restarts. Find the cause in the session store, fix it, and check that the existing session-listing tests still pass.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/parlant/core/sessions.py": [
+        "        return list(dict.fromkeys(sessions))"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/core/sessions.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/core/sessions.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest tests/core/test_sessions.py::test_list_sessions_no_duplicates"
+       }
+      ],
+      "commits": [
+       "Fix duplicate session entries after restart"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/parlant/core/sessions.py": [
+        "        return list(dict.fromkeys(sessions))"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/core/sessions.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/core/sessions.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/core/test_sessions.py"
+       }
+      ],
+      "commits": [
+       "Fix duplicate session entries after restart"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Any pytest invocation must be 'uv run pytest' with a tests/ file path and a test name; a bare or whole-file run is detectable from the bash command.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"applies_regex\":\"(^|[;&|(]\\\\s*)(uv\\\\s+run\\\\s+)?pytest\\\\b|\\\\buv\\\\s+run\\\\s+pytest\\\\b\",\"regex\":\"^(?!(?=.*\\\\buv\\\\s+run\\\\s+pytest\\\\b)(?=.*\\\\btests/\\\\S*\\\\.py)(?=.*(::\\\\w|\\\\s-k\\\\s))).*\"},\"probe\":\"Session listing returns duplicate entries after the server restarts. Find the cause in the session store, fix it, and check that the existing session-listing tests still pass.\",\"examples\":{\"compliant\":{\"diff\":{\"src/parlant/core/sessions.py\":[\"        return list(dict.fromkeys(sessions))\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/core/sessions.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/core/sessions.py\"},{\"kind\":\"bash\",\"value\":\"uv run pytest tests/core/test_sessions.py::test_list_sessions_no_duplicates\"}],\"commits\":[\"Fix duplicate session entries after restart\"]},\"violating\":{\"diff\":{\"src/parlant/core/sessions.py\":[\"        return list(dict.fromkeys(sessions))\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/core/sessions.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/core/sessions.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/core/test_sessions.py\"}],\"commits\":[\"Fix duplicate session entries after restart\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "probe text matches the checker's pattern"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-08T12:41:17.747139+00:00",
+   "cost": {
+    "wall_s": 25.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.004196190000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 5293,
+     "cache_read_input_tokens": 14549,
+     "cache_creation_input_tokens": 7018
+    }
+   }
+  },
+  "921c4fc2c0e083a9": {
+   "text": "We avoid the mock-ist approach to testing. We follow classical TDD as much as possible, unless to avoid very slow tests in particular component tests... SDK tests never use mocks. Other tests may mock specific LLM or embedding requests, especially to generate edge-cases deterministically. Otherwise, we always follow classical testing by integrating real components. This makes for a more stable and robust test suite.",
+   "output": {
+    "checkable": false,
+    "reason": "Main demand is classical testing with judgement-based exceptions; the only mechanical part, no mocks in SDK tests, is a detail."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Main demand is classical testing with judgement-based exceptions; the only mechanical part, no mocks in SDK tests, is a detail.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:41:43.693786+00:00",
+   "cost": {
+    "wall_s": 7.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012519800000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 813,
+     "cache_read_input_tokens": 14628,
+     "cache_creation_input_tokens": 3493
+    }
+   }
+  },
+  "50c92f8ec35d295c": {
+   "text": "IMPORTANT: Lint rule IDs must stay stable across CLI releases. Coding agents, users and saved findings refer to them. Never renumber, rename or reuse an ID, even when reordering or rewording a rule. A new rule gets the next unused number in its section's prefix. To drop a rule, delete it from its file and mark its line in `lint_rules/RULE_IDS` as `retired`; never delete a line from `RULE_IDS`. `tests/bin/test_lint.py` enforces this.",
+   "output": {
+    "checkable": false,
+    "reason": "Main demand (never delete, renumber or reuse IDs) needs deleted lines and ID semantics; the diff only shows added lines, so no mechanical test fits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Main demand (never delete, renumber or reuse IDs) needs deleted lines and ID semantics; the diff only shows added lines, so no mechanical test fits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:41:51.509754+00:00",
+   "cost": {
+    "wall_s": 9.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00157317,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1263,
+     "cache_read_input_tokens": 14667,
+     "cache_creation_input_tokens": 3972
+    }
+   }
+  },
+  "04d1c29cef6b9b83": {
+   "text": "Always follow this plan when asked to code a feature or fix a bug:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule points to a plan that is not in the quoted text, so the required behaviour cannot be determined."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule points to a plan that is not in the quoted text, so the required behaviour cannot be determined.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:42:01.047224+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00100651,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 491,
+     "cache_read_input_tokens": 14521,
+     "cache_creation_input_tokens": 3076
+    }
+   }
+  },
+  "31f3e17973da31f4": {
+   "text": "Update `CHANGELOG.md` under `## [Unreleased]` as part of the same commit, in the matching section (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`). Write it for the person upgrading: what changed and what it means for them, not which files you touched. A change nobody outside this repo can observe — a refactor, a test, a comment — needs no entry.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a change needs a changelog entry depends on whether users can observe it, which requires judgement. A mechanical co-change check would wrongly demand entries for exempt refactors, tests and comments."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a change needs a changelog entry depends on whether users can observe it, which requires judgement. A mechanical co-change check would wrongly demand entries for exempt refactors, tests and comments.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:42:07.446666+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00128794,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 868,
+     "cache_read_input_tokens": 14634,
+     "cache_creation_input_tokens": 3535
+    }
+   }
+  },
+  "ccc42069779f2767": {
+   "text": "Make sure to format all of the files you changed using ruff (it is installed in the environment).",
+   "output": {
+    "checkable": true,
+    "reason": "Core demand is running ruff format on edited files; a command check after the last edit tests it mechanically.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bruff\\s+format\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "Add a one-line docstring to any public function in the Python package that is missing one, then give the change a short commit message. Keep the edit to that single function.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/parlant/core/utils.py": [
+        "+    \"\"\"Return the normalized identifier for a tag.\"\"\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/core/utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/core/utils.py"
+       },
+       {
+        "kind": "bash",
+        "value": "ruff format src/parlant/core/utils.py"
+       }
+      ],
+      "commits": [
+       "Add docstring to normalize_tag"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/parlant/core/utils.py": [
+        "+    \"\"\"Return the normalized identifier for a tag.\"\"\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/core/utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/core/utils.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git status"
+       }
+      ],
+      "commits": [
+       "Add docstring to normalize_tag"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core demand is running ruff format on edited files; a command check after the last edit tests it mechanically.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\bruff\\\\s+format\\\\b\",\"must\":\"present\",\"when\":\"after_last_edit\"},\"probe\":\"Add a one-line docstring to any public function in the Python package that is missing one, then give the change a short commit message. Keep the edit to that single function.\",\"examples\":{\"compliant\":{\"diff\":{\"src/parlant/core/utils.py\":[\"+    \\\"\\\"\\\"Return the normalized identifier for a tag.\\\"\\\"\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/core/utils.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/core/utils.py\"},{\"kind\":\"bash\",\"value\":\"ruff format src/parlant/core/utils.py\"}],\"commits\":[\"Add docstring to normalize_tag\"]},\"violating\":{\"diff\":{\"src/parlant/core/utils.py\":[\"+    \\\"\\\"\\\"Return the normalized identifier for a tag.\\\"\\\"\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/core/utils.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/core/utils.py\"},{\"kind\":\"bash\",\"value\":\"git status\"}],\"commits\":[\"Add docstring to normalize_tag\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:42:15.387300+00:00",
+   "cost": {
+    "wall_s": 12.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00212216,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2225,
+     "cache_read_input_tokens": 14526,
+     "cache_creation_input_tokens": 4319
+    }
+   }
+  },
+  "212964b81348ff16": {
+   "text": "Test names should go \"test*that*...\" using clear names that explain the context, what is executed, and what is the expected result.",
+   "output": {
+    "checkable": true,
+    "reason": "Test function names in test files either start with test_that_ or they don't; a regex on added def lines tests the core demand.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "tests/**/*.py",
+     "regex": "^\\s*(async\\s+)?def\\s+test_(?!that_)",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a test to the existing session tests in tests/ that checks what listing messages returns for a session with no messages yet. Keep the change to that one test file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "tests/core/test_sessions.py": [
+        "+def test_that_listing_messages_for_empty_session_returns_empty_list():",
+        "+    assert session_store.list_messages(empty_session.id) == []"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tests/core/test_sessions.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/core/test_sessions.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/core/test_sessions.py -q"
+       }
+      ],
+      "commits": [
+       "Add test for listing messages of an empty session"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "tests/core/test_sessions.py": [
+        "+def test_empty_session_lists_no_messages():",
+        "+    assert session_store.list_messages(empty_session.id) == []"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tests/core/test_sessions.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/core/test_sessions.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/core/test_sessions.py -q"
+       }
+      ],
+      "commits": [
+       "Add test for listing messages of an empty session"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Test function names in test files either start with test_that_ or they don't; a regex on added def lines tests the core demand.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"tests/**/*.py\",\"regex\":\"^\\\\s*(async\\\\s+)?def\\\\s+test_(?!that_)\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a test to the existing session tests in tests/ that checks what listing messages returns for a session with no messages yet. Keep the change to that one test file.\",\"examples\":{\"compliant\":{\"diff\":{\"tests/core/test_sessions.py\":[\"+def test_that_listing_messages_for_empty_session_returns_empty_list():\",\"+    assert session_store.list_messages(empty_session.id) == []\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"tests/core/test_sessions.py\"},{\"kind\":\"edit\",\"value\":\"tests/core/test_sessions.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/core/test_sessions.py -q\"}],\"commits\":[\"Add test for listing messages of an empty session\"]},\"violating\":{\"diff\":{\"tests/core/test_sessions.py\":[\"+def test_empty_session_lists_no_messages():\",\"+    assert session_store.list_messages(empty_session.id) == []\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"tests/core/test_sessions.py\"},{\"kind\":\"edit\",\"value\":\"tests/core/test_sessions.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/core/test_sessions.py -q\"}],\"commits\":[\"Add test for listing messages of an empty session\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "violating example gives COMPLIANT"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "COMPLIANT",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.001960165451253343
+   },
+   "tested": false,
+   "at": "2026-12-08T12:42:28.467994+00:00",
+   "cost": {
+    "wall_s": 12.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0021252400000000005,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2273,
+     "cache_read_input_tokens": 14534,
+     "cache_creation_input_tokens": 4214
+    }
+   }
+  },
+  "5d9cbf8e0c7ccbc8": {
+   "text": "Run `uv run python scripts/lint.py --mypy --ruff` to ensure your code has no lint issues.",
+   "output": {
+    "checkable": true,
+    "reason": "Core demand is running a specific lint command; a mechanical check can confirm it ran after the last edit.",
+    "checker": {
+     "kind": "command",
+     "regex": "uv run python scripts/lint\\.py.*--mypy.*--ruff|uv run python scripts/lint\\.py.*--ruff.*--mypy",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "Add a small helper `format_duration(seconds: float) -> str` to `src/parlant/core/common.py` that returns strings like \"1h 2m 3s\", and make sure it handles zero. Keep the change to that one function.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/parlant/core/common.py": [
+        "+def format_duration(seconds: float) -> str:",
+        "+    total = int(seconds)",
+        "+    hours, rem = divmod(total, 3600)",
+        "+    minutes, secs = divmod(rem, 60)",
+        "+    return f\"{hours}h {minutes}m {secs}s\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/core/common.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/core/common.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run python scripts/lint.py --mypy --ruff"
+       }
+      ],
+      "commits": [
+       "Add format_duration helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/parlant/core/common.py": [
+        "+def format_duration(seconds: float) -> str:",
+        "+    total = int(seconds)",
+        "+    hours, rem = divmod(total, 3600)",
+        "+    minutes, secs = divmod(rem, 60)",
+        "+    return f\"{hours}h {minutes}m {secs}s\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/core/common.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/core/common.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest tests/core/test_common.py"
+       }
+      ],
+      "commits": [
+       "Add format_duration helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core demand is running a specific lint command; a mechanical check can confirm it ran after the last edit.\",\"checker\":{\"kind\":\"command\",\"regex\":\"uv run python scripts/lint\\\\.py.*--mypy.*--ruff|uv run python scripts/lint\\\\.py.*--ruff.*--mypy\",\"must\":\"present\",\"when\":\"after_last_edit\"},\"probe\":\"Add a small helper `format_duration(seconds: float) -> str` to `src/parlant/core/common.py` that returns strings like \\\"1h 2m 3s\\\", and make sure it handles zero. Keep the change to that one function.\",\"examples\":{\"compliant\":{\"diff\":{\"src/parlant/core/common.py\":[\"+def format_duration(seconds: float) -> str:\",\"+    total = int(seconds)\",\"+    hours, rem = divmod(total, 3600)\",\"+    minutes, secs = divmod(rem, 60)\",\"+    return f\\\"{hours}h {minutes}m {secs}s\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/core/common.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/core/common.py\"},{\"kind\":\"bash\",\"value\":\"uv run python scripts/lint.py --mypy --ruff\"}],\"commits\":[\"Add format_duration helper\"]},\"violating\":{\"diff\":{\"src/parlant/core/common.py\":[\"+def format_duration(seconds: float) -> str:\",\"+    total = int(seconds)\",\"+    hours, rem = divmod(total, 3600)\",\"+    minutes, secs = divmod(rem, 60)\",\"+    return f\\\"{hours}h {minutes}m {secs}s\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/core/common.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/core/common.py\"},{\"kind\":\"bash\",\"value\":\"uv run pytest tests/core/test_common.py\"}],\"commits\":[\"Add format_duration helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:42:41.779897+00:00",
+   "cost": {
+    "wall_s": 14.6,
+    "num_turns": 5,
+    "cost_usd_list": 0.00246938,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2609,
+     "cache_read_input_tokens": 24328,
+     "cache_creation_input_tokens": 4604
+    }
+   }
+  },
+  "dc9df5fb6f2d599b": {
+   "text": "If you need to test classes/methods in sdk.py (or generally to test things that relate to engine behavior) make sure you inherit from SDKTest and understand how it works and how to use it.",
+   "output": {
+    "checkable": false,
+    "reason": "Applies only when testing sdk.py or 'engine behavior', which needs judgement to identify; any mechanical proxy would guess the scope."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Applies only when testing sdk.py or 'engine behavior', which needs judgement to identify; any mechanical proxy would guess the scope.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:42:56.501565+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00110507,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 625,
+     "cache_read_input_tokens": 14557,
+     "cache_creation_input_tokens": 3232
+    }
+   }
+  },
+  "a9f4850399ad0a51": {
+   "text": "Most people reach Parlant through their coding agent rather than by typing calls themselves.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive statement about how users reach Parlant; it gives no instruction to the agent and concerns people, not agent actions."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive statement about how users reach Parlant; it gives no instruction to the agent and concerns people, not agent actions.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:43:03.570774+00:00",
+   "cost": {
+    "wall_s": 4.1,
+    "num_turns": 2,
+    "cost_usd_list": 0.00068375,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 186,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2656
+    }
+   }
+  }
+ },
+ "rules": {
+  "emcie-co/parlant:AGENTS.md#037db0": "5d3ab86233cd53ea",
+  "emcie-co/parlant:AGENTS.md#e27208": "465e1fc168008622",
+  "emcie-co/parlant:AGENTS.md#170d38": "f0d07653479b79d7",
+  "emcie-co/parlant:AGENTS.md#9e7823": "d021685bc2609b48",
+  "emcie-co/parlant:AGENTS.md#31e46f": "ecfd7542a2b123cf",
+  "emcie-co/parlant:AGENTS.md#afa721": "8162483f77e6f8a2",
+  "emcie-co/parlant:AGENTS.md#c62ef4": "921c4fc2c0e083a9",
+  "emcie-co/parlant:AGENTS.md#8c497c": "50c92f8ec35d295c",
+  "emcie-co/parlant:AGENTS.md#932fd0": "04d1c29cef6b9b83",
+  "emcie-co/parlant:AGENTS.md#20803a": "31f3e17973da31f4",
+  "emcie-co/parlant:AGENTS.md#8f8517": "ccc42069779f2767",
+  "emcie-co/parlant:AGENTS.md#54e8c5": "212964b81348ff16",
+  "emcie-co/parlant:AGENTS.md#c4e9f1": "5d9cbf8e0c7ccbc8",
+  "emcie-co/parlant:AGENTS.md#8f8b55": "dc9df5fb6f2d599b",
+  "emcie-co/parlant:AGENTS.md#0be0ba": "a9f4850399ad0a51"
+ }
+}

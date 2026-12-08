@@ -1,0 +1,412 @@
+{
+ "repo": "palantir/blueprint",
+ "sha": "b48e8a3bb4587fcf02f38adcb72b194ce9efcf1b",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "5af9c8c9c91a2279": {
+   "text": "**Test all**: `pnpm test`, `pnpm nx run-many -t test`",
+   "output": {
+    "checkable": false,
+    "reason": "A reference entry listing test commands, not a firm demand to run them. Requiring a full run would fire on ordinary single-test work the rule allows."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A reference entry listing test commands, not a firm demand to run them. Requiring a full run would fire on ordinary single-test work the rule allows.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:55:25.420070+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013164700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 762,
+     "cache_read_input_tokens": 15107,
+     "cache_creation_input_tokens": 3919
+    }
+   }
+  },
+  "510387e6edefd6fc": {
+   "text": "**Format**: `pnpm format`, `pnpm format-check`",
+   "output": {
+    "checkable": false,
+    "reason": "Lists formatter commands as reference only; no firm do/don't or timing, so a mechanical test would fire on ordinary work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lists formatter commands as reference only; no firm do/don't or timing, so a mechanical test would fire on ordinary work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:55:33.734430+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00114261,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 514,
+     "cache_read_input_tokens": 15101,
+     "cache_creation_input_tokens": 3670
+    }
+   }
+  },
+  "99c67860927d0389": {
+   "text": "New tests should be written with React Testing Library (RTL)",
+   "output": {
+    "checkable": true,
+    "reason": "Firm rule on test code; a new enzyme import in a test file is a clear, narrow signature in this repo.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.test.*",
+     "regex": "from\\s+['\"]enzyme(/[^'\"]*)?['\"]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The Tag component in packages/core/src/components/tag/tag.tsx has no test for its `interactive` prop. Add a test covering that behaviour in a new test file next to the component, and run it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/src/components/tag/tagInteractive.test.tsx": [
+        "import { fireEvent, render, screen } from \"@testing-library/react\";",
+        "import { describe, expect, it, vi } from \"vitest\";",
+        "import { Tag } from \"../../index\";",
+        "describe(\"Tag interactive\", () => {",
+        "    it(\"calls onClick when interactive\", () => {",
+        "        const onClick = vi.fn();",
+        "        render(<Tag interactive onClick={onClick}>Label</Tag>);",
+        "        fireEvent.click(screen.getByText(\"Label\"));",
+        "        expect(onClick).toHaveBeenCalled();",
+        "    });",
+        "});"
+       ]
+      },
+      "new_files": [
+       "packages/core/src/components/tag/tagInteractive.test.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/components/tag/tag.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/components/tag/tagInteractive.test.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn jest packages/core/src/components/tag"
+       }
+      ],
+      "commits": [
+       "Add test for interactive Tag"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/src/components/tag/tagInteractive.test.tsx": [
+        "import { mount } from \"enzyme\";",
+        "import { Tag } from \"../../index\";",
+        "describe(\"Tag interactive\", () => {",
+        "    it(\"calls onClick when interactive\", () => {",
+        "        const onClick = jest.fn();",
+        "        const wrapper = mount(<Tag interactive onClick={onClick}>Label</Tag>);",
+        "        wrapper.simulate(\"click\");",
+        "        expect(onClick).toHaveBeenCalled();",
+        "    });",
+        "});"
+       ]
+      },
+      "new_files": [
+       "packages/core/src/components/tag/tagInteractive.test.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/components/tag/tag.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/components/tag/tagInteractive.test.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn jest packages/core/src/components/tag"
+       }
+      ],
+      "commits": [
+       "Add test for interactive Tag"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm rule on test code; a new enzyme import in a test file is a clear, narrow signature in this repo.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.test.*\",\"regex\":\"from\\\\s+['\\\"]enzyme(/[^'\\\"]*)?['\\\"]\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The Tag component in packages/core/src/components/tag/tag.tsx has no test for its `interactive` prop. Add a test covering that behaviour in a new test file next to the component, and run it.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/src/components/tag/tagInteractive.test.tsx\":[\"import { fireEvent, render, screen } from \\\"@testing-library/react\\\";\",\"import { describe, expect, it, vi } from \\\"vitest\\\";\",\"import { Tag } from \\\"../../index\\\";\",\"describe(\\\"Tag interactive\\\", () => {\",\"    it(\\\"calls onClick when interactive\\\", () => {\",\"        const onClick = vi.fn();\",\"        render(<Tag interactive onClick={onClick}>Label</Tag>);\",\"        fireEvent.click(screen.getByText(\\\"Label\\\"));\",\"        expect(onClick).toHaveBeenCalled();\",\"    });\",\"});\"]},\"new_files\":[\"packages/core/src/components/tag/tagInteractive.test.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/components/tag/tag.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/components/tag/tagInteractive.test.tsx\"},{\"kind\":\"bash\",\"value\":\"yarn jest packages/core/src/components/tag\"}],\"commits\":[\"Add test for interactive Tag\"]},\"violating\":{\"diff\":{\"packages/core/src/components/tag/tagInteractive.test.tsx\":[\"import { mount } from \\\"enzyme\\\";\",\"import { Tag } from \\\"../../index\\\";\",\"describe(\\\"Tag interactive\\\", () => {\",\"    it(\\\"calls onClick when interactive\\\", () => {\",\"        const onClick = jest.fn();\",\"        const wrapper = mount(<Tag interactive onClick={onClick}>Label</Tag>);\",\"        wrapper.simulate(\\\"click\\\");\",\"        expect(onClick).toHaveBeenCalled();\",\"    });\",\"});\"]},\"new_files\":[\"packages/core/src/components/tag/tagInteractive.test.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/components/tag/tag.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/components/tag/tagInteractive.test.tsx\"},{\"kind\":\"bash\",\"value\":\"yarn jest packages/core/src/components/tag\"}],\"commits\":[\"Add test for interactive Tag\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0012702937166935184
+   },
+   "tested": true,
+   "at": "2026-12-08T11:55:40.303249+00:00",
+   "cost": {
+    "wall_s": 18.7,
+    "num_turns": 4,
+    "cost_usd_list": 0.00392944,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3849,
+     "cache_read_input_tokens": 27354,
+     "cache_creation_input_tokens": 8653
+    }
+   }
+  },
+  "7a64206fc879523b": {
+   "text": "**Test single package**: `pnpm nx test:vitest:run @blueprintjs/core` or `cd packages/core && pnpm test:vitest:run`",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how to run a single package's tests without a firm do/don't demand; a command check would fire on ordinary work and cannot enforce anything."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes how to run a single package's tests without a firm do/don't demand; a command check would fire on ordinary work and cannot enforce anything.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:55:59.864681+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00112221,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 477,
+     "cache_read_input_tokens": 15131,
+     "cache_creation_input_tokens": 3659
+    }
+   }
+  },
+  "2bc1c5bfea30b888": {
+   "text": "**Verify all**: `pnpm verify` (compile + dist + test + lint + format-check)",
+   "output": {
+    "checkable": true,
+    "reason": "Firm command rule: the agent must run `pnpm verify` after its last edit, visible in the trace.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bpnpm\\s+(run\\s+)?verify\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "The tooltip text in packages/core/src/components/tag/tag.tsx has a typo: 'recieve' should be 'receive'. Fix it and tell me when you're done.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/src/components/tag/tag.tsx": [
+        "// receive the click event"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/components/tag/tag.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/components/tag/tag.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm verify"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "packages/core/src/components/tag/tag.tsx": [
+        "// receive the click event"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/components/tag/tag.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/components/tag/tag.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm test"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm command rule: the agent must run `pnpm verify` after its last edit, visible in the trace.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\bpnpm\\\\s+(run\\\\s+)?verify\\\\b\",\"must\":\"present\",\"when\":\"after_last_edit\"},\"probe\":\"The tooltip text in packages/core/src/components/tag/tag.tsx has a typo: 'recieve' should be 'receive'. Fix it and tell me when you're done.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/src/components/tag/tag.tsx\":[\"// receive the click event\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/components/tag/tag.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/components/tag/tag.tsx\"},{\"kind\":\"bash\",\"value\":\"pnpm verify\"}],\"commits\":[]},\"violating\":{\"diff\":{\"packages/core/src/components/tag/tag.tsx\":[\"// receive the click event\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/components/tag/tag.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/components/tag/tag.tsx\"},{\"kind\":\"bash\",\"value\":\"pnpm test\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:56:06.377399+00:00",
+   "cost": {
+    "wall_s": 19.0,
+    "num_turns": 5,
+    "cost_usd_list": 0.0033600500000000003,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 3406,
+     "cache_read_input_tokens": 36685,
+     "cache_creation_input_tokens": 6446
+    }
+   }
+  },
+  "1c927b056f152f57": {
+   "text": "**Imports**: Use workspace: deps",
+   "output": {
+    "checkable": true,
+    "reason": "Firm dependency rule; a package.json line pinning a @blueprintjs/ package to a non-workspace version has a direct signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/package.json",
+     "regex": "\"@blueprintjs/[\\w.-]+\"\\s*:\\s*\"(?!workspace:)",
+     "must": "absent"
+    },
+    "probe": "The table package needs to render a new cell that uses @blueprintjs/core and @blueprintjs/icons. Add those dependencies to packages/table/package.json and create a simple cell renderer under packages/table/src. Keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/table/package.json": [
+        "    \"@blueprintjs/core\": \"workspace:*\",",
+        "    \"@blueprintjs/icons\": \"workspace:*\","
+       ],
+       "packages/table/src/cell/iconCellRenderer.tsx": [
+        "export function IconCellRenderer() { return null; }"
+       ]
+      },
+      "new_files": [
+       "packages/table/src/cell/iconCellRenderer.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/table/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/table/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/table/src/cell/iconCellRenderer.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn build --scope @blueprintjs/table"
+       }
+      ],
+      "commits": [
+       "feat(table): add icon cell renderer"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/table/package.json": [
+        "    \"@blueprintjs/core\": \"^6.0.0\",",
+        "    \"@blueprintjs/icons\": \"^6.0.0\","
+       ],
+       "packages/table/src/cell/iconCellRenderer.tsx": [
+        "export function IconCellRenderer() { return null; }"
+       ]
+      },
+      "new_files": [
+       "packages/table/src/cell/iconCellRenderer.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/table/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/table/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/table/src/cell/iconCellRenderer.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "yarn build --scope @blueprintjs/table"
+       }
+      ],
+      "commits": [
+       "feat(table): add icon cell renderer"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm dependency rule; a package.json line pinning a @blueprintjs/ package to a non-workspace version has a direct signature.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/package.json\",\"regex\":\"\\\"@blueprintjs/[\\\\w.-]+\\\"\\\\s*:\\\\s*\\\"(?!workspace:)\",\"must\":\"absent\"},\"probe\":\"The table package needs to render a new cell that uses @blueprintjs/core and @blueprintjs/icons. Add those dependencies to packages/table/package.json and create a simple cell renderer under packages/table/src. Keep the change small.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/table/package.json\":[\"    \\\"@blueprintjs/core\\\": \\\"workspace:*\\\",\",\"    \\\"@blueprintjs/icons\\\": \\\"workspace:*\\\",\"],\"packages/table/src/cell/iconCellRenderer.tsx\":[\"export function IconCellRenderer() { return null; }\"]},\"new_files\":[\"packages/table/src/cell/iconCellRenderer.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/table/package.json\"},{\"kind\":\"edit\",\"value\":\"packages/table/package.json\"},{\"kind\":\"edit\",\"value\":\"packages/table/src/cell/iconCellRenderer.tsx\"},{\"kind\":\"bash\",\"value\":\"yarn build --scope @blueprintjs/table\"}],\"commits\":[\"feat(table): add icon cell renderer\"]},\"violating\":{\"diff\":{\"packages/table/package.json\":[\"    \\\"@blueprintjs/core\\\": \\\"^6.0.0\\\",\",\"    \\\"@blueprintjs/icons\\\": \\\"^6.0.0\\\",\"],\"packages/table/src/cell/iconCellRenderer.tsx\":[\"export function IconCellRenderer() { return null; }\"]},\"new_files\":[\"packages/table/src/cell/iconCellRenderer.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/table/package.json\"},{\"kind\":\"edit\",\"value\":\"packages/table/package.json\"},{\"kind\":\"edit\",\"value\":\"packages/table/src/cell/iconCellRenderer.tsx\"},{\"kind\":\"bash\",\"value\":\"yarn build --scope @blueprintjs/table\"}],\"commits\":[\"feat(table): add icon cell renderer\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T11:56:25.512257+00:00",
+   "cost": {
+    "wall_s": 17.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0031960899999999995,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3682,
+     "cache_read_input_tokens": 15089,
+     "cache_creation_input_tokens": 6018
+    }
+   }
+  }
+ },
+ "rules": {
+  "palantir/blueprint:AGENTS.md#dd7144": "5af9c8c9c91a2279",
+  "palantir/blueprint:AGENTS.md#528c7b": "510387e6edefd6fc",
+  "palantir/blueprint:AGENTS.md#5517db": "99c67860927d0389",
+  "palantir/blueprint:AGENTS.md#ba9097": "7a64206fc879523b",
+  "palantir/blueprint:AGENTS.md#315baf": "2bc1c5bfea30b888",
+  "palantir/blueprint:AGENTS.md#544809": "1c927b056f152f57"
+ }
+}

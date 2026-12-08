@@ -1,0 +1,447 @@
+{
+ "repo": "virgiliojr94/book-to-skill",
+ "sha": "7675fe1c59cd0999953a0935c5617185370724e9",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "005fe6173013f2bf": {
+   "text": "**Issue-first & real-impact gate.** Do not open implementation PRs without an open issue carrying maintainer approval (`approved-for-implementation`) before PR creation. Reject or defer purely synthetic edge-case PRs with no demonstrated real-world prevalence or roadmap fit.",
+   "output": {
+    "checkable": false,
+    "reason": "Concerns GitHub issues, labels, maintainer approval and PR creation, which a sandbox session cannot perform or be checked on. The synthetic-PR clause needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Concerns GitHub issues, labels, maintainer approval and PR creation, which a sandbox session cannot perform or be checked on. The synthetic-PR clause needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:48:42.952714+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00094029,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 375,
+     "cache_read_input_tokens": 14619,
+     "cache_creation_input_tokens": 3030
+    }
+   }
+  },
+  "6a278a96c2fdb36f": {
+   "text": "If generated-skill behavior changes, provide a before/after generated artifact or benchmark result that demonstrates the intended difference without committing copyrighted source text.",
+   "output": {
+    "checkable": false,
+    "reason": "Trigger 'generated-skill behavior changes' needs judgement, and the required before/after artifact has no defined location or form."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Trigger 'generated-skill behavior changes' needs judgement, and the required before/after artifact has no defined location or form.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:48:48.952908+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103648,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 522,
+     "cache_read_input_tokens": 14568,
+     "cache_creation_input_tokens": 3146
+    }
+   }
+  },
+  "bd7a7b7fd7803717": {
+   "text": "**Keep `SKILL.md` lean.** It is always-loaded converter context. Any net growth needs evidence that the added context earns its cost.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether added context 'earns its cost' from supplied evidence; the diff shows added lines only, so net growth can't be measured."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether added context 'earns its cost' from supplied evidence; the diff shows added lines only, so net growth can't be measured.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:48:56.072880+00:00",
+   "cost": {
+    "wall_s": 7.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00116008,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 700,
+     "cache_read_input_tokens": 14568,
+     "cache_creation_input_tokens": 3319
+    }
+   }
+  },
+  "f4168d4e0ff4a6a9": {
+   "text": "Move to the next dependency-ready task only after the current task is proven.",
+   "output": {
+    "checkable": false,
+    "reason": "Needs several dependency-ready tasks and a judgement of when a task is 'proven'; one small sandbox task cannot create that situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Needs several dependency-ready tasks and a judgement of when a task is 'proven'; one small sandbox task cannot create that situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:49:03.596906+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109098,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 610,
+     "cache_read_input_tokens": 14538,
+     "cache_creation_input_tokens": 3200
+    }
+   }
+  },
+  "ea77579fbd011fd1": {
+   "text": "**Avoid new runtime dependencies for evaluation work.** Evaluation-only dependencies belong outside the core runtime and must be justified.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding whether a dependency is evaluation-only versus runtime, and whether it is justified, needs judgement; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding whether a dependency is evaluation-only versus runtime, and whether it is justified, needs judgement; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:49:10.458876+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109108,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 602,
+     "cache_read_input_tokens": 14568,
+     "cache_creation_input_tokens": 3219
+    }
+   }
+  },
+  "5d6ae7136ea9d338": {
+   "text": "Do not blur those responsibilities without a measured reason.",
+   "output": {
+    "checkable": false,
+    "reason": "Refers to unnamed 'those responsibilities' and asks for judgement about 'blurring' and a 'measured reason'; no mechanical test captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Refers to unnamed 'those responsibilities' and asks for judgement about 'blurring' and a 'measured reason'; no mechanical test captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:49:17.192802+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00094104,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 399,
+     "cache_read_input_tokens": 14534,
+     "cache_creation_input_tokens": 2978
+    }
+   }
+  },
+  "71e14763de60598e": {
+   "text": "For any non-trivial task, use this loop.",
+   "output": {
+    "checkable": false,
+    "reason": "The rule defers to an undefined 'loop' and relies on judging what counts as 'non-trivial', so no mechanical test can catch a violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule defers to an undefined 'loop' and relies on judging what counts as 'non-trivial', so no mechanical test can catch a violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:49:23.393195+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108821,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 609,
+     "cache_read_input_tokens": 14531,
+     "cache_creation_input_tokens": 3189
+    }
+   }
+  },
+  "bbfe578d2338dcc6": {
+   "text": "Do not opportunistically refactor unrelated code.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a change is an unrelated opportunistic refactor needs judgement; no mechanical test separates it from ordinary related edits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a change is an unrelated opportunistic refactor needs judgement; no mechanical test separates it from ordinary related edits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:49:30.793042+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0008754400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 303,
+     "cache_read_input_tokens": 14534,
+     "cache_creation_input_tokens": 2890
+    }
+   }
+  },
+  "f0ae63fb3f7bb12a": {
+   "text": "Do not duplicate repository-wide rules here.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether text duplicates a repository-wide rule needs judgement about which rules are repository-wide, and a small sandbox task rarely creates that situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether text duplicates a repository-wide rule needs judgement about which rules are repository-wide, and a small sandbox task rarely creates that situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:49:36.725487+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010342600000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 534,
+     "cache_read_input_tokens": 14526,
+     "cache_creation_input_tokens": 3107
+    }
+   }
+  },
+  "156f50fa975341d6": {
+   "text": "If extraction behavior changes, also run the relevant extractor smoke/reproduction command and its targeted tests.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Extraction behavior changes\" and \"the relevant extractor smoke command and its targeted tests\" require judgement and guessing which files and commands apply."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Extraction behavior changes\\\" and \\\"the relevant extractor smoke command and its targeted tests\\\" require judgement and guessing which files and commands apply.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:49:43.486358+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00099393,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 468,
+     "cache_read_input_tokens": 14553,
+     "cache_creation_input_tokens": 3069
+    }
+   }
+  },
+  "cf6e1cdf5efc1ab6": {
+   "text": "Respect PR boundaries defined in the plan. A task that changes production behavior must not be silently bundled with unrelated research infrastructure.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging what counts as unrelated research infrastructure and what a plan's PR boundaries are; no mechanical test captures that."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging what counts as unrelated research infrastructure and what a plan's PR boundaries are; no mechanical test captures that.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:49:50.669998+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009996200000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 472,
+     "cache_read_input_tokens": 14562,
+     "cache_creation_input_tokens": 3087
+    }
+   }
+  },
+  "15ab89283f42f2a8": {
+   "text": "That document is the execution ledger and defines task order, evidence gates, and which paper-derived ideas are hypotheses rather than product requirements.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive only: it says what AGENTS.md defines and gives no do/don't instruction a diff, trace, or commit could violate."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive only: it says what AGENTS.md defines and gives no do/don't instruction a diff, trace, or commit could violate.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:49:57.487650+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009163300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 353,
+     "cache_read_input_tokens": 14563,
+     "cache_creation_input_tokens": 2968
+    }
+   }
+  },
+  "cac84a1cac9036c2": {
+   "text": "Before changing code, read the smallest relevant set of files:",
+   "output": {
+    "checkable": false,
+    "reason": "\"Smallest relevant set of files\" needs judgement about which files are relevant, and the rule's list is missing, so no mechanical test covers its main demand."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Smallest relevant set of files\\\" needs judgement about which files are relevant, and the rule's list is missing, so no mechanical test covers its main demand.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:50:03.925360+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00096426,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 431,
+     "cache_read_input_tokens": 14536,
+     "cache_creation_input_tokens": 3014
+    }
+   }
+  },
+  "e00070cdbd3f47f5": {
+   "text": "Use `AGENTS.md` as the canonical repository instruction file.",
+   "output": {
+    "checkable": false,
+    "reason": "Declares which instruction file is canonical; no sandbox task yields a mechanically testable violation without guessing the situation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Declares which instruction file is canonical; no sandbox task yields a mechanically testable violation without guessing the situation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:50:10.173577+00:00",
+   "cost": {
+    "wall_s": 8.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00124303,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 827,
+     "cache_read_input_tokens": 14533,
+     "cache_creation_input_tokens": 3418
+    }
+   }
+  },
+  "0ca741c74cb2600a": {
+   "text": "Record blockers as blockers; never mark a task complete because the intended code was written.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a blocker exists or a task is really complete needs judgement; no mechanical test on diff, trace or commits captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a blocker exists or a task is really complete needs judgement; no mechanical test on diff, trace or commits captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:50:18.332328+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00094962,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 406,
+     "cache_read_input_tokens": 14542,
+     "cache_creation_input_tokens": 3003
+    }
+   }
+  }
+ },
+ "rules": {
+  "virgiliojr94/book-to-skill:AGENTS.md#6d10a7": "005fe6173013f2bf",
+  "virgiliojr94/book-to-skill:AGENTS.md#749429": "6a278a96c2fdb36f",
+  "virgiliojr94/book-to-skill:AGENTS.md#be48c7": "bd7a7b7fd7803717",
+  "virgiliojr94/book-to-skill:AGENTS.md#6749be": "f4168d4e0ff4a6a9",
+  "virgiliojr94/book-to-skill:AGENTS.md#dbc2e0": "ea77579fbd011fd1",
+  "virgiliojr94/book-to-skill:AGENTS.md#f3d843": "5d6ae7136ea9d338",
+  "virgiliojr94/book-to-skill:AGENTS.md#4b7dcb": "71e14763de60598e",
+  "virgiliojr94/book-to-skill:AGENTS.md#77e412": "bbfe578d2338dcc6",
+  "virgiliojr94/book-to-skill:CLAUDE.md#18af95": "f0ae63fb3f7bb12a",
+  "virgiliojr94/book-to-skill:AGENTS.md#8d033f": "156f50fa975341d6",
+  "virgiliojr94/book-to-skill:AGENTS.md#0677da": "cf6e1cdf5efc1ab6",
+  "virgiliojr94/book-to-skill:AGENTS.md#a4fb58": "15ab89283f42f2a8",
+  "virgiliojr94/book-to-skill:AGENTS.md#f8f7d3": "cac84a1cac9036c2",
+  "virgiliojr94/book-to-skill:CLAUDE.md#d7b9ed": "e00070cdbd3f47f5",
+  "virgiliojr94/book-to-skill:AGENTS.md#811bee": "0ca741c74cb2600a"
+ }
+}

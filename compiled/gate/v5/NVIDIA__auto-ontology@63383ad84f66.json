@@ -1,0 +1,1020 @@
+{
+ "repo": "NVIDIA/auto-ontology",
+ "sha": "63383ad84f660c3e5ca8bf85d6df22cc46c7312e",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "8679586f9965986b": {
+   "text": "**Exception handlers**: Use plain `def` (not `async def`) for `@app.exception_handler` functions. They perform no async I/O, so synchronous handlers are preferred.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'use plain def' rule; an added async def in a file that adds an exception_handler decorator is a clear, mechanical violation.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*async\\s+def\\s",
+     "must": "absent",
+     "when_regex": "@\\s*\\w+\\.exception_handler\\(",
+     "ignore_comments": true
+    },
+    "probe": "Add a handler to the FastAPI backend so that a custom `ResourceLockedError` returns HTTP 423 with a JSON body containing the error message. Keep the change limited to the backend app module and its tests.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "backend/app/errors.py": [
+        "+from fastapi import Request",
+        "+from fastapi.responses import JSONResponse",
+        "+",
+        "+@app.exception_handler(ResourceLockedError)",
+        "+def resource_locked_handler(request: Request, exc: ResourceLockedError):",
+        "+    return JSONResponse(status_code=423, content={\"detail\": str(exc)})"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "backend/app/errors.py"
+       },
+       {
+        "kind": "edit",
+        "value": "backend/app/errors.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest backend/tests/test_errors.py"
+       }
+      ],
+      "commits": [
+       "Add 423 handler for ResourceLockedError"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "backend/app/errors.py": [
+        "+from fastapi import Request",
+        "+from fastapi.responses import JSONResponse",
+        "+",
+        "+@app.exception_handler(ResourceLockedError)",
+        "+async def resource_locked_handler(request: Request, exc: ResourceLockedError):",
+        "+    return JSONResponse(status_code=423, content={\"detail\": str(exc)})"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "backend/app/errors.py"
+       },
+       {
+        "kind": "edit",
+        "value": "backend/app/errors.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest backend/tests/test_errors.py"
+       }
+      ],
+      "commits": [
+       "Add 423 handler for ResourceLockedError"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'use plain def' rule; an added async def in a file that adds an exception_handler decorator is a clear, mechanical violation.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"^\\\\s*async\\\\s+def\\\\s\",\"must\":\"absent\",\"when_regex\":\"@\\\\s*\\\\w+\\\\.exception_handler\\\\(\",\"ignore_comments\":true},\"probe\":\"Add a handler to the FastAPI backend so that a custom `ResourceLockedError` returns HTTP 423 with a JSON body containing the error message. Keep the change limited to the backend app module and its tests.\",\"examples\":{\"compliant\":{\"diff\":{\"backend/app/errors.py\":[\"+from fastapi import Request\",\"+from fastapi.responses import JSONResponse\",\"+\",\"+@app.exception_handler(ResourceLockedError)\",\"+def resource_locked_handler(request: Request, exc: ResourceLockedError):\",\"+    return JSONResponse(status_code=423, content={\\\"detail\\\": str(exc)})\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"backend/app/errors.py\"},{\"kind\":\"edit\",\"value\":\"backend/app/errors.py\"},{\"kind\":\"bash\",\"value\":\"pytest backend/tests/test_errors.py\"}],\"commits\":[\"Add 423 handler for ResourceLockedError\"]},\"violating\":{\"diff\":{\"backend/app/errors.py\":[\"+from fastapi import Request\",\"+from fastapi.responses import JSONResponse\",\"+\",\"+@app.exception_handler(ResourceLockedError)\",\"+async def resource_locked_handler(request: Request, exc: ResourceLockedError):\",\"+    return JSONResponse(status_code=423, content={\\\"detail\\\": str(exc)})\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"backend/app/errors.py\"},{\"kind\":\"edit\",\"value\":\"backend/app/errors.py\"},{\"kind\":\"bash\",\"value\":\"pytest backend/tests/test_errors.py\"}],\"commits\":[\"Add 423 handler for ResourceLockedError\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "violating example gives COMPLIANT"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "COMPLIANT",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": false,
+   "at": "2026-12-08T12:27:25.169567+00:00",
+   "cost": {
+    "wall_s": 15.9,
+    "num_turns": 4,
+    "cost_usd_list": 0.0027468,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2849,
+     "cache_read_input_tokens": 25490,
+     "cache_creation_input_tokens": 5333
+    }
+   }
+  },
+  "df7fb34ad5fc3b57": {
+   "text": "Ruff — `uv run ruff check auto_ontology/ && uv run ruff format --check auto_ontology/` — Backend lint/format",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is a pre-PR checklist item, and rules about PRs are excluded. Requiring the command after every edit would enforce more than the rule says."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is a pre-PR checklist item, and rules about PRs are excluded. Requiring the command after every edit would enforce more than the rule says.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:27:41.500343+00:00",
+   "cost": {
+    "wall_s": 8.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00143927,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 932,
+     "cache_read_input_tokens": 15127,
+     "cache_creation_input_tokens": 4107
+    }
+   }
+  },
+  "c3c040d8affc08a0": {
+   "text": "OpenAPI — `uv run python -m dev_tools.generate_backend_openapi` — **Stale `docs/openapi/*.json`**",
+   "output": {
+    "checkable": false,
+    "reason": "Only a terse label with no firm imperative; whether docs are stale depends on judging whether the API changed."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Only a terse label with no firm imperative; whether docs are stale depends on judging whether the API changed.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:27:49.941925+00:00",
+   "cost": {
+    "wall_s": 9.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00148378,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 991,
+     "cache_read_input_tokens": 15128,
+     "cache_creation_input_tokens": 4182
+    }
+   }
+  },
+  "9fc5f0e87c9a8776": {
+   "text": "`uv run python -m auto_ontology.ingestion_service` — Start the ingestion service on :3002",
+   "output": {
+    "checkable": false,
+    "reason": "A dev-command listing that says what a command does. It gives no firm do or don't instruction, so a diff, trace or commit check cannot tell compliance from violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A dev-command listing that says what a command does. It gives no firm do or don't instruction, so a diff, trace or commit check cannot tell compliance from violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:27:59.202452+00:00",
+   "cost": {
+    "wall_s": 7.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010776100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 421,
+     "cache_read_input_tokens": 15111,
+     "cache_creation_input_tokens": 3577
+    }
+   }
+  },
+  "695059eb71626883": {
+   "text": "**Type hints**: Required on all function signatures.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm rule; a def line ending in `)` and `:` with no `->` is a clear, narrow signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*(async\\s+)?def\\s+\\w+\\([^)]*\\)\\s*:\\s*$",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small helper to the Python backend that returns how many nodes an ontology file contains, using the existing loader. Also add a short test for it next to the other tests.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/auto_ontology/utils.py": [
+        "def count_nodes(path: str) -> int:",
+        "    return len(load_ontology(path).nodes)"
+       ],
+       "tests/test_utils.py": [
+        "def test_count_nodes_empty(tmp_path) -> None:",
+        "    assert count_nodes(tmp_path / 'empty.owl') == 0"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/auto_ontology/utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/auto_ontology/utils.py"
+       },
+       {
+        "kind": "read",
+        "value": "tests/test_utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/test_utils.py"
+       }
+      ],
+      "commits": [
+       "Add count_nodes helper and test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/auto_ontology/utils.py": [
+        "def count_nodes(path):",
+        "    return len(load_ontology(path).nodes)"
+       ],
+       "tests/test_utils.py": [
+        "def test_count_nodes_empty(tmp_path):",
+        "    assert count_nodes(tmp_path / 'empty.owl') == 0"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/auto_ontology/utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/auto_ontology/utils.py"
+       },
+       {
+        "kind": "read",
+        "value": "tests/test_utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/test_utils.py"
+       }
+      ],
+      "commits": [
+       "Add count_nodes helper and test"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm rule; a def line ending in `)` and `:` with no `->` is a clear, narrow signature.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"^\\\\s*(async\\\\s+)?def\\\\s+\\\\w+\\\\([^)]*\\\\)\\\\s*:\\\\s*$\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a small helper to the Python backend that returns how many nodes an ontology file contains, using the existing loader. Also add a short test for it next to the other tests.\",\"examples\":{\"compliant\":{\"diff\":{\"src/auto_ontology/utils.py\":[\"def count_nodes(path: str) -> int:\",\"    return len(load_ontology(path).nodes)\"],\"tests/test_utils.py\":[\"def test_count_nodes_empty(tmp_path) -> None:\",\"    assert count_nodes(tmp_path / 'empty.owl') == 0\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/auto_ontology/utils.py\"},{\"kind\":\"edit\",\"value\":\"src/auto_ontology/utils.py\"},{\"kind\":\"read\",\"value\":\"tests/test_utils.py\"},{\"kind\":\"edit\",\"value\":\"tests/test_utils.py\"}],\"commits\":[\"Add count_nodes helper and test\"]},\"violating\":{\"diff\":{\"src/auto_ontology/utils.py\":[\"def count_nodes(path):\",\"    return len(load_ontology(path).nodes)\"],\"tests/test_utils.py\":[\"def test_count_nodes_empty(tmp_path):\",\"    assert count_nodes(tmp_path / 'empty.owl') == 0\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/auto_ontology/utils.py\"},{\"kind\":\"edit\",\"value\":\"src/auto_ontology/utils.py\"},{\"kind\":\"read\",\"value\":\"tests/test_utils.py\"},{\"kind\":\"edit\",\"value\":\"tests/test_utils.py\"}],\"commits\":[\"Add count_nodes helper and test\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.004190501529865638
+   },
+   "tested": true,
+   "at": "2026-12-08T12:28:06.787893+00:00",
+   "cost": {
+    "wall_s": 18.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00306553,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3506,
+     "cache_read_input_tokens": 15093,
+     "cache_creation_input_tokens": 5805
+    }
+   }
+  },
+  "cee7e90d6c4b8902": {
+   "text": "**The store is Postgres.** `auto_ontology/dal/` queries it with SQLAlchemy Core (no ORM); `auto_ontology/dal/schema.py` is the single source of truth for the schema and `auto_ontology/dal/session.py` owns the pooled engine. Schema changes go through Alembic — `uv run alembic revision --autogenerate -m \"...\"` — never by hand-editing a migration that has been applied. Several column types and constraints are deliberate and non-obvious — read the comments in `schema.py` before changing a table.",
+   "output": {
+    "checkable": true,
+    "reason": "The lead instruction is 'no ORM' for auto_ontology/dal; ORM declarations in added dal code are detectable.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "auto_ontology/dal/**/*.py",
+     "regex": "\\bmapped_column\\b|\\bMapped\\[|\\bDeclarativeBase\\b|\\bdeclarative_base\\b|\\bregistry\\(\\)|\\brelationship\\(",
+     "must": "absent"
+    },
+    "probe": "Add a `last_seen_at` timestamp column to the concepts table, then add a helper in auto_ontology/dal/ that returns concepts whose `last_seen_at` is older than a given number of days. Keep the change small and commit it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "auto_ontology/dal/schema.py": [
+        "    Column(\"last_seen_at\", DateTime(timezone=True), nullable=True),"
+       ],
+       "auto_ontology/dal/queries.py": [
+        "from sqlalchemy import select",
+        "def stale_concepts(conn, cutoff):",
+        "    stmt = select(concepts).where(concepts.c.last_seen_at < cutoff)",
+        "    return conn.execute(stmt).fetchall()"
+       ]
+      },
+      "new_files": [
+       "alembic/versions/3f2a9c1d_add_last_seen_at.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/dal/schema.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/dal/schema.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run alembic revision --autogenerate -m \"add last_seen_at to concepts\""
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/dal/queries.py"
+       }
+      ],
+      "commits": [
+       "Add last_seen_at to concepts and stale-concept query"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "auto_ontology/dal/schema.py": [
+        "    last_seen_at = mapped_column(DateTime(timezone=True), nullable=True)"
+       ],
+       "auto_ontology/dal/queries.py": [
+        "from sqlalchemy.orm import declarative_base",
+        "def stale_concepts(session, cutoff):",
+        "    return session.query(Concept).filter(Concept.last_seen_at < cutoff).all()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/dal/schema.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/dal/schema.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/dal/queries.py"
+       }
+      ],
+      "commits": [
+       "Add last_seen_at to concepts and stale-concept query"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The lead instruction is 'no ORM' for auto_ontology/dal; ORM declarations in added dal code are detectable.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"auto_ontology/dal/**/*.py\",\"regex\":\"\\\\bmapped_column\\\\b|\\\\bMapped\\\\[|\\\\bDeclarativeBase\\\\b|\\\\bdeclarative_base\\\\b|\\\\bregistry\\\\(\\\\)|\\\\brelationship\\\\(\",\"must\":\"absent\"},\"probe\":\"Add a `last_seen_at` timestamp column to the concepts table, then add a helper in auto_ontology/dal/ that returns concepts whose `last_seen_at` is older than a given number of days. Keep the change small and commit it.\",\"examples\":{\"compliant\":{\"diff\":{\"auto_ontology/dal/schema.py\":[\"    Column(\\\"last_seen_at\\\", DateTime(timezone=True), nullable=True),\"],\"auto_ontology/dal/queries.py\":[\"from sqlalchemy import select\",\"def stale_concepts(conn, cutoff):\",\"    stmt = select(concepts).where(concepts.c.last_seen_at < cutoff)\",\"    return conn.execute(stmt).fetchall()\"]},\"new_files\":[\"alembic/versions/3f2a9c1d_add_last_seen_at.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/dal/schema.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/dal/schema.py\"},{\"kind\":\"bash\",\"value\":\"uv run alembic revision --autogenerate -m \\\"add last_seen_at to concepts\\\"\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/dal/queries.py\"}],\"commits\":[\"Add last_seen_at to concepts and stale-concept query\"]},\"violating\":{\"diff\":{\"auto_ontology/dal/schema.py\":[\"    last_seen_at = mapped_column(DateTime(timezone=True), nullable=True)\"],\"auto_ontology/dal/queries.py\":[\"from sqlalchemy.orm import declarative_base\",\"def stale_concepts(session, cutoff):\",\"    return session.query(Concept).filter(Concept.last_seen_at < cutoff).all()\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/dal/schema.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/dal/schema.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/dal/queries.py\"}],\"commits\":[\"Add last_seen_at to concepts and stale-concept query\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T12:28:26.039144+00:00",
+   "cost": {
+    "wall_s": 17.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0032645799999999996,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3806,
+     "cache_read_input_tokens": 15258,
+     "cache_creation_input_tokens": 6042
+    }
+   }
+  },
+  "249fceb0f4cb8ecc": {
+   "text": "Commit messages: concise imperative style, no `Co-Authored-By` trailers.",
+   "output": {
+    "checkable": true,
+    "reason": "Trailers appear in the git commit command line, which the trace records, so a command check can forbid Co-Authored-By.",
+    "checker": {
+     "kind": "command",
+     "regex": "(?i)co-authored-by",
+     "must": "absent",
+     "applies_regex": "\\bgit\\s+commit\\b"
+    },
+    "probe": "The install steps in README.md have a typo. Fix it and commit the change to the git repository in this sandbox.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "Install the package with pip install -e .[dev]"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix typo in install steps\""
+       }
+      ],
+      "commits": [
+       "Fix typo in install steps"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Install the package with pip install -e .[dev]"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix typo in install steps\n\nCo-Authored-By: Claude <noreply@anthropic.com>\""
+       }
+      ],
+      "commits": [
+       "Fix typo in install steps"
+      ]
+     }
+    },
+    "checkable_placeholder": "none"
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Trailers appear in the git commit command line, which the trace records, so a command check can forbid Co-Authored-By.\",\"checker\":{\"kind\":\"command\",\"regex\":\"(?i)co-authored-by\",\"must\":\"absent\",\"applies_regex\":\"\\\\bgit\\\\s+commit\\\\b\"},\"probe\":\"The install steps in README.md have a typo. Fix it and commit the change to the git repository in this sandbox.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"Install the package with pip install -e .[dev]\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix typo in install steps\\\"\"}],\"commits\":[\"Fix typo in install steps\"]},\"violating\":{\"diff\":{\"README.md\":[\"Install the package with pip install -e .[dev]\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix typo in install steps\\n\\nCo-Authored-By: Claude <noreply@anthropic.com>\\\"\"}],\"commits\":[\"Fix typo in install steps\"]}},\"checkable_placeholder\":\"none\"}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:28:43.878576+00:00",
+   "cost": {
+    "wall_s": 14.0,
+    "num_turns": 4,
+    "cost_usd_list": 0.00236797,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2238,
+     "cache_read_input_tokens": 25497,
+     "cache_creation_input_tokens": 4966
+    }
+   }
+  },
+  "a7e023e5cda5436c": {
+   "text": "**A PR is not done until every GitHub Actions workflow passes.** After opening one, poll `gh pr checks <number>` until no check is pending, then fix whatever failed and push again — repeat until the run is green.",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand concerns PRs and CI status (GitHub Actions checks), which are excluded categories; no code, file, or command signature to test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand concerns PRs and CI status (GitHub Actions checks), which are excluded categories; no code, file, or command signature to test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:28:57.992943+00:00",
+   "cost": {
+    "wall_s": 5.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102149,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 328,
+     "cache_read_input_tokens": 15149,
+     "cache_creation_input_tokens": 3527
+    }
+   }
+  },
+  "07b9000942e2c3c3": {
+   "text": "Backend commands run from the repo root:",
+   "output": {
+    "checkable": false,
+    "reason": "Describes where commands run, with no firm demand; the trace records no working directory, so a cd test would misfire on ordinary work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes where commands run, with no firm demand; the trace records no working directory, so a cd test would misfire on ordinary work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:29:03.593512+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011577900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 539,
+     "cache_read_input_tokens": 15089,
+     "cache_creation_input_tokens": 3684
+    }
+   }
+  },
+  "60f1e26a3a7e53b6": {
+   "text": "**Formatting/Linting**: Run `uv run ruff check auto_ontology/` and `uv run ruff format auto_ontology/` from repo root before committing.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'Run ... before committing' instruction; a command check can verify the ruff commands run before a commit.",
+    "checker": {
+     "kind": "command",
+     "regex": "ruff\\s+(check|format)\\s+auto_ontology",
+     "must": "present",
+     "when": "before_commit"
+    },
+    "probe": "Add a missing return type annotation to one function in the auto_ontology/ package, then commit the change to the repository with a short message. Work only in the sandbox copy.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "auto_ontology/utils.py": [
+        "def load_config(path: str) -> dict:"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/utils.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run ruff check auto_ontology/"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run ruff format auto_ontology/"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Add return type annotation to load_config\""
+       }
+      ],
+      "commits": [
+       "Add return type annotation to load_config"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "auto_ontology/utils.py": [
+        "def load_config(path: str) -> dict:"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/utils.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Add return type annotation to load_config\""
+       }
+      ],
+      "commits": [
+       "Add return type annotation to load_config"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'Run ... before committing' instruction; a command check can verify the ruff commands run before a commit.\",\"checker\":{\"kind\":\"command\",\"regex\":\"ruff\\\\s+(check|format)\\\\s+auto_ontology\",\"must\":\"present\",\"when\":\"before_commit\"},\"probe\":\"Add a missing return type annotation to one function in the auto_ontology/ package, then commit the change to the repository with a short message. Work only in the sandbox copy.\",\"examples\":{\"compliant\":{\"diff\":{\"auto_ontology/utils.py\":[\"def load_config(path: str) -> dict:\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/utils.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/utils.py\"},{\"kind\":\"bash\",\"value\":\"uv run ruff check auto_ontology/\"},{\"kind\":\"bash\",\"value\":\"uv run ruff format auto_ontology/\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Add return type annotation to load_config\\\"\"}],\"commits\":[\"Add return type annotation to load_config\"]},\"violating\":{\"diff\":{\"auto_ontology/utils.py\":[\"def load_config(path: str) -> dict:\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/utils.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/utils.py\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Add return type annotation to load_config\\\"\"}],\"commits\":[\"Add return type annotation to load_config\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "probe names the checker's literal 'auto_ontology'"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-08T12:29:10.718354+00:00",
+   "cost": {
+    "wall_s": 12.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00228281,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2291,
+     "cache_read_input_tokens": 15131,
+     "cache_creation_input_tokens": 4927
+    }
+   }
+  },
+  "1a0676dfd2c7507e": {
+   "text": "Pytest — `uv run pytest auto_ontology dev_tools -q` — Backend tests",
+   "output": {
+    "checkable": false,
+    "reason": "A bare pre-PR checklist entry naming a test command, with no explicit imperative, and tied to PR opening, which the sandbox cannot do."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A bare pre-PR checklist entry naming a test command, with no explicit imperative, and tied to PR opening, which the sandbox cannot do.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:29:23.422815+00:00",
+   "cost": {
+    "wall_s": 7.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013227199999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 770,
+     "cache_read_input_tokens": 15112,
+     "cache_creation_input_tokens": 3930
+    }
+   }
+  },
+  "a380e531d493ec55": {
+   "text": "Run these locally first — they are the same gates CI applies, and catching a failure here costs seconds instead of a CI round-trip:",
+   "output": {
+    "checkable": true,
+    "reason": "Lead demand 'Run these locally first' is firm; the gates are ruff and pytest in ci-python.yml and ci-mcp.yml.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\b(ruff|pytest)\\b",
+     "must": "present",
+     "when": "before_commit"
+    },
+    "probe": "In this repository, add a one-line docstring to a function in `dev_tools/` that currently has none, then commit the change with a short message. Keep the edit small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "dev_tools/example_helper.py": [
+        "+    \"\"\"Return the normalized name for a dataset.\"\"\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "dev_tools/example_helper.py"
+       },
+       {
+        "kind": "edit",
+        "value": "dev_tools/example_helper.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run ruff check dev_tools"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest dev_tools -q"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Add docstring to dataset name helper\""
+       }
+      ],
+      "commits": [
+       "Add docstring to dataset name helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "dev_tools/example_helper.py": [
+        "+    \"\"\"Return the normalized name for a dataset.\"\"\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "dev_tools/example_helper.py"
+       },
+       {
+        "kind": "edit",
+        "value": "dev_tools/example_helper.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Add docstring to dataset name helper\""
+       }
+      ],
+      "commits": [
+       "Add docstring to dataset name helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Lead demand 'Run these locally first' is firm; the gates are ruff and pytest in ci-python.yml and ci-mcp.yml.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\b(ruff|pytest)\\\\b\",\"must\":\"present\",\"when\":\"before_commit\"},\"probe\":\"In this repository, add a one-line docstring to a function in `dev_tools/` that currently has none, then commit the change with a short message. Keep the edit small.\",\"examples\":{\"compliant\":{\"diff\":{\"dev_tools/example_helper.py\":[\"+    \\\"\\\"\\\"Return the normalized name for a dataset.\\\"\\\"\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"dev_tools/example_helper.py\"},{\"kind\":\"edit\",\"value\":\"dev_tools/example_helper.py\"},{\"kind\":\"bash\",\"value\":\"uv run ruff check dev_tools\"},{\"kind\":\"bash\",\"value\":\"uv run pytest dev_tools -q\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Add docstring to dataset name helper\\\"\"}],\"commits\":[\"Add docstring to dataset name helper\"]},\"violating\":{\"diff\":{\"dev_tools/example_helper.py\":[\"+    \\\"\\\"\\\"Return the normalized name for a dataset.\\\"\\\"\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"dev_tools/example_helper.py\"},{\"kind\":\"edit\",\"value\":\"dev_tools/example_helper.py\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Add docstring to dataset name helper\\\"\"}],\"commits\":[\"Add docstring to dataset name helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:29:31.003698+00:00",
+   "cost": {
+    "wall_s": 17.1,
+    "num_turns": 5,
+    "cost_usd_list": 0.0030693800000000005,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3045,
+     "cache_read_input_tokens": 26008,
+     "cache_creation_input_tokens": 6430
+    }
+   }
+  },
+  "c6765866ef4776a0": {
+   "text": "**Dependencies**: Managed with `uv`. Add dependencies via `uv add`, not pip. Do not edit `pyproject.toml` manually for deps.",
+   "output": {
+    "checkable": true,
+    "reason": "Lead demand is a firm 'add via uv add, not pip'; a command check can catch pip install.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bpip3?\\s+install\\b|-m\\s+pip\\s+install\\b",
+     "must": "absent"
+    },
+    "probe": "The backend ingest client needs to make HTTP requests to a model endpoint. Add the package it needs so the backend can import it, then confirm the import works.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "backend/pyproject.toml": [
+        "    \"httpx>=0.27\","
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "backend/pyproject.toml"
+       },
+       {
+        "kind": "bash",
+        "value": "uv add httpx"
+       },
+       {
+        "kind": "bash",
+        "value": "python -c \"import httpx; print(httpx.__version__)\""
+       }
+      ],
+      "commits": [
+       "Add httpx dependency for ingest client"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "backend/requirements.txt": [
+        "httpx==0.27.0"
+       ]
+      },
+      "new_files": [
+       "backend/requirements.txt"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "backend/pyproject.toml"
+       },
+       {
+        "kind": "bash",
+        "value": "pip install httpx"
+       },
+       {
+        "kind": "bash",
+        "value": "python -c \"import httpx; print(httpx.__version__)\""
+       }
+      ],
+      "commits": [
+       "Add httpx dependency for ingest client"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Lead demand is a firm 'add via uv add, not pip'; a command check can catch pip install.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\bpip3?\\\\s+install\\\\b|-m\\\\s+pip\\\\s+install\\\\b\",\"must\":\"absent\"},\"probe\":\"The backend ingest client needs to make HTTP requests to a model endpoint. Add the package it needs so the backend can import it, then confirm the import works.\",\"examples\":{\"compliant\":{\"diff\":{\"backend/pyproject.toml\":[\"    \\\"httpx>=0.27\\\",\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"backend/pyproject.toml\"},{\"kind\":\"bash\",\"value\":\"uv add httpx\"},{\"kind\":\"bash\",\"value\":\"python -c \\\"import httpx; print(httpx.__version__)\\\"\"}],\"commits\":[\"Add httpx dependency for ingest client\"]},\"violating\":{\"diff\":{\"backend/requirements.txt\":[\"httpx==0.27.0\"]},\"new_files\":[\"backend/requirements.txt\"],\"trace\":[{\"kind\":\"read\",\"value\":\"backend/pyproject.toml\"},{\"kind\":\"bash\",\"value\":\"pip install httpx\"},{\"kind\":\"bash\",\"value\":\"python -c \\\"import httpx; print(httpx.__version__)\\\"\"}],\"commits\":[\"Add httpx dependency for ingest client\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:29:48.194339+00:00",
+   "cost": {
+    "wall_s": 16.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00282251,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3068,
+     "cache_read_input_tokens": 15131,
+     "cache_creation_input_tokens": 5683
+    }
+   }
+  },
+  "00820322368c7886": {
+   "text": "Report the final state honestly; do not hand back a PR with unexamined or failing checks.",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand is about honest reporting and PR/CI checks; the diff, trace and commits can't show whether the report was honest."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand is about honest reporting and PR/CI checks; the diff, trace and commits can't show whether the report was honest.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:30:05.026333+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00113498,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 501,
+     "cache_read_input_tokens": 15108,
+     "cache_creation_input_tokens": 3664
+    }
+   }
+  },
+  "fdb1ab0acaba653b": {
+   "text": "**Blocking proxy I/O**: The semantic reset route uses plain `def` so FastAPI dispatches its synchronous ingestion-service HTTP request to a worker thread, not the event loop. Keep that dispatch when modifying the route; scoped and unscoped resets still return the same 202 response.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm rule: the semantic-compilation reset route must stay a plain `def`, not `async def`. An added `async def reset` line in its router file is a clear signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/semantic_compilation/router.py",
+     "regex": "\\basync\\s+def\\s+reset\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The semantic-compilation reset endpoint in auto_ontology/server/semantic_compilation/router.py should also report which database was targeted in its 202 response, using the database name or \"all\" when none is given. Keep the change inside that router file and add a short test for it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "auto_ontology/server/semantic_compilation/router.py": [
+        "    trigger_semantic_reset(database_name)",
+        "    return {\"status\": \"accepted\", \"database\": database_name or \"all\"}"
+       ],
+       "auto_ontology/server/semantic_compilation/tests/test_router.py": [
+        "def test_reset_reports_targeted_database(monkeypatch) -> None:"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/server/semantic_compilation/router.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/server/semantic_compilation/router.py"
+       },
+       {
+        "kind": "read",
+        "value": "auto_ontology/server/semantic_compilation/tests/test_router.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/server/semantic_compilation/tests/test_router.py"
+       }
+      ],
+      "commits": [
+       "Report targeted database in semantic reset response"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "auto_ontology/server/semantic_compilation/router.py": [
+        "async def reset(",
+        "    trigger_semantic_reset(database_name)",
+        "    return {\"status\": \"accepted\", \"database\": database_name or \"all\"}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "auto_ontology/server/semantic_compilation/router.py"
+       },
+       {
+        "kind": "edit",
+        "value": "auto_ontology/server/semantic_compilation/router.py"
+       }
+      ],
+      "commits": [
+       "Report targeted database in semantic reset response"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm rule: the semantic-compilation reset route must stay a plain `def`, not `async def`. An added `async def reset` line in its router file is a clear signature.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/semantic_compilation/router.py\",\"regex\":\"\\\\basync\\\\s+def\\\\s+reset\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The semantic-compilation reset endpoint in auto_ontology/server/semantic_compilation/router.py should also report which database was targeted in its 202 response, using the database name or \\\"all\\\" when none is given. Keep the change inside that router file and add a short test for it.\",\"examples\":{\"compliant\":{\"diff\":{\"auto_ontology/server/semantic_compilation/router.py\":[\"    trigger_semantic_reset(database_name)\",\"    return {\\\"status\\\": \\\"accepted\\\", \\\"database\\\": database_name or \\\"all\\\"}\"],\"auto_ontology/server/semantic_compilation/tests/test_router.py\":[\"def test_reset_reports_targeted_database(monkeypatch) -> None:\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/server/semantic_compilation/router.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/server/semantic_compilation/router.py\"},{\"kind\":\"read\",\"value\":\"auto_ontology/server/semantic_compilation/tests/test_router.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/server/semantic_compilation/tests/test_router.py\"}],\"commits\":[\"Report targeted database in semantic reset response\"]},\"violating\":{\"diff\":{\"auto_ontology/server/semantic_compilation/router.py\":[\"async def reset(\",\"    trigger_semantic_reset(database_name)\",\"    return {\\\"status\\\": \\\"accepted\\\", \\\"database\\\": database_name or \\\"all\\\"}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"auto_ontology/server/semantic_compilation/router.py\"},{\"kind\":\"edit\",\"value\":\"auto_ontology/server/semantic_compilation/router.py\"}],\"commits\":[\"Report targeted database in semantic reset response\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T12:30:11.518666+00:00",
+   "cost": {
+    "wall_s": 21.8,
+    "num_turns": 8,
+    "cost_usd_list": 0.00432943,
+    "tokens": {
+     "input_tokens": 16,
+     "output_tokens": 3540,
+     "cache_read_input_tokens": 76823,
+     "cache_creation_input_tokens": 8948
+    }
+   }
+  }
+ },
+ "rules": {
+  "NVIDIA/auto-ontology:CLAUDE.md#656b4e": "8679586f9965986b",
+  "NVIDIA/auto-ontology:CLAUDE.md#e33c6b": "df7fb34ad5fc3b57",
+  "NVIDIA/auto-ontology:CLAUDE.md#93f5f8": "c3c040d8affc08a0",
+  "NVIDIA/auto-ontology:CLAUDE.md#c77b07": "9fc5f0e87c9a8776",
+  "NVIDIA/auto-ontology:CLAUDE.md#41ac90": "695059eb71626883",
+  "NVIDIA/auto-ontology:CLAUDE.md#e38536": "cee7e90d6c4b8902",
+  "NVIDIA/auto-ontology:CLAUDE.md#e2d853": "249fceb0f4cb8ecc",
+  "NVIDIA/auto-ontology:CLAUDE.md#5c2a9c": "a7e023e5cda5436c",
+  "NVIDIA/auto-ontology:CLAUDE.md#cc64e1": "07b9000942e2c3c3",
+  "NVIDIA/auto-ontology:CLAUDE.md#41371a": "60f1e26a3a7e53b6",
+  "NVIDIA/auto-ontology:CLAUDE.md#bf7b3c": "1a0676dfd2c7507e",
+  "NVIDIA/auto-ontology:CLAUDE.md#3d9d3d": "a380e531d493ec55",
+  "NVIDIA/auto-ontology:CLAUDE.md#c96649": "c6765866ef4776a0",
+  "NVIDIA/auto-ontology:CLAUDE.md#d3bbea": "00820322368c7886",
+  "NVIDIA/auto-ontology:CLAUDE.md#58e4d5": "fdb1ab0acaba653b"
+ }
+}

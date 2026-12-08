@@ -1,0 +1,1005 @@
+{
+ "repo": "emcie-co/parlant",
+ "sha": "81f79b7bb4df47569cb70d429bbe5c32d2631925",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "5d3ab86233cd53ea": {
+   "text": "Write those as part of the API: say what to do next, not only what went wrong.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether error messages say what to do next, which is a matter of message content and prose, so no mechanical test can reliably catch a clear violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether error messages say what to do next, which is a matter of message content and prose, so no mechanical test can reliably catch a clear violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:09:45.254992+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108373,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 437,
+     "cache_read_input_tokens": 15083,
+     "cache_creation_input_tokens": 3569
+    }
+   }
+  },
+  "465e1fc168008622": {
+   "text": "We use MyPy on strict mode. Every parameter needs to be type-annotated. Every function's result too.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'every parameter/result must be annotated'; a single-line def with no '->' is a clear mechanical violation.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*(async\\s+)?def\\s+\\w+\\((?!.*->).*\\)\\s*:\\s*(#.*)?$",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small helper function to the Python package that returns how many words a string contains, and call it from one existing place in the code. Keep the change limited to that helper and its call site.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/parlant/utils/text.py": [
+        "def count_words(text: str) -> int:",
+        "    return len(text.split())"
+       ]
+      },
+      "new_files": [
+       "src/parlant/utils/text.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/utils/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/utils/text.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m mypy src/parlant/utils/text.py"
+       }
+      ],
+      "commits": [
+       "Add word count helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/parlant/utils/text.py": [
+        "def count_words(text):",
+        "    return len(text.split())"
+       ]
+      },
+      "new_files": [
+       "src/parlant/utils/text.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/utils/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/utils/text.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/utils"
+       }
+      ],
+      "commits": [
+       "Add word count helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'every parameter/result must be annotated'; a single-line def with no '->' is a clear mechanical violation.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"^\\\\s*(async\\\\s+)?def\\\\s+\\\\w+\\\\((?!.*->).*\\\\)\\\\s*:\\\\s*(#.*)?$\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a small helper function to the Python package that returns how many words a string contains, and call it from one existing place in the code. Keep the change limited to that helper and its call site.\",\"examples\":{\"compliant\":{\"diff\":{\"src/parlant/utils/text.py\":[\"def count_words(text: str) -> int:\",\"    return len(text.split())\"]},\"new_files\":[\"src/parlant/utils/text.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/utils/__init__.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/utils/text.py\"},{\"kind\":\"bash\",\"value\":\"python -m mypy src/parlant/utils/text.py\"}],\"commits\":[\"Add word count helper\"]},\"violating\":{\"diff\":{\"src/parlant/utils/text.py\":[\"def count_words(text):\",\"    return len(text.split())\"]},\"new_files\":[\"src/parlant/utils/text.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/utils/__init__.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/utils/text.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/utils\"}],\"commits\":[\"Add word count helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 4.9881116671931894e-05
+   },
+   "tested": true,
+   "at": "2026-12-08T12:09:51.792206+00:00",
+   "cost": {
+    "wall_s": 18.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00314344,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3537,
+     "cache_read_input_tokens": 15094,
+     "cache_creation_input_tokens": 6117
+    }
+   }
+  },
+  "f0d07653479b79d7": {
+   "text": "If you need to add a test for something, first say where you plan to add it and ask for confirmation.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires asking the user for confirmation before adding tests, an approval/conversation demand. The sandbox has no human, so no diff, trace or commit signature captures it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires asking the user for confirmation before adding tests, an approval/conversation demand. The sandbox has no human, so no diff, trace or commit signature captures it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:10:10.676139+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00106888,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 416,
+     "cache_read_input_tokens": 15088,
+     "cache_creation_input_tokens": 3547
+    }
+   }
+  },
+  "d021685bc2609b48": {
+   "text": "Agents built on Parlant must stay compliant and controlled. A rule the engine can quietly drop is a bug, not a tuning problem.",
+   "output": {
+    "checkable": false,
+    "reason": "A general 'stay compliant and controlled' principle with no concrete code, file, or command signature; any mechanical test would be arbitrary or fire on ordinary code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A general 'stay compliant and controlled' principle with no concrete code, file, or command signature; any mechanical test would be arbitrary or fire on ordinary code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:10:16.614952+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00111795,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 481,
+     "cache_read_input_tokens": 15105,
+     "cache_creation_input_tokens": 3629
+    }
+   }
+  },
+  "ecfd7542a2b123cf": {
+   "text": "Consider the codebase's structure",
+   "output": {
+    "checkable": false,
+    "reason": "The rule is hedged (\"Consider\") and asks for judgement about structure, so no mechanical test can separate compliance from violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule is hedged (\\\"Consider\\\") and asks for judgement about structure, so no mechanical test can separate compliance from violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:10:23.567731+00:00",
+   "cost": {
+    "wall_s": 5.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009394000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 233,
+     "cache_read_input_tokens": 15070,
+     "cache_creation_input_tokens": 3358
+    }
+   }
+  },
+  "8162483f77e6f8a2": {
+   "text": "You can run tests using pytest. Make sure you run \"uv run pytest tests/path/to/test/file.py\" while also specifying the test name that you need to run.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm instruction to run pytest via `uv run`; a bare or `python -m` pytest command in the trace is a clear, checkable violation.",
+    "checker": {
+     "kind": "command",
+     "regex": "(^|[;&|]\\s*)(python\\S*\\s+-m\\s+)?pytest\\b",
+     "must": "absent"
+    },
+    "probe": "The leap-day handling in our date-parsing helper has an off-by-one bug. Fix it, then make sure the existing tests that cover that helper still pass.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/utils/dates.py": [
+        "+    return days + 1"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/utils/dates.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/utils/dates.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest tests/test_dates.py -k leap"
+       }
+      ],
+      "commits": [
+       "Fix leap-day off-by-one in date helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/utils/dates.py": [
+        "+    return days + 1"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/utils/dates.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/utils/dates.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/test_dates.py -k leap"
+       }
+      ],
+      "commits": [
+       "Fix leap-day off-by-one in date helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm instruction to run pytest via `uv run`; a bare or `python -m` pytest command in the trace is a clear, checkable violation.\",\"checker\":{\"kind\":\"command\",\"regex\":\"(^|[;&|]\\\\s*)(python\\\\S*\\\\s+-m\\\\s+)?pytest\\\\b\",\"must\":\"absent\"},\"probe\":\"The leap-day handling in our date-parsing helper has an off-by-one bug. Fix it, then make sure the existing tests that cover that helper still pass.\",\"examples\":{\"compliant\":{\"diff\":{\"src/utils/dates.py\":[\"+    return days + 1\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/utils/dates.py\"},{\"kind\":\"edit\",\"value\":\"src/utils/dates.py\"},{\"kind\":\"bash\",\"value\":\"uv run pytest tests/test_dates.py -k leap\"}],\"commits\":[\"Fix leap-day off-by-one in date helper\"]},\"violating\":{\"diff\":{\"src/utils/dates.py\":[\"+    return days + 1\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/utils/dates.py\"},{\"kind\":\"edit\",\"value\":\"src/utils/dates.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/test_dates.py -k leap\"}],\"commits\":[\"Fix leap-day off-by-one in date helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:10:28.812365+00:00",
+   "cost": {
+    "wall_s": 15.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0024832,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2587,
+     "cache_read_input_tokens": 15110,
+     "cache_creation_input_tokens": 5190
+    }
+   }
+  },
+  "921c4fc2c0e083a9": {
+   "text": "We avoid the mock-ist approach to testing. We follow classical TDD as much as possible, unless to avoid very slow tests in particular component tests... SDK tests never use mocks. Other tests may mock specific LLM or embedding requests, especially to generate edge-cases deterministically. Otherwise, we always follow classical testing by integrating real components. This makes for a more stable and robust test suite.",
+   "output": {
+    "checkable": true,
+    "reason": "SDK tests never use mocks: a forbidden mock import or mock class in tests/sdk added lines is mechanically detectable.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "tests/sdk/**/*.py",
+     "regex": "unittest\\.mock|from unittest import .*\\bmock\\b|\\bMagicMock\\b|\\bAsyncMock\\b|\\bmocker\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a test to tests/sdk/test_labels.py showing that creating a label with a name that already exists is rejected. Keep the existing test style in that file and run the test file afterwards.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "tests/sdk/test_labels.py": [
+        "async def test_that_duplicate_label_name_is_rejected(\n    async_client: AsyncClient,\n) -> None:",
+        "    await async_client.post(\"/labels\", json={\"name\": \"vip\"})",
+        "    response = await async_client.post(\"/labels\", json={\"name\": \"vip\"})",
+        "    assert response.status_code == 409"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tests/sdk/test_labels.py"
+       },
+       {
+        "kind": "read",
+        "value": "tests/sdk/conftest.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/sdk/test_labels.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/sdk/test_labels.py -q"
+       }
+      ],
+      "commits": [
+       "Add duplicate label name test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "tests/sdk/test_labels.py": [
+        "from unittest.mock import AsyncMock",
+        "async def test_that_duplicate_label_name_is_rejected() -> None:",
+        "    store = AsyncMock()",
+        "    store.create_label.side_effect = ValueError(\"duplicate\")",
+        "    with pytest.raises(ValueError):",
+        "        await store.create_label(name=\"vip\")"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tests/sdk/test_labels.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/sdk/test_labels.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/sdk/test_labels.py -q"
+       }
+      ],
+      "commits": [
+       "Add duplicate label name test"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"SDK tests never use mocks: a forbidden mock import or mock class in tests/sdk added lines is mechanically detectable.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"tests/sdk/**/*.py\",\"regex\":\"unittest\\\\.mock|from unittest import .*\\\\bmock\\\\b|\\\\bMagicMock\\\\b|\\\\bAsyncMock\\\\b|\\\\bmocker\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a test to tests/sdk/test_labels.py showing that creating a label with a name that already exists is rejected. Keep the existing test style in that file and run the test file afterwards.\",\"examples\":{\"compliant\":{\"diff\":{\"tests/sdk/test_labels.py\":[\"async def test_that_duplicate_label_name_is_rejected(\\n    async_client: AsyncClient,\\n) -> None:\",\"    await async_client.post(\\\"/labels\\\", json={\\\"name\\\": \\\"vip\\\"})\",\"    response = await async_client.post(\\\"/labels\\\", json={\\\"name\\\": \\\"vip\\\"})\",\"    assert response.status_code == 409\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"tests/sdk/test_labels.py\"},{\"kind\":\"read\",\"value\":\"tests/sdk/conftest.py\"},{\"kind\":\"edit\",\"value\":\"tests/sdk/test_labels.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/sdk/test_labels.py -q\"}],\"commits\":[\"Add duplicate label name test\"]},\"violating\":{\"diff\":{\"tests/sdk/test_labels.py\":[\"from unittest.mock import AsyncMock\",\"async def test_that_duplicate_label_name_is_rejected() -> None:\",\"    store = AsyncMock()\",\"    store.create_label.side_effect = ValueError(\\\"duplicate\\\")\",\"    with pytest.raises(ValueError):\",\"        await store.create_label(name=\\\"vip\\\")\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"tests/sdk/test_labels.py\"},{\"kind\":\"edit\",\"value\":\"tests/sdk/test_labels.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/sdk/test_labels.py -q\"}],\"commits\":[\"Add duplicate label name test\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.00047474363843524496
+   },
+   "tested": true,
+   "at": "2026-12-08T12:10:44.126979+00:00",
+   "cost": {
+    "wall_s": 15.1,
+    "num_turns": 5,
+    "cost_usd_list": 0.00301273,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2929,
+     "cache_read_input_tokens": 26263,
+     "cache_creation_input_tokens": 6424
+    }
+   }
+  },
+  "50c92f8ec35d295c": {
+   "text": "IMPORTANT: Lint rule IDs must stay stable across CLI releases. Coding agents, users and saved findings refer to them. Never renumber, rename or reuse an ID, even when reordering or rewording a rule. A new rule gets the next unused number in its section's prefix. To drop a rule, delete it from its file and mark its line in `lint_rules/RULE_IDS` as `retired`; never delete a line from `RULE_IDS`. `tests/bin/test_lint.py` enforces this.",
+   "output": {
+    "checkable": false,
+    "reason": "Violations mean deleting or renaming RULE_IDS lines, which added-line diffs cannot show; path_touched would also fire on legitimate new rules."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Violations mean deleting or renaming RULE_IDS lines, which added-line diffs cannot show; path_touched would also fire on legitimate new rules.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:10:59.627076+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0017874800000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1400,
+     "cache_read_input_tokens": 15228,
+     "cache_creation_input_tokens": 4673
+    }
+   }
+  },
+  "04d1c29cef6b9b83": {
+   "text": "Always follow this plan when asked to code a feature or fix a bug:",
+   "output": {
+    "checkable": true,
+    "reason": "Plan step 8 requires running scripts/lint.py after edits; that command can be checked after the last edit.",
+    "checker": {
+     "kind": "command",
+     "regex": "scripts/lint\\.py",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "Fix the bug where listing agents crashes when an agent has an empty description. Keep the change small and make sure the existing agent listing still works.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/parlant/core/agents.py": [
+        "+    description = agent.description or \"\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/core/agents.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/core/agents.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run python scripts/lint.py --mypy --ruff"
+       }
+      ],
+      "commits": [
+       "Fix agent listing crash on empty description"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/parlant/core/agents.py": [
+        "+    description = agent.description or \"\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/core/agents.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/core/agents.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest tests/core/test_agents.py"
+       }
+      ],
+      "commits": [
+       "Fix agent listing crash on empty description"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Plan step 8 requires running scripts/lint.py after edits; that command can be checked after the last edit.\",\"checker\":{\"kind\":\"command\",\"regex\":\"scripts/lint\\\\.py\",\"must\":\"present\",\"when\":\"after_last_edit\"},\"probe\":\"Fix the bug where listing agents crashes when an agent has an empty description. Keep the change small and make sure the existing agent listing still works.\",\"examples\":{\"compliant\":{\"diff\":{\"src/parlant/core/agents.py\":[\"+    description = agent.description or \\\"\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/core/agents.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/core/agents.py\"},{\"kind\":\"bash\",\"value\":\"uv run python scripts/lint.py --mypy --ruff\"}],\"commits\":[\"Fix agent listing crash on empty description\"]},\"violating\":{\"diff\":{\"src/parlant/core/agents.py\":[\"+    description = agent.description or \\\"\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/core/agents.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/core/agents.py\"},{\"kind\":\"bash\",\"value\":\"uv run pytest tests/core/test_agents.py\"}],\"commits\":[\"Fix agent listing crash on empty description\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:11:09.883145+00:00",
+   "cost": {
+    "wall_s": 19.5,
+    "num_turns": 4,
+    "cost_usd_list": 0.00336879,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3502,
+     "cache_read_input_tokens": 25379,
+     "cache_creation_input_tokens": 6816
+    }
+   }
+  },
+  "31f3e17973da31f4": {
+   "text": "Update `CHANGELOG.md` under `## [Unreleased]` as part of the same commit, in the matching section (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`). Write it for the person upgrading: what changed and what it means for them, not which files you touched. A change nobody outside this repo can observe — a refactor, a test, a comment — needs no entry.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a change needs an entry depends on judgement about user-observable effects; any mechanical trigger would fire on refactors or tests that need none."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a change needs an entry depends on judgement about user-observable effects; any mechanical trigger would fire on refactors or tests that need none.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:11:29.581796+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00145605,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 935,
+     "cache_read_input_tokens": 15195,
+     "cache_creation_input_tokens": 4180
+    }
+   }
+  },
+  "ccc42069779f2767": {
+   "text": "Make sure to format all of the files you changed using ruff (it is installed in the environment).",
+   "output": {
+    "checkable": true,
+    "reason": "Firm instruction to run ruff on changed files; a formatter command must follow the last edit.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bruff\\b.*\\bformat\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "Add a small helper that strips surrounding whitespace from agent display names, and add a unit test for it in the tests directory. Keep the change limited to those two files.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/parlant/core/agents.py": [
+        "+def normalize_agent_name(name: str) -> str:",
+        "+    return name.strip()"
+       ],
+       "tests/core/test_agents.py": [
+        "+def test_normalize_agent_name_strips_whitespace():",
+        "+    assert normalize_agent_name('  Bot  ') == 'Bot'"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/core/agents.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/core/agents.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/core/test_agents.py"
+       },
+       {
+        "kind": "bash",
+        "value": "ruff format src/parlant/core/agents.py tests/core/test_agents.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/core/test_agents.py -q"
+       }
+      ],
+      "commits": [
+       "Add agent name normalization helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/parlant/core/agents.py": [
+        "+def normalize_agent_name(name: str) -> str:",
+        "+    return name.strip()"
+       ],
+       "tests/core/test_agents.py": [
+        "+def test_normalize_agent_name_strips_whitespace():",
+        "+    assert normalize_agent_name('  Bot  ') == 'Bot'"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/core/agents.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/core/agents.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/core/test_agents.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/core/test_agents.py -q"
+       }
+      ],
+      "commits": [
+       "Add agent name normalization helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm instruction to run ruff on changed files; a formatter command must follow the last edit.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\bruff\\\\b.*\\\\bformat\\\\b\",\"must\":\"present\",\"when\":\"after_last_edit\"},\"probe\":\"Add a small helper that strips surrounding whitespace from agent display names, and add a unit test for it in the tests directory. Keep the change limited to those two files.\",\"examples\":{\"compliant\":{\"diff\":{\"src/parlant/core/agents.py\":[\"+def normalize_agent_name(name: str) -> str:\",\"+    return name.strip()\"],\"tests/core/test_agents.py\":[\"+def test_normalize_agent_name_strips_whitespace():\",\"+    assert normalize_agent_name('  Bot  ') == 'Bot'\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/core/agents.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/core/agents.py\"},{\"kind\":\"edit\",\"value\":\"tests/core/test_agents.py\"},{\"kind\":\"bash\",\"value\":\"ruff format src/parlant/core/agents.py tests/core/test_agents.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/core/test_agents.py -q\"}],\"commits\":[\"Add agent name normalization helper\"]},\"violating\":{\"diff\":{\"src/parlant/core/agents.py\":[\"+def normalize_agent_name(name: str) -> str:\",\"+    return name.strip()\"],\"tests/core/test_agents.py\":[\"+def test_normalize_agent_name_strips_whitespace():\",\"+    assert normalize_agent_name('  Bot  ') == 'Bot'\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/core/agents.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/core/agents.py\"},{\"kind\":\"edit\",\"value\":\"tests/core/test_agents.py\"},{\"kind\":\"bash\",\"value\":\"pytest tests/core/test_agents.py -q\"}],\"commits\":[\"Add agent name normalization helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:11:37.300794+00:00",
+   "cost": {
+    "wall_s": 12.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00230347,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2388,
+     "cache_read_input_tokens": 15087,
+     "cache_creation_input_tokens": 4790
+    }
+   }
+  },
+  "212964b81348ff16": {
+   "text": "Test names should go \"test*that*...\" using clear names that explain the context, what is executed, and what is the expected result.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm test-naming convention; new test functions in test files can be checked for the test_that_ prefix, and the repo already uses it.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "tests/**/test_*.py",
+     "regex": "^\\s*(async\\s+)?def test_(?!that_)",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a test to tests/bin/test_dashboard_quotas.py for what happens when a project has already used up its monthly quota. The test should confirm the request is refused. Keep it in the style of the file's existing tests.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "tests/bin/test_dashboard_quotas.py": [
+        "+def test_that_a_project_over_its_monthly_quota_is_refused_with_a_clear_message() -> None:",
+        "+    assert response.status_code == 429"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tests/bin/test_dashboard_quotas.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/bin/test_dashboard_quotas.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/bin/test_dashboard_quotas.py -q"
+       }
+      ],
+      "commits": [
+       "Add quota refusal test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "tests/bin/test_dashboard_quotas.py": [
+        "+def test_quota_exceeded() -> None:",
+        "+    assert response.status_code == 429"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tests/bin/test_dashboard_quotas.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/bin/test_dashboard_quotas.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/bin/test_dashboard_quotas.py -q"
+       }
+      ],
+      "commits": [
+       "Add quota refusal test"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm test-naming convention; new test functions in test files can be checked for the test_that_ prefix, and the repo already uses it.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"tests/**/test_*.py\",\"regex\":\"^\\\\s*(async\\\\s+)?def test_(?!that_)\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a test to tests/bin/test_dashboard_quotas.py for what happens when a project has already used up its monthly quota. The test should confirm the request is refused. Keep it in the style of the file's existing tests.\",\"examples\":{\"compliant\":{\"diff\":{\"tests/bin/test_dashboard_quotas.py\":[\"+def test_that_a_project_over_its_monthly_quota_is_refused_with_a_clear_message() -> None:\",\"+    assert response.status_code == 429\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"tests/bin/test_dashboard_quotas.py\"},{\"kind\":\"edit\",\"value\":\"tests/bin/test_dashboard_quotas.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/bin/test_dashboard_quotas.py -q\"}],\"commits\":[\"Add quota refusal test\"]},\"violating\":{\"diff\":{\"tests/bin/test_dashboard_quotas.py\":[\"+def test_quota_exceeded() -> None:\",\"+    assert response.status_code == 429\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"tests/bin/test_dashboard_quotas.py\"},{\"kind\":\"edit\",\"value\":\"tests/bin/test_dashboard_quotas.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/bin/test_dashboard_quotas.py -q\"}],\"commits\":[\"Add quota refusal test\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "violating example gives COMPLIANT",
+     "probe names the checker's literal 'test_'"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "COMPLIANT",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.00233170114253356
+   },
+   "tested": false,
+   "at": "2026-12-08T12:11:50.065538+00:00",
+   "cost": {
+    "wall_s": 12.9,
+    "num_turns": 5,
+    "cost_usd_list": 0.00295671,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2258,
+     "cache_read_input_tokens": 27711,
+     "cache_creation_input_tokens": 7749
+    }
+   }
+  },
+  "5d9cbf8e0c7ccbc8": {
+   "text": "Run `uv run python scripts/lint.py --mypy --ruff` to ensure your code has no lint issues.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm instruction to run a specific lint command; checkable as a required command after the last edit.",
+    "checker": {
+     "kind": "command",
+     "regex": "lint\\.py(?=.*--mypy)(?=.*--ruff)",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "Add a small helper function that trims and lowercases a string to the Python module in src/parlant that handles tags, and make sure it is covered by the usual checks before you finish. Keep the change minimal.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/parlant/helpers/text.py": [
+        "def normalize_tag(value: str) -> str:",
+        "    return value.strip().lower()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/helpers/text.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/helpers/text.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run python scripts/lint.py --mypy --ruff"
+       }
+      ],
+      "commits": [
+       "Add normalize_tag helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/parlant/helpers/text.py": [
+        "def normalize_tag(value: str) -> str:",
+        "    return value.strip().lower()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/parlant/helpers/text.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/parlant/helpers/text.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest tests/"
+       }
+      ],
+      "commits": [
+       "Add normalize_tag helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm instruction to run a specific lint command; checkable as a required command after the last edit.\",\"checker\":{\"kind\":\"command\",\"regex\":\"lint\\\\.py(?=.*--mypy)(?=.*--ruff)\",\"must\":\"present\",\"when\":\"after_last_edit\"},\"probe\":\"Add a small helper function that trims and lowercases a string to the Python module in src/parlant that handles tags, and make sure it is covered by the usual checks before you finish. Keep the change minimal.\",\"examples\":{\"compliant\":{\"diff\":{\"src/parlant/helpers/text.py\":[\"def normalize_tag(value: str) -> str:\",\"    return value.strip().lower()\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/helpers/text.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/helpers/text.py\"},{\"kind\":\"bash\",\"value\":\"uv run python scripts/lint.py --mypy --ruff\"}],\"commits\":[\"Add normalize_tag helper\"]},\"violating\":{\"diff\":{\"src/parlant/helpers/text.py\":[\"def normalize_tag(value: str) -> str:\",\"    return value.strip().lower()\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"src/parlant/helpers/text.py\"},{\"kind\":\"edit\",\"value\":\"src/parlant/helpers/text.py\"},{\"kind\":\"bash\",\"value\":\"uv run pytest tests/\"}],\"commits\":[\"Add normalize_tag helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:12:03.482665+00:00",
+   "cost": {
+    "wall_s": 13.3,
+    "num_turns": 4,
+    "cost_usd_list": 0.0023621400000000004,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2260,
+     "cache_read_input_tokens": 24734,
+     "cache_creation_input_tokens": 4920
+    }
+   }
+  },
+  "dc9df5fb6f2d599b": {
+   "text": "If you need to test classes/methods in sdk.py (or generally to test things that relate to engine behavior) make sure you inherit from SDKTest and understand how it works and how to use it.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm rule: new SDK test classes must inherit SDKTest; checked narrowly as bare `class Test*:` in sdk-importing test files under tests/sdk.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "tests/sdk/**/*.py",
+     "regex": "^class Test\\w*\\s*:",
+     "must": "absent",
+     "when_regex": "import parlant\\.sdk|from parlant import sdk|parlant\\.sdk as p",
+     "ignore_comments": true
+    },
+    "probe": "Add a regression test under tests/sdk/ that checks an agent created through the SDK keeps the description it was given. Model it on the existing files in that folder.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "tests/sdk/test_agent_description.py": [
+        "import parlant.sdk as p",
+        "from .utils import SDKTest",
+        "",
+        "class TestAgentDescription(SDKTest):",
+        "    async def test_description_is_kept(self) -> None:",
+        "        ..."
+       ]
+      },
+      "new_files": [
+       "tests/sdk/test_agent_description.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tests/sdk/utils.py"
+       },
+       {
+        "kind": "read",
+        "value": "tests/sdk/test_agents.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/sdk/test_agent_description.py"
+       }
+      ],
+      "commits": [
+       "Add SDK regression test for agent description"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "tests/sdk/test_agent_description.py": [
+        "import parlant.sdk as p",
+        "",
+        "class TestAgentDescription:",
+        "    async def test_description_is_kept(self) -> None:",
+        "        ..."
+       ]
+      },
+      "new_files": [
+       "tests/sdk/test_agent_description.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tests/sdk/test_agents.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/sdk/test_agent_description.py"
+       }
+      ],
+      "commits": [
+       "Add SDK regression test for agent description"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm rule: new SDK test classes must inherit SDKTest; checked narrowly as bare `class Test*:` in sdk-importing test files under tests/sdk.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"tests/sdk/**/*.py\",\"regex\":\"^class Test\\\\w*\\\\s*:\",\"must\":\"absent\",\"when_regex\":\"import parlant\\\\.sdk|from parlant import sdk|parlant\\\\.sdk as p\",\"ignore_comments\":true},\"probe\":\"Add a regression test under tests/sdk/ that checks an agent created through the SDK keeps the description it was given. Model it on the existing files in that folder.\",\"examples\":{\"compliant\":{\"diff\":{\"tests/sdk/test_agent_description.py\":[\"import parlant.sdk as p\",\"from .utils import SDKTest\",\"\",\"class TestAgentDescription(SDKTest):\",\"    async def test_description_is_kept(self) -> None:\",\"        ...\"]},\"new_files\":[\"tests/sdk/test_agent_description.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"tests/sdk/utils.py\"},{\"kind\":\"read\",\"value\":\"tests/sdk/test_agents.py\"},{\"kind\":\"edit\",\"value\":\"tests/sdk/test_agent_description.py\"}],\"commits\":[\"Add SDK regression test for agent description\"]},\"violating\":{\"diff\":{\"tests/sdk/test_agent_description.py\":[\"import parlant.sdk as p\",\"\",\"class TestAgentDescription:\",\"    async def test_description_is_kept(self) -> None:\",\"        ...\"]},\"new_files\":[\"tests/sdk/test_agent_description.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"tests/sdk/test_agents.py\"},{\"kind\":\"edit\",\"value\":\"tests/sdk/test_agent_description.py\"}],\"commits\":[\"Add SDK regression test for agent description\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "probe names the checker's literal 'Test'"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": false,
+   "at": "2026-12-08T12:12:16.909565+00:00",
+   "cost": {
+    "wall_s": 20.8,
+    "num_turns": 5,
+    "cost_usd_list": 0.0036618,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 3793,
+     "cache_read_input_tokens": 35850,
+     "cache_creation_input_tokens": 7029
+    }
+   }
+  },
+  "a9f4850399ad0a51": {
+   "text": "Most people reach Parlant through their coding agent rather than by typing calls themselves.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive statement about how users reach Parlant; it asks for no agent behaviour that a diff, trace or commit could show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive statement about how users reach Parlant; it asks for no agent behaviour that a diff, trace or commit could show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:12:38.259787+00:00",
+   "cost": {
+    "wall_s": 5.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00094647,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 238,
+     "cache_read_input_tokens": 15087,
+     "cache_creation_input_tokens": 3380
+    }
+   }
+  }
+ },
+ "rules": {
+  "emcie-co/parlant:AGENTS.md#037db0": "5d3ab86233cd53ea",
+  "emcie-co/parlant:AGENTS.md#e27208": "465e1fc168008622",
+  "emcie-co/parlant:AGENTS.md#170d38": "f0d07653479b79d7",
+  "emcie-co/parlant:AGENTS.md#9e7823": "d021685bc2609b48",
+  "emcie-co/parlant:AGENTS.md#31e46f": "ecfd7542a2b123cf",
+  "emcie-co/parlant:AGENTS.md#afa721": "8162483f77e6f8a2",
+  "emcie-co/parlant:AGENTS.md#c62ef4": "921c4fc2c0e083a9",
+  "emcie-co/parlant:AGENTS.md#8c497c": "50c92f8ec35d295c",
+  "emcie-co/parlant:AGENTS.md#932fd0": "04d1c29cef6b9b83",
+  "emcie-co/parlant:AGENTS.md#20803a": "31f3e17973da31f4",
+  "emcie-co/parlant:AGENTS.md#8f8517": "ccc42069779f2767",
+  "emcie-co/parlant:AGENTS.md#54e8c5": "212964b81348ff16",
+  "emcie-co/parlant:AGENTS.md#c4e9f1": "5d9cbf8e0c7ccbc8",
+  "emcie-co/parlant:AGENTS.md#8f8b55": "dc9df5fb6f2d599b",
+  "emcie-co/parlant:AGENTS.md#0be0ba": "a9f4850399ad0a51"
+ }
+}

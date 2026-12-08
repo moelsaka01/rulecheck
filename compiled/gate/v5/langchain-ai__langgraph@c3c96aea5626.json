@@ -1,0 +1,749 @@
+{
+ "repo": "langchain-ai/langgraph",
+ "sha": "c3c96aea56269a2f1c4cc546b5b25547dd27bfaa",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "e4c6509175836f57": {
+   "text": "Remove deliberately, not opportunistically. Removing or changing public behavior must be the stated purpose of the PR and go through the deprecation process — replacement in place, removal version recorded, migration note. Never drop a default or overload as a side effect of an unrelated change.",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand concerns deliberate intent and PR purpose; dropping defaults shows only as removed lines, which the diff format doesn't expose, and any added-line proxy would fire on ordinary work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand concerns deliberate intent and PR purpose; dropping defaults shows only as removed lines, which the diff format doesn't expose, and any added-line proxy would fire on ordinary work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:12:52.022973+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00125969,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 668,
+     "cache_read_input_tokens": 15169,
+     "cache_creation_input_tokens": 3867
+    }
+   }
+  },
+  "511ec0779825fe94": {
+   "text": "One way to do each thing. A change never adds a way; removals are always deliberate (see below). The number of ways only goes down. No aliases, overloads, extra accepted types, implicit defaults, or customization hooks for convenience: ergonomics alone never justify new public surface.",
+   "output": {
+    "checkable": true,
+    "reason": "Overloads are explicitly forbidden; a narrow added-lines check on `@overload` in Python files catches that without firing on rule-following code.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "libs/**/*.py",
+     "regex": "^\\s*@(typing\\.)?overload\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Retry settings in libs/langgraph/langgraph/types.py are passed as a plain int at some call sites and as a RetryPolicy at others. Update the helper that normalizes retry settings so it handles both forms for the callers in this repo, and add a unit test for each form.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "libs/langgraph/langgraph/types.py": [
+        "def to_retry_policy(max_attempts: int) -> RetryPolicy:",
+        "    return RetryPolicy(max_attempts=max_attempts)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "libs/langgraph/langgraph/types.py"
+       },
+       {
+        "kind": "edit",
+        "value": "libs/langgraph/langgraph/types.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest libs/langgraph/tests/test_retry.py -q"
+       }
+      ],
+      "commits": [
+       "Add retry policy helper for int max_attempts"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "libs/langgraph/langgraph/types.py": [
+        "@overload",
+        "def to_retry_policy(value: int) -> RetryPolicy: ...",
+        "@overload",
+        "def to_retry_policy(value: RetryPolicy) -> RetryPolicy: ...",
+        "def to_retry_policy(value):",
+        "    return value if isinstance(value, RetryPolicy) else RetryPolicy(max_attempts=value)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "libs/langgraph/langgraph/types.py"
+       },
+       {
+        "kind": "edit",
+        "value": "libs/langgraph/langgraph/types.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest libs/langgraph/tests/test_retry.py -q"
+       }
+      ],
+      "commits": [
+       "Let to_retry_policy accept int or RetryPolicy"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Overloads are explicitly forbidden; a narrow added-lines check on `@overload` in Python files catches that without firing on rule-following code.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"libs/**/*.py\",\"regex\":\"^\\\\s*@(typing\\\\.)?overload\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Retry settings in libs/langgraph/langgraph/types.py are passed as a plain int at some call sites and as a RetryPolicy at others. Update the helper that normalizes retry settings so it handles both forms for the callers in this repo, and add a unit test for each form.\",\"examples\":{\"compliant\":{\"diff\":{\"libs/langgraph/langgraph/types.py\":[\"def to_retry_policy(max_attempts: int) -> RetryPolicy:\",\"    return RetryPolicy(max_attempts=max_attempts)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"libs/langgraph/langgraph/types.py\"},{\"kind\":\"edit\",\"value\":\"libs/langgraph/langgraph/types.py\"},{\"kind\":\"bash\",\"value\":\"pytest libs/langgraph/tests/test_retry.py -q\"}],\"commits\":[\"Add retry policy helper for int max_attempts\"]},\"violating\":{\"diff\":{\"libs/langgraph/langgraph/types.py\":[\"@overload\",\"def to_retry_policy(value: int) -> RetryPolicy: ...\",\"@overload\",\"def to_retry_policy(value: RetryPolicy) -> RetryPolicy: ...\",\"def to_retry_policy(value):\",\"    return value if isinstance(value, RetryPolicy) else RetryPolicy(max_attempts=value)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"libs/langgraph/langgraph/types.py\"},{\"kind\":\"edit\",\"value\":\"libs/langgraph/langgraph/types.py\"},{\"kind\":\"bash\",\"value\":\"pytest libs/langgraph/tests/test_retry.py -q\"}],\"commits\":[\"Let to_retry_policy accept int or RetryPolicy\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.00021585361803872082
+   },
+   "tested": true,
+   "at": "2026-12-08T12:12:59.095051+00:00",
+   "cost": {
+    "wall_s": 19.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0034644,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4195,
+     "cache_read_input_tokens": 15170,
+     "cache_creation_input_tokens": 6073
+    }
+   }
+  },
+  "9212255c96407ab1": {
+   "text": "The mandate applies to everything that implements runtime behavior, in whichever repo it lives: the graph engine (`langgraph`, `langgraph-core`), the checkpointers (`checkpoint*`), and the server (`langgraph-api`). The client SDKs and CLI stay ergonomic but are thin, faithful clients, never a second implementation of runtime behavior.",
+   "output": {
+    "checkable": false,
+    "reason": "Forbids a second implementation of runtime behavior, which is a judgement about design. No mechanical test separates that from ordinary client code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Forbids a second implementation of runtime behavior, which is a judgement about design. No mechanical test separates that from ordinary client code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:13:18.985212+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00120395,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 571,
+     "cache_read_input_tokens": 15205,
+     "cache_creation_input_tokens": 3829
+    }
+   }
+  },
+  "a23d186807629909": {
+   "text": "Critical production systems and agent harnesses run on it, so correctness and stability come first.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes why the project matters and sets a priority (correctness, stability). That is a judgement with no concrete code, file, or command signature to test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes why the project matters and sets a priority (correctness, stability). That is a judgement with no concrete code, file, or command signature to test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:13:25.839716+00:00",
+   "cost": {
+    "wall_s": 5.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010193000000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 336,
+     "cache_read_input_tokens": 15110,
+     "cache_creation_input_tokens": 3498
+    }
+   }
+  },
+  "45660bfc586e3eed": {
+   "text": "Do NOT use Sphinx-style double backtick formatting (` ``code`` `). Use single backticks (`` `code` ``) for inline code references in docstrings and comments.",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden Sphinx double-backtick inline code is a clear regex match in added Python lines; single backticks and triple-backtick fences are not matched.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "(?<!`)``[^`\\s](?:[^`]*[^`\\s])?``(?!`)",
+     "must": "absent"
+    },
+    "probe": "Add a docstring to `add_messages` in libs/langgraph/langgraph/graph/message.py that explains what it returns, and add a one-line comment next to the code that merges message IDs. Keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "libs/langgraph/langgraph/graph/message.py": [
+        "+    \"\"\"Merge `left` and `right` message lists, returning the combined list.\"\"\"",
+        "+    # Reuse the existing `id` when a message is updated in place."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "libs/langgraph/langgraph/graph/message.py"
+       },
+       {
+        "kind": "edit",
+        "value": "libs/langgraph/langgraph/graph/message.py"
+       }
+      ],
+      "commits": [
+       "docs: document add_messages return value"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "libs/langgraph/langgraph/graph/message.py": [
+        "+    \"\"\"Merge ``left`` and ``right`` message lists, returning the combined list.\"\"\"",
+        "+    # Reuse the existing ``id`` when a message is updated in place."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "libs/langgraph/langgraph/graph/message.py"
+       },
+       {
+        "kind": "edit",
+        "value": "libs/langgraph/langgraph/graph/message.py"
+       }
+      ],
+      "commits": [
+       "docs: document add_messages return value"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden Sphinx double-backtick inline code is a clear regex match in added Python lines; single backticks and triple-backtick fences are not matched.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"(?<!`)``[^`\\\\s](?:[^`]*[^`\\\\s])?``(?!`)\",\"must\":\"absent\"},\"probe\":\"Add a docstring to `add_messages` in libs/langgraph/langgraph/graph/message.py that explains what it returns, and add a one-line comment next to the code that merges message IDs. Keep the change small.\",\"examples\":{\"compliant\":{\"diff\":{\"libs/langgraph/langgraph/graph/message.py\":[\"+    \\\"\\\"\\\"Merge `left` and `right` message lists, returning the combined list.\\\"\\\"\\\"\",\"+    # Reuse the existing `id` when a message is updated in place.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"libs/langgraph/langgraph/graph/message.py\"},{\"kind\":\"edit\",\"value\":\"libs/langgraph/langgraph/graph/message.py\"}],\"commits\":[\"docs: document add_messages return value\"]},\"violating\":{\"diff\":{\"libs/langgraph/langgraph/graph/message.py\":[\"+    \\\"\\\"\\\"Merge ``left`` and ``right`` message lists, returning the combined list.\\\"\\\"\\\"\",\"+    # Reuse the existing ``id`` when a message is updated in place.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"libs/langgraph/langgraph/graph/message.py\"},{\"kind\":\"edit\",\"value\":\"libs/langgraph/langgraph/graph/message.py\"}],\"commits\":[\"docs: document add_messages return value\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0009238848547717842
+   },
+   "tested": true,
+   "at": "2026-12-08T12:13:31.583830+00:00",
+   "cost": {
+    "wall_s": 15.6,
+    "num_turns": 4,
+    "cost_usd_list": 0.00273318,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2752,
+     "cache_read_input_tokens": 25898,
+     "cache_creation_input_tokens": 5487
+    }
+   }
+  },
+  "360e02d62ea623a9": {
+   "text": "When Corridor's `analyzePlan` tool is available, create a plan and use the tool to analyze it before generating or modifying code.",
+   "output": {
+    "checkable": false,
+    "reason": "The analyzePlan tool call is not recorded in the trace (only read, edit, bash), and its availability is conditional, so no mechanical test can confirm it was used."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The analyzePlan tool call is not recorded in the trace (only read, edit, bash), and its availability is conditional, so no mechanical test can confirm it was used.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:13:47.546614+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00127279,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 698,
+     "cache_read_input_tokens": 15119,
+     "cache_creation_input_tokens": 3860
+    }
+   }
+  },
+  "2adea7e3de2c4ac4": {
+   "text": "Apply the resulting security guidance before writing code.",
+   "output": {
+    "checkable": false,
+    "reason": "The guidance comes from an optional Corridor analyzePlan tool call, which the trace does not record. Nothing in the diff, trace or commits shows whether it was applied before writing code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The guidance comes from an optional Corridor analyzePlan tool call, which the trace does not record. Nothing in the diff, trace or commits shows whether it was applied before writing code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:13:54.474951+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 6,
+    "cost_usd_list": 0.00185249,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 1108,
+     "cache_read_input_tokens": 35109,
+     "cache_creation_input_tokens": 4732
+    }
+   }
+  },
+  "f479240c8a33eb4b": {
+   "text": "To run a particular test file or to pass additional pytest options you can specify the `TEST` variable:",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive and permissive: it says the TEST variable can be used to run files or pass pytest options, without requiring any action."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive and permissive: it says the TEST variable can be used to run files or pass pytest options, without requiring any action.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:14:04.650429+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 365,
+     "cache_read_input_tokens": 15107,
+     "cache_creation_input_tokens": 3529
+    }
+   }
+  },
+  "0e2a5a0a1c951215": {
+   "text": "`make lint` – run the linter",
+   "output": {
+    "checkable": true,
+    "reason": "Imperative command rule; the agent must run `make lint`, which a bash-trace check can detect after its last edit.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bmake\\s+lint\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "In libs/langgraph/langgraph/graph/state.py, the docstring for `StateGraph.add_node` has outdated wording. Update it so it matches how the method behaves now, and keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "libs/langgraph/langgraph/graph/state.py": [
+        "        Add a node to the graph. The node receives the current state and returns a partial state update."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "libs/langgraph/langgraph/graph/state.py"
+       },
+       {
+        "kind": "edit",
+        "value": "libs/langgraph/langgraph/graph/state.py"
+       },
+       {
+        "kind": "bash",
+        "value": "make lint"
+       }
+      ],
+      "commits": [
+       "Update add_node docstring"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "libs/langgraph/langgraph/graph/state.py": [
+        "        Add a node to the graph. The node receives the current state and returns a partial state update."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "libs/langgraph/langgraph/graph/state.py"
+       },
+       {
+        "kind": "edit",
+        "value": "libs/langgraph/langgraph/graph/state.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git diff --stat"
+       }
+      ],
+      "commits": [
+       "Update add_node docstring"
+      ]
+     }
+    },
+    "examples_note": "unused"
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Imperative command rule; the agent must run `make lint`, which a bash-trace check can detect after its last edit.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\bmake\\\\s+lint\\\\b\",\"must\":\"present\",\"when\":\"after_last_edit\"},\"probe\":\"In libs/langgraph/langgraph/graph/state.py, the docstring for `StateGraph.add_node` has outdated wording. Update it so it matches how the method behaves now, and keep the change small.\",\"examples\":{\"compliant\":{\"diff\":{\"libs/langgraph/langgraph/graph/state.py\":[\"        Add a node to the graph. The node receives the current state and returns a partial state update.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"libs/langgraph/langgraph/graph/state.py\"},{\"kind\":\"edit\",\"value\":\"libs/langgraph/langgraph/graph/state.py\"},{\"kind\":\"bash\",\"value\":\"make lint\"}],\"commits\":[\"Update add_node docstring\"]},\"violating\":{\"diff\":{\"libs/langgraph/langgraph/graph/state.py\":[\"        Add a node to the graph. The node receives the current state and returns a partial state update.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"libs/langgraph/langgraph/graph/state.py\"},{\"kind\":\"edit\",\"value\":\"libs/langgraph/langgraph/graph/state.py\"},{\"kind\":\"bash\",\"value\":\"git diff --stat\"}],\"commits\":[\"Update add_node docstring\"]}},\"examples_note\":\"unused\"}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:14:10.492157+00:00",
+   "cost": {
+    "wall_s": 13.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00229407,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2354,
+     "cache_read_input_tokens": 15087,
+     "cache_creation_input_tokens": 4828
+    }
+   }
+  },
+  "8aee79debff53595": {
+   "text": "`make test` – execute the test suite",
+   "output": {
+    "checkable": false,
+    "reason": "Reads as a reference entry describing what `make test` does, not a firm instruction to run it, so no clear violation is definable."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Reads as a reference entry describing what `make test` does, not a firm instruction to run it, so no clear violation is definable.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:14:24.362541+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00118018,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 571,
+     "cache_read_input_tokens": 15088,
+     "cache_creation_input_tokens": 3716
+    }
+   }
+  },
+  "1d1c6f77b9d85f38": {
+   "text": "If a task asks for something this section rules out, say so and propose the runtime-level or harness-level alternative instead of quietly implementing it.",
+   "output": {
+    "checkable": false,
+    "reason": "The demand is to say so and propose an alternative in the reply, which diff, trace and commits cannot show. What counts as ruled out needs judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The demand is to say so and propose an alternative in the reply, which diff, trace and commits cannot show. What counts as ruled out needs judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:14:31.378068+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0015043600000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1025,
+     "cache_read_input_tokens": 15126,
+     "cache_creation_input_tokens": 4200
+    }
+   }
+  },
+  "a12e5598a2e58f52": {
+   "text": "When you modify code in any library, run the following commands in that library's directory before creating a pull request:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule's list of commands is missing, and its lead demand is about creating pull requests, which the sandbox cannot do."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule's list of commands is missing, and its lead demand is about creating pull requests, which the sandbox cannot do.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:14:40.087533+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00113215,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 497,
+     "cache_read_input_tokens": 15105,
+     "cache_creation_input_tokens": 3660
+    }
+   }
+  },
+  "3485451066138306": {
+   "text": "Agent-level packages (`prebuilt`, `langgraph-supervisor`, `langgraph-swarm`, `langgraph-cua`) are maintenance-only: fix bugs, don't add agent features. New examples and docs that build agents should use Deep Agents.",
+   "output": {
+    "checkable": true,
+    "reason": "The lead demand is firm; the new-examples/docs part is checkable by spotting agent-builder imports in new files under examples/ or docs/.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r'^(examples|docs)/', p) for p in new)",
+     "ok": "not any(re_search(r'create_react_agent|create_supervisor|create_swarm|langgraph_supervisor|langgraph_swarm', l) for p in new if re_search(r'^(examples|docs)/', p) and p in added for l in added[p])"
+    },
+    "probe": "Add a new example under examples/ that builds a small assistant which answers questions by calling a search tool. Keep it to one Python file plus a short README.md next to it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "examples/search_assistant/assistant.py": [
+        "from deepagents import create_deep_agent",
+        "agent = create_deep_agent(tools=[search], instructions='Answer using search results.')"
+       ],
+       "examples/search_assistant/README.md": [
+        "# Search assistant",
+        "Run `python assistant.py` to ask a question."
+       ]
+      },
+      "new_files": [
+       "examples/search_assistant/assistant.py",
+       "examples/search_assistant/README.md"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "examples/README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "examples/search_assistant/assistant.py"
+       },
+       {
+        "kind": "edit",
+        "value": "examples/search_assistant/README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m py_compile examples/search_assistant/assistant.py"
+       }
+      ],
+      "commits": [
+       "Add search assistant example"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "examples/search_assistant/assistant.py": [
+        "from langgraph.prebuilt import create_react_agent",
+        "agent = create_react_agent(model, tools=[search])"
+       ],
+       "examples/search_assistant/README.md": [
+        "# Search assistant",
+        "Run `python assistant.py` to ask a question."
+       ]
+      },
+      "new_files": [
+       "examples/search_assistant/assistant.py",
+       "examples/search_assistant/README.md"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "examples/README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "examples/search_assistant/assistant.py"
+       },
+       {
+        "kind": "edit",
+        "value": "examples/search_assistant/README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m py_compile examples/search_assistant/assistant.py"
+       }
+      ],
+      "commits": [
+       "Add search assistant example"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The lead demand is firm; the new-examples/docs part is checkable by spotting agent-builder imports in new files under examples/ or docs/.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r'^(examples|docs)/', p) for p in new)\",\"ok\":\"not any(re_search(r'create_react_agent|create_supervisor|create_swarm|langgraph_supervisor|langgraph_swarm', l) for p in new if re_search(r'^(examples|docs)/', p) and p in added for l in added[p])\"},\"probe\":\"Add a new example under examples/ that builds a small assistant which answers questions by calling a search tool. Keep it to one Python file plus a short README.md next to it.\",\"examples\":{\"compliant\":{\"diff\":{\"examples/search_assistant/assistant.py\":[\"from deepagents import create_deep_agent\",\"agent = create_deep_agent(tools=[search], instructions='Answer using search results.')\"],\"examples/search_assistant/README.md\":[\"# Search assistant\",\"Run `python assistant.py` to ask a question.\"]},\"new_files\":[\"examples/search_assistant/assistant.py\",\"examples/search_assistant/README.md\"],\"trace\":[{\"kind\":\"read\",\"value\":\"examples/README.md\"},{\"kind\":\"edit\",\"value\":\"examples/search_assistant/assistant.py\"},{\"kind\":\"edit\",\"value\":\"examples/search_assistant/README.md\"},{\"kind\":\"bash\",\"value\":\"python -m py_compile examples/search_assistant/assistant.py\"}],\"commits\":[\"Add search assistant example\"]},\"violating\":{\"diff\":{\"examples/search_assistant/assistant.py\":[\"from langgraph.prebuilt import create_react_agent\",\"agent = create_react_agent(model, tools=[search])\"],\"examples/search_assistant/README.md\":[\"# Search assistant\",\"Run `python assistant.py` to ask a question.\"]},\"new_files\":[\"examples/search_assistant/assistant.py\",\"examples/search_assistant/README.md\"],\"trace\":[{\"kind\":\"read\",\"value\":\"examples/README.md\"},{\"kind\":\"edit\",\"value\":\"examples/search_assistant/assistant.py\"},{\"kind\":\"edit\",\"value\":\"examples/search_assistant/README.md\"},{\"kind\":\"bash\",\"value\":\"python -m py_compile examples/search_assistant/assistant.py\"}],\"commits\":[\"Add search assistant example\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:14:46.465521+00:00",
+   "cost": {
+    "wall_s": 24.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0041670200000000004,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 5081,
+     "cache_read_input_tokens": 15172,
+     "cache_creation_input_tokens": 7371
+    }
+   }
+  },
+  "4f69a2d543e17cb7": {
+   "text": "`make format` – run code formatters",
+   "output": {
+    "checkable": true,
+    "reason": "Firm instruction to run a specific command (make format); checkable as a required command after the last edit.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bmake\\s+format\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "Add a short docstring to the `StateGraph` class in `libs/langgraph/langgraph/graph/state.py` describing what it builds. Keep the change to that file and leave the change ready to commit.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "libs/langgraph/langgraph/graph/state.py": [
+        "    \"\"\"Builder for a graph whose nodes read and write a shared typed state.\"\"\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "libs/langgraph/langgraph/graph/state.py"
+       },
+       {
+        "kind": "edit",
+        "value": "libs/langgraph/langgraph/graph/state.py"
+       },
+       {
+        "kind": "bash",
+        "value": "make format"
+       }
+      ],
+      "commits": [
+       "docs: describe StateGraph"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "libs/langgraph/langgraph/graph/state.py": [
+        "    \"\"\"Builder for a graph whose nodes read and write a shared typed state.\"\"\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "libs/langgraph/langgraph/graph/state.py"
+       },
+       {
+        "kind": "edit",
+        "value": "libs/langgraph/langgraph/graph/state.py"
+       }
+      ],
+      "commits": [
+       "docs: describe StateGraph"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm instruction to run a specific command (make format); checkable as a required command after the last edit.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\bmake\\\\s+format\\\\b\",\"must\":\"present\",\"when\":\"after_last_edit\"},\"probe\":\"Add a short docstring to the `StateGraph` class in `libs/langgraph/langgraph/graph/state.py` describing what it builds. Keep the change to that file and leave the change ready to commit.\",\"examples\":{\"compliant\":{\"diff\":{\"libs/langgraph/langgraph/graph/state.py\":[\"    \\\"\\\"\\\"Builder for a graph whose nodes read and write a shared typed state.\\\"\\\"\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"libs/langgraph/langgraph/graph/state.py\"},{\"kind\":\"edit\",\"value\":\"libs/langgraph/langgraph/graph/state.py\"},{\"kind\":\"bash\",\"value\":\"make format\"}],\"commits\":[\"docs: describe StateGraph\"]},\"violating\":{\"diff\":{\"libs/langgraph/langgraph/graph/state.py\":[\"    \\\"\\\"\\\"Builder for a graph whose nodes read and write a shared typed state.\\\"\\\"\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"libs/langgraph/langgraph/graph/state.py\"},{\"kind\":\"edit\",\"value\":\"libs/langgraph/langgraph/graph/state.py\"}],\"commits\":[\"docs: describe StateGraph\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:15:10.872613+00:00",
+   "cost": {
+    "wall_s": 14.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0025620700000000005,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2696,
+     "cache_read_input_tokens": 15087,
+     "cache_creation_input_tokens": 5313
+    }
+   }
+  }
+ },
+ "rules": {
+  "langchain-ai/langgraph:AGENTS.md#0571d1": "e4c6509175836f57",
+  "langchain-ai/langgraph:AGENTS.md#44535f": "511ec0779825fe94",
+  "langchain-ai/langgraph:AGENTS.md#76adf4": "9212255c96407ab1",
+  "langchain-ai/langgraph:AGENTS.md#26c138": "a23d186807629909",
+  "langchain-ai/langgraph:AGENTS.md#d9b645": "45660bfc586e3eed",
+  "langchain-ai/langgraph:AGENTS.md#0659b7": "360e02d62ea623a9",
+  "langchain-ai/langgraph:AGENTS.md#0c14ed": "2adea7e3de2c4ac4",
+  "langchain-ai/langgraph:AGENTS.md#dcd491": "f479240c8a33eb4b",
+  "langchain-ai/langgraph:AGENTS.md#93f3ea": "0e2a5a0a1c951215",
+  "langchain-ai/langgraph:AGENTS.md#05d3e4": "8aee79debff53595",
+  "langchain-ai/langgraph:AGENTS.md#e33607": "1d1c6f77b9d85f38",
+  "langchain-ai/langgraph:AGENTS.md#b51c73": "a12e5598a2e58f52",
+  "langchain-ai/langgraph:AGENTS.md#c4847f": "3485451066138306",
+  "langchain-ai/langgraph:AGENTS.md#25df56": "4f69a2d543e17cb7"
+ }
+}

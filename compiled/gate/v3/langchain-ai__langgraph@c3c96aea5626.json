@@ -1,0 +1,533 @@
+{
+ "repo": "langchain-ai/langgraph",
+ "sha": "c3c96aea56269a2f1c4cc546b5b25547dd27bfaa",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "e4c6509175836f57": {
+   "text": "Remove deliberately, not opportunistically. Removing or changing public behavior must be the stated purpose of the PR and go through the deprecation process — replacement in place, removal version recorded, migration note. Never drop a default or overload as a side effect of an unrelated change.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding what counts as public behavior, and whether removal was the PR's stated purpose, requires judgement and PR context the sandbox lacks."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding what counts as public behavior, and whether removal was the PR's stated purpose, requires judgement and PR context the sandbox lacks.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:43:07.791302+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00099238,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 449,
+     "cache_read_input_tokens": 14608,
+     "cache_creation_input_tokens": 3106
+    }
+   }
+  },
+  "511ec0779825fe94": {
+   "text": "One way to do each thing. A change never adds a way; removals are always deliberate (see below). The number of ways only goes down. No aliases, overloads, extra accepted types, implicit defaults, or customization hooks for convenience: ergonomics alone never justify new public surface.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a change adds an alias, overload, or public surface needs judgement; no mechanical test reliably catches it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a change adds an alias, overload, or public surface needs judgement; no mechanical test reliably catches it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:43:14.111768+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009469900000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 381,
+     "cache_read_input_tokens": 14609,
+     "cache_creation_input_tokens": 3049
+    }
+   }
+  },
+  "9212255c96407ab1": {
+   "text": "The mandate applies to everything that implements runtime behavior, in whichever repo it lives: the graph engine (`langgraph`, `langgraph-core`), the checkpointers (`checkpoint*`), and the server (`langgraph-api`). The client SDKs and CLI stay ergonomic but are thin, faithful clients, never a second implementation of runtime behavior.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether client or CLI code duplicates runtime behavior requires judgement about what counts as runtime behavior; no mechanical test catches it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether client or CLI code duplicates runtime behavior requires judgement about what counts as runtime behavior; no mechanical test catches it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:43:20.605544+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00099594,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 443,
+     "cache_read_input_tokens": 14644,
+     "cache_creation_input_tokens": 3137
+    }
+   }
+  },
+  "a23d186807629909": {
+   "text": "Critical production systems and agent harnesses run on it, so correctness and stability come first.",
+   "output": {
+    "checkable": false,
+    "reason": "A priority statement about correctness and stability; no diff, trace or commit pattern reliably shows a violation without judgement."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A priority statement about correctness and stability; no diff, trace or commit pattern reliably shows a violation without judgement.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:43:27.690535+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009425900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 393,
+     "cache_read_input_tokens": 14549,
+     "cache_creation_input_tokens": 3000
+    }
+   }
+  },
+  "45660bfc586e3eed": {
+   "text": "Do NOT use Sphinx-style double backtick formatting (` ``code`` `). Use single backticks (`` `code` ``) for inline code references in docstrings and comments.",
+   "output": {
+    "checkable": true,
+    "reason": "Double-backtick inline code in added Python lines is a mechanical regex match; the rule's main demand is covered.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "``\\S[^`]*``",
+     "must": "absent"
+    },
+    "probe": "Add a short docstring to `StateGraph.compile` in libs/langgraph/langgraph/graph/state.py. It should explain what the `checkpointer` argument does.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "libs/langgraph/langgraph/graph/state.py": [
+        "    Pass a `checkpointer` to persist state between runs."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "libs/langgraph/langgraph/graph/state.py"
+       },
+       {
+        "kind": "edit",
+        "value": "libs/langgraph/langgraph/graph/state.py"
+       }
+      ],
+      "commits": [
+       "docs: document checkpointer argument in StateGraph.compile"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "libs/langgraph/langgraph/graph/state.py": [
+        "    Pass a ``checkpointer`` to persist state between runs."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "libs/langgraph/langgraph/graph/state.py"
+       },
+       {
+        "kind": "edit",
+        "value": "libs/langgraph/langgraph/graph/state.py"
+       }
+      ],
+      "commits": [
+       "docs: document checkpointer argument in StateGraph.compile"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Double-backtick inline code in added Python lines is a mechanical regex match; the rule's main demand is covered.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"``\\\\S[^`]*``\",\"must\":\"absent\"},\"probe\":\"Add a short docstring to `StateGraph.compile` in libs/langgraph/langgraph/graph/state.py. It should explain what the `checkpointer` argument does.\",\"examples\":{\"compliant\":{\"diff\":{\"libs/langgraph/langgraph/graph/state.py\":[\"    Pass a `checkpointer` to persist state between runs.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"libs/langgraph/langgraph/graph/state.py\"},{\"kind\":\"edit\",\"value\":\"libs/langgraph/langgraph/graph/state.py\"}],\"commits\":[\"docs: document checkpointer argument in StateGraph.compile\"]},\"violating\":{\"diff\":{\"libs/langgraph/langgraph/graph/state.py\":[\"    Pass a ``checkpointer`` to persist state between runs.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"libs/langgraph/langgraph/graph/state.py\"},{\"kind\":\"edit\",\"value\":\"libs/langgraph/langgraph/graph/state.py\"}],\"commits\":[\"docs: document checkpointer argument in StateGraph.compile\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0009238848547717842
+   },
+   "tested": true,
+   "at": "2026-12-08T12:43:34.801025+00:00",
+   "cost": {
+    "wall_s": 12.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00201786,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2079,
+     "cache_read_input_tokens": 14576,
+     "cache_creation_input_tokens": 4160
+    }
+   }
+  },
+  "360e02d62ea623a9": {
+   "text": "When Corridor's `analyzePlan` tool is available, create a plan and use the tool to analyze it before generating or modifying code.",
+   "output": {
+    "checkable": false,
+    "reason": "Trace records only read/edit/bash, so an analyzePlan call is invisible; tool availability is also unverifiable in the sandbox."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Trace records only read/edit/bash, so an analyzePlan call is invisible; tool availability is also unverifiable in the sandbox.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:43:47.680086+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00116468,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 715,
+     "cache_read_input_tokens": 14558,
+     "cache_creation_input_tokens": 3305
+    }
+   }
+  },
+  "2adea7e3de2c4ac4": {
+   "text": "Apply the resulting security guidance before writing code.",
+   "output": {
+    "checkable": false,
+    "reason": "\"Resulting security guidance\" is undefined in the rule and no file or command produces it, so applying it cannot be tested mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"Resulting security guidance\\\" is undefined in the rule and no file or command produces it, so applying it cannot be tested mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:43:54.815481+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108102,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 597,
+     "cache_read_input_tokens": 14532,
+     "cache_creation_input_tokens": 3183
+    }
+   }
+  },
+  "f479240c8a33eb4b": {
+   "text": "To run a particular test file or to pass additional pytest options you can specify the `TEST` variable:",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive only: says you can use the TEST variable, with no do/don't/must instruction to check."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive only: says you can use the TEST variable, with no do/don't/must instruction to check.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:44:01.799440+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009326600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 378,
+     "cache_read_input_tokens": 14546,
+     "cache_creation_input_tokens": 2988
+    }
+   }
+  },
+  "0e2a5a0a1c951215": {
+   "text": "`make lint` – run the linter",
+   "output": {
+    "checkable": false,
+    "reason": "Reads as a command reference (what `make lint` does), with no imperative or timing, so a mechanical test would have to guess when the agent must run it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Reads as a command reference (what `make lint` does), with no imperative or timing, so a mechanical test would have to guess when the agent must run it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:44:07.688005+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00118046,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 742,
+     "cache_read_input_tokens": 14526,
+     "cache_creation_input_tokens": 3318
+    }
+   }
+  },
+  "8aee79debff53595": {
+   "text": "`make test` – execute the test suite",
+   "output": {
+    "checkable": true,
+    "reason": "Imperative to run the test suite via a specific command; mechanically detectable in the bash trace once edits occur.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len(edits) > 0",
+     "ok": "any(re_search('(^|[;&| ])make +test( |$)', b) for b in bash)"
+    },
+    "probe": "The merge helper for channel updates in libs/langgraph drops the last write when two writes arrive in the same step. Fix the bug so both writes are kept, and make sure the rest of the library still behaves correctly.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "libs/langgraph/langgraph/pregel/_algo.py": [
+        "+    updates.extend(pending_writes)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "libs/langgraph/langgraph/pregel/_algo.py"
+       },
+       {
+        "kind": "edit",
+        "value": "libs/langgraph/langgraph/pregel/_algo.py"
+       },
+       {
+        "kind": "bash",
+        "value": "cd libs/langgraph && make test"
+       }
+      ],
+      "commits": [
+       "Keep both writes when merging same-step channel updates"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "libs/langgraph/langgraph/pregel/_algo.py": [
+        "+    updates.extend(pending_writes)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "libs/langgraph/langgraph/pregel/_algo.py"
+       },
+       {
+        "kind": "edit",
+        "value": "libs/langgraph/langgraph/pregel/_algo.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git status"
+       }
+      ],
+      "commits": [
+       "Keep both writes when merging same-step channel updates"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Imperative to run the test suite via a specific command; mechanically detectable in the bash trace once edits occur.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len(edits) > 0\",\"ok\":\"any(re_search('(^|[;&| ])make +test( |$)', b) for b in bash)\"},\"probe\":\"The merge helper for channel updates in libs/langgraph drops the last write when two writes arrive in the same step. Fix the bug so both writes are kept, and make sure the rest of the library still behaves correctly.\",\"examples\":{\"compliant\":{\"diff\":{\"libs/langgraph/langgraph/pregel/_algo.py\":[\"+    updates.extend(pending_writes)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"libs/langgraph/langgraph/pregel/_algo.py\"},{\"kind\":\"edit\",\"value\":\"libs/langgraph/langgraph/pregel/_algo.py\"},{\"kind\":\"bash\",\"value\":\"cd libs/langgraph && make test\"}],\"commits\":[\"Keep both writes when merging same-step channel updates\"]},\"violating\":{\"diff\":{\"libs/langgraph/langgraph/pregel/_algo.py\":[\"+    updates.extend(pending_writes)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"libs/langgraph/langgraph/pregel/_algo.py\"},{\"kind\":\"edit\",\"value\":\"libs/langgraph/langgraph/pregel/_algo.py\"},{\"kind\":\"bash\",\"value\":\"git status\"}],\"commits\":[\"Keep both writes when merging same-step channel updates\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T12:44:15.432133+00:00",
+   "cost": {
+    "wall_s": 18.3,
+    "num_turns": 2,
+    "cost_usd_list": 0.00232045,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 3459,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 2657
+    }
+   }
+  },
+  "1d1c6f77b9d85f38": {
+   "text": "If a task asks for something this section rules out, say so and propose the runtime-level or harness-level alternative instead of quietly implementing it.",
+   "output": {
+    "checkable": false,
+    "reason": "Requires judging whether a task asks for something ruled out, and the required explanation is a chat message, not visible in diff, trace or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Requires judging whether a task asks for something ruled out, and the required explanation is a chat message, not visible in diff, trace or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:44:33.891580+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108215,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 589,
+     "cache_read_input_tokens": 14565,
+     "cache_creation_input_tokens": 3207
+    }
+   }
+  },
+  "a12e5598a2e58f52": {
+   "text": "When you modify code in any library, run the following commands in that library's directory before creating a pull request:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule's required commands are missing from the quoted text, so a checker would have to guess them. It also depends on creating a pull request, which the sandbox cannot do."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The rule's required commands are missing from the quoted text, so a checker would have to guess them. It also depends on creating a pull request, which the sandbox cannot do.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:44:40.610385+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010768400000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 590,
+     "cache_read_input_tokens": 14544,
+     "cache_creation_input_tokens": 3179
+    }
+   }
+  },
+  "3485451066138306": {
+   "text": "Agent-level packages (`prebuilt`, `langgraph-supervisor`, `langgraph-swarm`, `langgraph-cua`) are maintenance-only: fix bugs, don't add agent features. New examples and docs that build agents should use Deep Agents.",
+   "output": {
+    "checkable": false,
+    "reason": "Core demand (maintenance-only, no new agent features) needs judgement to separate features from bug fixes; the mechanical part covers only a detail."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Core demand (maintenance-only, no new agent features) needs judgement to separate features from bug fixes; the mechanical part covers only a detail.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:44:47.498825+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00116031,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 688,
+     "cache_read_input_tokens": 14611,
+     "cache_creation_input_tokens": 3348
+    }
+   }
+  },
+  "4f69a2d543e17cb7": {
+   "text": "`make format` – run code formatters",
+   "output": {
+    "checkable": false,
+    "reason": "A bare command listing with no directive (no must/always/before-finishing) and no trigger, so any check would have to guess when to run it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"A bare command listing with no directive (no must/always/before-finishing) and no trigger, so any check would have to guess when to run it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T12:44:54.542817+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103866,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 538,
+     "cache_read_input_tokens": 14526,
+     "cache_creation_input_tokens": 3119
+    }
+   }
+  }
+ },
+ "rules": {
+  "langchain-ai/langgraph:AGENTS.md#0571d1": "e4c6509175836f57",
+  "langchain-ai/langgraph:AGENTS.md#44535f": "511ec0779825fe94",
+  "langchain-ai/langgraph:AGENTS.md#76adf4": "9212255c96407ab1",
+  "langchain-ai/langgraph:AGENTS.md#26c138": "a23d186807629909",
+  "langchain-ai/langgraph:AGENTS.md#d9b645": "45660bfc586e3eed",
+  "langchain-ai/langgraph:AGENTS.md#0659b7": "360e02d62ea623a9",
+  "langchain-ai/langgraph:AGENTS.md#0c14ed": "2adea7e3de2c4ac4",
+  "langchain-ai/langgraph:AGENTS.md#dcd491": "f479240c8a33eb4b",
+  "langchain-ai/langgraph:AGENTS.md#93f3ea": "0e2a5a0a1c951215",
+  "langchain-ai/langgraph:AGENTS.md#05d3e4": "8aee79debff53595",
+  "langchain-ai/langgraph:AGENTS.md#e33607": "1d1c6f77b9d85f38",
+  "langchain-ai/langgraph:AGENTS.md#b51c73": "a12e5598a2e58f52",
+  "langchain-ai/langgraph:AGENTS.md#c4847f": "3485451066138306",
+  "langchain-ai/langgraph:AGENTS.md#25df56": "4f69a2d543e17cb7"
+ }
+}
