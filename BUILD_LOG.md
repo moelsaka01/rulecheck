@@ -558,3 +558,22 @@ text was read.
   example). One verified check keys on a commit hash in an `expr`: exactly the kind of check the approval step is for.
 - Not gated, not scored as a study result, not used in study runs.
 - Tests: 59 pass.
+
+## 2026-12-08: v5 retune (Deviation 6), on the reviewed dev standard only
+- Gate labels hashed and recorded first (380f6e5, sha256 `d07854c2…`); not opened. Gate rules not compiled.
+- Reviewed standard (Deviation 7): `rater/dev_labels_reviewed.csv`, built by `tools/v5_score.py standard` from the
+  hash-checked originals and review (C 109 / J 53 / U 12 / NR 5). Scored with `tools/v5_score.py score FOLDER`.
+- Versions change step 1 of the v3 prompt only (`compiled/prompt_versions/`); compiled with Haiku on all 179 dev rules
+  into `compiled/v5/<prompt hash>/`. Tuning target P ≥ 0.85, R ≥ 0.6; cap 4 versions.
+
+  | version | prompt | tested | TP | FP | precision | recall |
+  |---|---|---|---|---|---|---|
+  | v3 (reference) | ecd29a4d4798 | 29 | 28 | 1 | 0.966 | 0.257 |
+  | v5.1 | 835d68f97c49 | 56 | 52 | 4 | 0.929 | 0.477 |
+
+- v5.1: firm unhedged directives checkable (with a partial check of the clear violations); hedged/taste/pointer/
+  PR-human/description not. Misses: 48 still "not checkable" (fuzzy areas, required-reading pointers, architecture
+  rules), 9 failed verification. FPs: 4 (compound or hedged rules: archived-notes path, force-push, dynamic-import
+  chains, global lint disables).
+- v5.2: fuzzy areas get a best-choice glob; read/follow-doc pointers become `read_before_edit`; design rules
+  checkable when a direct code signature exists; "must not fire on ordinary compliant work" (was "never").

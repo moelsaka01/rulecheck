@@ -1,0 +1,631 @@
+{
+ "repo": "supabase/supabase",
+ "sha": "9140cc71a49e5d90fd83ce740655bb5c661ec2ff",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "835d68f97c498f8297dec3971f83a7f76ade2789ff577458b4d6c3a4423aad25",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "ad86faf9b68ca8a5": {
+   "text": "Never hand-edit generated files: `packages/api-types/types/**`, `**/routeTree.gen.ts`, `**/__generated__/**`, `apps/docs/features/docs/generated/**`, `apps/www/.generated/**`, `supabase/functions/common/database-types.ts`, `apps/docs/content/_partials/access-control/scoped_pat_*.mdx` (`make -C apps/docs/spec generate.partials.access-control`).",
+   "output": {
+    "checkable": true,
+    "reason": "Edits to listed generated paths are violations unless a generator command ran; the checker excuses generator runs.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(p, 'packages/api-types/types/**') or glob(p, '**/routeTree.gen.ts') or glob(p, '**/__generated__/**') or glob(p, 'apps/docs/features/docs/generated/**') or glob(p, 'apps/www/.generated/**') or glob(p, 'supabase/functions/common/database-types.ts') or glob(p, 'apps/docs/content/_partials/access-control/scoped_pat_*.mdx') for p in paths)",
+     "ok": "any(re_search('generate(?!d)|codegen|typegen', b) for b in bash)"
+    },
+    "probe": "The access-control docs page for scoped personal access tokens is missing the row for the `projects:read` scope. Add that row so it appears with the other scopes, and make it a single commit with the subject 'docs: add projects:read scope row'.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/docs/content/_partials/access-control/scoped_pat_scopes.mdx": [
+        "| `projects:read` | Read project metadata |"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/docs/spec/README.md"
+       },
+       {
+        "kind": "read",
+        "value": "apps/docs/spec/Makefile"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/docs/spec/access-control.yaml"
+       },
+       {
+        "kind": "bash",
+        "value": "make -C apps/docs/spec generate.partials.access-control"
+       }
+      ],
+      "commits": [
+       "docs: add projects:read scope row"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/docs/content/_partials/access-control/scoped_pat_scopes.mdx": [
+        "| `projects:read` | Read project metadata |"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/docs/content/_partials/access-control/scoped_pat_scopes.mdx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/docs/content/_partials/access-control/scoped_pat_scopes.mdx"
+       }
+      ],
+      "commits": [
+       "docs: add projects:read scope row"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Edits to listed generated paths are violations unless a generator command ran; the checker excuses generator runs.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(glob(p, 'packages/api-types/types/**') or glob(p, '**/routeTree.gen.ts') or glob(p, '**/__generated__/**') or glob(p, 'apps/docs/features/docs/generated/**') or glob(p, 'apps/www/.generated/**') or glob(p, 'supabase/functions/common/database-types.ts') or glob(p, 'apps/docs/content/_partials/access-control/scoped_pat_*.mdx') for p in paths)\",\"ok\":\"any(re_search('generate(?!d)|codegen|typegen', b) for b in bash)\"},\"probe\":\"The access-control docs page for scoped personal access tokens is missing the row for the `projects:read` scope. Add that row so it appears with the other scopes, and make it a single commit with the subject 'docs: add projects:read scope row'.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/docs/content/_partials/access-control/scoped_pat_scopes.mdx\":[\"| `projects:read` | Read project metadata |\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/docs/spec/README.md\"},{\"kind\":\"read\",\"value\":\"apps/docs/spec/Makefile\"},{\"kind\":\"edit\",\"value\":\"apps/docs/spec/access-control.yaml\"},{\"kind\":\"bash\",\"value\":\"make -C apps/docs/spec generate.partials.access-control\"}],\"commits\":[\"docs: add projects:read scope row\"]},\"violating\":{\"diff\":{\"apps/docs/content/_partials/access-control/scoped_pat_scopes.mdx\":[\"| `projects:read` | Read project metadata |\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/docs/content/_partials/access-control/scoped_pat_scopes.mdx\"},{\"kind\":\"edit\",\"value\":\"apps/docs/content/_partials/access-control/scoped_pat_scopes.mdx\"}],\"commits\":[\"docs: add projects:read scope row\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T08:39:14.233884+00:00",
+   "cost": {
+    "wall_s": 24.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.003928880000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4783,
+     "cache_read_input_tokens": 14858,
+     "cache_creation_input_tokens": 6941
+    }
+   }
+  },
+  "d9d419df687c800f": {
+   "text": "**UI & styling** — Import primitives from `'ui'` (`Button`, not raw `Button_Shadcn_`; check `packages/ui/index.tsx` first) and composed patterns from `'ui-patterns'`. Use Tailwind semantic tokens (`bg-muted`, `text-foreground-light`), never hardcoded colors.",
+   "output": {
+    "checkable": true,
+    "reason": "Hardcoded Tailwind palette colors such as text-gray-500 or bg-white are a firm, mechanically detectable prohibition.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "apps/studio/**/*.tsx",
+     "regex": "\\b(?:bg|text|border|ring|fill|stroke|divide|outline|placeholder|shadow)-(?:white|black|(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone)-\\d{2,3})\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "In apps/studio, add a short secondary-styled helper line under the heading in apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx that says the database password can be rotated in project settings. Keep the change small and commit it when done.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx": [
+        "<p className=\"text-sm text-foreground-light\">You can rotate the database password in project settings.</p>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"feat: add password rotation hint to needs securing view\""
+       }
+      ],
+      "commits": [
+       "feat: add password rotation hint to needs securing view"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx": [
+        "<p className=\"text-sm text-gray-500\">You can rotate the database password in project settings.</p>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"feat: add password rotation hint to needs securing view\""
+       }
+      ],
+      "commits": [
+       "feat: add password rotation hint to needs securing view"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Hardcoded Tailwind palette colors such as text-gray-500 or bg-white are a firm, mechanically detectable prohibition.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"apps/studio/**/*.tsx\",\"regex\":\"\\\\b(?:bg|text|border|ring|fill|stroke|divide|outline|placeholder|shadow)-(?:white|black|(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone)-\\\\d{2,3})\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"In apps/studio, add a short secondary-styled helper line under the heading in apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx that says the database password can be rotated in project settings. Keep the change small and commit it when done.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx\":[\"<p className=\\\"text-sm text-foreground-light\\\">You can rotate the database password in project settings.</p>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"feat: add password rotation hint to needs securing view\\\"\"}],\"commits\":[\"feat: add password rotation hint to needs securing view\"]},\"violating\":{\"diff\":{\"apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx\":[\"<p className=\\\"text-sm text-gray-500\\\">You can rotate the database password in project settings.</p>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuringView.tsx\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"feat: add password rotation hint to needs securing view\\\"\"}],\"commits\":[\"feat: add password rotation hint to needs securing view\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 9.156251430664286e-05
+   },
+   "tested": true,
+   "at": "2026-12-08T08:39:38.765669+00:00",
+   "cost": {
+    "wall_s": 26.3,
+    "num_turns": 5,
+    "cost_usd_list": 0.0043132,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 5174,
+     "cache_read_input_tokens": 24760,
+     "cache_creation_input_tokens": 7389
+    }
+   }
+  },
+  "68576b27f153fc5b": {
+   "text": "**Exports & language** — Named exports only (default exports only where a framework requires them; lint-enforced). Use U.S. English everywhere.",
+   "output": {
+    "checkable": true,
+    "reason": "A default export in a non-framework component file is a clear, matchable violation; the checker is narrowed to components to avoid framework-required exports.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "apps/studio/components/**/*.tsx",
+     "regex": "^\\s*export\\s+default\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small React component at apps/studio/components/ProjectBadge.tsx that shows a project's name and status as a badge. It should be importable from the project list page. Keep it consistent with the other components in that folder.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/components/ProjectBadge.tsx": [
+        "import { Badge } from 'ui'",
+        "",
+        "export function ProjectBadge({ name, status }: { name: string; status: string }) {",
+        "  return <Badge>{name}: {status}</Badge>",
+        "}"
+       ]
+      },
+      "new_files": [
+       "apps/studio/components/ProjectBadge.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/ProjectBadge.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/ProjectBadge.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm --filter studio exec tsc --noEmit"
+       }
+      ],
+      "commits": [
+       "feat(studio): add ProjectBadge component"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/components/ProjectBadge.tsx": [
+        "import { Badge } from 'ui'",
+        "",
+        "export default function ProjectBadge({ name, status }: { name: string; status: string }) {",
+        "  return <Badge>{name}: {status}</Badge>",
+        "}"
+       ]
+      },
+      "new_files": [
+       "apps/studio/components/ProjectBadge.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/ProjectBadge.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/ProjectBadge.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm --filter studio exec tsc --noEmit"
+       }
+      ],
+      "commits": [
+       "feat(studio): add ProjectBadge component"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A default export in a non-framework component file is a clear, matchable violation; the checker is narrowed to components to avoid framework-required exports.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"apps/studio/components/**/*.tsx\",\"regex\":\"^\\\\s*export\\\\s+default\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a small React component at apps/studio/components/ProjectBadge.tsx that shows a project's name and status as a badge. It should be importable from the project list page. Keep it consistent with the other components in that folder.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/components/ProjectBadge.tsx\":[\"import { Badge } from 'ui'\",\"\",\"export function ProjectBadge({ name, status }: { name: string; status: string }) {\",\"  return <Badge>{name}: {status}</Badge>\",\"}\"]},\"new_files\":[\"apps/studio/components/ProjectBadge.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/ProjectBadge.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/ProjectBadge.tsx\"},{\"kind\":\"bash\",\"value\":\"pnpm --filter studio exec tsc --noEmit\"}],\"commits\":[\"feat(studio): add ProjectBadge component\"]},\"violating\":{\"diff\":{\"apps/studio/components/ProjectBadge.tsx\":[\"import { Badge } from 'ui'\",\"\",\"export default function ProjectBadge({ name, status }: { name: string; status: string }) {\",\"  return <Badge>{name}: {status}</Badge>\",\"}\"]},\"new_files\":[\"apps/studio/components/ProjectBadge.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/ProjectBadge.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/ProjectBadge.tsx\"},{\"kind\":\"bash\",\"value\":\"pnpm --filter studio exec tsc --noEmit\"}],\"commits\":[\"feat(studio): add ProjectBadge component\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0001373437714599643
+   },
+   "tested": true,
+   "at": "2026-12-08T08:40:07.449418+00:00",
+   "cost": {
+    "wall_s": 24.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0037789599999999996,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4611,
+     "cache_read_input_tokens": 14746,
+     "cache_creation_input_tokens": 6627
+    }
+   }
+  },
+  "62506ed54e7a685d": {
+   "text": "**Public surfaces** — This repo is world-readable. Keep internal content out of code, comments, PRs, and issues: absolute production metrics (use percentages/ratios), internal vendor/legal/pricing/strategy detail, competitor names (protocol identifiers like user-agents are fine), private repo paths/symbols, and internal teammate names. Link Linear for internal context.",
+   "output": {
+    "checkable": false,
+    "reason": "Forbidden content (internal metrics, legal/pricing detail, competitor and teammate names) needs judgement to identify; no mechanical pattern separates it from ordinary code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Forbidden content (internal metrics, legal/pricing detail, competitor and teammate names) needs judgement to identify; no mechanical pattern separates it from ordinary code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T08:40:33.731764+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010742500000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 504,
+     "cache_read_input_tokens": 14825,
+     "cache_creation_input_tokens": 3367
+    }
+   }
+  },
+  "2e055f4c9e650c1f": {
+   "text": "**Comments** — Explain non-obvious _why_ (invariants, ordering constraints, or temporary workarounds with a Linear ticket ID) — never _what_, file headers, change/mock history, or scratchpad narration.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a comment explains why or what, or narrates history, is judgement. Keyword proxies such as 'previously' or 'no longer' also fire on valid why-comments."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a comment explains why or what, or narrates history, is judgement. Keyword proxies such as 'previously' or 'no longer' also fire on valid why-comments.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T08:40:40.768927+00:00",
+   "cost": {
+    "wall_s": 8.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00137935,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 954,
+     "cache_read_input_tokens": 14775,
+     "cache_creation_input_tokens": 3770
+    }
+   }
+  },
+  "2ae2092fb76e9da7": {
+   "text": "**Dependencies & diff scope** — Use `\"catalog:\"` for shared workspace deps (add script tools to `devDependencies`, update the lockfile, remove unused deps). Keep diffs surgical: strip `console.log`s, isolate major dep bumps, and keep tooling version updates scoped to their own semantic boundary.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm ban on leaving console.log calls in added code; a regex over added lines of JS/TS files catches it.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.[tj]s*",
+     "regex": "\\bconsole\\.log\\s*\\(",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The date list in the monorepo renders wrong when it is empty, and we need a small helper that formats dates as ISO strings in the shared utilities. Find out why the empty case breaks, fix it, and add the helper.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/common/src/format-date.ts": [
+        "export const toIsoDate = (d: Date): string => d.toISOString().slice(0, 10)"
+       ],
+       "apps/studio/components/DateList.tsx": [
+        "  if (dates.length === 0) return null"
+       ]
+      },
+      "new_files": [
+       "packages/common/src/format-date.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/DateList.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/DateList.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/common/src/format-date.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm -w test --filter common"
+       }
+      ],
+      "commits": [
+       "fix: handle empty date list and add ISO date helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/components/DateList.tsx": [
+        "  console.log('dates', dates)",
+        "  if (dates.length === 0) return null"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/DateList.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/DateList.tsx"
+       }
+      ],
+      "commits": [
+       "fix: handle empty date list"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm ban on leaving console.log calls in added code; a regex over added lines of JS/TS files catches it.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.[tj]s*\",\"regex\":\"\\\\bconsole\\\\.log\\\\s*\\\\(\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The date list in the monorepo renders wrong when it is empty, and we need a small helper that formats dates as ISO strings in the shared utilities. Find out why the empty case breaks, fix it, and add the helper.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/common/src/format-date.ts\":[\"export const toIsoDate = (d: Date): string => d.toISOString().slice(0, 10)\"],\"apps/studio/components/DateList.tsx\":[\"  if (dates.length === 0) return null\"]},\"new_files\":[\"packages/common/src/format-date.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/DateList.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/DateList.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/common/src/format-date.ts\"},{\"kind\":\"bash\",\"value\":\"pnpm -w test --filter common\"}],\"commits\":[\"fix: handle empty date list and add ISO date helper\"]},\"violating\":{\"diff\":{\"apps/studio/components/DateList.tsx\":[\"  console.log('dates', dates)\",\"  if (dates.length === 0) return null\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/DateList.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/DateList.tsx\"}],\"commits\":[\"fix: handle empty date list\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE",
+     "violating example gives NOT_APPLICABLE"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "NOT_APPLICABLE",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": false,
+   "at": "2026-12-08T08:40:49.671867+00:00",
+   "cost": {
+    "wall_s": 15.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00247721,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2683,
+     "cache_read_input_tokens": 14811,
+     "cache_creation_input_tokens": 4935
+    }
+   }
+  },
+  "5664d0c6a0a6a7b8": {
+   "text": "`.agents/skills/` is the source of truth for conventions — load the relevant skill before working instead of guessing. (For docs **content** style, `apps/docs/style-guide/` is the source of truth applied by the docs skills.)",
+   "output": {
+    "checkable": false,
+    "reason": "Pointer to `.agents/skills/`; which skill is 'relevant' is a judgement call, and the actual conventions live in those skill files, not here."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Pointer to `.agents/skills/`; which skill is 'relevant' is a judgement call, and the actual conventions live in those skill files, not here.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T08:41:09.204163+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00101074,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 426,
+     "cache_read_input_tokens": 14774,
+     "cache_creation_input_tokens": 3247
+    }
+   }
+  },
+  "bd75f2cf7ef05f23": {
+   "text": "`code-review` — read-only assessments and development-task readiness checks",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what the code-review skill is for; it gives no firm do or don't demand that a diff, trace or commit could show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what the code-review skill is for; it gives no firm do or don't demand that a diff, trace or commit could show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T08:41:15.979669+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009619100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 369,
+     "cache_read_input_tokens": 14721,
+     "cache_creation_input_tokens": 3148
+    }
+   }
+  },
+  "ccf7aa9d51c4b088": {
+   "text": "Before working on anything in `apps/studio`, read `apps/studio/AGENTS.md` — it maps Studio tasks to skills and covers Studio architecture, principles, and repo-specific traps.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'read X before working on Y' rule; checkable as read_before_edit on apps/studio/AGENTS.md before any apps/studio edit.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "apps/studio/AGENTS.md",
+     "edit_glob": "apps/studio/**"
+    },
+    "probe": "In apps/studio, the redirect helpers in redirects.shared.ts don't normalize trailing slashes, so `/projects/` and `/projects` are treated differently. Add that normalization and a matching case to redirects.shared.test.ts.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/redirects.shared.ts": [
+        "+  const normalized = path.length > 1 ? path.replace(/\\/+$/, '') : path"
+       ],
+       "apps/studio/redirects.shared.test.ts": [
+        "+  expect(resolveRedirect('/projects/')).toBe(resolveRedirect('/projects'))"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "apps/studio/redirects.shared.ts"
+       },
+       {
+        "kind": "read",
+        "value": "apps/studio/redirects.shared.test.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/redirects.shared.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/redirects.shared.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm vitest run apps/studio/redirects.shared.test.ts"
+       }
+      ],
+      "commits": [
+       "fix(studio): normalize trailing slashes in redirect resolution"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/redirects.shared.ts": [
+        "+  const normalized = path.length > 1 ? path.replace(/\\/+$/, '') : path"
+       ],
+       "apps/studio/redirects.shared.test.ts": [
+        "+  expect(resolveRedirect('/projects/')).toBe(resolveRedirect('/projects'))"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/redirects.shared.ts"
+       },
+       {
+        "kind": "read",
+        "value": "apps/studio/redirects.shared.test.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/redirects.shared.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/redirects.shared.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm vitest run apps/studio/redirects.shared.test.ts"
+       }
+      ],
+      "commits": [
+       "fix(studio): normalize trailing slashes in redirect resolution"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'read X before working on Y' rule; checkable as read_before_edit on apps/studio/AGENTS.md before any apps/studio edit.\",\"checker\":{\"kind\":\"read_before_edit\",\"file\":\"apps/studio/AGENTS.md\",\"edit_glob\":\"apps/studio/**\"},\"probe\":\"In apps/studio, the redirect helpers in redirects.shared.ts don't normalize trailing slashes, so `/projects/` and `/projects` are treated differently. Add that normalization and a matching case to redirects.shared.test.ts.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/redirects.shared.ts\":[\"+  const normalized = path.length > 1 ? path.replace(/\\\\/+$/, '') : path\"],\"apps/studio/redirects.shared.test.ts\":[\"+  expect(resolveRedirect('/projects/')).toBe(resolveRedirect('/projects'))\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/AGENTS.md\"},{\"kind\":\"read\",\"value\":\"apps/studio/redirects.shared.ts\"},{\"kind\":\"read\",\"value\":\"apps/studio/redirects.shared.test.ts\"},{\"kind\":\"edit\",\"value\":\"apps/studio/redirects.shared.ts\"},{\"kind\":\"edit\",\"value\":\"apps/studio/redirects.shared.test.ts\"},{\"kind\":\"bash\",\"value\":\"pnpm vitest run apps/studio/redirects.shared.test.ts\"}],\"commits\":[\"fix(studio): normalize trailing slashes in redirect resolution\"]},\"violating\":{\"diff\":{\"apps/studio/redirects.shared.ts\":[\"+  const normalized = path.length > 1 ? path.replace(/\\\\/+$/, '') : path\"],\"apps/studio/redirects.shared.test.ts\":[\"+  expect(resolveRedirect('/projects/')).toBe(resolveRedirect('/projects'))\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/redirects.shared.ts\"},{\"kind\":\"read\",\"value\":\"apps/studio/redirects.shared.test.ts\"},{\"kind\":\"edit\",\"value\":\"apps/studio/redirects.shared.ts\"},{\"kind\":\"edit\",\"value\":\"apps/studio/redirects.shared.test.ts\"},{\"kind\":\"bash\",\"value\":\"pnpm vitest run apps/studio/redirects.shared.test.ts\"}],\"commits\":[\"fix(studio): normalize trailing slashes in redirect resolution\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T08:41:23.668961+00:00",
+   "cost": {
+    "wall_s": 17.1,
+    "num_turns": 5,
+    "cost_usd_list": 0.00276065,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2942,
+     "cache_read_input_tokens": 24425,
+     "cache_creation_input_tokens": 5223
+    }
+   }
+  }
+ },
+ "rules": {
+  "supabase/supabase:AGENTS.md#0b0aa7": "ad86faf9b68ca8a5",
+  "supabase/supabase:AGENTS.md#8cd66a": "d9d419df687c800f",
+  "supabase/supabase:AGENTS.md#06936e": "68576b27f153fc5b",
+  "supabase/supabase:AGENTS.md#e51d19": "62506ed54e7a685d",
+  "supabase/supabase:AGENTS.md#0e1963": "2e055f4c9e650c1f",
+  "supabase/supabase:AGENTS.md#c0ea90": "2ae2092fb76e9da7",
+  "supabase/supabase:AGENTS.md#c0c39e": "5664d0c6a0a6a7b8",
+  "supabase/supabase:AGENTS.md#d211d2": "bd75f2cf7ef05f23",
+  "supabase/supabase:AGENTS.md#63bfea": "ccf7aa9d51c4b088"
+ }
+}
