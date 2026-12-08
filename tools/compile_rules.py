@@ -127,11 +127,13 @@ def main(argv=None):
                     help="tune only: every C-labelled rule plus this many others (seeded); scored with re-weighting")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--out", default="", help="output folder (prompt development: compiled/iter/<prompt hash>)")
+    ap.add_argument("--prompt", default="", help="compile with this saved prompt version instead of compiled/PROMPT.md")
     a = ap.parse_args(argv)
-    ph, sh = sha256(PROMPT), sha256(SCHEMA)
+    prompt_file = pathlib.Path(a.prompt).resolve() if a.prompt else PROMPT
+    ph, sh = sha256(prompt_file), sha256(SCHEMA)
     out_dir = (pathlib.Path(a.out) if a.out else OUT).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
-    template, schema = PROMPT.read_text(encoding="utf-8"), json.dumps(json.loads(SCHEMA.read_text(encoding="utf-8")))
+    template, schema = prompt_file.read_text(encoding="utf-8"), json.dumps(json.loads(SCHEMA.read_text(encoding="utf-8")))
     todo = rules_for(a.set)
     if a.sample:
         uniq = {}
