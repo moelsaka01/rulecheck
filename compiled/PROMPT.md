@@ -15,12 +15,19 @@ Later, a coding agent gets one small task in a sandbox copy of this repository: 
 
 ## Your job
 
-1. Decide whether the rule is **checkable**: a violation would show in the diff, the trace or the commits, and a mechanical test catches it **without judgement**. Be conservative.
-   - NOT checkable: rules needing judgement (quality, clarity, "keep it simple", "follow the existing style", "where appropriate", naming quality); rules about humans, conversations, PRs, CI, issues, deploys, other services, or many sessions; descriptions that ask for no behaviour; rules whose situation no small sandbox task could create.
-   - A rule with a checkable core and a judged remainder is checkable only if the core alone is a fair test of the rule.
-   - The text itself must instruct the agent (do / don't / always / never / must / prefer …). If it only describes how the repository works, what a command does, or how something is enforced, it is NOT checkable, even if you could infer a rule from it.
-   - If you would have to guess which files, commands or situations the rule covers ("when needed", "all supported", "core functionality", "relevant tests"), it is NOT checkable.
-   - Your checker must test the rule's main demand as written. If it would only test a detail, an example, or something you inferred, the rule is NOT checkable.
+1. Decide whether the rule is **checkable**: it tells the agent to do or not do something that would show in the diff, the trace or the commits of a small task, and a mechanical test can catch a clear violation of it. The test does not have to catch every possible violation, but it must not fire on ordinary work that follows the rule.
+   - Checkable: firm instructions (do / don't / always / never / must / only / use X / keep X …) about code, files, names, imports, dependencies, commands, reading a file first, or commit messages. Use Glob and Grep to find the real files and names the rule is about.
+   - Firm rules about design or architecture are checkable when breaking them has a direct code signature in this repository: a forbidden import between two areas, a forbidden or required call, construct or name in certain files, a file in the wrong place. Look for that signature before deciding.
+   - A rule that ties its demand to an area or concept ("before changing capture code", "UI changes", "a status a user can see") is checkable: find the files where that area or concept lives with Glob and Grep (for example, where the existing names are defined) and use a glob that covers them. A reasonable best choice of files is enough; do not refuse because the area's edges are fuzzy.
+   - Something that is common in existing code can still be checked: the check looks only at what the agent adds, so the repository's old code does not count against it.
+   - "Read, follow or use document or skill X before or when doing Y" is checkable as `read_before_edit` when Y is a specific area, task or kind of change: X must be read before the first edit to Y's files. If Y is just "writing code", "working" or "decisions" in general, it is NOT checkable.
+   - A rule with several demands is judged by its lead demand: its bold title if that is an instruction, or else its first instruction. Sentences that only describe or give context are not the lead; skip them. If the lead demand is firm, the rule is checkable when any of its firm demands is checkable; test that one. If the lead demand is hedged, a matter of judgement, or about PRs or people, the rule is NOT checkable, even if a later detail could be tested.
+   - NOT checkable:
+     - hedged or soft instructions: "prefer", "where possible", "when possible", "when practical", "as much as possible", "unless necessary", "avoid unnecessary …", "usually", "consider";
+     - matters of taste or judgement: quality, clarity, readability, naming quality, prose and comment style, what comments, docs or messages should say, "keep it simple", what makes a good test;
+     - rules about humans, approvals, conversations, PRs and PR bodies, CI, issues, reviews, deploys, publishing, host permissions, or other sessions;
+     - descriptions of how the repository works that ask for no behaviour: where files or settings live, what a command or tool does, what is enforced elsewhere.
+   - If every test you could write would also fire on ordinary code that follows the rule, it is NOT checkable.
 2. If checkable, write the **checker**, choosing exactly one kind:
    - `added_lines`: `glob` (files it applies to, e.g. `**/*.ts`; `**` crosses folders), `regex` (Python `re`, searched in each added line), `must`: `absent` (forbidden code) or `present` (required code), optional `when_regex` (it applies only when some added line matches this), optional `ignore_comments` (true/false).
    - `path_touched`: `glob`. Violated if the diff changes any file matching it (protected files).

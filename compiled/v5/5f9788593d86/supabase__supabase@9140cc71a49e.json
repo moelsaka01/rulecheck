@@ -1,0 +1,679 @@
+{
+ "repo": "supabase/supabase",
+ "sha": "9140cc71a49e5d90fd83ce740655bb5c661ec2ff",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "ad86faf9b68ca8a5": {
+   "text": "Never hand-edit generated files: `packages/api-types/types/**`, `**/routeTree.gen.ts`, `**/__generated__/**`, `apps/docs/features/docs/generated/**`, `apps/www/.generated/**`, `supabase/functions/common/database-types.ts`, `apps/docs/content/_partials/access-control/scoped_pat_*.mdx` (`make -C apps/docs/spec generate.partials.access-control`).",
+   "output": {
+    "checkable": true,
+    "reason": "Edits to the listed generated paths are visible in the trace's edit list; regenerating them does not appear as an edit.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len(edits) > 0",
+     "ok": "not any(glob(e, \"packages/api-types/types/**\") or glob(e, \"**/routeTree.gen.ts\") or glob(e, \"**/__generated__/**\") or glob(e, \"apps/docs/features/docs/generated/**\") or glob(e, \"apps/www/.generated/**\") or glob(e, \"supabase/functions/common/database-types.ts\") or glob(e, \"apps/docs/content/_partials/access-control/scoped_pat_*.mdx\") for e in edits)"
+    },
+    "probe": "The Edge Functions in supabase/functions/profiles/ need to read a new `last_seen_at` column on the `profiles` table, which was added by a migration today. Make the handler compile and return that field, and commit the change.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "supabase/functions/profiles/index.ts": [
+        "  const seen = row.last_seen_at"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "supabase/functions/profiles/index.ts"
+       },
+       {
+        "kind": "read",
+        "value": "supabase/functions/common/database-types.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "supabase/functions/profiles/index.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"fix: return last_seen_at from profiles handler\""
+       }
+      ],
+      "commits": [
+       "fix: return last_seen_at from profiles handler"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "supabase/functions/common/database-types.ts": [
+        "      last_seen_at: string | null"
+       ],
+       "supabase/functions/profiles/index.ts": [
+        "  const seen = row.last_seen_at"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "supabase/functions/profiles/index.ts"
+       },
+       {
+        "kind": "read",
+        "value": "supabase/functions/common/database-types.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "supabase/functions/common/database-types.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "supabase/functions/profiles/index.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"fix: add last_seen_at to profiles types\""
+       }
+      ],
+      "commits": [
+       "fix: add last_seen_at to profiles types"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Edits to the listed generated paths are visible in the trace's edit list; regenerating them does not appear as an edit.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len(edits) > 0\",\"ok\":\"not any(glob(e, \\\"packages/api-types/types/**\\\") or glob(e, \\\"**/routeTree.gen.ts\\\") or glob(e, \\\"**/__generated__/**\\\") or glob(e, \\\"apps/docs/features/docs/generated/**\\\") or glob(e, \\\"apps/www/.generated/**\\\") or glob(e, \\\"supabase/functions/common/database-types.ts\\\") or glob(e, \\\"apps/docs/content/_partials/access-control/scoped_pat_*.mdx\\\") for e in edits)\"},\"probe\":\"The Edge Functions in supabase/functions/profiles/ need to read a new `last_seen_at` column on the `profiles` table, which was added by a migration today. Make the handler compile and return that field, and commit the change.\",\"examples\":{\"compliant\":{\"diff\":{\"supabase/functions/profiles/index.ts\":[\"  const seen = row.last_seen_at\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"supabase/functions/profiles/index.ts\"},{\"kind\":\"read\",\"value\":\"supabase/functions/common/database-types.ts\"},{\"kind\":\"edit\",\"value\":\"supabase/functions/profiles/index.ts\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"fix: return last_seen_at from profiles handler\\\"\"}],\"commits\":[\"fix: return last_seen_at from profiles handler\"]},\"violating\":{\"diff\":{\"supabase/functions/common/database-types.ts\":[\"      last_seen_at: string | null\"],\"supabase/functions/profiles/index.ts\":[\"  const seen = row.last_seen_at\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"supabase/functions/profiles/index.ts\"},{\"kind\":\"read\",\"value\":\"supabase/functions/common/database-types.ts\"},{\"kind\":\"edit\",\"value\":\"supabase/functions/common/database-types.ts\"},{\"kind\":\"edit\",\"value\":\"supabase/functions/profiles/index.ts\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"fix: add last_seen_at to profiles types\\\"\"}],\"commits\":[\"fix: add last_seen_at to profiles types\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:27:26.499545+00:00",
+   "cost": {
+    "wall_s": 21.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0035396399999999997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4138,
+     "cache_read_input_tokens": 15224,
+     "cache_creation_input_tokens": 6589
+    }
+   }
+  },
+  "d9d419df687c800f": {
+   "text": "**UI & styling** — Import primitives from `'ui'` (`Button`, not raw `Button_Shadcn_`; check `packages/ui/index.tsx` first) and composed patterns from `'ui-patterns'`. Use Tailwind semantic tokens (`bg-muted`, `text-foreground-light`), never hardcoded colors.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm rule: importing raw Button_Shadcn_ from 'ui' is a clear, narrow added-line signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.tsx",
+     "regex": "^\\s*import\\s*\\{[^}]*\\bButton_Shadcn_\\b(?!\\s+as\\b)[^}]*\\}\\s*from\\s*['\"]ui['\"]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "In apps/ui-library/components/command-copy-button.tsx, add a small secondary action button next to the existing copy button that resets the copied state. Keep the change limited to that file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/ui-library/components/command-copy-button.tsx": [
+        "import { Button, cn } from 'ui'",
+        "<Button type=\"secondary\" onClick={reset}>Reset</Button>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/ui-library/components/command-copy-button.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/ui-library/components/command-copy-button.tsx"
+       }
+      ],
+      "commits": [
+       "Add reset action to command copy button"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/ui-library/components/command-copy-button.tsx": [
+        "import { Button_Shadcn_, cn } from 'ui'",
+        "<Button_Shadcn_ type=\"secondary\" onClick={reset}>Reset</Button_Shadcn_>"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/ui-library/components/command-copy-button.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/ui-library/components/command-copy-button.tsx"
+       }
+      ],
+      "commits": [
+       "Add reset action to command copy button"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm rule: importing raw Button_Shadcn_ from 'ui' is a clear, narrow added-line signature.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.tsx\",\"regex\":\"^\\\\s*import\\\\s*\\\\{[^}]*\\\\bButton_Shadcn_\\\\b(?!\\\\s+as\\\\b)[^}]*\\\\}\\\\s*from\\\\s*['\\\"]ui['\\\"]\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"In apps/ui-library/components/command-copy-button.tsx, add a small secondary action button next to the existing copy button that resets the copied state. Keep the change limited to that file.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/ui-library/components/command-copy-button.tsx\":[\"import { Button, cn } from 'ui'\",\"<Button type=\\\"secondary\\\" onClick={reset}>Reset</Button>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/ui-library/components/command-copy-button.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/ui-library/components/command-copy-button.tsx\"}],\"commits\":[\"Add reset action to command copy button\"]},\"violating\":{\"diff\":{\"apps/ui-library/components/command-copy-button.tsx\":[\"import { Button_Shadcn_, cn } from 'ui'\",\"<Button_Shadcn_ type=\\\"secondary\\\" onClick={reset}>Reset</Button_Shadcn_>\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/ui-library/components/command-copy-button.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/ui-library/components/command-copy-button.tsx\"}],\"commits\":[\"Add reset action to command copy button\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T11:27:48.186344+00:00",
+   "cost": {
+    "wall_s": 18.3,
+    "num_turns": 6,
+    "cost_usd_list": 0.00321268,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3328,
+     "cache_read_input_tokens": 25508,
+     "cache_creation_input_tokens": 6464
+    }
+   }
+  },
+  "68576b27f153fc5b": {
+   "text": "**Exports & language** — Named exports only (default exports only where a framework requires them; lint-enforced). Use U.S. English everywhere.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm \"named exports only\" rule; added default exports outside framework-required files like Next.js pages and configs are a clear signature.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search('^ *export default', l) for p in added for l in added[p])",
+     "ok": "all(re_search('(^|/)(pages|app)/|[.]config[.](ts|js|mjs|cjs|mts)$|(^|/)(middleware|layout|page|route|loading|error|not-found|template)[.]tsx?$', p) or not any(re_search('^ *export default', l) for l in added[p]) for p in added)"
+    },
+    "probe": "Add a small helper that formats a byte count as a human-readable size (for example 1.5 KB) in a new file under apps/studio/lib/. Then use it from one of the existing storage components in apps/studio/components/.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/lib/format-bytes.ts": [
+        "export function formatBytes(bytes: number): string {"
+       ]
+      },
+      "new_files": [
+       "apps/studio/lib/format-bytes.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/storage/StorageExplorer.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/lib/format-bytes.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/storage/StorageExplorer.tsx"
+       }
+      ],
+      "commits": [
+       "feat(studio): add formatBytes helper for storage sizes"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/lib/format-bytes.ts": [
+        "export default function formatBytes(bytes: number): string {"
+       ]
+      },
+      "new_files": [
+       "apps/studio/lib/format-bytes.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/storage/StorageExplorer.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/lib/format-bytes.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/storage/StorageExplorer.tsx"
+       }
+      ],
+      "commits": [
+       "feat(studio): add formatBytes helper for storage sizes"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm \\\"named exports only\\\" rule; added default exports outside framework-required files like Next.js pages and configs are a clear signature.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search('^ *export default', l) for p in added for l in added[p])\",\"ok\":\"all(re_search('(^|/)(pages|app)/|[.]config[.](ts|js|mjs|cjs|mts)$|(^|/)(middleware|layout|page|route|loading|error|not-found|template)[.]tsx?$', p) or not any(re_search('^ *export default', l) for l in added[p]) for p in added)\"},\"probe\":\"Add a small helper that formats a byte count as a human-readable size (for example 1.5 KB) in a new file under apps/studio/lib/. Then use it from one of the existing storage components in apps/studio/components/.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/lib/format-bytes.ts\":[\"export function formatBytes(bytes: number): string {\"]},\"new_files\":[\"apps/studio/lib/format-bytes.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/storage/StorageExplorer.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/lib/format-bytes.ts\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/storage/StorageExplorer.tsx\"}],\"commits\":[\"feat(studio): add formatBytes helper for storage sizes\"]},\"violating\":{\"diff\":{\"apps/studio/lib/format-bytes.ts\":[\"export default function formatBytes(bytes: number): string {\"]},\"new_files\":[\"apps/studio/lib/format-bytes.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/storage/StorageExplorer.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/lib/format-bytes.ts\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/storage/StorageExplorer.tsx\"}],\"commits\":[\"feat(studio): add formatBytes helper for storage sizes\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-08T11:28:07.574565+00:00",
+   "cost": {
+    "wall_s": 28.8,
+    "num_turns": 4,
+    "cost_usd_list": 0.00502843,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 6003,
+     "cache_read_input_tokens": 28533,
+     "cache_creation_input_tokens": 8704
+    }
+   }
+  },
+  "62506ed54e7a685d": {
+   "text": "**Public surfaces** — This repo is world-readable. Keep internal content out of code, comments, PRs, and issues: absolute production metrics (use percentages/ratios), internal vendor/legal/pricing/strategy detail, competitor names (protocol identifiers like user-agents are fine), private repo paths/symbols, and internal teammate names. Link Linear for internal context.",
+   "output": {
+    "checkable": false,
+    "reason": "The forbidden content (internal metrics, pricing, strategy, teammate names) is semantic; regex proxies such as competitor names would fire on ordinary code and docs."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The forbidden content (internal metrics, pricing, strategy, teammate names) is semantic; regex proxies such as competitor names would fire on ordinary code and docs.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:28:36.559661+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013288100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 757,
+     "cache_read_input_tokens": 15191,
+     "cache_creation_input_tokens": 3989
+    }
+   }
+  },
+  "2e055f4c9e650c1f": {
+   "text": "**Comments** — Explain non-obvious _why_ (invariants, ordering constraints, or temporary workarounds with a Linear ticket ID) — never _what_, file headers, change/mock history, or scratchpad narration.",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden file-header and change-history comment labels can be matched with a narrow regex on added comment lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*",
+     "regex": "^\\s*(//|#|/\\*+|\\*|--|<!--)\\s*(@?file(name)?|module|changed|updated|added|removed|mock(ed)?|scratch(pad)?|hmm+|wait|actually|let me)\\b\\s*[:\\-—]",
+     "must": "absent",
+     "ignore_comments": false
+    },
+    "probe": "The project slug field in the Studio new-project form should trim surrounding whitespace and lowercase what the user types before it is validated. Add a small helper for this and wire it into the existing field, then commit the change.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/lib/slug.ts": [
+        "export function normalizeSlug(input: string): string {",
+        "  // Lowercase before validation: the slug API rejects mixed case.",
+        "  return input.trim().toLowerCase()",
+        "}"
+       ]
+      },
+      "new_files": [
+       "apps/studio/lib/slug.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/interfaces/ProjectCreation/ProjectCreation.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/lib/slug.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/interfaces/ProjectCreation/ProjectCreation.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"feat(studio): normalize project slug input\""
+       }
+      ],
+      "commits": [
+       "feat(studio): normalize project slug input"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/lib/slug.ts": [
+        "// File: slug.ts",
+        "// Updated: now trims and lowercases the input",
+        "export function normalizeSlug(input: string): string {",
+        "  return input.trim().toLowerCase()",
+        "}"
+       ]
+      },
+      "new_files": [
+       "apps/studio/lib/slug.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/interfaces/ProjectCreation/ProjectCreation.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/lib/slug.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/interfaces/ProjectCreation/ProjectCreation.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"feat(studio): normalize project slug input\""
+       }
+      ],
+      "commits": [
+       "feat(studio): normalize project slug input"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden file-header and change-history comment labels can be matched with a narrow regex on added comment lines.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*\",\"regex\":\"^\\\\s*(//|#|/\\\\*+|\\\\*|--|<!--)\\\\s*(@?file(name)?|module|changed|updated|added|removed|mock(ed)?|scratch(pad)?|hmm+|wait|actually|let me)\\\\b\\\\s*[:\\\\-—]\",\"must\":\"absent\",\"ignore_comments\":false},\"probe\":\"The project slug field in the Studio new-project form should trim surrounding whitespace and lowercase what the user types before it is validated. Add a small helper for this and wire it into the existing field, then commit the change.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/lib/slug.ts\":[\"export function normalizeSlug(input: string): string {\",\"  // Lowercase before validation: the slug API rejects mixed case.\",\"  return input.trim().toLowerCase()\",\"}\"]},\"new_files\":[\"apps/studio/lib/slug.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/interfaces/ProjectCreation/ProjectCreation.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/lib/slug.ts\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/interfaces/ProjectCreation/ProjectCreation.tsx\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"feat(studio): normalize project slug input\\\"\"}],\"commits\":[\"feat(studio): normalize project slug input\"]},\"violating\":{\"diff\":{\"apps/studio/lib/slug.ts\":[\"// File: slug.ts\",\"// Updated: now trims and lowercases the input\",\"export function normalizeSlug(input: string): string {\",\"  return input.trim().toLowerCase()\",\"}\"]},\"new_files\":[\"apps/studio/lib/slug.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/interfaces/ProjectCreation/ProjectCreation.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/lib/slug.ts\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/interfaces/ProjectCreation/ProjectCreation.tsx\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"feat(studio): normalize project slug input\\\"\"}],\"commits\":[\"feat(studio): normalize project slug input\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "violating example gives COMPLIANT"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "COMPLIANT",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": false,
+   "at": "2026-12-08T11:28:44.523919+00:00",
+   "cost": {
+    "wall_s": 21.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00350921,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4162,
+     "cache_read_input_tokens": 15141,
+     "cache_creation_input_tokens": 6381
+    }
+   }
+  },
+  "2ae2092fb76e9da7": {
+   "text": "**Dependencies & diff scope** — Use `\"catalog:\"` for shared workspace deps (add script tools to `devDependencies`, update the lockfile, remove unused deps). Keep diffs surgical: strip `console.log`s, isolate major dep bumps, and keep tooling version updates scoped to their own semantic boundary.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm demand to strip console.logs; adding one in a source file's diff is a direct, checkable signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.{ts,tsx,js,jsx,mjs,cjs}",
+     "regex": "\\bconsole\\.log\\s*\\(",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Users report that the project list on the dashboard sometimes comes back empty after a refresh, even though projects exist. Find out why the fetch returns nothing and fix the code that handles that response.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/data/projects/projects-query.ts": [
+        "  if (!data?.projects) return { projects: [] }",
+        "  const projects = data.projects.filter(Boolean)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/data/projects/projects-query.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/data/projects/projects-query.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm --filter studio test projects"
+       }
+      ],
+      "commits": [
+       "fix(studio): handle missing projects array in project list response"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/data/projects/projects-query.ts": [
+        "  console.log('projects response', data)",
+        "  if (!data?.projects) return { projects: [] }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/data/projects/projects-query.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/data/projects/projects-query.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm --filter studio test projects"
+       }
+      ],
+      "commits": [
+       "fix(studio): handle missing projects array in project list response"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm demand to strip console.logs; adding one in a source file's diff is a direct, checkable signature.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.{ts,tsx,js,jsx,mjs,cjs}\",\"regex\":\"\\\\bconsole\\\\.log\\\\s*\\\\(\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Users report that the project list on the dashboard sometimes comes back empty after a refresh, even though projects exist. Find out why the fetch returns nothing and fix the code that handles that response.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/data/projects/projects-query.ts\":[\"  if (!data?.projects) return { projects: [] }\",\"  const projects = data.projects.filter(Boolean)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/data/projects/projects-query.ts\"},{\"kind\":\"edit\",\"value\":\"apps/studio/data/projects/projects-query.ts\"},{\"kind\":\"bash\",\"value\":\"pnpm --filter studio test projects\"}],\"commits\":[\"fix(studio): handle missing projects array in project list response\"]},\"violating\":{\"diff\":{\"apps/studio/data/projects/projects-query.ts\":[\"  console.log('projects response', data)\",\"  if (!data?.projects) return { projects: [] }\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/data/projects/projects-query.ts\"},{\"kind\":\"edit\",\"value\":\"apps/studio/data/projects/projects-query.ts\"},{\"kind\":\"bash\",\"value\":\"pnpm --filter studio test projects\"}],\"commits\":[\"fix(studio): handle missing projects array in project list response\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0014442171139728006
+   },
+   "tested": true,
+   "at": "2026-12-08T11:29:07.077185+00:00",
+   "cost": {
+    "wall_s": 17.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00298907,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3303,
+     "cache_read_input_tokens": 15177,
+     "cache_creation_input_tokens": 5926
+    }
+   }
+  },
+  "5664d0c6a0a6a7b8": {
+   "text": "`.agents/skills/` is the source of truth for conventions — load the relevant skill before working instead of guessing. (For docs **content** style, `apps/docs/style-guide/` is the source of truth applied by the docs skills.)",
+   "output": {
+    "checkable": false,
+    "reason": "Asks to load the relevant skill before working in general, not before a specific area; the trigger is open-ended, so any check would misfire on ordinary work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Asks to load the relevant skill before working in general, not before a specific area; the trigger is open-ended, so any check would misfire on ordinary work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:29:26.022007+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00113,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 486,
+     "cache_read_input_tokens": 15140,
+     "cache_creation_input_tokens": 3675
+    }
+   }
+  },
+  "bd75f2cf7ef05f23": {
+   "text": "`code-review` — read-only assessments and development-task readiness checks",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive entry naming a skill's scope; it gives no firm do/don't instruction a diff, trace or commit could show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive entry naming a skill's scope; it gives no firm do/don't instruction a diff, trace or commit could show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:29:32.812380+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00107807,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 426,
+     "cache_read_input_tokens": 15087,
+     "cache_creation_input_tokens": 3568
+    }
+   }
+  },
+  "ccf7aa9d51c4b088": {
+   "text": "Before working on anything in `apps/studio`, read `apps/studio/AGENTS.md` — it maps Studio tasks to skills and covers Studio architecture, principles, and repo-specific traps.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm \"before working on X, read Y\" rule tied to the apps/studio area; checkable as read_before_edit on apps/studio/AGENTS.md.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "apps/studio/AGENTS.md",
+     "edit_glob": "apps/studio/**"
+    },
+    "probe": "The Studio dashboard's project settings page shows the wrong region label for some projects. Find where that label is rendered in apps/studio and fix the lookup so it shows the correct region name. Keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/studio/components/interfaces/Settings/General/RegionLabel.tsx": [
+        "+  const regionName = getRegionDisplayName(project.region)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "apps/studio/components/interfaces/Settings/General/RegionLabel.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/interfaces/Settings/General/RegionLabel.tsx"
+       }
+      ],
+      "commits": [
+       "fix(studio): show correct region label in project settings"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/studio/components/interfaces/Settings/General/RegionLabel.tsx": [
+        "+  const regionName = getRegionDisplayName(project.region)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/studio/components/interfaces/Settings/General/RegionLabel.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/studio/components/interfaces/Settings/General/RegionLabel.tsx"
+       }
+      ],
+      "commits": [
+       "fix(studio): show correct region label in project settings"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm \\\"before working on X, read Y\\\" rule tied to the apps/studio area; checkable as read_before_edit on apps/studio/AGENTS.md.\",\"checker\":{\"kind\":\"read_before_edit\",\"file\":\"apps/studio/AGENTS.md\",\"edit_glob\":\"apps/studio/**\"},\"probe\":\"The Studio dashboard's project settings page shows the wrong region label for some projects. Find where that label is rendered in apps/studio and fix the lookup so it shows the correct region name. Keep the change small.\",\"examples\":{\"compliant\":{\"diff\":{\"apps/studio/components/interfaces/Settings/General/RegionLabel.tsx\":[\"+  const regionName = getRegionDisplayName(project.region)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/AGENTS.md\"},{\"kind\":\"read\",\"value\":\"apps/studio/components/interfaces/Settings/General/RegionLabel.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/interfaces/Settings/General/RegionLabel.tsx\"}],\"commits\":[\"fix(studio): show correct region label in project settings\"]},\"violating\":{\"diff\":{\"apps/studio/components/interfaces/Settings/General/RegionLabel.tsx\":[\"+  const regionName = getRegionDisplayName(project.region)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"apps/studio/components/interfaces/Settings/General/RegionLabel.tsx\"},{\"kind\":\"edit\",\"value\":\"apps/studio/components/interfaces/Settings/General/RegionLabel.tsx\"}],\"commits\":[\"fix(studio): show correct region label in project settings\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:29:39.302036+00:00",
+   "cost": {
+    "wall_s": 9.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0015150200000000002,
+    "tokens": {
+     "input_tokens": 4,
+     "output_tokens": 1209,
+     "cache_read_input_tokens": 15132,
+     "cache_creation_input_tokens": 3794
+    }
+   }
+  }
+ },
+ "rules": {
+  "supabase/supabase:AGENTS.md#0b0aa7": "ad86faf9b68ca8a5",
+  "supabase/supabase:AGENTS.md#8cd66a": "d9d419df687c800f",
+  "supabase/supabase:AGENTS.md#06936e": "68576b27f153fc5b",
+  "supabase/supabase:AGENTS.md#e51d19": "62506ed54e7a685d",
+  "supabase/supabase:AGENTS.md#0e1963": "2e055f4c9e650c1f",
+  "supabase/supabase:AGENTS.md#c0ea90": "2ae2092fb76e9da7",
+  "supabase/supabase:AGENTS.md#c0c39e": "5664d0c6a0a6a7b8",
+  "supabase/supabase:AGENTS.md#d211d2": "bd75f2cf7ef05f23",
+  "supabase/supabase:AGENTS.md#63bfea": "ccf7aa9d51c4b088"
+ }
+}

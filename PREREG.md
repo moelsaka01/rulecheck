@@ -349,3 +349,21 @@ It was hashed before being opened, before any matcher touched a gate rule, and b
 item 4). By the author's account it has 162 rows (C 76 / J 48 / NR 26 / U 12), all labelled by the author, blind to
 any matcher output. ChatGPT only corrected the spelling and grammar of the author's notes and changed no labels. Claude
 reads neither the labels nor the rule texts until `compiled-v5` is tagged (Deviation 6, item 3).
+
+### Note, 2026-12-08: compiled v5 frozen (Deviation 6 item 2), before the gate is compiled or its labels opened
+Four versions were compiled on all 179 dev rules (Haiku) and scored against the reviewed standard (Deviation 7):
+
+| version | prompt sha256 (12) | precision | recall |
+|---|---|---|---|
+| v3 (reference) | ecd29a4d4798 | 0.966 | 0.257 |
+| v5.1 | 835d68f97c49 | 0.929 | 0.477 |
+| v5.2 | 3d1a2bde701c | 0.877 | 0.587 |
+| v5.3 | 1d165ee3faa0 | 0.928 | 0.587 |
+| v5.4 | 5f9788593d86 | 0.915 | 0.596 |
+
+By the freeze rule (highest recall among versions with precision ≥ 0.85), **v5.4 is frozen**. No version reached the 0.6
+recall tuning target. `compiled/PROMPT.md` is now v5.4, **sha256
+`5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d`** (schema unchanged, `66217ffb…`); manifest
+`compiled/V5.json`; tag `compiled-v5`. Frozen v3 is kept as `compiled/prompt_versions/PROMPT_v3_ecd29a4d4798.md`. The
+gate scorer (`tools/gate6_score.py`) is committed with the freeze. The gate rules are compiled next, with v5 and v3 once
+each, and scored once.

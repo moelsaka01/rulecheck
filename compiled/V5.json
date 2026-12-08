@@ -1,0 +1,57 @@
+{
+ "name": "compiled v5",
+ "frozen_at": "2026-12-08T11:50:50Z",
+ "rule": "a rule is tested if the compiler says checkable and its checker passes deterministic verification (as v3); only step 1 of the prompt (checkability) changed (PREREG Deviation 6)",
+ "compiler": {
+  "model": "haiku",
+  "prompt": "compiled/PROMPT.md (= prompt_versions/PROMPT_v5.4_5f9788593d86.md)",
+  "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+  "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d"
+ },
+ "reference_v3": {
+  "prompt": "compiled/prompt_versions/PROMPT_v3_ecd29a4d4798.md",
+  "prompt_sha256": "ecd29a4d4798db6c214fe7959317016759ef44edec3b63015bcf1b2b1ca8961c",
+  "tag": "compiled-v3"
+ },
+ "standard": {
+  "file": "rater/dev_labels_reviewed.csv",
+  "sha256": "e832ee8cc5b8519ec72bf9650ddfe4bdd21053639e4d053bf4792736046bc611",
+  "counts": {
+   "C": 109,
+   "J": 53,
+   "U": 12,
+   "NR": 5
+  }
+ },
+ "tuning_dev_179": {
+  "v3": [
+   0.966,
+   0.257
+  ],
+  "v5.1 835d68f97c49": [
+   0.929,
+   0.477
+  ],
+  "v5.2 3d1a2bde701c": [
+   0.877,
+   0.587
+  ],
+  "v5.3 1d165ee3faa0": [
+   0.928,
+   0.587
+  ],
+  "v5.4 5f9788593d86": [
+   0.915,
+   0.596
+  ]
+ },
+ "why_this_version": "Deviation 6 freeze rule: highest dev recall among versions with dev precision >= 0.85: v5.4 (0.915 / 0.596). No version reached the 0.6 recall tuning target.",
+ "cli": "2.1.322",
+ "code_sha256": {
+  "rulecheck/compiled.py": "2768e725a6a2f6d852962b3762b4bacb53d57603f3a60c8329681054a481cb17",
+  "rulecheck/agent.py": "1a5bf8916cf2a729a4c7894352f7b9d424870d9150dc287908cd59887115e438",
+  "tools/compile_rules.py": "79bc246be87d43f71ac7407c4bb2299ef82c5fcb136e80109828f127ee3db5c7",
+  "tools/v5_score.py": "e206b95f74b35a4598db86f3095089026262e30c0a3d379be41656de46e2161b",
+  "tools/gate6_score.py": "ddfbe06bfc5ed9c6c5e7edf156645f82752eea0bee9be30c263c9c04c21f6475"
+ }
+}
