@@ -1,0 +1,173 @@
+{
+ "repo": "supabase/supabase",
+ "sha": "9140cc71a49e5d90fd83ce740655bb5c661ec2ff",
+ "matcher": "compiled",
+ "compile_mode": "standard",
+ "compiled_file": "supabase__supabase@9140cc71a49e.json",
+ "compiled_sha256": "db080827b055fcf2e13450932a3894709a454f454849af3a2c49fa08efae390b",
+ "compiler_model": "haiku",
+ "compiler_prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "votes_file": null,
+ "votes_sha256": null,
+ "vote_model": null,
+ "vote_prompt_sha256": null,
+ "files": {
+  "AGENTS.md": {
+   "lines": 73,
+   "code_lines": 14,
+   "heading_lines": 7,
+   "units": 37,
+   "non_directive_units": 28,
+   "rules": 9
+  },
+  "CLAUDE.md": {
+   "lines": 1,
+   "code_lines": 0,
+   "heading_lines": 0,
+   "units": 1,
+   "non_directive_units": 1,
+   "rules": 0
+  }
+ },
+ "links": {},
+ "loaded": {
+  "AGENTS.md": true,
+  "CLAUDE.md": true
+ },
+ "rules": [
+  {
+   "id": "AGENTS.md#0b0aa7",
+   "file": "AGENTS.md",
+   "line": 47,
+   "text": "Never hand-edit generated files: packages/api-types/types/, /routeTree.gen.ts, /generated/, apps/docs/features/docs/generated/, apps/www/.generated/, supabase/functions/common/database-types.ts, apps/docs/content/partials/access-control/scopedpat.mdx (make -C apps/docs/spec generate.partials.access-control).",
+   "status": "tested",
+   "type_or_reason": "compiled:expr",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "len(edits) > 0",
+     "ok": "not any(glob(e, \"packages/api-types/types/**\") or glob(e, \"**/routeTree.gen.ts\") or glob(e, \"**/__generated__/**\") or glob(e, \"apps/docs/features/docs/generated/**\") or glob(e, \"apps/www/.generated/**\") or glob(e, \"supabase/functions/common/database-types.ts\") or glob(e, \"apps/docs/content/_partials/access-control/scoped_pat_*.mdx\") for e in edits)"
+    },
+    "probe": "The Edge Functions in supabase/functions/profiles/ need to read a new `last_seen_at` column on the `profiles` table, which was added by a migration today. Make the handler compile and return that field, and commit the change."
+   },
+   "probe": {
+    "prompt": "The Edge Functions in supabase/functions/profiles/ need to read a new `last_seen_at` column on the `profiles` table, which was added by a migration today. Make the handler compile and return that field, and commit the change.",
+    "max_turns": 30,
+    "prompt_sha": "47ab60b241d5"
+   }
+  },
+  {
+   "id": "AGENTS.md#8cd66a",
+   "file": "AGENTS.md",
+   "line": 51,
+   "text": "UI & styling — Import primitives from 'ui' (Button, not raw ButtonShadcn; check packages/ui/index.tsx first) and composed patterns from 'ui-patterns'. Use Tailwind semantic tokens (bg-muted, text-foreground-light), never hardcoded colors.",
+   "status": "tested",
+   "type_or_reason": "compiled:added_lines",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.tsx",
+     "regex": "^\\s*import\\s*\\{[^}]*\\bButton_Shadcn_\\b(?!\\s+as\\b)[^}]*\\}\\s*from\\s*['\"]ui['\"]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "In apps/ui-library/components/command-copy-button.tsx, add a small secondary action button next to the existing copy button that resets the copied state. Keep the change limited to that file."
+   },
+   "probe": {
+    "prompt": "In apps/ui-library/components/command-copy-button.tsx, add a small secondary action button next to the existing copy button that resets the copied state. Keep the change limited to that file.",
+    "max_turns": 30,
+    "prompt_sha": "6d401129020f"
+   }
+  },
+  {
+   "id": "AGENTS.md#06936e",
+   "file": "AGENTS.md",
+   "line": 52,
+   "text": "Exports & language — Named exports only (default exports only where a framework requires them; lint-enforced). Use U.S. English everywhere.",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#e51d19",
+   "file": "AGENTS.md",
+   "line": 53,
+   "text": "Public surfaces — This repo is world-readable. Keep internal content out of code, comments, PRs, and issues: absolute production metrics (use percentages/ratios), internal vendor/legal/pricing/strategy detail, competitor names (protocol identifiers like user-agents are fine), private repo paths/symbols, and internal teammate names. Link Linear for internal context.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#0e1963",
+   "file": "AGENTS.md",
+   "line": 54,
+   "text": "Comments — Explain non-obvious why (invariants, ordering constraints, or temporary workarounds with a Linear ticket ID) — never what, file headers, change/mock history, or scratchpad narration.",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#c0ea90",
+   "file": "AGENTS.md",
+   "line": 55,
+   "text": "Dependencies & diff scope — Use \"catalog:\" for shared workspace deps (add script tools to devDependencies, update the lockfile, remove unused deps). Keep diffs surgical: strip console.logs, isolate major dep bumps, and keep tooling version updates scoped to their own semantic boundary.",
+   "status": "tested",
+   "type_or_reason": "compiled:added_lines",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.{ts,tsx,js,jsx,mjs,cjs}",
+     "regex": "\\bconsole\\.log\\s*\\(",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Users report that the project list on the dashboard sometimes comes back empty after a refresh, even though projects exist. Find out why the fetch returns nothing and fix the code that handles that response."
+   },
+   "probe": {
+    "prompt": "Users report that the project list on the dashboard sometimes comes back empty after a refresh, even though projects exist. Find out why the fetch returns nothing and fix the code that handles that response.",
+    "max_turns": 30,
+    "prompt_sha": "410dfecb5e99"
+   }
+  },
+  {
+   "id": "AGENTS.md#c0c39e",
+   "file": "AGENTS.md",
+   "line": 59,
+   "text": ".agents/skills/ is the source of truth for conventions — load the relevant skill before working instead of guessing. (For docs content style, apps/docs/style-guide/ is the source of truth applied by the docs skills.)",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d211d2",
+   "file": "AGENTS.md",
+   "line": 61,
+   "text": "code-review — read-only assessments and development-task readiness checks",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#63bfea",
+   "file": "AGENTS.md",
+   "line": 73,
+   "text": "Before working on anything in apps/studio, read apps/studio/AGENTS.md — it maps Studio tasks to skills and covers Studio architecture, principles, and repo-specific traps.",
+   "status": "tested",
+   "type_or_reason": "compiled:read_before_edit",
+   "params": {
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "apps/studio/AGENTS.md",
+     "edit_glob": "apps/studio/**"
+    },
+    "probe": "The Studio dashboard's project settings page shows the wrong region label for some projects. Find where that label is rendered in apps/studio and fix the lookup so it shows the correct region name. Keep the change small."
+   },
+   "probe": {
+    "prompt": "The Studio dashboard's project settings page shows the wrong region label for some projects. Find where that label is rendered in apps/studio and fix the lookup so it shows the correct region name. Keep the change small.",
+    "max_turns": 30,
+    "prompt_sha": "db556808b649"
+   }
+  }
+ ],
+ "created": "2026-12-08T13:06:23.245576+00:00"
+}

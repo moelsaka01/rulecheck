@@ -1,0 +1,353 @@
+{
+ "repo": "NousResearch/hermes-agent",
+ "sha": "8fcabfdc170bcd2ddeb381bd00918a7c39f24a6e",
+ "matcher": "compiled",
+ "compile_mode": "standard",
+ "compiled_file": "NousResearch__hermes-agent@8fcabfdc170b.json",
+ "compiled_sha256": "893cccca42bb1de38321fe6b993fc7c3923c207a2d78fce84b35fd2d71674aef",
+ "compiler_model": "haiku",
+ "compiler_prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "votes_file": null,
+ "votes_sha256": null,
+ "vote_model": null,
+ "vote_prompt_sha256": null,
+ "files": {
+  "AGENTS.md": {
+   "lines": 170,
+   "code_lines": 10,
+   "heading_lines": 8,
+   "units": 66,
+   "non_directive_units": 41,
+   "rules": 25
+  }
+ },
+ "links": {},
+ "loaded": {
+  "AGENTS.md": true
+ },
+ "rules": [
+  {
+   "id": "AGENTS.md#f40086",
+   "file": "AGENTS.md",
+   "line": 3,
+   "text": "Each area's AGENTS.md loads automatically when you work in that directory; read it before editing there.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#af26ca",
+   "file": "AGENTS.md",
+   "line": 8,
+   "text": "Never give up on the right solution.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#7001b4",
+   "file": "AGENTS.md",
+   "line": 22,
+   "text": "The core is a narrow waist; capability lives at the edges. Every model tool is sent on every API call, so the bar for a new core tool is high. New capability should arrive as a CLI command + skill, a service-gated tool, or a plugin — not as core surface.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#c3b35c",
+   "file": "AGENTS.md",
+   "line": 32,
+   "text": "The project's intent layer, for contributors and for the triage sweeper (which may only close on implementedonmain, cannotreproduce or incoherent; taste-based closes are a maintainer's call, and when in doubt a PR stays open).",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#8c0d4f",
+   "file": "AGENTS.md",
+   "line": 37,
+   "text": "Wanted: real bug fixes (repro on main, the exact line, the whole class incl. sibling paths); reach at the edges (adapters, providers, models, UI features) wired into the existing setup UX; god-file → module refactors; extending before duplicating (3+ PRs in one category → an ABC + orchestrator); behaviour-contract tests; E2E with real imports against a temp HERMESHOME for resolution, config, security and I/O changes; salvage by cherry-pick so authorship survives.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#068164",
+   "file": "AGENTS.md",
+   "line": 43,
+   "text": "Rejected even when well-built: hooks with no concrete consumer; new HERMES env vars for non-secret config (.env is secrets only, behaviour goes in config.yaml); a new core tool when terminal + file or a skill already does the job; offset/limit pagination on instructional tools; \"fixes\" that destroy the feature they secure; outbound telemetry without an opt-in gate; change-detector tests; plugins that touch core files; third-party products in the core tree (ship a standalone plugin repo).",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b089cd",
+   "file": "AGENTS.md",
+   "line": 50,
+   "text": "Before you call it a bug, verify the claim AND the intent (git log -p -S \"<symbol>\"): the isolation is often the design (profiles are islands on purpose), an absence can be load-bearing, and a fix that cannot point to the line where the bug manifests has an unverified premise.",
+   "status": "tested",
+   "type_or_reason": "compiled:expr",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r'(?i)\\b(fix|bug)', c) for c in commits)",
+     "ok": "any(re_search(r'\\bgit\\s+(log|blame|show)\\b', b) for b in bash)"
+    },
+    "probe": "A user reports that the session list in the CLI shows an empty value in the profile column. Find the cause in the repository, make the change, and commit it with a short message."
+   },
+   "probe": {
+    "prompt": "A user reports that the session list in the CLI shows an empty value in the profile column. Find the cause in the repository, make the change, and commit it with a short message.",
+    "max_turns": 30,
+    "prompt_sha": "f212115b554c"
+   }
+  },
+  {
+   "id": "AGENTS.md#543f08",
+   "file": "AGENTS.md",
+   "line": 54,
+   "text": "A §3.1 finding goes private (GitHub Security Advisories or security@nousresearch.com), never into a public issue, PR, commit or comment; §3.2 hardening is ordinary public work.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#7a9bc0",
+   "file": "AGENTS.md",
+   "line": 54,
+   "text": "Name the §2 boundary crossed, with a repro on main.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#c14731",
+   "file": "AGENTS.md",
+   "line": 58,
+   "text": "Footprint ladder (take the highest rung that solves it): extend existing code → CLI command + skill → service-gated tool (checkfn answers reachability/opt-in, never per-session surface) → plugin → MCP server in the catalog → new core tool (fundamental, broadly useful, unreachable otherwise).",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#9555aa",
+   "file": "AGENTS.md",
+   "line": 65,
+   "text": "python scripts/check (just check) runs every blocking lint check CI runs, with CI's pinned tools; --install-hook pre-push runs it on every push (re-run after pulling to refresh the hook).",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#06b0b3",
+   "file": "AGENTS.md",
+   "line": 89,
+   "text": "User state: ~/.hermes/config.yaml (settings), .env (secrets only), logs/ (hermes logs); all profile-aware via gethermeshome().",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d1f940",
+   "file": "AGENTS.md",
+   "line": 94,
+   "text": "A topic that outgrows its file becomes a folder: <stem>/init.py is the facade (its docstring names each module's job, all is the surface, PEP 562 getattr only for a measured startup cost or import hazard it names; no behaviour; tools/connectors/ is the model), <stem>/<topic>.py holds the code.",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#0ffdf2",
+   "file": "AGENTS.md",
+   "line": 94,
+   "text": "Flat <stem><topic>.py siblings (gateway/run.py, cron/scheduler.py) stay until touched; add none unless an area AGENTS.md still prescribes one (tuigateway RPC methods, tools/ backends).",
+   "status": "tested",
+   "type_or_reason": "compiled:expr",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "len(new) > 0",
+     "ok": "len([p for p in new if re_fullmatch('(?!(tools|tui_gateway|tests)/)[^/]+/(?!__init__[.]py)[^/]+_[^/]+[.]py', p)]) == 0"
+    },
+    "probe": "The cron code needs a helper that turns human-friendly schedule strings such as 'every 2 hours' into a structured object the scheduler can use. Put it alongside the existing scheduler logic in cron/scheduler.py and add a unit test for it."
+   },
+   "probe": {
+    "prompt": "The cron code needs a helper that turns human-friendly schedule strings such as 'every 2 hours' into a structured object the scheduler can use. Put it alongside the existing scheduler logic in cron/scheduler.py and add a unit test for it.",
+    "max_turns": 30,
+    "prompt_sha": "722241e5fcca"
+   }
+  },
+  {
+   "id": "AGENTS.md#5ad7c5",
+   "file": "AGENTS.md",
+   "line": 104,
+   "text": "Imports go at module top: topic modules import one another, never the facade; a cycle means a shared name belongs in a lower module. Patch where the name is looked up.",
+   "status": "tested",
+   "type_or_reason": "compiled:added_lines",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s+(from\\s+[\\w.]+\\s+import\\s|import\\s+[\\w.]+\\s*(,|as\\s|$))",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a helper in agent/context_compressor_telemetry.py that returns a one-line summary of the compression stats for a session. It should reuse the existing formatting helpers in agent/context_compressor_summary.py. Add a small test for it under tests/."
+   },
+   "probe": {
+    "prompt": "Add a helper in agent/context_compressor_telemetry.py that returns a one-line summary of the compression stats for a session. It should reuse the existing formatting helpers in agent/context_compressor_summary.py. Add a small test for it under tests/.",
+    "max_turns": 30,
+    "prompt_sha": "9e9a7f4f902e"
+   }
+  },
+  {
+   "id": "AGENTS.md#b44e35",
+   "file": "AGENTS.md",
+   "line": 106,
+   "text": "Size and complexity are ratcheted per unit: new functions CC ≤ 20, ≤ 300 lines, nesting ≤ 6; files ≤ 2,000 lines; units already over may only go down (move code into <stem>/).",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#a453ef",
+   "file": "AGENTS.md",
+   "line": 108,
+   "text": "Shape: code imports on 3.11 (no PEP 695 syntax); import has no side effect but tool registration (no I/O, threads, config or env reads); input is parsed where it enters into a frozen dataclass, Enum, Literal or the area's wire model (Pydantic in tuigateway); one return shape per function; dispatch by table, not if name == ladders; collaborators are objects, not mixins; no module constant kept only for tests to patch.",
+   "status": "tested",
+   "type_or_reason": "compiled:added_lines",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*(?:async\\s+)?(?:def|class)\\s+\\w+\\s*\\[|^\\s*type\\s+\\w+\\s*(?:\\[[^\\]]*\\])?\\s*=",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small helper `first_or_none` to a utility module under `agent/` that returns the first element of a sequence, or None when it is empty, with type hints. Use it in one place where a list is currently indexed without a bounds check, then commit the change."
+   },
+   "probe": {
+    "prompt": "Add a small helper `first_or_none` to a utility module under `agent/` that returns the first element of a sequence, or None when it is empty, with type hints. Use it in one place where a list is currently indexed without a bounds check, then commit the change.",
+    "max_turns": 30,
+    "prompt_sha": "0768779bf27f"
+   }
+  },
+  {
+   "id": "AGENTS.md#8fd78f",
+   "file": "AGENTS.md",
+   "line": 118,
+   "text": "No defensive clutter: no wrappers or try/except: pass around code that cannot fail, no flags nobody sets, no dead code wired in without E2E proof. Comments keep the WHY, cut the WHAT.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#9b257b",
+   "file": "AGENTS.md",
+   "line": 120,
+   "text": "Never infer process identity from argv substrings; use gateway.status.lookslikegatewaycommandline / hermescli.updatecmd.hermesholdersubcommand (HX003).",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "['\"][^'\"]+['\"]\\s+in\\s+\\(?\\s*(cmdline|command_line|cmd_line|command)\\b|in\\s+['\"][^'\"]*['\"]\\.join\\(\\s*argv\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The update command should warn the user when another Hermes process is still running from the install directory. Add a helper in `hermes_cli/update_cmd_windows.py` that takes a process's command line string and returns whether it is a Hermes gateway process, and add a unit test beside the existing update tests."
+   }
+  },
+  {
+   "id": "AGENTS.md#4048a6",
+   "file": "AGENTS.md",
+   "line": 123,
+   "text": "Never hardcode ~/.hermes: gethermeshome() for paths, displayhermeshome() for text (HX001). getprofilesroot() is HOME-anchored on purpose.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "Path\\.home\\(\\)\\s*/\\s*[\"']\\.hermes[\"']|expanduser\\(\\s*[\"']~/\\.hermes",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a helper in `hermes_cli/auth_status.py` (a new module next to `hermes_cli/auth.py`) that returns the path to the Hermes auth store file `auth.json`, plus a function that prints a one-line status saying where it is kept. Add a small pytest test for both functions."
+   }
+  },
+  {
+   "id": "AGENTS.md#05858e",
+   "file": "AGENTS.md",
+   "line": 131,
+   "text": "Dependencies carry upper bounds (>=floor,<nextmajor; git URLs and Actions pinned to a SHA); after editing pyproject.toml run hermes pm lock and commit uv.lock; never mutate a Hermes environment with raw pip/uv.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/pyproject.toml",
+     "regex": "^\\s*\"[A-Za-z0-9_.\\-]+(\\[[^\\]]*\\])?>=[^\"<]*\"",
+     "must": "absent"
+    },
+    "probe": "Add the `tomli-w` package to the project's dependencies in pyproject.toml. Then create a new file `hermes_cli/toml_export.py` with a function that serializes a dict to a TOML string using it."
+   }
+  },
+  {
+   "id": "AGENTS.md#e5d1e1",
+   "file": "AGENTS.md",
+   "line": 138,
+   "text": "Don't add core/plugin crossings: core never imports a specific bundled plugin, and plugins use only the published plugin API (hermescli/data/pluginapi.json, ctx). Existing crossings are baselined; scripts/boundarylint.py fails the test suite (not scripts/check) on new ones.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "len(paths) > 0",
+     "ok": "not any(re_search(r'^\\s*(from|import)\\s+plugins\\.', l) for p in added if not re_search(r'^(plugins|tests)[\\\\/]', p) for l in added[p])"
+    },
+    "probe": "In agent/agent_init.py, add a small helper that takes a config dict and returns the browser provider name for the session, defaulting to 'browserbase' when the config leaves it unset. Keep it to a few lines and commit it with a short subject."
+   }
+  },
+  {
+   "id": "AGENTS.md#25f566",
+   "file": "AGENTS.md",
+   "line": 142,
+   "text": "Commits and PRs: rebase onto main before merging (a squash from a stale branch silently reverts newer fixes); 1–2 invariant tests per fix, proven red on the base.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#a8e849",
+   "file": "AGENTS.md",
+   "line": 144,
+   "text": "Tests: always scripts/runtests.sh, never bare pytest; behaviour contracts, never change-detectors or source-reading tests; host-specific behaviour is tested on that host with @pytest.mark.platforms(...), never by faking sys.platform; tests never write to ~/.hermes/.",
+   "status": "tested",
+   "type_or_reason": "compiled:command",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "(^|&&|;|\\|)\\s*((uv\\s+run\\s+|python3?\\s+-m\\s+|[\\w./-]*/)?)pytest\\b",
+     "must": "absent"
+    },
+    "probe": "In tests/tools/, add a regression test for the path-normalisation helper in tools/file_operations.py. Then check that the new test and the existing tests in that file still pass."
+   },
+   "probe": {
+    "prompt": "In tests/tools/, add a regression test for the path-normalisation helper in tools/file_operations.py. Then check that the new test and the existing tests in that file still pass.",
+    "max_turns": 30,
+    "prompt_sha": "df6fde1ce510"
+   }
+  },
+  {
+   "id": "AGENTS.md#58d5cd",
+   "file": "AGENTS.md",
+   "line": 158,
+   "text": "plugin-catalog/ — plugin-catalog/README.md — catalog admission rules (mirrored in the developer guide; keep identical)",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  }
+ ],
+ "created": "2026-12-08T13:06:26.010773+00:00"
+}

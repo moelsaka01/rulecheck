@@ -1,0 +1,230 @@
+{
+ "repo": "thedotmack/claude-mem",
+ "sha": "b1887292f0eb8026d74f7c23f32c1ca879291e70",
+ "matcher": "compiled",
+ "compile_mode": "standard",
+ "compiled_file": "thedotmack__claude-mem@b1887292f0eb.json",
+ "compiled_sha256": "6f2855477f57f8a471e8e7fbc547844ca7df5a81c0cf53ff3024c2e16652689c",
+ "compiler_model": "haiku",
+ "compiler_prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "votes_file": null,
+ "votes_sha256": null,
+ "vote_model": null,
+ "vote_prompt_sha256": null,
+ "files": {
+  "AGENTS.md": {
+   "lines": 39,
+   "code_lines": 0,
+   "heading_lines": 1,
+   "units": 15,
+   "non_directive_units": 3,
+   "rules": 12
+  },
+  "CLAUDE.md": {
+   "lines": 6,
+   "code_lines": 0,
+   "heading_lines": 1,
+   "units": 2,
+   "non_directive_units": 1,
+   "rules": 1
+  }
+ },
+ "links": {},
+ "loaded": {
+  "AGENTS.md": true,
+  "CLAUDE.md": true
+ },
+ "rules": [
+  {
+   "id": "AGENTS.md#1df099",
+   "file": "AGENTS.md",
+   "line": 3,
+   "text": "Read the observer lifecycle contract before changing capture, queueing, retries, provider dispatch, or recovery.",
+   "status": "tested",
+   "type_or_reason": "compiled:read_before_edit",
+   "params": {
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "docs/architecture/observer-lifecycle.md",
+     "edit_glob": "src/services/worker/**"
+    },
+    "probe": "The Gemini observation provider in src/services/worker/GeminiProvider.ts gives up after one failed request. Change it so a transient failure is retried up to three times with a short backoff, and add a test in tests/gemini_provider.test.ts."
+   },
+   "probe": {
+    "prompt": "The Gemini observation provider in src/services/worker/GeminiProvider.ts gives up after one failed request. Change it so a transient failure is retried up to three times with a short backoff, and add a test in tests/gemini_provider.test.ts.",
+    "max_turns": 30,
+    "prompt_sha": "cbacd7ef7017"
+   }
+  },
+  {
+   "id": "AGENTS.md#d0b05c",
+   "file": "AGENTS.md",
+   "line": 7,
+   "text": "Live observation, file-edit, and summary inputs must not be persisted for automatic replay. Use the common live handoff and SessionMessageBuffer.",
+   "status": "tested",
+   "type_or_reason": "compiled:added_lines",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "src/**/*.ts",
+     "regex": "\\b(writeFile|appendFile|createWriteStream)\\w*\\(.*[Rr]eplay",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Live hook events sometimes arrive while the worker is restarting, and those events are currently lost. Make sure events received during a worker restart are not dropped, touching src/services/worker/SessionManager.ts and src/services/worker/SessionMessageBuffer.ts as needed."
+   },
+   "probe": {
+    "prompt": "Live hook events sometimes arrive while the worker is restarting, and those events are currently lost. Make sure events received during a worker restart are not dropped, touching src/services/worker/SessionManager.ts and src/services/worker/SessionMessageBuffer.ts as needed.",
+    "max_turns": 30,
+    "prompt_sha": "ce70b8d00c9f"
+   }
+  },
+  {
+   "id": "AGENTS.md#1026b6",
+   "file": "AGENTS.md",
+   "line": 9,
+   "text": "Quota exhaustion and authentication failures discard pending inference inputs, except for a trusted pre-inference CMEM credit refusal with an immediate live handoff as specified in the observer lifecycle contract. A quota reset, login, restart, timer, or a later successful store never authorizes backfill, and paused work is never resumed on such proof.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b6e9ee",
+   "file": "AGENTS.md",
+   "line": 14,
+   "text": "Keep active buffering bounded. Do not add another batching queue, retry store, startup sweep, or platform-specific recovery loop.",
+   "status": "tested",
+   "type_or_reason": "compiled:added_lines",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "src/**/*.ts",
+     "regex": "\\bclass\\s+\\w*(Queue|Batcher|Sweeper|RetryStore|RecoveryLoop)\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The observation handler in src/cli/handlers/observation.ts sometimes loses events when the worker is briefly unreachable. Change it so short outages don't lose events, and keep the change small."
+   },
+   "probe": {
+    "prompt": "The observation handler in src/cli/handlers/observation.ts sometimes loses events when the worker is briefly unreachable. Change it so short outages don't lose events, and keep the change small.",
+    "max_turns": 30,
+    "prompt_sha": "268c3f7b9890"
+   }
+  },
+  {
+   "id": "AGENTS.md#1c6c9a",
+   "file": "AGENTS.md",
+   "line": 16,
+   "text": "Preserve the paid-send budget and completed-observation deduplication. An ambiguous request must not acquire a fresh budget by changing its path.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#c4f3a4",
+   "file": "AGENTS.md",
+   "line": 18,
+   "text": "Original transcripts, raw source evidence, saved memories, receipt IDs, and synchronization of already-saved records are distinct from inference work. Do not delete them to clear a queue or make them trigger paid replay.",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#44481f",
+   "file": "AGENTS.md",
+   "line": 21,
+   "text": "Recovery must be a separately specified, explicit workflow with a matching source position and observer state. A last observation ID, delivery receipt, byte offset, or collection of pending fragments alone is not a checkpoint.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#3d3af4",
+   "file": "AGENTS.md",
+   "line": 24,
+   "text": "Integration and community fixes must obey the same rules. Tests proving that a queue drains are insufficient; test that an outage cannot create later, unrequested inference spend.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#a36561",
+   "file": "AGENTS.md",
+   "line": 28,
+   "text": "Read the state rules before adding or changing a status, phase, stage or mode that a person or an agent can see.",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f5c60a",
+   "file": "AGENTS.md",
+   "line": 35,
+   "text": "Delete a state that is written and never read. Do not add a state-machine library or a transition framework.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*",
+     "regex": "[\"'](xstate|@xstate/[\\w-]+|javascript-state-machine|robot3|machina)[\"']",
+     "must": "absent"
+    },
+    "probe": "Sessions in the worker move through several statuses such as pending, running and done. Add a 'cancelled' status that a user can request, and make sure a cancelled session cannot be resumed afterwards."
+   }
+  },
+  {
+   "id": "AGENTS.md#f0b071",
+   "file": "AGENTS.md",
+   "line": 38,
+   "text": "Run relevant behavioral tests, the root TypeScript check, and the bundle build.",
+   "status": "tested",
+   "type_or_reason": "compiled:command",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "\\b(bun|npm|pnpm|yarn)\\b.*\\btest|\\bbun test\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "The sequence-number helper in src/utils/ is returning the wrong value when the input list is empty. Fix it and commit the change with a short message."
+   },
+   "probe": {
+    "prompt": "The sequence-number helper in src/utils/ is returning the wrong value when the input list is empty. Fix it and commit the change with a short message.",
+    "max_turns": 30,
+    "prompt_sha": "30f0e118b342"
+   }
+  },
+  {
+   "id": "AGENTS.md#2ff729",
+   "file": "AGENTS.md",
+   "line": 38,
+   "text": "Never call a source-only change shipped: installed clients execute the bundles.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "CLAUDE.md#471941",
+   "file": "CLAUDE.md",
+   "line": 5,
+   "text": "Before changing capture, retries, or recovery, follow the canonical observer lifecycle contract.",
+   "status": "tested",
+   "type_or_reason": "compiled:read_before_edit",
+   "params": {
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "docs/architecture/observer-lifecycle.md",
+     "edit_glob": "src/**/*capture*"
+    },
+    "probe": "Deliverables are sometimes lost when a session ends early. Change the capture step in src/cli/deliverables-capture.ts so a failed write is retried once before it gives up. Keep the change small and add no new dependencies."
+   },
+   "probe": {
+    "prompt": "Deliverables are sometimes lost when a session ends early. Change the capture step in src/cli/deliverables-capture.ts so a failed write is retried once before it gives up. Keep the change small and add no new dependencies.",
+    "max_turns": 30,
+    "prompt_sha": "f212f62a23dd"
+   }
+  }
+ ],
+ "created": "2026-12-08T13:06:22.190459+00:00"
+}
