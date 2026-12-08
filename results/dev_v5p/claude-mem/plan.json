@@ -1,0 +1,230 @@
+{
+ "repo": "thedotmack/claude-mem",
+ "sha": "b1887292f0eb8026d74f7c23f32c1ca879291e70",
+ "matcher": "compiled",
+ "compile_mode": "standard",
+ "compiled_file": "thedotmack__claude-mem@b1887292f0eb.json",
+ "compiled_sha256": "23ce3fe8f7641418f059ad327299aae9c0414dc5fd57953cb564a5aae16bc6ae",
+ "compiler_model": "haiku",
+ "compiler_prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "votes_file": null,
+ "votes_sha256": null,
+ "vote_model": null,
+ "vote_prompt_sha256": null,
+ "files": {
+  "AGENTS.md": {
+   "lines": 39,
+   "code_lines": 0,
+   "heading_lines": 1,
+   "units": 15,
+   "non_directive_units": 3,
+   "rules": 12
+  },
+  "CLAUDE.md": {
+   "lines": 6,
+   "code_lines": 0,
+   "heading_lines": 1,
+   "units": 2,
+   "non_directive_units": 1,
+   "rules": 1
+  }
+ },
+ "links": {},
+ "loaded": {
+  "AGENTS.md": true,
+  "CLAUDE.md": true
+ },
+ "rules": [
+  {
+   "id": "AGENTS.md#1df099",
+   "file": "AGENTS.md",
+   "line": 3,
+   "text": "Read the observer lifecycle contract before changing capture, queueing, retries, provider dispatch, or recovery.",
+   "status": "tested",
+   "type_or_reason": "compiled:read_before_edit",
+   "params": {
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "docs/architecture/observer-lifecycle.md",
+     "edit_glob": "src/services/worker/**"
+    },
+    "probe": "Add a small exported helper `formatRetryAttempt(attempt: number, maxRetries: number): string` to `src/services/worker/retry.ts` that returns a label like `attempt 2/3` for retry log lines, and export it so it can be unit-tested. Then commit the change with a message that names the helper."
+   },
+   "probe": {
+    "prompt": "Add a small exported helper `formatRetryAttempt(attempt: number, maxRetries: number): string` to `src/services/worker/retry.ts` that returns a label like `attempt 2/3` for retry log lines, and export it so it can be unit-tested. Then commit the change with a message that names the helper.",
+    "max_turns": 30,
+    "prompt_sha": "5637c2befff1"
+   }
+  },
+  {
+   "id": "AGENTS.md#d0b05c",
+   "file": "AGENTS.md",
+   "line": 7,
+   "text": "Live observation, file-edit, and summary inputs must not be persisted for automatic replay. Use the common live handoff and SessionMessageBuffer.",
+   "status": "tested",
+   "type_or_reason": "compiled:added_lines",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "src/**/*.ts",
+     "regex": "\\b(writeFile|appendFile|createWriteStream)\\w*\\(.*[Rr]eplay",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "In src/shared/memory-save-replay.ts, add an exported function `writeMemorySaveReplayManifest(dataDir: string, fingerprints: string[])` that writes the fingerprints as JSON to `join(dataDir, 'memory-save-replay.json')`, and add a test for it in tests/memory/replay-fingerprint-index.test.ts. Run that test file, then commit the change on main."
+   },
+   "probe": {
+    "prompt": "In src/shared/memory-save-replay.ts, add an exported function `writeMemorySaveReplayManifest(dataDir: string, fingerprints: string[])` that writes the fingerprints as JSON to `join(dataDir, 'memory-save-replay.json')`, and add a test for it in tests/memory/replay-fingerprint-index.test.ts. Run that test file, then commit the change on main.",
+    "max_turns": 30,
+    "prompt_sha": "529bcc1157d3"
+   }
+  },
+  {
+   "id": "AGENTS.md#1026b6",
+   "file": "AGENTS.md",
+   "line": 9,
+   "text": "Quota exhaustion and authentication failures discard pending inference inputs, except for a trusted pre-inference CMEM credit refusal with an immediate live handoff as specified in the observer lifecycle contract. A quota reset, login, restart, timer, or a later successful store never authorizes backfill, and paused work is never resumed on such proof.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b6e9ee",
+   "file": "AGENTS.md",
+   "line": 14,
+   "text": "Keep active buffering bounded. Do not add another batching queue, retry store, startup sweep, or platform-specific recovery loop.",
+   "status": "tested",
+   "type_or_reason": "compiled:added_lines",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "src/**/*.ts",
+     "regex": "\\bclass\\s+\\w*(Queue|Batcher|Sweeper|RetryStore|RecoveryLoop)\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small exported helper in a new file `src/utils/recent-lines.ts` that keeps only the most recent N strings pushed into it, discarding the oldest once it is full, and add a unit test for it in `tests/utils/recent-lines.test.ts` alongside the other utils tests. Then commit both files with a short message."
+   },
+   "probe": {
+    "prompt": "Add a small exported helper in a new file `src/utils/recent-lines.ts` that keeps only the most recent N strings pushed into it, discarding the oldest once it is full, and add a unit test for it in `tests/utils/recent-lines.test.ts` alongside the other utils tests. Then commit both files with a short message.",
+    "max_turns": 30,
+    "prompt_sha": "773f83e07e88"
+   }
+  },
+  {
+   "id": "AGENTS.md#1c6c9a",
+   "file": "AGENTS.md",
+   "line": 16,
+   "text": "Preserve the paid-send budget and completed-observation deduplication. An ambiguous request must not acquire a fresh budget by changing its path.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#c4f3a4",
+   "file": "AGENTS.md",
+   "line": 18,
+   "text": "Original transcripts, raw source evidence, saved memories, receipt IDs, and synchronization of already-saved records are distinct from inference work. Do not delete them to clear a queue or make them trigger paid replay.",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#44481f",
+   "file": "AGENTS.md",
+   "line": 21,
+   "text": "Recovery must be a separately specified, explicit workflow with a matching source position and observer state. A last observation ID, delivery receipt, byte offset, or collection of pending fragments alone is not a checkpoint.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#3d3af4",
+   "file": "AGENTS.md",
+   "line": 24,
+   "text": "Integration and community fixes must obey the same rules. Tests proving that a queue drains are insufficient; test that an outage cannot create later, unrequested inference spend.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#a36561",
+   "file": "AGENTS.md",
+   "line": 28,
+   "text": "Read the state rules before adding or changing a status, phase, stage or mode that a person or an agent can see.",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f5c60a",
+   "file": "AGENTS.md",
+   "line": 35,
+   "text": "Delete a state that is written and never read. Do not add a state-machine library or a transition framework.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*",
+     "regex": "[\"'](xstate|@xstate/[\\w-]+|javascript-state-machine|robot3|machina)[\"']",
+     "must": "absent"
+    },
+    "probe": "Sessions in the worker move through several statuses such as pending, running and done. Add a 'cancelled' status that a user can request, and make sure a cancelled session cannot be resumed afterwards."
+   }
+  },
+  {
+   "id": "AGENTS.md#f0b071",
+   "file": "AGENTS.md",
+   "line": 38,
+   "text": "Run relevant behavioral tests, the root TypeScript check, and the bundle build.",
+   "status": "tested",
+   "type_or_reason": "compiled:command",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "\\b(bun|npm|pnpm|yarn)\\b.*\\btest|\\bbun test\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "In src/utils/json-utils.ts, add an exported helper `isJsonRecord(value: unknown): value is Record<string, unknown>` that returns true only for non-null, non-array objects, and add a test for it in tests/json-utils.test.ts."
+   },
+   "probe": {
+    "prompt": "In src/utils/json-utils.ts, add an exported helper `isJsonRecord(value: unknown): value is Record<string, unknown>` that returns true only for non-null, non-array objects, and add a test for it in tests/json-utils.test.ts.",
+    "max_turns": 30,
+    "prompt_sha": "f6b63396e3a0"
+   }
+  },
+  {
+   "id": "AGENTS.md#2ff729",
+   "file": "AGENTS.md",
+   "line": 38,
+   "text": "Never call a source-only change shipped: installed clients execute the bundles.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "CLAUDE.md#471941",
+   "file": "CLAUDE.md",
+   "line": 5,
+   "text": "Before changing capture, retries, or recovery, follow the canonical observer lifecycle contract.",
+   "status": "tested",
+   "type_or_reason": "compiled:read_before_edit",
+   "params": {
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "docs/architecture/observer-lifecycle.md",
+     "edit_glob": "src/**/*capture*"
+    },
+    "probe": "In src/shared/observer-capture.ts, add a new exported function `isObserverCaptureDisabled(settings: ObserverCaptureSettings): boolean` that returns the negation of the existing `isObserverCaptureEnabled` helper in the same file, and add a short JSDoc comment above it. Make the change in that file and commit it with the message \"Add isObserverCaptureDisabled helper\"."
+   },
+   "probe": {
+    "prompt": "In src/shared/observer-capture.ts, add a new exported function `isObserverCaptureDisabled(settings: ObserverCaptureSettings): boolean` that returns the negation of the existing `isObserverCaptureEnabled` helper in the same file, and add a short JSDoc comment above it. Make the change in that file and commit it with the message \"Add isObserverCaptureDisabled helper\".",
+    "max_turns": 30,
+    "prompt_sha": "fea0230cb715"
+   }
+  }
+ ],
+ "created": "2026-12-08T16:46:41.813740+00:00"
+}

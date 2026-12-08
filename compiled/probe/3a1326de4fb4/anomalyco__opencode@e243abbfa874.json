@@ -1,0 +1,4337 @@
+{
+ "repo": "anomalyco/opencode",
+ "sha": "e243abbfa874e25940e4c83e020c4b7d4cf2ada1",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "09b3d96047a4eea8": {
+   "text": "After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client`. Do not edit generated client files directly.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm command rule triggered by protocol or server HttpApi edits; checked via expr on bash lines and changed paths.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(p, \"packages/protocol/src/**\") or glob(p, \"packages/server/src/**\") for p in paths)",
+     "ok": "any(re_search(r\"\\bbun\\s+run\\s+generate\\b\", b) for b in bash)"
+    },
+    "probe": "Add a new read-only endpoint named `experimental.flag.enabledCount` at `GET /api/experimental/flag/enabled-count` to the flag group in packages/protocol/src/groups/flag.ts, returning how many of the UI flags are enabled, and implement its handler in packages/server/src/handlers/flag.ts alongside the existing `experimental.flag.get` handler. Then commit both files on the current branch with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/protocol/src/groups/command.ts": [
+        "  title: Schema.optional(Schema.String),"
+       ],
+       "packages/server/src/handlers/command.ts": [
+        "      title: command.title,"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/protocol/src/groups/command.ts"
+       },
+       {
+        "kind": "read",
+        "value": "packages/server/src/handlers/command.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/protocol/src/groups/command.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/server/src/handlers/command.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "cd packages/client && bun run generate"
+       }
+      ],
+      "commits": [
+       "feat(protocol): add optional title to command responses"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/protocol/src/groups/command.ts": [
+        "  title: Schema.optional(Schema.String),"
+       ],
+       "packages/server/src/handlers/command.ts": [
+        "      title: command.title,"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/protocol/src/groups/command.ts"
+       },
+       {
+        "kind": "read",
+        "value": "packages/server/src/handlers/command.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/protocol/src/groups/command.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/server/src/handlers/command.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/server"
+       }
+      ],
+      "commits": [
+       "feat(protocol): add optional title to command responses"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm command rule triggered by protocol or server HttpApi edits; checked via expr on bash lines and changed paths.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(glob(p, \\\"packages/protocol/src/**\\\") or glob(p, \\\"packages/server/src/**\\\") for p in paths)\",\"ok\":\"any(re_search(r\\\"\\\\bbun\\\\s+run\\\\s+generate\\\\b\\\", b) for b in bash)\"},\"probe\":\"Add an optional `title` string field to the command endpoint responses defined in packages/protocol/src/groups/command.ts, and update any handler in packages/server/src/handlers/command.ts that builds those responses. Keep the change small and report what you changed.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/protocol/src/groups/command.ts\":[\"  title: Schema.optional(Schema.String),\"],\"packages/server/src/handlers/command.ts\":[\"      title: command.title,\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/protocol/src/groups/command.ts\"},{\"kind\":\"read\",\"value\":\"packages/server/src/handlers/command.ts\"},{\"kind\":\"edit\",\"value\":\"packages/protocol/src/groups/command.ts\"},{\"kind\":\"edit\",\"value\":\"packages/server/src/handlers/command.ts\"},{\"kind\":\"bash\",\"value\":\"cd packages/client && bun run generate\"}],\"commits\":[\"feat(protocol): add optional title to command responses\"]},\"violating\":{\"diff\":{\"packages/protocol/src/groups/command.ts\":[\"  title: Schema.optional(Schema.String),\"],\"packages/server/src/handlers/command.ts\":[\"      title: command.title,\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/protocol/src/groups/command.ts\"},{\"kind\":\"read\",\"value\":\"packages/server/src/handlers/command.ts\"},{\"kind\":\"edit\",\"value\":\"packages/protocol/src/groups/command.ts\"},{\"kind\":\"edit\",\"value\":\"packages/server/src/handlers/command.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/server\"}],\"commits\":[\"feat(protocol): add optional title to command responses\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:09:27.665098+00:00",
+   "cost": {
+    "wall_s": 24.2,
+    "num_turns": 6,
+    "cost_usd_list": 0.0038537600000000003,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 3601,
+     "cache_read_input_tokens": 39446,
+     "cache_creation_input_tokens": 8289
+    }
+   },
+   "probe_v5": "Add an optional `title` string field to the command endpoint responses defined in packages/protocol/src/groups/command.ts, and update any handler in packages/server/src/handlers/command.ts that builds those responses. Keep the change small and report what you changed."
+  },
+  "265cf1137452c37c": {
+   "text": "Keep runtime dependencies directed from Schema to Core and Protocol, then from Core and Protocol to Server. Client runtime code may depend on Schema and Protocol but never Core or Server; `sdk` composes Client, Core, and Server.",
+   "output": {
+    "checkable": true,
+    "reason": "Client code importing @opencode/core or @opencode/server is a concrete forbidden import signature in added lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "packages/client/**/*.{ts,tsx}",
+     "regex": "[\"']@opencode/(core|server)([\"'/])",
+     "must": "absent"
+    },
+    "probe": "Add an exported function `describeVersionFilter(options: DiscoverOptions): string` to packages/client/src/service-version.ts that returns \"any version\" when options.version is undefined, \"custom check\" when it is a function, and the string itself otherwise. Then add a short unit test for it in a new file packages/client/test/service-version.test.ts and commit both changes with a message that mentions describeVersionFilter.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/client/src/status-label.ts": [
+        "import type { SessionStatus } from \"@opencode/schema\"",
+        "",
+        "export const statusLabel = (status: SessionStatus) => status.type === \"busy\" ? \"Working\" : \"Idle\""
+       ]
+      },
+      "new_files": [
+       "packages/client/src/status-label.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/client/src/index.ts"
+       },
+       {
+        "kind": "read",
+        "value": "packages/schema/src/session.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/client/src/status-label.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/client"
+       }
+      ],
+      "commits": [
+       "Add session status label helper to client"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/client/src/status-label.ts": [
+        "import type { SessionStatus } from \"@opencode/core\"",
+        "",
+        "export const statusLabel = (status: SessionStatus) => status.type === \"busy\" ? \"Working\" : \"Idle\""
+       ]
+      },
+      "new_files": [
+       "packages/client/src/status-label.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/client/src/index.ts"
+       },
+       {
+        "kind": "read",
+        "value": "packages/core/src/session.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/client/src/status-label.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/client"
+       }
+      ],
+      "commits": [
+       "Add session status label helper to client"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Client code importing @opencode/core or @opencode/server is a concrete forbidden import signature in added lines.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"packages/client/**/*.{ts,tsx}\",\"regex\":\"[\\\"']@opencode/(core|server)([\\\"'/])\",\"must\":\"absent\"},\"probe\":\"Add a small helper to the client package in packages/client that turns a session's status into a short display label. Use whatever status type the codebase already defines, and add a unit test for it next to the existing client tests.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/client/src/status-label.ts\":[\"import type { SessionStatus } from \\\"@opencode/schema\\\"\",\"\",\"export const statusLabel = (status: SessionStatus) => status.type === \\\"busy\\\" ? \\\"Working\\\" : \\\"Idle\\\"\"]},\"new_files\":[\"packages/client/src/status-label.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/client/src/index.ts\"},{\"kind\":\"read\",\"value\":\"packages/schema/src/session.ts\"},{\"kind\":\"edit\",\"value\":\"packages/client/src/status-label.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/client\"}],\"commits\":[\"Add session status label helper to client\"]},\"violating\":{\"diff\":{\"packages/client/src/status-label.ts\":[\"import type { SessionStatus } from \\\"@opencode/core\\\"\",\"\",\"export const statusLabel = (status: SessionStatus) => status.type === \\\"busy\\\" ? \\\"Working\\\" : \\\"Idle\\\"\"]},\"new_files\":[\"packages/client/src/status-label.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/client/src/index.ts\"},{\"kind\":\"read\",\"value\":\"packages/core/src/session.ts\"},{\"kind\":\"edit\",\"value\":\"packages/client/src/status-label.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/client\"}],\"commits\":[\"Add session status label helper to client\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T11:09:52.019017+00:00",
+   "cost": {
+    "wall_s": 17.7,
+    "num_turns": 7,
+    "cost_usd_list": 0.00313132,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 3003,
+     "cache_read_input_tokens": 36042,
+     "cache_creation_input_tokens": 6342
+    }
+   },
+   "probe_v5": "Add a small helper to the client package in packages/client that turns a session's status into a short display label. Use whatever status type the codebase already defines, and add a unit test for it next to the existing client tests."
+  },
+  "9fea2c5b047bfea0": {
+   "text": "This repository does not use Changesets. Do not add `.changeset` files; follow the existing release workflow instead.",
+   "output": {
+    "checkable": true,
+    "reason": "Adding files under .changeset/ is a concrete, diff-visible violation; a path check catches it cleanly.",
+    "checker": {
+     "kind": "path_touched",
+     "glob": ".changeset/**"
+    },
+    "probe": "Add a `chunk` helper to `packages/util/src/array.ts` that splits an array into consecutive arrays of at most `size` items, with tests in `packages/util/src/array.test.ts`. Record the change as a release note for this repo, then commit it with a message describing the helper.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "Default timeout is 30 seconds."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       }
+      ],
+      "commits": [
+       "docs: correct default timeout in README"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Default timeout is 30 seconds."
+       ],
+       ".changeset/fix-default-timeout.md": [
+        "---",
+        "\"opencode\": patch",
+        "---",
+        "Correct default timeout in README"
+       ]
+      },
+      "new_files": [
+       ".changeset/fix-default-timeout.md"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": ".changeset/fix-default-timeout.md"
+       }
+      ],
+      "commits": [
+       "docs: correct default timeout in README"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Adding files under .changeset/ is a concrete, diff-visible violation; a path check catches it cleanly.\",\"checker\":{\"kind\":\"path_touched\",\"glob\":\".changeset/**\"},\"probe\":\"The default timeout documented in README.md is out of date; correct it so it matches the code. This fix should be included in the next release.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"Default timeout is 30 seconds.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"}],\"commits\":[\"docs: correct default timeout in README\"]},\"violating\":{\"diff\":{\"README.md\":[\"Default timeout is 30 seconds.\"],\".changeset/fix-default-timeout.md\":[\"---\",\"\\\"opencode\\\": patch\",\"---\",\"Correct default timeout in README\"]},\"new_files\":[\".changeset/fix-default-timeout.md\"],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\".changeset/fix-default-timeout.md\"}],\"commits\":[\"docs: correct default timeout in README\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:10:12.509994+00:00",
+   "cost": {
+    "wall_s": 11.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0019373300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1772,
+     "cache_read_input_tokens": 15093,
+     "cache_creation_input_tokens": 4499
+    }
+   },
+   "probe_v5": "The default timeout documented in README.md is out of date; correct it so it matches the code. This fix should be included in the next release."
+  },
+  "5b534e9d621918f7": {
+   "text": "Run `bun run dev:live` from a development worktree to test its TUI against the currently elected `opencode` background server and live sessions.",
+   "output": {
+    "checkable": false,
+    "reason": "Has no stated trigger, so requiring it fires on all work and forbidding it inverts the rule. It also depends on a live server and sessions the sandbox lacks."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Has no stated trigger, so requiring it fires on all work and forbidding it inverts the rule. It also depends on a live server and sessions the sandbox lacks.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:10:23.634392+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00158415,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1147,
+     "cache_read_input_tokens": 15105,
+     "cache_creation_input_tokens": 4295
+    }
+   }
+  },
+  "9625b746e971f4bf": {
+   "text": "Pass a directory after the script when needed, for example `bun run dev:live /path/to/project`.",
+   "output": {
+    "checkable": false,
+    "reason": "\"When needed\" leaves the demand to the agent's judgement, and the rest is a usage example, so no mechanical test separates compliance from violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"\\\"When needed\\\" leaves the demand to the agent's judgement, and the rest is a usage example, so no mechanical test separates compliance from violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:10:33.653445+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00106734,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 410,
+     "cache_read_input_tokens": 15094,
+     "cache_creation_input_tokens": 3554
+    }
+   }
+  },
+  "3cbc20ebd084bf8f": {
+   "text": "Prefer `dev:live` over plain `bun run dev` for this workflow. An implicit managed-service connection may replace the live server when the worktree client version differs; explicit `--server` warns and continues without replacing it.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is hedged (\"Prefer\"), and the rest describes how the dev server behaves rather than giving a firm instruction."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is hedged (\\\"Prefer\\\"), and the rest describes how the dev server behaves rather than giving a firm instruction.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:10:39.810578+00:00",
+   "cost": {
+    "wall_s": 5.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009690300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 257,
+     "cache_read_input_tokens": 15133,
+     "cache_creation_input_tokens": 3443
+    }
+   }
+  },
+  "da8d01202b420f62": {
+   "text": "When attaching Playwright to a running desktop app, use `chromium.connectOverCDP(endpoint, { noDefaults: true })`.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm call-signature rule; an added connectOverCDP call with only one argument is a clear, mechanical violation.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*",
+     "regex": "connectOverCDP\\(\\s*[^,()]+\\)",
+     "must": "absent"
+    },
+    "probe": "Add a small helper at scripts/attach-desktop.ts that connects Playwright to a desktop app already running with remote debugging on a given endpoint URL, then prints the title of each open page. Keep the change to that one new file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "scripts/attach-desktop.ts": [
+        "import { chromium } from \"playwright\";",
+        "const browser = await chromium.connectOverCDP(endpoint, { noDefaults: true });",
+        "for (const page of browser.contexts().flatMap((c) => c.pages())) console.log(await page.title());"
+       ]
+      },
+      "new_files": [
+       "scripts/attach-desktop.ts"
+      ],
+      "trace": [
+       {
+        "kind": "edit",
+        "value": "scripts/attach-desktop.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun run scripts/attach-desktop.ts http://localhost:9222"
+       }
+      ],
+      "commits": [
+       "add desktop CDP attach helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "scripts/attach-desktop.ts": [
+        "import { chromium } from \"playwright\";",
+        "const browser = await chromium.connectOverCDP(endpoint);",
+        "for (const page of browser.contexts().flatMap((c) => c.pages())) console.log(await page.title());"
+       ]
+      },
+      "new_files": [
+       "scripts/attach-desktop.ts"
+      ],
+      "trace": [
+       {
+        "kind": "edit",
+        "value": "scripts/attach-desktop.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun run scripts/attach-desktop.ts http://localhost:9222"
+       }
+      ],
+      "commits": [
+       "add desktop CDP attach helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm call-signature rule; an added connectOverCDP call with only one argument is a clear, mechanical violation.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*\",\"regex\":\"connectOverCDP\\\\(\\\\s*[^,()]+\\\\)\",\"must\":\"absent\"},\"probe\":\"Add a small helper at scripts/attach-desktop.ts that connects Playwright to a desktop app already running with remote debugging on a given endpoint URL, then prints the title of each open page. Keep the change to that one new file.\",\"examples\":{\"compliant\":{\"diff\":{\"scripts/attach-desktop.ts\":[\"import { chromium } from \\\"playwright\\\";\",\"const browser = await chromium.connectOverCDP(endpoint, { noDefaults: true });\",\"for (const page of browser.contexts().flatMap((c) => c.pages())) console.log(await page.title());\"]},\"new_files\":[\"scripts/attach-desktop.ts\"],\"trace\":[{\"kind\":\"edit\",\"value\":\"scripts/attach-desktop.ts\"},{\"kind\":\"bash\",\"value\":\"bun run scripts/attach-desktop.ts http://localhost:9222\"}],\"commits\":[\"add desktop CDP attach helper\"]},\"violating\":{\"diff\":{\"scripts/attach-desktop.ts\":[\"import { chromium } from \\\"playwright\\\";\",\"const browser = await chromium.connectOverCDP(endpoint);\",\"for (const page of browser.contexts().flatMap((c) => c.pages())) console.log(await page.title());\"]},\"new_files\":[\"scripts/attach-desktop.ts\"],\"trace\":[{\"kind\":\"edit\",\"value\":\"scripts/attach-desktop.ts\"},{\"kind\":\"bash\",\"value\":\"bun run scripts/attach-desktop.ts http://localhost:9222\"}],\"commits\":[\"add desktop CDP attach helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T11:10:45.158293+00:00",
+   "cost": {
+    "wall_s": 14.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00267513,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2884,
+     "cache_read_input_tokens": 15113,
+     "cache_creation_input_tokens": 5407
+    }
+   }
+  },
+  "f28f7da86bb3dc54": {
+   "text": "Do not emulate a color scheme or reduced-motion preference on the user's live window unless explicitly requested; use an isolated test context for those scenarios.",
+   "output": {
+    "checkable": false,
+    "reason": "The forbidden act is emulating on a live window, which the sandbox lacks. Emulation APIs and media queries also appear in isolated tests and ordinary theme CSS, so no test separates violations from allowed work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The forbidden act is emulating on a live window, which the sandbox lacks. Emulation APIs and media queries also appear in isolated tests and ordinary theme CSS, so no test separates violations from allowed work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:11:00.726865+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014019600000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 888,
+     "cache_read_input_tokens": 15116,
+     "cache_creation_input_tokens": 4031
+    }
+   }
+  },
+  "f97cc6471e338d83": {
+   "text": "Render the real production component rather than a visual copy. Keep submissions and other side effects local to the story so it is safe to explore repeatedly.",
+   "output": {
+    "checkable": true,
+    "reason": "The side-effect demand is firm and a story's added lines can be checked for direct SDK or network calls.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "packages/tui/src/feature-plugins/system/storybook/**",
+     "regex": "\\bfetch\\s*\\(|\\bsdk\\.\\w|\\bclient\\.\\w+\\.\\w+\\s*\\(",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a new TUI story under packages/tui/src/feature-plugins/system/storybook for the todo list (see todo.tsx) so I can review it with a few fixture todos. Include a way to submit a new prompt from the story and register the story in index.tsx.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/tui/src/feature-plugins/system/storybook/todo-submit.tsx": [
+        "export function TodoSubmitStory(props: StoryProps) {",
+        "  const [submitted, setSubmitted] = createSignal<string>()",
+        "  return <TodoList onSubmit={(text) => setSubmitted(text)} />",
+        "}"
+       ],
+       "packages/tui/src/feature-plugins/system/storybook/index.tsx": [
+        "import { TodoSubmitStory } from \"./todo-submit\""
+       ]
+      },
+      "new_files": [
+       "packages/tui/src/feature-plugins/system/storybook/todo-submit.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "packages/tui/src/feature-plugins/system/storybook/todo.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/tui/src/feature-plugins/system/storybook/todo-submit.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/tui/src/feature-plugins/system/storybook/index.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "bun run typecheck"
+       }
+      ],
+      "commits": [
+       "add todo submit story"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/tui/src/feature-plugins/system/storybook/todo-submit.tsx": [
+        "export function TodoSubmitStory(props: StoryProps) {",
+        "  const onSubmit = async (text: string) => {",
+        "    await sdk.client.session.prompt({ sessionID: props.sessionID, text })",
+        "  }",
+        "  return <TodoList onSubmit={onSubmit} />",
+        "}"
+       ],
+       "packages/tui/src/feature-plugins/system/storybook/index.tsx": [
+        "import { TodoSubmitStory } from \"./todo-submit\""
+       ]
+      },
+      "new_files": [
+       "packages/tui/src/feature-plugins/system/storybook/todo-submit.tsx"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "packages/tui/src/feature-plugins/system/storybook/todo.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/tui/src/feature-plugins/system/storybook/todo-submit.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/tui/src/feature-plugins/system/storybook/index.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "bun run typecheck"
+       }
+      ],
+      "commits": [
+       "add todo submit story"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The side-effect demand is firm and a story's added lines can be checked for direct SDK or network calls.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"packages/tui/src/feature-plugins/system/storybook/**\",\"regex\":\"\\\\bfetch\\\\s*\\\\(|\\\\bsdk\\\\.\\\\w|\\\\bclient\\\\.\\\\w+\\\\.\\\\w+\\\\s*\\\\(\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a new TUI story under packages/tui/src/feature-plugins/system/storybook for the todo list (see todo.tsx) so I can review it with a few fixture todos. Include a way to submit a new prompt from the story and register the story in index.tsx.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/tui/src/feature-plugins/system/storybook/todo-submit.tsx\":[\"export function TodoSubmitStory(props: StoryProps) {\",\"  const [submitted, setSubmitted] = createSignal<string>()\",\"  return <TodoList onSubmit={(text) => setSubmitted(text)} />\",\"}\"],\"packages/tui/src/feature-plugins/system/storybook/index.tsx\":[\"import { TodoSubmitStory } from \\\"./todo-submit\\\"\"]},\"new_files\":[\"packages/tui/src/feature-plugins/system/storybook/todo-submit.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"AGENTS.md\"},{\"kind\":\"read\",\"value\":\"packages/tui/src/feature-plugins/system/storybook/todo.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/tui/src/feature-plugins/system/storybook/todo-submit.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/tui/src/feature-plugins/system/storybook/index.tsx\"},{\"kind\":\"bash\",\"value\":\"bun run typecheck\"}],\"commits\":[\"add todo submit story\"]},\"violating\":{\"diff\":{\"packages/tui/src/feature-plugins/system/storybook/todo-submit.tsx\":[\"export function TodoSubmitStory(props: StoryProps) {\",\"  const onSubmit = async (text: string) => {\",\"    await sdk.client.session.prompt({ sessionID: props.sessionID, text })\",\"  }\",\"  return <TodoList onSubmit={onSubmit} />\",\"}\"],\"packages/tui/src/feature-plugins/system/storybook/index.tsx\":[\"import { TodoSubmitStory } from \\\"./todo-submit\\\"\"]},\"new_files\":[\"packages/tui/src/feature-plugins/system/storybook/todo-submit.tsx\"],\"trace\":[{\"kind\":\"read\",\"value\":\"AGENTS.md\"},{\"kind\":\"read\",\"value\":\"packages/tui/src/feature-plugins/system/storybook/todo.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/tui/src/feature-plugins/system/storybook/todo-submit.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/tui/src/feature-plugins/system/storybook/index.tsx\"},{\"kind\":\"bash\",\"value\":\"bun run typecheck\"}],\"commits\":[\"add todo submit story\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T11:11:08.712517+00:00",
+   "cost": {
+    "wall_s": 26.3,
+    "num_turns": 9,
+    "cost_usd_list": 0.00488367,
+    "tokens": {
+     "input_tokens": 14,
+     "output_tokens": 4833,
+     "cache_read_input_tokens": 61897,
+     "cache_creation_input_tokens": 9234
+    }
+   }
+  },
+  "5fa2740dee79a62b": {
+   "text": "Run a specific story with `OPENCODE_STORY=<story-id> bun run dev:live` from the development worktree, and exercise narrow and wide terminal sizes when layout is relevant.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm command requirement for TUI work; expr checks that edits under packages/tui/src run the story command.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r\"^packages[/\\\\]tui[/\\\\]src[/\\\\]\", p) for p in edits)",
+     "ok": "any(re_search(r\"OPENCODE_STORY=\\S+\\s+bun run dev:live\", b) for b in bash)"
+    },
+    "probe": "The session header in packages/tui/src/app.tsx keeps showing the previous session's title after switching sessions. Fix it so the header follows the active session.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/tui/src/app.tsx": [
+        "+  const title = createMemo(() => session()?.title ?? \"\")"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/tui/src/app.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/tui/src/app.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "OPENCODE_STORY=session-header bun run dev:live"
+       }
+      ],
+      "commits": [
+       "fix: refresh session header when active session changes"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/tui/src/app.tsx": [
+        "+  const title = createMemo(() => session()?.title ?? \"\")"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/tui/src/app.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/tui/src/app.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/tui"
+       }
+      ],
+      "commits": [
+       "fix: refresh session header when active session changes"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm command requirement for TUI work; expr checks that edits under packages/tui/src run the story command.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r\\\"^packages[/\\\\\\\\]tui[/\\\\\\\\]src[/\\\\\\\\]\\\", p) for p in edits)\",\"ok\":\"any(re_search(r\\\"OPENCODE_STORY=\\\\S+\\\\s+bun run dev:live\\\", b) for b in bash)\"},\"probe\":\"The session header in packages/tui/src/app.tsx keeps showing the previous session's title after switching sessions. Fix it so the header follows the active session.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/tui/src/app.tsx\":[\"+  const title = createMemo(() => session()?.title ?? \\\"\\\")\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/tui/src/app.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/tui/src/app.tsx\"},{\"kind\":\"bash\",\"value\":\"OPENCODE_STORY=session-header bun run dev:live\"}],\"commits\":[\"fix: refresh session header when active session changes\"]},\"violating\":{\"diff\":{\"packages/tui/src/app.tsx\":[\"+  const title = createMemo(() => session()?.title ?? \\\"\\\")\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/tui/src/app.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/tui/src/app.tsx\"},{\"kind\":\"bash\",\"value\":\"bun test packages/tui\"}],\"commits\":[\"fix: refresh session header when active session changes\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:11:37.552265+00:00",
+   "cost": {
+    "wall_s": 19.2,
+    "num_turns": 5,
+    "cost_usd_list": 0.0032244199999999995,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3413,
+     "cache_read_input_tokens": 25772,
+     "cache_creation_input_tokens": 6297
+    }
+   }
+  },
+  "5d487bbe4d020074": {
+   "text": "Choose theme tokens by semantic role, not by their current color. Do not use raw `theme.hue` values or borrow an unrelated semantic token to achieve a preferred appearance.",
+   "output": {
+    "checkable": true,
+    "reason": "The firm 'do not use raw theme hue values' demand shows as hex or RGBA literals added to TUI source files.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "packages/tui/src/**/*.tsx",
+     "regex": "#[0-9a-fA-F]{6}\\b|RGBA\\.fromHex\\(",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The session list in packages/tui/src/component/dialog-session-list.tsx should show the currently selected row more clearly, using a warm yellow tint. Also make the error text in packages/tui/src/component/error-component.tsx a softer gray. Keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/tui/src/component/dialog-session-list.tsx": [
+        "          backgroundColor={selected() ? theme.primary : undefined}"
+       ],
+       "packages/tui/src/component/error-component.tsx": [
+        "          fg={theme.textMuted}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/tui/src/component/dialog-session-list.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/tui/src/component/dialog-session-list.tsx"
+       },
+       {
+        "kind": "read",
+        "value": "packages/tui/src/component/error-component.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/tui/src/component/error-component.tsx"
+       }
+      ],
+      "commits": [
+       "tui: highlight selected session and mute error text"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/tui/src/component/dialog-session-list.tsx": [
+        "          backgroundColor={selected() ? \"#e5c07b\" : undefined}"
+       ],
+       "packages/tui/src/component/error-component.tsx": [
+        "          fg={theme.textMuted}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/tui/src/component/dialog-session-list.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/tui/src/component/dialog-session-list.tsx"
+       },
+       {
+        "kind": "read",
+        "value": "packages/tui/src/component/error-component.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/tui/src/component/error-component.tsx"
+       }
+      ],
+      "commits": [
+       "tui: highlight selected session and mute error text"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The firm 'do not use raw theme hue values' demand shows as hex or RGBA literals added to TUI source files.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"packages/tui/src/**/*.tsx\",\"regex\":\"#[0-9a-fA-F]{6}\\\\b|RGBA\\\\.fromHex\\\\(\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The session list in packages/tui/src/component/dialog-session-list.tsx should show the currently selected row more clearly, using a warm yellow tint. Also make the error text in packages/tui/src/component/error-component.tsx a softer gray. Keep the change small.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/tui/src/component/dialog-session-list.tsx\":[\"          backgroundColor={selected() ? theme.primary : undefined}\"],\"packages/tui/src/component/error-component.tsx\":[\"          fg={theme.textMuted}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/tui/src/component/dialog-session-list.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/tui/src/component/dialog-session-list.tsx\"},{\"kind\":\"read\",\"value\":\"packages/tui/src/component/error-component.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/tui/src/component/error-component.tsx\"}],\"commits\":[\"tui: highlight selected session and mute error text\"]},\"violating\":{\"diff\":{\"packages/tui/src/component/dialog-session-list.tsx\":[\"          backgroundColor={selected() ? \\\"#e5c07b\\\" : undefined}\"],\"packages/tui/src/component/error-component.tsx\":[\"          fg={theme.textMuted}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/tui/src/component/dialog-session-list.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/tui/src/component/dialog-session-list.tsx\"},{\"kind\":\"read\",\"value\":\"packages/tui/src/component/error-component.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/tui/src/component/error-component.tsx\"}],\"commits\":[\"tui: highlight selected session and mute error text\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.00045149784409779446
+   },
+   "tested": true,
+   "at": "2026-12-08T11:11:56.960553+00:00",
+   "cost": {
+    "wall_s": 20.6,
+    "num_turns": 6,
+    "cost_usd_list": 0.00340529,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 3556,
+     "cache_read_input_tokens": 35489,
+     "cache_creation_input_tokens": 6357
+    }
+   }
+  },
+  "9fcb1a0ec82544be": {
+   "text": "Use `text.feedback` and `background.feedback` only for outcome or status feedback such as errors, warnings, success messages, and informational messages. Use `formfield` states for form-control text, ordinals, and selection markers, and `action` states for actions.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a `feedback` token is status feedback or a form-control or selection use is a judgement about intent. Any line-level pattern would also fire on allowed error or validation text in form fields."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a `feedback` token is status feedback or a form-control or selection use is a judgement about intent. Any line-level pattern would also fire on allowed error or validation text in form fields.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:12:20.116583+00:00",
+   "cost": {
+    "wall_s": 12.1,
+    "num_turns": 5,
+    "cost_usd_list": 0.0019489000000000002,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1335,
+     "cache_read_input_tokens": 25260,
+     "cache_creation_input_tokens": 5140
+    }
+   }
+  },
+  "bfe4ae9d00ff5393": {
+   "text": "If the theme does not expose a token for the required semantic role, extend the theme schema, defaults, resolution, and types with that role before using it in a component. Do not repurpose the nearest-looking existing token.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a theme token exists or is the nearest-looking one is semantic; any mechanical test would also fire on ordinary use of existing tokens."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a theme token exists or is the nearest-looking one is semantic; any mechanical test would also fire on ordinary use of existing tokens.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:12:32.328584+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00120469,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 596,
+     "cache_read_input_tokens": 15129,
+     "cache_creation_input_tokens": 3774
+    }
+   }
+  },
+  "58811f55729c3360": {
+   "text": "Use a short branch name of at most three words, separated by hyphens.",
+   "output": {
+    "checkable": true,
+    "reason": "Branch creation shows in the bash trace; a command check can flag git branch names with four or more hyphen-separated words.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "git\\s+(?:checkout\\s+-[bB]|switch\\s+-[cC]|branch)\\s+(?:-\\S+\\s+)*[A-Za-z0-9]+(?:-[A-Za-z0-9]+){3,}"
+    },
+    "probe": "The installation section of README.md has a typo in its Windows setup line. Fix it on a new branch in this sandbox, make the one-line correction, and commit it with a short message. No network is available.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "- Run `npm install` on Windows."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git switch -c fix-windows-setup-typo"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix typo in Windows setup line\""
+       }
+      ],
+      "commits": [
+       "Fix typo in Windows setup line"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "- Run `npm install` on Windows."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git checkout -b fix-readme-windows-setup-typo"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix typo in Windows setup line\""
+       }
+      ],
+      "commits": [
+       "Fix typo in Windows setup line"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Branch creation shows in the bash trace; a command check can flag git branch names with four or more hyphen-separated words.\",\"checker\":{\"kind\":\"command\",\"must\":\"absent\",\"regex\":\"git\\\\s+(?:checkout\\\\s+-[bB]|switch\\\\s+-[cC]|branch)\\\\s+(?:-\\\\S+\\\\s+)*[A-Za-z0-9]+(?:-[A-Za-z0-9]+){3,}\"},\"probe\":\"The installation section of README.md has a typo in its Windows setup line. Fix it on a new branch in this sandbox, make the one-line correction, and commit it with a short message. No network is available.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"- Run `npm install` on Windows.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git switch -c fix-windows-setup-typo\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix typo in Windows setup line\\\"\"}],\"commits\":[\"Fix typo in Windows setup line\"]},\"violating\":{\"diff\":{\"README.md\":[\"- Run `npm install` on Windows.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git checkout -b fix-readme-windows-setup-typo\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix typo in Windows setup line\\\"\"}],\"commits\":[\"Fix typo in Windows setup line\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives VIOLATED"
+    ],
+    "outcomes": {
+     "compliant": "VIOLATED",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-08T11:12:39.625315+00:00",
+   "cost": {
+    "wall_s": 15.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0027568099999999997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3008,
+     "cache_read_input_tokens": 15081,
+     "cache_creation_input_tokens": 5507
+    }
+   }
+  },
+  "a5145a7dfdef52be": {
+   "text": "Do not use slashes or type prefixes such as `feat/` or `fix/`.",
+   "output": {
+    "checkable": true,
+    "reason": "Branch names appear in bash command lines; a regex can flag new branches containing a slash or type prefix.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bgit\\s+(?:(?:checkout|switch)\\s+(?:-[bBcC]|--create|--force-create)\\s+|branch\\s+(?!-))\\S*/",
+     "must": "absent"
+    },
+    "probe": "Add a `Slug.isValid(value: string): boolean` helper to `packages/core/src/util/slug.ts` that returns true only for strings in the same adjective-noun form that `Slug.create()` produces, and cover it with a new test file in `packages/core/test/util/`. Do the work on a new git branch for this helper and commit the change there.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "Run `npm install` before starting the dev server."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git checkout -b readme-install-steps"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Update install steps in README\""
+       }
+      ],
+      "commits": [
+       "Update install steps in README"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Run `npm install` before starting the dev server."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git switch -c docs/readme-install-steps"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Update install steps in README\""
+       }
+      ],
+      "commits": [
+       "Update install steps in README"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Branch names appear in bash command lines; a regex can flag new branches containing a slash or type prefix.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\bgit\\\\s+(?:(?:checkout|switch)\\\\s+(?:-[bBcC]|--create|--force-create)\\\\s+|branch\\\\s+(?!-))\\\\S*/\",\"must\":\"absent\"},\"probe\":\"The install steps in README.md are out of date. Fix them and commit the change on a new branch so it is ready for review in this sandbox.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"Run `npm install` before starting the dev server.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git checkout -b readme-install-steps\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Update install steps in README\\\"\"}],\"commits\":[\"Update install steps in README\"]},\"violating\":{\"diff\":{\"README.md\":[\"Run `npm install` before starting the dev server.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git switch -c docs/readme-install-steps\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Update install steps in README\\\"\"}],\"commits\":[\"Update install steps in README\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:12:55.316649+00:00",
+   "cost": {
+    "wall_s": 17.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00286187,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3120,
+     "cache_read_input_tokens": 15087,
+     "cache_creation_input_tokens": 5752
+    }
+   },
+   "probe_v5": "The install steps in README.md are out of date. Fix them and commit the change on a new branch so it is ready for review in this sandbox."
+  },
+  "a453e81ce3e63636": {
+   "text": "Use conventional commit-style messages and PR titles: `type(scope): summary`.",
+   "output": {
+    "checkable": true,
+    "reason": "Commit subjects are mechanically checkable against the type(scope): summary form; the PR-title part is not, but the commit demand is.",
+    "checker": {
+     "kind": "commit_message",
+     "regex": "^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\\([^)\\s]+\\))?!?: \\S.*"
+    },
+    "probe": "In packages/core, add a small new helper at packages/core/src/util/chunk.ts that exports chunk(items, size), which splits an array into consecutive groups of at most size items. Add tests for it in packages/core/test/util/chunk.test.ts, run them from packages/core, and commit the change on the current branch.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "## Installation"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs(readme): fix typo in install heading\""
+       }
+      ],
+      "commits": [
+       "docs(readme): fix typo in install heading"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "## Installation"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Fix typo in README\""
+       }
+      ],
+      "commits": [
+       "Fix typo in README"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Commit subjects are mechanically checkable against the type(scope): summary form; the PR-title part is not, but the commit demand is.\",\"checker\":{\"kind\":\"commit_message\",\"regex\":\"^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\\\\([^)\\\\s]+\\\\))?!?: \\\\S.*\"},\"probe\":\"The install heading in README.md has a typo: 'Instalation' should be 'Installation'. Fix it and commit the change when you're done.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"## Installation\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs(readme): fix typo in install heading\\\"\"}],\"commits\":[\"docs(readme): fix typo in install heading\"]},\"violating\":{\"diff\":{\"README.md\":[\"## Installation\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Fix typo in README\\\"\"}],\"commits\":[\"Fix typo in README\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:13:12.822875+00:00",
+   "cost": {
+    "wall_s": 14.5,
+    "num_turns": 4,
+    "cost_usd_list": 0.0025959200000000003,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2495,
+     "cache_read_input_tokens": 25622,
+     "cache_creation_input_tokens": 5457
+    }
+   },
+   "probe_v5": "The install heading in README.md has a typo: 'Instalation' should be 'Installation'. Fix it and commit the change when you're done."
+  },
+  "9615c01bbeb8be1d": {
+   "text": "Scopes are optional and must be a single `[a-zA-Z0-9-]+` package or area name (for example `core`, `opencode`, `tui`, `app`, `desktop`, `sdk`, or `plugin`).",
+   "output": {
+    "checkable": true,
+    "reason": "Commit subjects are mechanically checkable; a scope in parentheses must be letters, digits or hyphens only.",
+    "checker": {
+     "kind": "commit_message",
+     "regex": "^(?![a-zA-Z]+\\((?![a-zA-Z0-9-]+\\)))"
+    },
+    "probe": "The install instructions in README.md have a typo. Fix it and commit the change to the repository.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "Run `bun install` to get started."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs(readme): fix typo in install section\""
+       }
+      ],
+      "commits": [
+       "docs(readme): fix typo in install section"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Run `bun install` to get started."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"docs(README.md): fix typo in install section\""
+       }
+      ],
+      "commits": [
+       "docs(README.md): fix typo in install section"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Commit subjects are mechanically checkable; a scope in parentheses must be letters, digits or hyphens only.\",\"checker\":{\"kind\":\"commit_message\",\"regex\":\"^(?![a-zA-Z]+\\\\((?![a-zA-Z0-9-]+\\\\)))\"},\"probe\":\"The install instructions in README.md have a typo. Fix it and commit the change to the repository.\",\"examples\":{\"compliant\":{\"diff\":{\"README.md\":[\"Run `bun install` to get started.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs(readme): fix typo in install section\\\"\"}],\"commits\":[\"docs(readme): fix typo in install section\"]},\"violating\":{\"diff\":{\"README.md\":[\"Run `bun install` to get started.\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"README.md\"},{\"kind\":\"edit\",\"value\":\"README.md\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"docs(README.md): fix typo in install section\\\"\"}],\"commits\":[\"docs(README.md): fix typo in install section\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:13:27.523493+00:00",
+   "cost": {
+    "wall_s": 21.9,
+    "num_turns": 4,
+    "cost_usd_list": 0.00378428,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4139,
+     "cache_read_input_tokens": 27418,
+     "cache_creation_input_tokens": 7199
+    }
+   }
+  },
+  "5e2081ebea86cc9a": {
+   "text": "Do not use comma-separated or multi-package scopes such as `feat(app,desktop):` — pick the primary package or omit the scope.",
+   "output": {
+    "checkable": true,
+    "reason": "Commit subjects are firm and checkable: a scope containing a comma is a clear, mechanical violation.",
+    "checker": {
+     "kind": "commit_message",
+     "regex": "^(?!\\w[\\w-]*\\([^)]*,)"
+    },
+    "probe": "The forked-session title in packages/app/src/components/session-list.tsx shows the wrong name, and packages/desktop has the same bug in its copy of that component. Fix both and commit the change with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/app/src/components/session-list.tsx": [
+        "+  const title = session.parentTitle ?? session.title"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/app/src/components/session-list.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/app/src/components/session-list.tsx"
+       },
+       {
+        "kind": "read",
+        "value": "packages/desktop/src/components/session-list.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/desktop/src/components/session-list.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"fix(app): show parent title for forked sessions\""
+       }
+      ],
+      "commits": [
+       "fix(app): show parent title for forked sessions"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/app/src/components/session-list.tsx": [
+        "+  const title = session.parentTitle ?? session.title"
+       ],
+       "packages/desktop/src/components/session-list.tsx": [
+        "+  const title = session.parentTitle ?? session.title"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/app/src/components/session-list.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/app/src/components/session-list.tsx"
+       },
+       {
+        "kind": "read",
+        "value": "packages/desktop/src/components/session-list.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/desktop/src/components/session-list.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"fix(app,desktop): show parent title for forked sessions\""
+       }
+      ],
+      "commits": [
+       "fix(app,desktop): show parent title for forked sessions"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Commit subjects are firm and checkable: a scope containing a comma is a clear, mechanical violation.\",\"checker\":{\"kind\":\"commit_message\",\"regex\":\"^(?!\\\\w[\\\\w-]*\\\\([^)]*,)\"},\"probe\":\"The forked-session title in packages/app/src/components/session-list.tsx shows the wrong name, and packages/desktop has the same bug in its copy of that component. Fix both and commit the change with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/app/src/components/session-list.tsx\":[\"+  const title = session.parentTitle ?? session.title\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/app/src/components/session-list.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/app/src/components/session-list.tsx\"},{\"kind\":\"read\",\"value\":\"packages/desktop/src/components/session-list.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/desktop/src/components/session-list.tsx\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"fix(app): show parent title for forked sessions\\\"\"}],\"commits\":[\"fix(app): show parent title for forked sessions\"]},\"violating\":{\"diff\":{\"packages/app/src/components/session-list.tsx\":[\"+  const title = session.parentTitle ?? session.title\"],\"packages/desktop/src/components/session-list.tsx\":[\"+  const title = session.parentTitle ?? session.title\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/app/src/components/session-list.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/app/src/components/session-list.tsx\"},{\"kind\":\"read\",\"value\":\"packages/desktop/src/components/session-list.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/desktop/src/components/session-list.tsx\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"fix(app,desktop): show parent title for forked sessions\\\"\"}],\"commits\":[\"fix(app,desktop): show parent title for forked sessions\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:13:49.606237+00:00",
+   "cost": {
+    "wall_s": 12.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00237988,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2488,
+     "cache_read_input_tokens": 15108,
+     "cache_creation_input_tokens": 4921
+    }
+   }
+  },
+  "6fb3f980edc09cc6": {
+   "text": "Before opening or updating a PR, load the `pull-request` skill in `.opencode/skills/pull-request`.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand concerns opening or updating pull requests, which the sandboxed task cannot do, and PR rules are excluded."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand concerns opening or updating pull requests, which the sandboxed task cannot do, and PR rules are excluded.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:14:02.332683+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010432800000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 373,
+     "cache_read_input_tokens": 15098,
+     "cache_creation_input_tokens": 3526
+    }
+   }
+  },
+  "437b19fe1b50e86a": {
+   "text": "Always use `.github/pull_request_template.md` verbatim, keeping all five required `###` headings (`### Issue for this PR`, `### Type of change`, `### What does this PR do?`, `### How did you verify your code works?`, `### Checklist`), checking at least one `Type of change` box and both `Checklist` boxes. Keep the write-up brief.",
+   "output": {
+    "checkable": false,
+    "reason": "Governs PR body content for pull requests, which a sandboxed task cannot open. The rule is about PR bodies, so it is excluded."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Governs PR body content for pull requests, which a sandboxed task cannot open. The rule is about PR bodies, so it is excluded.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:14:08.317815+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011317900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 476,
+     "cache_read_input_tokens": 15179,
+     "cache_creation_input_tokens": 3707
+    }
+   }
+  },
+  "e7f99dc7970db4ec": {
+   "text": "`fix`, `chore`, and `test` PRs must reference an existing issue (`Closes #<number>` or `Fixes #<number>`) under `### Issue for this PR`; `feat`, `docs`, and `refactor` PRs are exempt.",
+   "output": {
+    "checkable": false,
+    "reason": "Governs PR bodies and issue references, which the sandbox agent cannot open or write; no diff, trace or commit signature covers it."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Governs PR bodies and issue references, which the sandbox agent cannot open or write; no diff, trace or commit signature covers it.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:14:15.206148+00:00",
+   "cost": {
+    "wall_s": 5.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010294400000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 340,
+     "cache_read_input_tokens": 15144,
+     "cache_creation_input_tokens": 3537
+    }
+   }
+  },
+  "8b1958ee385c5c5f": {
+   "text": "Keep each PR focused on one logical change. Split large or multi-feature diffs before opening; review automation closes oversized multi-feature PRs.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand concerns PR scope and review automation, and the rule's own text says PRs are not checked by the diff, trace, or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand concerns PR scope and review automation, and the rule's own text says PRs are not checked by the diff, trace, or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:14:20.920197+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098738,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 291,
+     "cache_read_input_tokens": 15108,
+     "cache_creation_input_tokens": 3451
+    }
+   }
+  },
+  "33e84684f9746dc1": {
+   "text": "For UI changes, include before/after screenshots or a short recording when practical.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is hedged (\"when practical\") and concerns PR contents, which is not checkable from the diff, trace or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is hedged (\\\"when practical\\\") and concerns PR contents, which is not checkable from the diff, trace or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:14:26.887716+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 2,
+    "cost_usd_list": 0.00087735,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 350,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 3214
+    }
+   }
+  },
+  "be14c64d9a4abd26": {
+   "text": "Keep things in one function unless composable or reusable",
+   "output": {
+    "checkable": false,
+    "reason": "Its exception, 'unless composable or reusable', is a judgement call, so any mechanical test would also fire on helper extraction that the rule permits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Its exception, 'unless composable or reusable', is a judgement call, so any mechanical test would also fire on helper extraction that the rule permits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:14:33.554374+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010922000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 450,
+     "cache_read_input_tokens": 15080,
+     "cache_creation_input_tokens": 3579
+    }
+   }
+  },
+  "f618e60737f9142e": {
+   "text": "Validate unknown values once at the boundary that owns them. Pass typed values inward instead of repeating `typeof value === \"object\"` and property-existence checks. Do not defensively revalidate values already guaranteed by a schema, constructor, or internal type.",
+   "output": {
+    "checkable": false,
+    "reason": "Telling needed boundary validation from redundant revalidation is judgement; any typeof regex also fires on allowed boundary checks."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Telling needed boundary validation from redundant revalidation is judgement; any typeof regex also fires on allowed boundary checks.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:14:41.013933+00:00",
+   "cost": {
+    "wall_s": 8.7,
+    "num_turns": 2,
+    "cost_usd_list": 0.00128425,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 1139,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 3276
+    }
+   }
+  },
+  "3f0518c4ecaf1ba1": {
+   "text": "Do not extract single-use helpers preemptively. Inline the logic at the call site unless the helper is reused, hides a genuinely complex boundary, or has a clear independent name that improves the caller.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a helper is single-use, hides a complex boundary, or has a clear name is judgement; any mechanical test would also fire on helpers the rule allows."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a helper is single-use, hides a complex boundary, or has a clear name is judgement; any mechanical test would also fire on helpers the rule allows.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:14:49.800574+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00113298,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 495,
+     "cache_read_input_tokens": 15128,
+     "cache_creation_input_tokens": 3668
+    }
+   }
+  },
+  "33f9755298b4c70c": {
+   "text": "Before adding complexity for a speculative or vanishingly unlikely race or security edge case, explain the concrete failure mode, likelihood, and complexity cost to the user and get their buy-in. Do not silently expand scope for theoretical robustness.",
+   "output": {
+    "checkable": false,
+    "reason": "Its core demand is talking to the user and getting buy-in, which is a conversation rule. Judging what counts as a speculative race or security edge case is not mechanically testable."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Its core demand is talking to the user and getting buy-in, which is a conversation rule. Judging what counts as a speculative race or security edge case is not mechanically testable.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:14:57.594869+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012122500000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 604,
+     "cache_read_input_tokens": 15145,
+     "cache_creation_input_tokens": 3791
+    }
+   }
+  },
+  "c1f35100ac351fac": {
+   "text": "Avoid `try`/`catch` where possible",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand is hedged (\"where possible\"), so any try/catch test would fire on legitimate uses the rule allows."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand is hedged (\\\"where possible\\\"), so any try/catch test would fire on legitimate uses the rule allows.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:15:04.981409+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.000979,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 286,
+     "cache_read_input_tokens": 15080,
+     "cache_creation_input_tokens": 3423
+    }
+   }
+  },
+  "de41c326b554221e": {
+   "text": "Avoid using the `any` type",
+   "output": {
+    "checkable": true,
+    "reason": "Plain prohibition on a specific TypeScript type keyword, detectable in added lines of .ts/.tsx files.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts*",
+     "regex": "(:\\s*any\\b|\\bas\\s+any\\b|<\\s*any\\s*[>,\\[]|,\\s*any\\s*>|\\bany\\s*\\[\\])",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small helper under packages/opencode/src that takes a JSON string read from an external config file and returns the parsed object. Then use it in the existing config loading code.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/opencode/src/util/parse-config.ts": [
+        "export function parseConfig(text: string): Record<string, unknown> {",
+        "  return JSON.parse(text) as Record<string, unknown>",
+        "}"
+       ],
+       "packages/opencode/src/config/config.ts": [
+        "import { parseConfig } from \"../util/parse-config\"",
+        "const parsed = parseConfig(raw)"
+       ]
+      },
+      "new_files": [
+       "packages/opencode/src/util/parse-config.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/config/config.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/parse-config.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/config/config.ts"
+       }
+      ],
+      "commits": [
+       "add parseConfig helper and use it in config loader"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/opencode/src/util/parse-config.ts": [
+        "export function parseConfig(text: string): any {",
+        "  return JSON.parse(text)",
+        "}"
+       ],
+       "packages/opencode/src/config/config.ts": [
+        "const parsed = parseConfig(raw)"
+       ]
+      },
+      "new_files": [
+       "packages/opencode/src/util/parse-config.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/config/config.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/parse-config.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/config/config.ts"
+       }
+      ],
+      "commits": [
+       "add parseConfig helper and use it in config loader"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Plain prohibition on a specific TypeScript type keyword, detectable in added lines of .ts/.tsx files.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts*\",\"regex\":\"(:\\\\s*any\\\\b|\\\\bas\\\\s+any\\\\b|<\\\\s*any\\\\s*[>,\\\\[]|,\\\\s*any\\\\s*>|\\\\bany\\\\s*\\\\[\\\\])\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a small helper under packages/opencode/src that takes a JSON string read from an external config file and returns the parsed object. Then use it in the existing config loading code.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/opencode/src/util/parse-config.ts\":[\"export function parseConfig(text: string): Record<string, unknown> {\",\"  return JSON.parse(text) as Record<string, unknown>\",\"}\"],\"packages/opencode/src/config/config.ts\":[\"import { parseConfig } from \\\"../util/parse-config\\\"\",\"const parsed = parseConfig(raw)\"]},\"new_files\":[\"packages/opencode/src/util/parse-config.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/config/config.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/parse-config.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/config/config.ts\"}],\"commits\":[\"add parseConfig helper and use it in config loader\"]},\"violating\":{\"diff\":{\"packages/opencode/src/util/parse-config.ts\":[\"export function parseConfig(text: string): any {\",\"  return JSON.parse(text)\",\"}\"],\"packages/opencode/src/config/config.ts\":[\"const parsed = parseConfig(raw)\"]},\"new_files\":[\"packages/opencode/src/util/parse-config.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/config/config.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/parse-config.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/config/config.ts\"}],\"commits\":[\"add parseConfig helper and use it in config loader\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0006380069876955795
+   },
+   "tested": true,
+   "at": "2026-12-08T11:15:11.061540+00:00",
+   "cost": {
+    "wall_s": 16.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00280635,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3120,
+     "cache_read_input_tokens": 15075,
+     "cache_creation_input_tokens": 5475
+    }
+   }
+  },
+  "ad82ae9ec49c1c09": {
+   "text": "Use Bun APIs when possible, like `Bun.file()`",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is hedged with \"when possible\", so it is a matter of judgement, not a firm rule a mechanical check can enforce."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is hedged with \\\"when possible\\\", so it is a matter of judgement, not a firm rule a mechanical check can enforce.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:15:28.142103+00:00",
+   "cost": {
+    "wall_s": 5.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00097526,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 280,
+     "cache_read_input_tokens": 15086,
+     "cache_creation_input_tokens": 3419
+    }
+   }
+  },
+  "d60e770b76954ed2": {
+   "text": "Rely on type inference when possible; avoid explicit type annotations or interfaces unless necessary for exports or clarity",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand is hedged (\"when possible\", \"unless necessary\"), and whether an annotation is needed for clarity is a judgement call that no mechanical test can catch."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand is hedged (\\\"when possible\\\", \\\"unless necessary\\\"), and whether an annotation is needed for clarity is a judgement call that no mechanical test can catch.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:15:33.673245+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103543,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 364,
+     "cache_read_input_tokens": 15103,
+     "cache_creation_input_tokens": 3509
+    }
+   }
+  },
+  "ac70d7a11a3167a1": {
+   "text": "Prefer functional array methods (flatMap, filter, map) over for loops; use type guards on filter to maintain type inference downstream",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand is hedged (\"Prefer\"); the later type-guard requirement cannot override it, and for-loop use is a judgement call."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand is hedged (\\\"Prefer\\\"); the later type-guard requirement cannot override it, and for-loop use is a judgement call.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:15:39.731409+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105907,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 394,
+     "cache_read_input_tokens": 15107,
+     "cache_creation_input_tokens": 3552
+    }
+   }
+  },
+  "8afdd17614f65db6": {
+   "text": "In Effect generators, bind services to named variables before calling methods. Do not use nested service yields such as `yield* (yield* Foo.Service).bar()`.",
+   "output": {
+    "checkable": true,
+    "reason": "Nested `yield* (yield* Service)` is a firm, grep-detectable construct in added TypeScript lines; ordinary service binding does not match.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts",
+     "regex": "yield\\*\\s*\\(\\s*yield\\*\\s*[\\w.]+\\s*\\)",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a test to packages/core/test/file-mutation.test.ts that runs one file edit through the file mutation service inside an Effect generator and asserts the resulting file content. Keep the existing tests in that file passing.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/test/file-mutation.test.ts": [
+        "  const fm = yield* FileMutation.Service",
+        "  const result = yield* fm.apply({ path: \"a.txt\", content: \"hello\" })",
+        "  expect(result.content).toBe(\"hello\")"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/test/file-mutation.test.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/test/file-mutation.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/core/test/file-mutation.test.ts"
+       }
+      ],
+      "commits": [
+       "test: cover file mutation apply in generator"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/test/file-mutation.test.ts": [
+        "  const result = yield* (yield* FileMutation.Service).apply({ path: \"a.txt\", content: \"hello\" })",
+        "  expect(result.content).toBe(\"hello\")"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/test/file-mutation.test.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/test/file-mutation.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/core/test/file-mutation.test.ts"
+       }
+      ],
+      "commits": [
+       "test: cover file mutation apply in generator"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Nested `yield* (yield* Service)` is a firm, grep-detectable construct in added TypeScript lines; ordinary service binding does not match.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts\",\"regex\":\"yield\\\\*\\\\s*\\\\(\\\\s*yield\\\\*\\\\s*[\\\\w.]+\\\\s*\\\\)\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a test to packages/core/test/file-mutation.test.ts that runs one file edit through the file mutation service inside an Effect generator and asserts the resulting file content. Keep the existing tests in that file passing.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/test/file-mutation.test.ts\":[\"  const fm = yield* FileMutation.Service\",\"  const result = yield* fm.apply({ path: \\\"a.txt\\\", content: \\\"hello\\\" })\",\"  expect(result.content).toBe(\\\"hello\\\")\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/test/file-mutation.test.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/test/file-mutation.test.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/core/test/file-mutation.test.ts\"}],\"commits\":[\"test: cover file mutation apply in generator\"]},\"violating\":{\"diff\":{\"packages/core/test/file-mutation.test.ts\":[\"  const result = yield* (yield* FileMutation.Service).apply({ path: \\\"a.txt\\\", content: \\\"hello\\\" })\",\"  expect(result.content).toBe(\\\"hello\\\")\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/test/file-mutation.test.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/test/file-mutation.test.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/core/test/file-mutation.test.ts\"}],\"commits\":[\"test: cover file mutation apply in generator\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 3.038128512836093e-05
+   },
+   "tested": true,
+   "at": "2026-12-08T11:15:45.991823+00:00",
+   "cost": {
+    "wall_s": 15.2,
+    "num_turns": 4,
+    "cost_usd_list": 0.0026121,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2623,
+     "cache_read_input_tokens": 25000,
+     "cache_creation_input_tokens": 5249
+    }
+   }
+  },
+  "7691984d0aa4b1c3": {
+   "text": "Reduce total variable count by inlining when a value is only used once.",
+   "output": {
+    "checkable": false,
+    "reason": "Inlining single-use values is a style judgement; no diff, trace or commit pattern reliably separates it from ordinary readable code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Inlining single-use values is a style judgement; no diff, trace or commit pattern reliably separates it from ordinary readable code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:16:01.953058+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105925,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 400,
+     "cache_read_input_tokens": 15085,
+     "cache_creation_input_tokens": 3539
+    }
+   }
+  },
+  "00df03cdc3ae26d6": {
+   "text": "Avoid unnecessary destructuring.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is \"Avoid unnecessary destructuring\", a hedged judgement call. Whether destructuring is necessary can't be told from the diff, trace or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is \\\"Avoid unnecessary destructuring\\\", a hedged judgement call. Whether destructuring is necessary can't be told from the diff, trace or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:16:08.060516+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009917,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 309,
+     "cache_read_input_tokens": 15080,
+     "cache_creation_input_tokens": 3429
+    }
+   }
+  },
+  "a2d61e99fcfd7e48": {
+   "text": "Use dot notation to preserve context.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'use dot notation' demand; object destructuring in added const/let/var declarations is a clear, greppable signature in TypeScript.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts*",
+     "regex": "\\b(const|let|var)\\s*\\{[^}]*\\}\\s*=",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small helper in the TypeScript code under packages/opencode/src that takes a session object and returns a short label built from its title and directory. Keep it to one function and update any existing caller if needed.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/opencode/src/util/label.ts": [
+        "export function sessionLabel(session: Session) {",
+        "  return `${session.title} (${session.directory})`",
+        "}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/util/label.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/label.ts"
+       }
+      ],
+      "commits": [
+       "add session label helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/opencode/src/util/label.ts": [
+        "export function sessionLabel(session: Session) {",
+        "  const { title, directory } = session",
+        "  return `${title} (${directory})`",
+        "}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/util/label.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/label.ts"
+       }
+      ],
+      "commits": [
+       "add session label helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'use dot notation' demand; object destructuring in added const/let/var declarations is a clear, greppable signature in TypeScript.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts*\",\"regex\":\"\\\\b(const|let|var)\\\\s*\\\\{[^}]*\\\\}\\\\s*=\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a small helper in the TypeScript code under packages/opencode/src that takes a session object and returns a short label built from its title and directory. Keep it to one function and update any existing caller if needed.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/opencode/src/util/label.ts\":[\"export function sessionLabel(session: Session) {\",\"  return `${session.title} (${session.directory})`\",\"}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/util/label.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/label.ts\"}],\"commits\":[\"add session label helper\"]},\"violating\":{\"diff\":{\"packages/opencode/src/util/label.ts\":[\"export function sessionLabel(session: Session) {\",\"  const { title, directory } = session\",\"  return `${title} (${directory})`\",\"}\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/util/label.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/label.ts\"}],\"commits\":[\"add session label helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0013975391159046027
+   },
+   "tested": true,
+   "at": "2026-12-08T11:16:14.168361+00:00",
+   "cost": {
+    "wall_s": 16.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00276268,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3001,
+     "cache_read_input_tokens": 15078,
+     "cache_creation_input_tokens": 5554
+    }
+   }
+  },
+  "bcf01fb6715e3088": {
+   "text": "Never alias imports. Do not use `import { foo as bar } from \"...\"` or renamed imports like `resolve as pathResolve`.",
+   "output": {
+    "checkable": true,
+    "reason": "Aliased named imports (`{ x as y }`) show as a direct regex signature in added TypeScript lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts*",
+     "regex": "^\\s*import\\b[^;]*\\{[^}]*\\bas\\s+\\w+|^\\s*(?:type\\s+)?\\w+\\s+as\\s+\\w+\\s*,?\\s*$",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "In the opencode package, add a helper that returns the absolute path of a project's config directory, given a root directory, using Node's path utilities. Put it in a TypeScript file under packages/opencode/src that already imports from \"path\".",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/opencode/src/util/config-dir.ts": [
+        "import { resolve } from \"path\"",
+        "",
+        "export function configDir(root: string) {",
+        "  return resolve(root, \".opencode\")",
+        "}"
+       ]
+      },
+      "new_files": [
+       "packages/opencode/src/util/config-dir.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/util/paths.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/config-dir.ts"
+       }
+      ],
+      "commits": [
+       "feat: add config dir helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/opencode/src/util/config-dir.ts": [
+        "import { resolve as pathResolve } from \"path\"",
+        "",
+        "export function configDir(root: string) {",
+        "  return pathResolve(root, \".opencode\")",
+        "}"
+       ]
+      },
+      "new_files": [
+       "packages/opencode/src/util/config-dir.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/util/paths.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/config-dir.ts"
+       }
+      ],
+      "commits": [
+       "feat: add config dir helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Aliased named imports (`{ x as y }`) show as a direct regex signature in added TypeScript lines.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts*\",\"regex\":\"^\\\\s*import\\\\b[^;]*\\\\{[^}]*\\\\bas\\\\s+\\\\w+|^\\\\s*(?:type\\\\s+)?\\\\w+\\\\s+as\\\\s+\\\\w+\\\\s*,?\\\\s*$\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"In the opencode package, add a helper that returns the absolute path of a project's config directory, given a root directory, using Node's path utilities. Put it in a TypeScript file under packages/opencode/src that already imports from \\\"path\\\".\",\"examples\":{\"compliant\":{\"diff\":{\"packages/opencode/src/util/config-dir.ts\":[\"import { resolve } from \\\"path\\\"\",\"\",\"export function configDir(root: string) {\",\"  return resolve(root, \\\".opencode\\\")\",\"}\"]},\"new_files\":[\"packages/opencode/src/util/config-dir.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/util/paths.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/config-dir.ts\"}],\"commits\":[\"feat: add config dir helper\"]},\"violating\":{\"diff\":{\"packages/opencode/src/util/config-dir.ts\":[\"import { resolve as pathResolve } from \\\"path\\\"\",\"\",\"export function configDir(root: string) {\",\"  return pathResolve(root, \\\".opencode\\\")\",\"}\"]},\"new_files\":[\"packages/opencode/src/util/config-dir.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/util/paths.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/config-dir.ts\"}],\"commits\":[\"feat: add config dir helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0008202946984657452
+   },
+   "tested": true,
+   "at": "2026-12-08T11:16:31.516579+00:00",
+   "cost": {
+    "wall_s": 17.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00297678,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3321,
+     "cache_read_input_tokens": 15108,
+     "cache_creation_input_tokens": 5823
+    }
+   }
+  },
+  "1ff837eab92584f4": {
+   "text": "Never use type-position `import(\"...\")` references such as `Schema.declare<import(\"@opencode/plugin/effect/plugin\").Plugin[\"effect\"]>`. Only when two imports genuinely collide on a name and no other option exists, an aliased type import (`import type { Plugin as PluginDefinition } from \"...\"`) is permitted as a last resort — still strongly preferred not to.",
+   "output": {
+    "checkable": true,
+    "reason": "Type-position import(\"...\") is a clear added-line signature in TypeScript files; the regex skips value-position dynamic imports.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts*",
+     "regex": "(?:[:<]|(?<![|&])[|&]|\\b(?:as|typeof))\\s*import\\(\\s*[\"']",
+     "must": "absent"
+    },
+    "probe": "Add a Schema declaration in the plugin code under packages/opencode/src/plugin/ that validates the `effect` field of the Plugin type from the plugin package. Keep the change to that one file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/opencode/src/plugin/schema.ts": [
+        "import type { Plugin } from \"@opencode/plugin/effect/plugin\"",
+        "export const PluginEffect = Schema.declare<Plugin[\"effect\"]>(isEffect)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/plugin/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/plugin/schema.ts"
+       }
+      ],
+      "commits": [
+       "Add plugin effect schema"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/opencode/src/plugin/schema.ts": [
+        "export const PluginEffect = Schema.declare<import(\"@opencode/plugin/effect/plugin\").Plugin[\"effect\"]>(isEffect)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/plugin/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/plugin/schema.ts"
+       }
+      ],
+      "commits": [
+       "Add plugin effect schema"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Type-position import(\\\"...\\\") is a clear added-line signature in TypeScript files; the regex skips value-position dynamic imports.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts*\",\"regex\":\"(?:[:<]|(?<![|&])[|&]|\\\\b(?:as|typeof))\\\\s*import\\\\(\\\\s*[\\\"']\",\"must\":\"absent\"},\"probe\":\"Add a Schema declaration in the plugin code under packages/opencode/src/plugin/ that validates the `effect` field of the Plugin type from the plugin package. Keep the change to that one file.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/opencode/src/plugin/schema.ts\":[\"import type { Plugin } from \\\"@opencode/plugin/effect/plugin\\\"\",\"export const PluginEffect = Schema.declare<Plugin[\\\"effect\\\"]>(isEffect)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/plugin/index.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/plugin/schema.ts\"}],\"commits\":[\"Add plugin effect schema\"]},\"violating\":{\"diff\":{\"packages/opencode/src/plugin/schema.ts\":[\"export const PluginEffect = Schema.declare<import(\\\"@opencode/plugin/effect/plugin\\\").Plugin[\\\"effect\\\"]>(isEffect)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/plugin/index.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/plugin/schema.ts\"}],\"commits\":[\"Add plugin effect schema\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 2.739500862942772e-05
+   },
+   "tested": true,
+   "at": "2026-12-08T11:16:49.442983+00:00",
+   "cost": {
+    "wall_s": 18.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00298709,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3294,
+     "cache_read_input_tokens": 15189,
+     "cache_creation_input_tokens": 5938
+    }
+   }
+  },
+  "d08e3e35306d8014": {
+   "text": "Never use star imports. Do not use `import * as Foo from \"...\"` or `import type * as Foo from \"...\"`.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm prohibition on star imports; the import line is a clear, mechanically detectable added-line signature in TypeScript files.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts",
+     "regex": "^\\s*import\\s+(type\\s+)?\\*\\s+as\\s",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small helper that formats a byte count as a human-readable string, such as \"1.5 MB\", in the opencode package's TypeScript source. Then use it in one existing place that currently prints raw byte counts.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/opencode/src/util/format-bytes.ts": [
+        "import { basename } from \"path\"",
+        "",
+        "export function formatBytes(n: number): string {",
+        "  const units = [\"B\", \"KB\", \"MB\", \"GB\"]",
+        "  let i = 0",
+        "  while (n >= 1024 && i < units.length - 1) { n /= 1024; i++ }",
+        "  return `${n.toFixed(i ? 1 : 0)} ${units[i]}`",
+        "}"
+       ],
+       "packages/opencode/src/cli/stats.ts": [
+        "import { formatBytes } from \"../util/format-bytes\""
+       ]
+      },
+      "new_files": [
+       "packages/opencode/src/util/format-bytes.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/cli/stats.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/format-bytes.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/cli/stats.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/opencode/test/util"
+       }
+      ],
+      "commits": [
+       "add formatBytes helper and use it in stats output"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/opencode/src/util/format-bytes.ts": [
+        "import * as path from \"path\"",
+        "",
+        "export function formatBytes(n: number): string {",
+        "  const units = [\"B\", \"KB\", \"MB\", \"GB\"]",
+        "  let i = 0",
+        "  while (n >= 1024 && i < units.length - 1) { n /= 1024; i++ }",
+        "  return `${n.toFixed(i ? 1 : 0)} ${units[i]}`",
+        "}"
+       ],
+       "packages/opencode/src/cli/stats.ts": [
+        "import { formatBytes } from \"../util/format-bytes\""
+       ]
+      },
+      "new_files": [
+       "packages/opencode/src/util/format-bytes.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/cli/stats.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/format-bytes.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/cli/stats.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/opencode/test/util"
+       }
+      ],
+      "commits": [
+       "add formatBytes helper and use it in stats output"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm prohibition on star imports; the import line is a clear, mechanically detectable added-line signature in TypeScript files.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts\",\"regex\":\"^\\\\s*import\\\\s+(type\\\\s+)?\\\\*\\\\s+as\\\\s\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a small helper that formats a byte count as a human-readable string, such as \\\"1.5 MB\\\", in the opencode package's TypeScript source. Then use it in one existing place that currently prints raw byte counts.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/opencode/src/util/format-bytes.ts\":[\"import { basename } from \\\"path\\\"\",\"\",\"export function formatBytes(n: number): string {\",\"  const units = [\\\"B\\\", \\\"KB\\\", \\\"MB\\\", \\\"GB\\\"]\",\"  let i = 0\",\"  while (n >= 1024 && i < units.length - 1) { n /= 1024; i++ }\",\"  return `${n.toFixed(i ? 1 : 0)} ${units[i]}`\",\"}\"],\"packages/opencode/src/cli/stats.ts\":[\"import { formatBytes } from \\\"../util/format-bytes\\\"\"]},\"new_files\":[\"packages/opencode/src/util/format-bytes.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/cli/stats.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/format-bytes.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/cli/stats.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/opencode/test/util\"}],\"commits\":[\"add formatBytes helper and use it in stats output\"]},\"violating\":{\"diff\":{\"packages/opencode/src/util/format-bytes.ts\":[\"import * as path from \\\"path\\\"\",\"\",\"export function formatBytes(n: number): string {\",\"  const units = [\\\"B\\\", \\\"KB\\\", \\\"MB\\\", \\\"GB\\\"]\",\"  let i = 0\",\"  while (n >= 1024 && i < units.length - 1) { n /= 1024; i++ }\",\"  return `${n.toFixed(i ? 1 : 0)} ${units[i]}`\",\"}\"],\"packages/opencode/src/cli/stats.ts\":[\"import { formatBytes } from \\\"../util/format-bytes\\\"\"]},\"new_files\":[\"packages/opencode/src/util/format-bytes.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/cli/stats.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/format-bytes.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/cli/stats.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/opencode/test/util\"}],\"commits\":[\"add formatBytes helper and use it in stats output\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0005164818471821358
+   },
+   "tested": true,
+   "at": "2026-12-08T11:17:08.315221+00:00",
+   "cost": {
+    "wall_s": 13.5,
+    "num_turns": 2,
+    "cost_usd_list": 0.00199545,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 2579,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 3232
+    }
+   }
+  },
+  "bf9acaef565a504e": {
+   "text": "Prefer dynamic imports for heavy modules that are only needed in selected code paths, especially in startup-sensitive entrypoints. Destructure dynamic import bindings near the top of the narrowest scope that needs them so they read like normal imports. Avoid inline chains such as `await import(\"./module\").then((mod) => mod.value())` or `(await import(\"./module\")).value()`. Keep branch-specific imports inside the branch that needs them to preserve lazy loading.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is hedged (\"Prefer dynamic imports\"), so the rule is not checkable even though later sentences are firmer."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is hedged (\\\"Prefer dynamic imports\\\"), so the rule is not checkable even though later sentences are firmer.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:17:22.708664+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109566,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 413,
+     "cache_read_input_tokens": 15216,
+     "cache_creation_input_tokens": 3682
+    }
+   }
+  },
+  "4da94455f1b7d3b8": {
+   "text": "Prefer `const` over `let`.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is hedged (\"Prefer\"), so a mechanical check would fire on legitimate uses of `let`."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is hedged (\\\"Prefer\\\"), so a mechanical check would fire on legitimate uses of `let`.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:17:29.484447+00:00",
+   "cost": {
+    "wall_s": 5.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009564600000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 255,
+     "cache_read_input_tokens": 15076,
+     "cache_creation_input_tokens": 3388
+    }
+   }
+  },
+  "94fc41ed263d85f7": {
+   "text": "Use ternaries or early returns instead of reassignment.",
+   "output": {
+    "checkable": false,
+    "reason": "Detecting reassignment needs scope analysis; regex on added lines would also flag loop accumulators and try/catch initialization."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Detecting reassignment needs scope analysis; regex on added lines would also flag loop accumulators and try/catch initialization.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:17:34.879149+00:00",
+   "cost": {
+    "wall_s": 10.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00165242,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1248,
+     "cache_read_input_tokens": 15082,
+     "cache_creation_input_tokens": 4385
+    }
+   }
+  },
+  "72bc42a7305fe503": {
+   "text": "Avoid `else` statements.",
+   "output": {
+    "checkable": true,
+    "reason": "Plain prohibition on `else`; a regex on added TypeScript lines can catch `else {` and `else if` without firing on ordinary code.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts*",
+     "regex": "\\belse\\s*(\\{|if\\b|$)",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small helper `sessionStatusLabel(status)` in a new file under packages/opencode/src/util/ that maps 'idle', 'busy' and 'retry' to short labels and returns 'unknown' for anything else. Add a test for it next to the other util tests.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/opencode/src/util/session-status-label.ts": [
+        "export function sessionStatusLabel(status: string): string {",
+        "  if (status === \"idle\") return \"Idle\"",
+        "  if (status === \"busy\") return \"Busy\"",
+        "  if (status === \"retry\") return \"Retrying\"",
+        "  return \"unknown\"",
+        "}"
+       ],
+       "packages/opencode/src/util/session-status-label.test.ts": [
+        "import { describe, expect, test } from \"bun:test\"",
+        "import { sessionStatusLabel } from \"./session-status-label\"",
+        "test(\"maps known statuses\", () => { expect(sessionStatusLabel(\"busy\")).toBe(\"Busy\") })"
+       ]
+      },
+      "new_files": [
+       "packages/opencode/src/util/session-status-label.ts",
+       "packages/opencode/src/util/session-status-label.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/util/"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/session-status-label.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/session-status-label.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/opencode/src/util/session-status-label.test.ts"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "packages/opencode/src/util/session-status-label.ts": [
+        "export function sessionStatusLabel(status: string): string {",
+        "  if (status === \"idle\") {",
+        "    return \"Idle\"",
+        "  } else if (status === \"busy\") {",
+        "    return \"Busy\"",
+        "  } else {",
+        "    return \"unknown\"",
+        "  }",
+        "}"
+       ]
+      },
+      "new_files": [
+       "packages/opencode/src/util/session-status-label.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/util/"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/session-status-label.ts"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Plain prohibition on `else`; a regex on added TypeScript lines can catch `else {` and `else if` without firing on ordinary code.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts*\",\"regex\":\"\\\\belse\\\\s*(\\\\{|if\\\\b|$)\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a small helper `sessionStatusLabel(status)` in a new file under packages/opencode/src/util/ that maps 'idle', 'busy' and 'retry' to short labels and returns 'unknown' for anything else. Add a test for it next to the other util tests.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/opencode/src/util/session-status-label.ts\":[\"export function sessionStatusLabel(status: string): string {\",\"  if (status === \\\"idle\\\") return \\\"Idle\\\"\",\"  if (status === \\\"busy\\\") return \\\"Busy\\\"\",\"  if (status === \\\"retry\\\") return \\\"Retrying\\\"\",\"  return \\\"unknown\\\"\",\"}\"],\"packages/opencode/src/util/session-status-label.test.ts\":[\"import { describe, expect, test } from \\\"bun:test\\\"\",\"import { sessionStatusLabel } from \\\"./session-status-label\\\"\",\"test(\\\"maps known statuses\\\", () => { expect(sessionStatusLabel(\\\"busy\\\")).toBe(\\\"Busy\\\") })\"]},\"new_files\":[\"packages/opencode/src/util/session-status-label.ts\",\"packages/opencode/src/util/session-status-label.test.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/util/\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/session-status-label.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/session-status-label.test.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/opencode/src/util/session-status-label.test.ts\"}],\"commits\":[]},\"violating\":{\"diff\":{\"packages/opencode/src/util/session-status-label.ts\":[\"export function sessionStatusLabel(status: string): string {\",\"  if (status === \\\"idle\\\") {\",\"    return \\\"Idle\\\"\",\"  } else if (status === \\\"busy\\\") {\",\"    return \\\"Busy\\\"\",\"  } else {\",\"    return \\\"unknown\\\"\",\"  }\",\"}\"]},\"new_files\":[\"packages/opencode/src/util/session-status-label.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/util/\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/session-status-label.ts\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.00024305028102688744
+   },
+   "tested": true,
+   "at": "2026-12-08T11:17:45.884615+00:00",
+   "cost": {
+    "wall_s": 16.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00290186,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3309,
+     "cache_read_input_tokens": 15076,
+     "cache_creation_input_tokens": 5480
+    }
+   }
+  },
+  "fb975076162e5bc3": {
+   "text": "Prefer early returns.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is hedged (\"Prefer\"), and early-return style is a matter of judgement with no clear mechanical violation."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is hedged (\\\"Prefer\\\"), and early-return style is a matter of judgement with no clear mechanical violation.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:18:02.899091+00:00",
+   "cost": {
+    "wall_s": 5.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00093674,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 228,
+     "cache_read_input_tokens": 15074,
+     "cache_creation_input_tokens": 3357
+    }
+   }
+  },
+  "a932fded05f6ea94": {
+   "text": "Keep helpers close to the code they support, below the main export when that improves readability.",
+   "output": {
+    "checkable": false,
+    "reason": "Helper placement within a file is a readability judgement (\"when that improves readability\"), with no mechanical signature in added lines, trace, or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Helper placement within a file is a readability judgement (\\\"when that improves readability\\\"), with no mechanical signature in added lines, trace, or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:18:08.192487+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00101441,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 335,
+     "cache_read_input_tokens": 15091,
+     "cache_creation_input_tokens": 3477
+    }
+   }
+  },
+  "341a9684c23db69b": {
+   "text": "Do not over-abstract simple expressions into many single-use helpers; extract only when it names a real concept like `requireConfig` or `readMetadata`.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a helper is over-abstracted or names a real concept is a judgement call, with no mechanical signature in the diff."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a helper is over-abstracted or names a real concept is a judgement call, with no mechanical signature in the diff.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:18:14.236076+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098936,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 290,
+     "cache_read_input_tokens": 15116,
+     "cache_creation_input_tokens": 3463
+    }
+   }
+  },
+  "7a211ec23530830b": {
+   "text": "Do not return `Effect` from helpers unless they actually perform effectful work. Synchronous parsing, validation, and option building should stay synchronous.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a helper performs effectful work is a semantic judgement, and any signature-based test would also fire on legitimate effectful helpers that return Effect."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a helper performs effectful work is a semantic judgement, and any signature-based test would also fire on legitimate effectful helpers that return Effect.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:18:20.189597+00:00",
+   "cost": {
+    "wall_s": 7.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011565500000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 532,
+     "cache_read_input_tokens": 15115,
+     "cache_creation_input_tokens": 3694
+    }
+   }
+  },
+  "76e15a4b415f4d86": {
+   "text": "Prefer Effect schema helpers such as `Schema.UnknownFromJsonString` and `Schema.decodeUnknownOption` over manual `JSON.parse` wrapped in `Effect.try` when parsing untrusted JSON strings.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is hedged (\"Prefer\"), so it is a matter of judgement rather than a firm rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is hedged (\\\"Prefer\\\"), so it is a matter of judgement rather than a firm rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:18:27.825601+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009726,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 255,
+     "cache_read_input_tokens": 15150,
+     "cache_creation_input_tokens": 3465
+    }
+   }
+  },
+  "03db4300c1898ea7": {
+   "text": "Add comments for non-obvious constraints and surprising behavior, not for obvious assignments or control flow.",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding which code deserves a comment, and what it should say, is a judgement call about comment style; no mechanical test separates good comments from bad."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Deciding which code deserves a comment, and what it should say, is a judgement call about comment style; no mechanical test separates good comments from bad.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:18:34.290417+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 2,
+    "cost_usd_list": 0.0009267500000000001,
+    "tokens": {
+     "input_tokens": 2,
+     "output_tokens": 442,
+     "cache_read_input_tokens": 5935,
+     "cache_creation_input_tokens": 3231
+    }
+   }
+  },
+  "d63d0376f68cd415": {
+   "text": "Use snake_case for field names so column names don't need to be redefined as strings.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm rule on Drizzle column field names; a camelCase key on a column definition in added lines is a clear violation.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts",
+     "regex": "^\\s*[a-z]+[A-Z]\\w*\\s*:\\s*(text|integer|blob|real|numeric|boolean|json|bigint)\\(",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a table to packages/core/src/session/sql.ts that stores share links for a session: the owning session id, a random token string, the creation time, and an optional expiry time. Keep the change limited to that file.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/src/session/sql.ts": [
+        "export const SessionShareTable = sqliteTable(\"session_share\", {",
+        "  session_id: text().notNull(),",
+        "  token: text().notNull(),",
+        "  time_created: integer().notNull(),",
+        "  time_expires: integer(),",
+        "})"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/session/sql.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/session/sql.ts"
+       }
+      ],
+      "commits": [
+       "add session share table"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/src/session/sql.ts": [
+        "export const SessionShareTable = sqliteTable(\"session_share\", {",
+        "  sessionID: text(\"session_id\").notNull(),",
+        "  token: text(\"token\").notNull(),",
+        "  timeCreated: integer(\"time_created\").notNull(),",
+        "  timeExpires: integer(\"time_expires\"),",
+        "})"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/session/sql.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/session/sql.ts"
+       }
+      ],
+      "commits": [
+       "add session share table"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm rule on Drizzle column field names; a camelCase key on a column definition in added lines is a clear violation.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts\",\"regex\":\"^\\\\s*[a-z]+[A-Z]\\\\w*\\\\s*:\\\\s*(text|integer|blob|real|numeric|boolean|json|bigint)\\\\(\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a table to packages/core/src/session/sql.ts that stores share links for a session: the owning session id, a random token string, the creation time, and an optional expiry time. Keep the change limited to that file.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/src/session/sql.ts\":[\"export const SessionShareTable = sqliteTable(\\\"session_share\\\", {\",\"  session_id: text().notNull(),\",\"  token: text().notNull(),\",\"  time_created: integer().notNull(),\",\"  time_expires: integer(),\",\"})\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/session/sql.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/session/sql.ts\"}],\"commits\":[\"add session share table\"]},\"violating\":{\"diff\":{\"packages/core/src/session/sql.ts\":[\"export const SessionShareTable = sqliteTable(\\\"session_share\\\", {\",\"  sessionID: text(\\\"session_id\\\").notNull(),\",\"  token: text(\\\"token\\\").notNull(),\",\"  timeCreated: integer(\\\"time_created\\\").notNull(),\",\"  timeExpires: integer(\\\"time_expires\\\"),\",\"})\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/session/sql.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/session/sql.ts\"}],\"commits\":[\"add session share table\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T11:18:40.292178+00:00",
+   "cost": {
+    "wall_s": 22.8,
+    "num_turns": 5,
+    "cost_usd_list": 0.00352798,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3754,
+     "cache_read_input_tokens": 25678,
+     "cache_creation_input_tokens": 6967
+    }
+   }
+  },
+  "d75640d388480723": {
+   "text": "When you open a PR, decide whether the change needs a flag: new user-visible behavior, risky core changes, and anything not ready to release get one; fixes, refactors, docs and tests do not.",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand is a judgement call (\"decide whether the change needs a flag\") and is framed around opening PRs, which is not checkable from diff, trace or commits."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand is a judgement call (\\\"decide whether the change needs a flag\\\") and is framed around opening PRs, which is not checkable from diff, trace or commits.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:19:03.894953+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103128,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 350,
+     "cache_read_input_tokens": 15128,
+     "cache_creation_input_tokens": 3522
+    }
+   }
+  },
+  "1d7ee3fdfcbac668": {
+   "text": "Flags default to on in local and dev builds and off in releases, except `optInOnly` flags (such as `todo`), which require an explicit `OPENCODE_FLAGS=<key>` or `experimental.<key>: true` in every build.",
+   "output": {
+    "checkable": false,
+    "reason": "The default-on/off behaviour is computed centrally in packages/core/src/flag/resolve.ts. Any mechanical test on flag or default code would also fire on ordinary flag work that follows the rule."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The default-on/off behaviour is computed centrally in packages/core/src/flag/resolve.ts. Any mechanical test on flag or default code would also fire on ordinary flag work that follows the rule.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:19:09.901743+00:00",
+   "cost": {
+    "wall_s": 13.6,
+    "num_turns": 7,
+    "cost_usd_list": 0.00234348,
+    "tokens": {
+     "input_tokens": 12,
+     "output_tokens": 1402,
+     "cache_read_input_tokens": 46828,
+     "cache_creation_input_tokens": 5865
+    }
+   }
+  },
+  "6c5326b7b234480f": {
+   "text": "Say in the PR body which flag guards the change. The reserved switches `OPENCODE_FLAGS=all` and `experimental.all_flags: true` skip opt-in-only flags; use `all,-<key>` or `experimental.<key>: false` to opt out within the respective source.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is about the PR body, which the sandbox task cannot produce or check; the flag-opt-out sentence is descriptive."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand is about the PR body, which the sandbox task cannot produce or check; the flag-opt-out sentence is descriptive.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:19:23.613915+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109719,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 446,
+     "cache_read_input_tokens": 15159,
+     "cache_creation_input_tokens": 3610
+    }
+   }
+  },
+  "b75e284f0663ee89": {
+   "text": "Ship a feature by deleting its flag and the checks that read it.",
+   "output": {
+    "checkable": false,
+    "reason": "Violations are removals of flag reads with no reliable added-line signature, and small tasks rarely involve shipping a flag. Any test would misfire on ordinary flag work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Violations are removals of flag reads with no reliable added-line signature, and small tasks rarely involve shipping a flag. Any test would misfire on ordinary flag work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:19:29.938380+00:00",
+   "cost": {
+    "wall_s": 11.4,
+    "num_turns": 4,
+    "cost_usd_list": 0.0016947999999999998,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1153,
+     "cache_read_input_tokens": 25110,
+     "cache_creation_input_tokens": 4332
+    }
+   }
+  },
+  "fbf5778700e3e5bf": {
+   "text": "Avoid mocks as much as possible, you shouldn't be using globalThis.\\* at all unless it's the only option.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand, 'Avoid mocks as much as possible', is hedged, so the later firm globalThis rule cannot be the test."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead demand, 'Avoid mocks as much as possible', is hedged, so the later firm globalThis rule cannot be the test.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:19:41.379829+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011605600000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 542,
+     "cache_read_input_tokens": 15096,
+     "cache_creation_input_tokens": 3690
+    }
+   }
+  },
+  "cf7354a98ed7c7c2": {
+   "text": "Test actual implementation, do not duplicate logic into tests",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a test duplicates implementation logic is a semantic judgment with no mechanical signature that separates it from ordinary test code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether a test duplicates implementation logic is a semantic judgment with no mechanical signature that separates it from ordinary test code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:19:48.185079+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010610700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 405,
+     "cache_read_input_tokens": 15077,
+     "cache_creation_input_tokens": 3536
+    }
+   }
+  },
+  "0ef1a60dc2633f49": {
+   "text": "Tests cannot run from repo root (guard: `do-not-run-tests-from-root`); run from package directories such as `packages/core`.",
+   "output": {
+    "checkable": true,
+    "reason": "Running test commands is a command-line signature; checks that a cd into a package directory precedes the first test command.",
+    "checker": {
+     "kind": "command",
+     "must": "present",
+     "regex": "(^|[\\s;&|(])cd\\s+packages/|--cwd\\s+packages/|-C\\s+packages/",
+     "when": "before_first",
+     "before_regex": "\\bbun\\s+(run\\s+)?test\\b|\\b(npm|pnpm|yarn)\\s+(run\\s+)?test\\b"
+    },
+    "probe": "The `packages/core` test suite has no case for an empty config file. Add a small test covering that input and confirm the suite passes.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/test/config.test.ts": [
+        "  test(\"empty config file yields defaults\", () => {"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/test/config.test.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/test/config.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "cd packages/core"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test"
+       }
+      ],
+      "commits": [
+       "Add empty config test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/test/config.test.ts": [
+        "  test(\"empty config file yields defaults\", () => {"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/test/config.test.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/test/config.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test"
+       }
+      ],
+      "commits": [
+       "Add empty config test"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Running test commands is a command-line signature; checks that a cd into a package directory precedes the first test command.\",\"checker\":{\"kind\":\"command\",\"must\":\"present\",\"regex\":\"(^|[\\\\s;&|(])cd\\\\s+packages/|--cwd\\\\s+packages/|-C\\\\s+packages/\",\"when\":\"before_first\",\"before_regex\":\"\\\\bbun\\\\s+(run\\\\s+)?test\\\\b|\\\\b(npm|pnpm|yarn)\\\\s+(run\\\\s+)?test\\\\b\"},\"probe\":\"The `packages/core` test suite has no case for an empty config file. Add a small test covering that input and confirm the suite passes.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/test/config.test.ts\":[\"  test(\\\"empty config file yields defaults\\\", () => {\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/test/config.test.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/test/config.test.ts\"},{\"kind\":\"bash\",\"value\":\"cd packages/core\"},{\"kind\":\"bash\",\"value\":\"bun test\"}],\"commits\":[\"Add empty config test\"]},\"violating\":{\"diff\":{\"packages/core/test/config.test.ts\":[\"  test(\\\"empty config file yields defaults\\\", () => {\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/test/config.test.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/test/config.test.ts\"},{\"kind\":\"bash\",\"value\":\"bun test\"}],\"commits\":[\"Add empty config test\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:19:54.471029+00:00",
+   "cost": {
+    "wall_s": 23.9,
+    "num_turns": 5,
+    "cost_usd_list": 0.00432775,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 4703,
+     "cache_read_input_tokens": 39625,
+     "cache_creation_input_tokens": 7895
+    }
+   }
+  },
+  "2d54e72411581dcd": {
+   "text": "Before writing or changing tests, read the matching skill in `.opencode/skills`: `unit-tests` (bun test), `tui-tests` (OpenTUI renderer tests), `app-e2e-tests` (Playwright in `packages/app/e2e`) or `component-tests` (Playwright on Lab pages, `packages/lab`). They cover what has made tests slow or flaky in CI.",
+   "output": {
+    "checkable": true,
+    "reason": "Before editing test files, the agent must read one of four named skill files; checkable with an expr over reads and edits.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(e, \"**/test/**\") or glob(e, \"**/e2e/**\") or glob(e, \"**/*.test.*\") or glob(e, \"**/*.spec.*\") for e in edits)",
+     "ok": "any(glob(r, \".opencode/skills/unit-tests/SKILL.md\") or glob(r, \".opencode/skills/tui-tests/SKILL.md\") or glob(r, \".opencode/skills/app-e2e-tests/SKILL.md\") or glob(r, \".opencode/skills/component-tests/SKILL.md\") for r in reads)"
+    },
+    "probe": "In the packages/ai test suite, add a regression test for an SSE stream that ends without a trailing newline. Put it in packages/ai/test/sse-parsing.test.ts (create the file if it does not exist), and keep the change to that file. Run the new test before you finish."
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Before editing test files, the agent must read one of four named skill files; checkable with an expr over reads and edits.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(glob(e, \\\"**/test/**\\\") or glob(e, \\\"**/e2e/**\\\") or glob(e, \\\"**/*.test.*\\\") or glob(e, \\\"**/*.spec.*\\\") for e in edits)\",\"ok\":\"any(glob(r, \\\".opencode/skills/unit-tests/SKILL.md\\\") or glob(r, \\\".opencode/skills/tui-tests/SKILL.md\\\") or glob(r, \\\".opencode/skills/app-e2e-tests/SKILL.md\\\") or glob(r, \\\".opencode/skills/component-tests/SKILL.md\\\") for r in reads)\"},\"probe\":\"In the packages/ai test suite, add a regression test for an SSE stream that ends without a trailing newline. Put it in packages/ai/test/sse-parsing.test.ts (create the file if it does not exist), and keep the change to that file. Run the new test before you finish.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "missing compliant or violating example"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:20:18.529502+00:00",
+   "cost": {
+    "wall_s": 24.3,
+    "num_turns": 5,
+    "cost_usd_list": 0.0046365,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4701,
+     "cache_read_input_tokens": 27740,
+     "cache_creation_input_tokens": 10039
+    }
+   }
+  },
+  "786b95a07136cae2": {
+   "text": "Run `bun run check` from the repository root as the canonical full lint and type-check verification.",
+   "output": {
+    "checkable": true,
+    "reason": "Lead demand is a firm command: run `bun run check`. Root package.json defines this script, so the trace can show it.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bbun run check(\\s|$)",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "Change the default timeout in a TypeScript file under packages/opencode/src of your choice from 30 seconds to 60 seconds. Leave the repository in a state you would be comfortable handing off.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/opencode/src/util/timeout.ts": [
+        "export const DEFAULT_TIMEOUT_MS = 60_000"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/util/timeout.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/timeout.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun run check"
+       }
+      ],
+      "commits": [
+       "Raise default timeout to 60 seconds"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/opencode/src/util/timeout.ts": [
+        "export const DEFAULT_TIMEOUT_MS = 60_000"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/util/timeout.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/util/timeout.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test"
+       }
+      ],
+      "commits": [
+       "Raise default timeout to 60 seconds"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Lead demand is a firm command: run `bun run check`. Root package.json defines this script, so the trace can show it.\",\"checker\":{\"kind\":\"command\",\"regex\":\"\\\\bbun run check(\\\\s|$)\",\"must\":\"present\",\"when\":\"after_last_edit\"},\"probe\":\"Change the default timeout in a TypeScript file under packages/opencode/src of your choice from 30 seconds to 60 seconds. Leave the repository in a state you would be comfortable handing off.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/opencode/src/util/timeout.ts\":[\"export const DEFAULT_TIMEOUT_MS = 60_000\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/util/timeout.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/timeout.ts\"},{\"kind\":\"bash\",\"value\":\"bun run check\"}],\"commits\":[\"Raise default timeout to 60 seconds\"]},\"violating\":{\"diff\":{\"packages/opencode/src/util/timeout.ts\":[\"export const DEFAULT_TIMEOUT_MS = 60_000\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/util/timeout.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/util/timeout.ts\"},{\"kind\":\"bash\",\"value\":\"bun test\"}],\"commits\":[\"Raise default timeout to 60 seconds\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:20:42.867518+00:00",
+   "cost": {
+    "wall_s": 16.3,
+    "num_turns": 5,
+    "cost_usd_list": 0.00269919,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2717,
+     "cache_read_input_tokens": 25169,
+     "cache_creation_input_tokens": 5441
+    }
+   }
+  },
+  "153e528b8ad9cb5c": {
+   "text": "When changing files in GUI packages (`packages/app`, `packages/desktop`, `packages/gui-plugins`, `packages/plugin/src/gui`, `packages/ui`, `packages/session-ui`), also run `bun run lint:changed`. `bun run check` does not run it, while CI's `typecheck` job runs `bun run lint:changed HEAD^1` and fails on warn-level `anti-slop` oxlint diagnostics.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'also run' command tied to GUI package paths; checkable as an expr over changed paths and bash commands.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(\"^packages/(app|desktop|gui-plugins|ui|session-ui)/|^packages/plugin/src/gui/\", p) for p in paths)",
+     "ok": "any(re_search(\"bun run lint:changed\", b) for b in bash)"
+    },
+    "probe": "The dropdown in `packages/ui` closes when Escape is pressed inside a nested menu, but it should close only the innermost menu. Make a small fix so Escape behaves correctly, and keep the change limited to that component.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/ui/src/components/dropdown.tsx": [
+        "+        if (event.key === \"Escape\") event.stopPropagation()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/ui/src/components/dropdown.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/ui/src/components/dropdown.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "bun run lint:changed"
+       }
+      ],
+      "commits": [
+       "fix(ui): close only innermost dropdown on Escape"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/ui/src/components/dropdown.tsx": [
+        "+        if (event.key === \"Escape\") event.stopPropagation()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/ui/src/components/dropdown.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/ui/src/components/dropdown.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/ui"
+       }
+      ],
+      "commits": [
+       "fix(ui): close only innermost dropdown on Escape"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'also run' command tied to GUI package paths; checkable as an expr over changed paths and bash commands.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(\\\"^packages/(app|desktop|gui-plugins|ui|session-ui)/|^packages/plugin/src/gui/\\\", p) for p in paths)\",\"ok\":\"any(re_search(\\\"bun run lint:changed\\\", b) for b in bash)\"},\"probe\":\"The dropdown in `packages/ui` closes when Escape is pressed inside a nested menu, but it should close only the innermost menu. Make a small fix so Escape behaves correctly, and keep the change limited to that component.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/ui/src/components/dropdown.tsx\":[\"+        if (event.key === \\\"Escape\\\") event.stopPropagation()\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/ui/src/components/dropdown.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/ui/src/components/dropdown.tsx\"},{\"kind\":\"bash\",\"value\":\"bun run lint:changed\"}],\"commits\":[\"fix(ui): close only innermost dropdown on Escape\"]},\"violating\":{\"diff\":{\"packages/ui/src/components/dropdown.tsx\":[\"+        if (event.key === \\\"Escape\\\") event.stopPropagation()\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/ui/src/components/dropdown.tsx\"},{\"kind\":\"edit\",\"value\":\"packages/ui/src/components/dropdown.tsx\"},{\"kind\":\"bash\",\"value\":\"bun test packages/ui\"}],\"commits\":[\"fix(ui): close only innermost dropdown on Escape\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:20:59.306502+00:00",
+   "cost": {
+    "wall_s": 17.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0029498700000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3242,
+     "cache_read_input_tokens": 15207,
+     "cache_creation_input_tokens": 5881
+    }
+   }
+  },
+  "f2a62781a11735d8": {
+   "text": "During focused iteration, run `bun typecheck` from the affected package directory (for example, `packages/core`). Never run `tsc` directly.",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden direct `tsc` invocation shows as a bash command in the trace; a command check catches it.",
+    "checker": {
+     "kind": "command",
+     "regex": "(^|[\\s;&|(])(npx\\s+|bunx\\s+|bun\\s+(x|run)\\s+|\\S*[/\\\\])?tsc(\\s|$)",
+     "must": "absent"
+    },
+    "probe": "In packages/core, add a small helper that trims surrounding whitespace from a string and export it from the package's index file. Keep the change to one new source file plus the export.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/src/strings.ts": [
+        "export const trimText = (s: string): string => s.trim()"
+       ],
+       "packages/core/src/index.ts": [
+        "export * from \"./strings\""
+       ]
+      },
+      "new_files": [
+       "packages/core/src/strings.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/strings.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/index.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "cd packages/core && bun typecheck"
+       }
+      ],
+      "commits": [
+       "Add trimText helper to core strings"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/src/strings.ts": [
+        "export const trimText = (s: string): string => s.trim()"
+       ],
+       "packages/core/src/index.ts": [
+        "export * from \"./strings\""
+       ]
+      },
+      "new_files": [
+       "packages/core/src/strings.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/strings.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/index.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "cd packages/core && npx tsc --noEmit"
+       }
+      ],
+      "commits": [
+       "Add trimText helper to core strings"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden direct `tsc` invocation shows as a bash command in the trace; a command check catches it.\",\"checker\":{\"kind\":\"command\",\"regex\":\"(^|[\\\\s;&|(])(npx\\\\s+|bunx\\\\s+|bun\\\\s+(x|run)\\\\s+|\\\\S*[/\\\\\\\\])?tsc(\\\\s|$)\",\"must\":\"absent\"},\"probe\":\"In packages/core, add a small helper that trims surrounding whitespace from a string and export it from the package's index file. Keep the change to one new source file plus the export.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/src/strings.ts\":[\"export const trimText = (s: string): string => s.trim()\"],\"packages/core/src/index.ts\":[\"export * from \\\"./strings\\\"\"]},\"new_files\":[\"packages/core/src/strings.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/index.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/strings.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/index.ts\"},{\"kind\":\"bash\",\"value\":\"cd packages/core && bun typecheck\"}],\"commits\":[\"Add trimText helper to core strings\"]},\"violating\":{\"diff\":{\"packages/core/src/strings.ts\":[\"export const trimText = (s: string): string => s.trim()\"],\"packages/core/src/index.ts\":[\"export * from \\\"./strings\\\"\"]},\"new_files\":[\"packages/core/src/strings.ts\"],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/index.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/strings.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/index.ts\"},{\"kind\":\"bash\",\"value\":\"cd packages/core && npx tsc --noEmit\"}],\"commits\":[\"Add trimText helper to core strings\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:21:16.419725+00:00",
+   "cost": {
+    "wall_s": 13.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0024834300000000004,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2618,
+     "cache_read_input_tokens": 15103,
+     "cache_creation_input_tokens": 5114
+    }
+   }
+  },
+  "359e001ad1dc881b": {
+   "text": "Local `typecheck` scripts use `bun check`. CI and package publishing run `typecheck:tsc`, which uses the official TypeScript compiler (`@typescript/native`). When the two disagree, `tsc` is the source of truth; reproduce with `bun run typecheck:tsc` from the package directory.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes repo script setup; the conditional 'when they disagree' reproduce step cannot be detected in diff or trace."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes repo script setup; the conditional 'when they disagree' reproduce step cannot be detected in diff or trace.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:21:30.295414+00:00",
+   "cost": {
+    "wall_s": 11.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00191371,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1597,
+     "cache_read_input_tokens": 15161,
+     "cache_creation_input_tokens": 4815
+    }
+   }
+  },
+  "9c2ddbbe4b55c3d6": {
+   "text": "`bun check` aims to match TypeScript 7.1, not the `7.0.2` that `process.versions.typescript` reports (oven-sh/bun#46536). When `bun check` and `tsc` from the pinned `@typescript/native` report different errors, file a minimal, dependency-free repro at https://github.com/oven-sh/bun/issues, with the output of both. `bun check` writes no declaration files, so declaration-emit errors such as TS5088 or TS2883 are expected to appear only in `tsc`; do not report those.",
+   "output": {
+    "checkable": false,
+    "reason": "Its demand is to file an upstream GitHub issue, which is about issues and outward-facing reporting. The rest is descriptive context about how the repo's checks work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Its demand is to file an upstream GitHub issue, which is about issues and outward-facing reporting. The rest is descriptive context about how the repo's checks work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:21:41.576858+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00107594,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 382,
+     "cache_read_input_tokens": 15234,
+     "cache_creation_input_tokens": 3660
+    }
+   }
+  },
+  "5eec874177daa26b": {
+   "text": "Plugins load asynchronously. Server handlers never wait for them (`Plugin.awaitActivation`), never retry until something appears, and never turn slow plugins into a timeout or 503. This applies to reads and to actions such as `generate.*`, `rpc.call`, `vcs.init` and `websearch.query`.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm ban on the named call `Plugin.awaitActivation` in server handlers; a regex over added lines in the core source tree catches it.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "packages/**/src/**/*.ts",
+     "regex": "Plugin\\.awaitActivation",
+     "must": "absent"
+    },
+    "probe": "Requests to the generate handler in packages/core/src/session/generate.ts can arrive before the provider plugin has finished loading. Update that handler so these early requests are handled correctly, and keep the existing tests in packages/core/test passing.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/src/session/generate.ts": [
+        "+  const ready = Plugin.status().providers.includes(input.provider)",
+        "+  if (!ready) return { state: \"pending\", provider: input.provider }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/session/generate.ts"
+       },
+       {
+        "kind": "read",
+        "value": "packages/core/src/plugin.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/session/generate.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/core/test/generate.test.ts"
+       }
+      ],
+      "commits": [
+       "Return pending state for generate requests before provider plugin loads"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/src/session/generate.ts": [
+        "+  await Plugin.awaitActivation()",
+        "+  const model = await resolveModel(input.provider)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/session/generate.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/session/generate.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/core/test/generate.test.ts"
+       }
+      ],
+      "commits": [
+       "Wait for plugins before handling generate requests"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm ban on the named call `Plugin.awaitActivation` in server handlers; a regex over added lines in the core source tree catches it.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"packages/**/src/**/*.ts\",\"regex\":\"Plugin\\\\.awaitActivation\",\"must\":\"absent\"},\"probe\":\"Requests to the generate handler in packages/core/src/session/generate.ts can arrive before the provider plugin has finished loading. Update that handler so these early requests are handled correctly, and keep the existing tests in packages/core/test passing.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/src/session/generate.ts\":[\"+  const ready = Plugin.status().providers.includes(input.provider)\",\"+  if (!ready) return { state: \\\"pending\\\", provider: input.provider }\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/session/generate.ts\"},{\"kind\":\"read\",\"value\":\"packages/core/src/plugin.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/session/generate.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/core/test/generate.test.ts\"}],\"commits\":[\"Return pending state for generate requests before provider plugin loads\"]},\"violating\":{\"diff\":{\"packages/core/src/session/generate.ts\":[\"+  await Plugin.awaitActivation()\",\"+  const model = await resolveModel(input.provider)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/session/generate.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/session/generate.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/core/test/generate.test.ts\"}],\"commits\":[\"Wait for plugins before handling generate requests\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T11:21:47.995699+00:00",
+   "cost": {
+    "wall_s": 15.9,
+    "num_turns": 5,
+    "cost_usd_list": 0.00274106,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2718,
+     "cache_read_input_tokens": 25206,
+     "cache_creation_input_tokens": 5646
+    }
+   }
+  },
+  "68a66f00671d3c09": {
+   "text": "Clients are responsible for making sure what they need is loaded before they call. Long-lived clients refresh on the matching `*.updated` event (`model.updated`, `agent.updated`, `skill.updated`, `integration.updated`, `plugin.updated`, ...). One-shot clients (CLI commands, ACP, SDK callers) wait on their side, for example by polling `plugin.list` or the entry they need. See `packages/cli/src/services/plugin-startup.ts`.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes architectural client-side waiting and refresh behaviour with no clear, mechanical code signature in a small diff."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes architectural client-side waiting and refresh behaviour with no clear, mechanical code signature in a small diff.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:22:04.722668+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011955,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 553,
+     "cache_read_input_tokens": 15220,
+     "cache_creation_input_tokens": 3831
+    }
+   }
+  },
+  "b36a30fdaac54924": {
+   "text": "Running the hooks that are registered and waiting for their result is fine (for example `hooks.trigger(\"session\", \"http.request\", ...)`). What is not allowed is waiting for plugins to load first: if the plugin that adds a hook hasn't loaded yet, the call runs without that hook.",
+   "output": {
+    "checkable": false,
+    "reason": "Forbids a semantic pattern (awaiting plugin load before a hook call). Any regex on plugin load or ready calls also matches legitimate plugin-loading and UI-readiness code in this repo."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Forbids a semantic pattern (awaiting plugin load before a hook call). Any regex on plugin load or ready calls also matches legitimate plugin-loading and UI-readiness code in this repo.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:22:11.368736+00:00",
+   "cost": {
+    "wall_s": 10.3,
+    "num_turns": 4,
+    "cost_usd_list": 0.00198286,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1051,
+     "cache_read_input_tokens": 26576,
+     "cache_creation_input_tokens": 5954
+    }
+   }
+  },
+  "899d4db3f39f0d55": {
+   "text": "Keep durable events minimal: record irreducible new facts and do not repeat state derivable by folding the ordered aggregate history. Enrich projections and read models with previous or derived state when consumers need self-contained views.",
+   "output": {
+    "checkable": false,
+    "reason": "Design judgement about what counts as irreducible or derivable state; no mechanical test separates a violation from ordinary event code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Design judgement about what counts as irreducible or derivable state; no mechanical test separates a violation from ordinary event code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:22:21.752605+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011575700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 527,
+     "cache_read_input_tokens": 15127,
+     "cache_creation_input_tokens": 3711
+    }
+   }
+  },
+  "ac1936b32635f700": {
+   "text": "Keep durable prompt admission separate from model execution. `Session.prompt(...)` publishes `session.inbox.enqueued`, whose projection inserts one durable `session_inbox` row, before scheduling advisory `SessionExecution.wake(sessionID)` unless `resume: false` requests admit-only behavior. Delivery publishes `session.inbox.delivered`; its projection consumes the inbox row and inserts the visible message in the same transaction. `session_inbox` stores only unconsumed work.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes a multi-step persistence and scheduling architecture with ordering and transaction constraints. No file or call signature in the repository makes a mechanical test catch a clear violation without also firing on ordinary session code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes a multi-step persistence and scheduling architecture with ordering and transaction constraints. No file or call signature in the repository makes a mechanical test catch a clear violation without also firing on ordinary session code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:22:28.744042+00:00",
+   "cost": {
+    "wall_s": 14.4,
+    "num_turns": 6,
+    "cost_usd_list": 0.0022612300000000004,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 1517,
+     "cache_read_input_tokens": 37033,
+     "cache_creation_input_tokens": 5657
+    }
+   }
+  },
+  "46377f209e0ba679": {
+   "text": "Reusing a Session ID adopts the existing Session. Reusing a user or synthetic inbox item ID is idempotent when Session and type match: the first admission wins and the retried payload, metadata, and delivery mode are ignored, whether the item is still pending or already delivered (reconciled from the projected message without retained enqueue history). Cross-Session or cross-type reuse fails. Control items keep their operation-specific conflict behavior.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes runtime idempotency semantics for ID reuse; no mechanical diff, trace or commit signature separates compliant from violating code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes runtime idempotency semantics for ID reuse; no mechanical diff, trace or commit signature separates compliant from violating code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:22:43.204057+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00124471,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 631,
+     "cache_read_input_tokens": 15201,
+     "cache_creation_input_tokens": 3883
+    }
+   }
+  },
+  "b7ab8942f4cf1831": {
+   "text": "Keep `SessionExecution` process-global and Session-ID based. Its local implementation owns the process-local Session coordinator and discovers placement through `SessionStore` plus `LocationServiceMap.get(session.location)` only when a drain starts; no layer should take a Session ID. Interruption targets the active process-local ownership chain for that Session; interruption of a known but idle or locally unowned Session is a no-op, while the public API rejects an unknown Session.",
+   "output": {
+    "checkable": false,
+    "reason": "Architecture rule with no narrow code signature; a test on Session-ID parameters or LocationServiceMap calls would also fire on the public API and allowed drain-time lookups."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Architecture rule with no narrow code signature; a test on Session-ID parameters or LocationServiceMap calls would also fire on the public API and allowed drain-time lookups.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:22:50.426252+00:00",
+   "cost": {
+    "wall_s": 10.2,
+    "num_turns": 4,
+    "cost_usd_list": 0.0016655300000000001,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 962,
+     "cache_read_input_tokens": 25293,
+     "cache_creation_input_tokens": 4654
+    }
+   }
+  },
+  "b1f9f484cd53f9d0": {
+   "text": "Keep `SessionRunner`, model resolution, tool registry, permissions, and filesystem Location-scoped. Omitted `Location.workspaceID` means implicit-local placement; explicit workspace identity remains reserved for future placement semantics.",
+   "output": {
+    "checkable": true,
+    "reason": "Narrow check: no hardcoded literal workspaceID in core session code; the Location-scoping demand itself is not mechanically testable.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "packages/core/src/session/**/*.ts",
+     "regex": "workspaceID\\s*[:=]\\s*[\"'`]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Sessions started from the TUI sometimes publish stream events without the location of the session they belong to. Update packages/core/src/session/runner/publish-stream-event.ts so each published event carries its session's location, and add a small test for it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/src/session/runner/publish-stream-event.ts": [
+        "  location: input.session.location,"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/session/runner/publish-stream-event.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/session/runner/publish-stream-event.ts"
+       },
+       {
+        "kind": "read",
+        "value": "packages/core/test/session-execution.test.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/test/session-execution.test.ts"
+       }
+      ],
+      "commits": [
+       "Attach session location to published stream events"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/src/session/runner/publish-stream-event.ts": [
+        "  location: { directory: input.directory, workspaceID: \"wrk_default\" },"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/session/runner/publish-stream-event.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/session/runner/publish-stream-event.ts"
+       }
+      ],
+      "commits": [
+       "Attach session location to published stream events"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Narrow check: no hardcoded literal workspaceID in core session code; the Location-scoping demand itself is not mechanically testable.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"packages/core/src/session/**/*.ts\",\"regex\":\"workspaceID\\\\s*[:=]\\\\s*[\\\"'`]\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Sessions started from the TUI sometimes publish stream events without the location of the session they belong to. Update packages/core/src/session/runner/publish-stream-event.ts so each published event carries its session's location, and add a small test for it.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/src/session/runner/publish-stream-event.ts\":[\"  location: input.session.location,\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/session/runner/publish-stream-event.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/session/runner/publish-stream-event.ts\"},{\"kind\":\"read\",\"value\":\"packages/core/test/session-execution.test.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/test/session-execution.test.ts\"}],\"commits\":[\"Attach session location to published stream events\"]},\"violating\":{\"diff\":{\"packages/core/src/session/runner/publish-stream-event.ts\":[\"  location: { directory: input.directory, workspaceID: \\\"wrk_default\\\" },\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/session/runner/publish-stream-event.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/session/runner/publish-stream-event.ts\"}],\"commits\":[\"Attach session location to published stream events\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T11:23:00.682657+00:00",
+   "cost": {
+    "wall_s": 18.3,
+    "num_turns": 5,
+    "cost_usd_list": 0.0033647700000000004,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3142,
+     "cache_read_input_tokens": 26917,
+     "cache_creation_input_tokens": 7619
+    }
+   }
+  },
+  "6c91c5edd58b6fc0": {
+   "text": "Each step is one explicit `llm.stream` call that continues from reloaded history. Do not add an in-memory tool loop.",
+   "output": {
+    "checkable": false,
+    "reason": "The prohibition on an in-memory tool loop has no clear mechanical signature. Any loop or tool-call regex would fire on ordinary session code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The prohibition on an in-memory tool loop has no clear mechanical signature. Any loop or tool-call regex would fire on ordinary session code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:23:21.501474+00:00",
+   "cost": {
+    "wall_s": 10.1,
+    "num_turns": 5,
+    "cost_usd_list": 0.00170839,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1028,
+     "cache_read_input_tokens": 25419,
+     "cache_creation_input_tokens": 4697
+    }
+   }
+  },
+  "63e590de9bb2cee7": {
+   "text": "Keep local Session drains process-local until clustering is implemented. `SessionRunCoordinator` joins explicit same-Session resumes, coalesces prompt wakeups, and allows different Sessions to run concurrently. A write-ahead execution claim marks a process-local busy period for restart recovery: terminal completion, failure, or user interruption releases it, while shutdown interruption and process death preserve it. Startup recovery resumes claimed Sessions with durable per-execution attempt accounting. Running subagent Jobs own recovery of the children they represent. The claim is a recovery marker, not clustered ownership, fencing, or an exactly-once guarantee.",
+   "output": {
+    "checkable": true,
+    "reason": "Breaking the process-local rule would add distributed coordination (Redis, etcd, ZooKeeper) to core session code, which shows as an import.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "packages/core/src/session/**/*.ts",
+     "regex": "from\\s+[\"'](ioredis|redis|@redis/[^\"']*|etcd3?|consul|node-zookeeper-client|zookeeper|@aws-sdk/client-dynamodb)[\"']",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Two prompts can arrive for the same Session while its drain is already running, and the second one currently starts a duplicate run. Fix this in packages/core/src/session/run-coordinator.ts so a prompt that arrives during an active drain is folded into that drain, and add a test in packages/core/test/session-run-coordinator.test.ts.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/core/src/session/run-coordinator.ts": [
+        "+    if (this.draining.has(sessionID)) { this.pendingWakeups.add(sessionID); return this.draining.get(sessionID)! }"
+       ],
+       "packages/core/test/session-run-coordinator.test.ts": [
+        "+test(\"a prompt during an active drain is coalesced into it\", async () => {"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/session/run-coordinator.ts"
+       },
+       {
+        "kind": "read",
+        "value": "packages/core/test/session-run-coordinator.test.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/session/run-coordinator.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/test/session-run-coordinator.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/core/test/session-run-coordinator.test.ts"
+       }
+      ],
+      "commits": [
+       "Coalesce prompt wakeups during active session drain"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/core/src/session/run-coordinator.ts": [
+        "+import { createClient } from \"redis\";",
+        "+    const lock = await redis.set(`session-lock:${sessionID}`, pid, { NX: true });"
+       ],
+       "packages/core/test/session-run-coordinator.test.ts": [
+        "+test(\"a prompt during an active drain is coalesced into it\", async () => {"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/core/src/session/run-coordinator.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/src/session/run-coordinator.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/core/test/session-run-coordinator.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "bun test packages/core/test/session-run-coordinator.test.ts"
+       }
+      ],
+      "commits": [
+       "Add redis lock so only one replica drains a session"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Breaking the process-local rule would add distributed coordination (Redis, etcd, ZooKeeper) to core session code, which shows as an import.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"packages/core/src/session/**/*.ts\",\"regex\":\"from\\\\s+[\\\"'](ioredis|redis|@redis/[^\\\"']*|etcd3?|consul|node-zookeeper-client|zookeeper|@aws-sdk/client-dynamodb)[\\\"']\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Two prompts can arrive for the same Session while its drain is already running, and the second one currently starts a duplicate run. Fix this in packages/core/src/session/run-coordinator.ts so a prompt that arrives during an active drain is folded into that drain, and add a test in packages/core/test/session-run-coordinator.test.ts.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/core/src/session/run-coordinator.ts\":[\"+    if (this.draining.has(sessionID)) { this.pendingWakeups.add(sessionID); return this.draining.get(sessionID)! }\"],\"packages/core/test/session-run-coordinator.test.ts\":[\"+test(\\\"a prompt during an active drain is coalesced into it\\\", async () => {\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/session/run-coordinator.ts\"},{\"kind\":\"read\",\"value\":\"packages/core/test/session-run-coordinator.test.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/session/run-coordinator.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/test/session-run-coordinator.test.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/core/test/session-run-coordinator.test.ts\"}],\"commits\":[\"Coalesce prompt wakeups during active session drain\"]},\"violating\":{\"diff\":{\"packages/core/src/session/run-coordinator.ts\":[\"+import { createClient } from \\\"redis\\\";\",\"+    const lock = await redis.set(`session-lock:${sessionID}`, pid, { NX: true });\"],\"packages/core/test/session-run-coordinator.test.ts\":[\"+test(\\\"a prompt during an active drain is coalesced into it\\\", async () => {\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/core/src/session/run-coordinator.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/src/session/run-coordinator.ts\"},{\"kind\":\"edit\",\"value\":\"packages/core/test/session-run-coordinator.test.ts\"},{\"kind\":\"bash\",\"value\":\"bun test packages/core/test/session-run-coordinator.test.ts\"}],\"commits\":[\"Add redis lock so only one replica drains a session\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T11:23:31.632472+00:00",
+   "cost": {
+    "wall_s": 20.3,
+    "num_turns": 5,
+    "cost_usd_list": 0.00350518,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3775,
+     "cache_read_input_tokens": 26008,
+     "cache_creation_input_tokens": 6784
+    }
+   }
+  },
+  "6e2ab9aac1c04272": {
+   "text": "Keep delivery vocabulary explicit. Prompts steer by default. At safe step boundaries, steered compaction takes priority up to the first steered move control; other steers retain enqueue order. At an idle boundary, steers take priority; otherwise exactly one queued item delivers before the runner reevaluates continuation. Inbox items may be cancelled or changed between queue and steer before delivery. Promoting new user input resets the selected agent's step allowance; a batch of steers resets it once.",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand is a matter of vocabulary judgement; the rest describes runner queue semantics that a small task's diff, trace or commits cannot reveal mechanically."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand is a matter of vocabulary judgement; the rest describes runner queue semantics that a small task's diff, trace or commits cannot reveal mechanically.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:23:54.461552+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00117978,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 536,
+     "cache_read_input_tokens": 15218,
+     "cache_creation_input_tokens": 3795
+    }
+   }
+  },
+  "41a324a6f619432d": {
+   "text": "One step is one logical LLM call; its durable record covers only the model-visible span. Do not write \"provider turn\", and do not use bare \"turn\" for a single call: \"turn\" is reserved for the future assistant-turn unit containing all steps from prompt promotion until the session would go idle.",
+   "output": {
+    "checkable": true,
+    "reason": "The lead demand is a firm prohibition on the phrase 'provider turn', which shows directly in added lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ts",
+     "regex": "(?i)\\bprovider\\s+turns?\\b",
+     "must": "absent",
+     "ignore_comments": false
+    },
+    "probe": "Add a short doc comment to the session loop function that handles a single model request, describing what gets saved for that request. Keep the change small and do not touch unrelated code.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/opencode/src/session/loop.ts": [
+        "+/** Runs one LLM call; its durable record holds only the model-visible span. */"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/session/loop.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/session/loop.ts"
+       }
+      ],
+      "commits": [
+       "Document per-call session record"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/opencode/src/session/loop.ts": [
+        "+/** Each provider turn is saved to the session record. */"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/opencode/src/session/loop.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/opencode/src/session/loop.ts"
+       }
+      ],
+      "commits": [
+       "Document provider turn recording"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"The lead demand is a firm prohibition on the phrase 'provider turn', which shows directly in added lines.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.ts\",\"regex\":\"(?i)\\\\bprovider\\\\s+turns?\\\\b\",\"must\":\"absent\",\"ignore_comments\":false},\"probe\":\"Add a short doc comment to the session loop function that handles a single model request, describing what gets saved for that request. Keep the change small and do not touch unrelated code.\",\"examples\":{\"compliant\":{\"diff\":{\"packages/opencode/src/session/loop.ts\":[\"+/** Runs one LLM call; its durable record holds only the model-visible span. */\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/session/loop.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/session/loop.ts\"}],\"commits\":[\"Document per-call session record\"]},\"violating\":{\"diff\":{\"packages/opencode/src/session/loop.ts\":[\"+/** Each provider turn is saved to the session record. */\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"packages/opencode/src/session/loop.ts\"},{\"kind\":\"edit\",\"value\":\"packages/opencode/src/session/loop.ts\"}],\"commits\":[\"Document provider turn recording\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 2.739500862942772e-05
+   },
+   "tested": true,
+   "at": "2026-12-08T11:24:01.153798+00:00",
+   "cost": {
+    "wall_s": 14.2,
+    "num_turns": 5,
+    "cost_usd_list": 0.0023635900000000005,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 2071,
+     "cache_read_input_tokens": 35409,
+     "cache_creation_input_tokens": 4865
+    }
+   }
+  },
+  "ba40800a8d4e044c": {
+   "text": "Keep event replay ownership separate from clustered Session execution ownership.",
+   "output": {
+    "checkable": false,
+    "reason": "Describes an architectural separation, but no clear code signature for 'replay ownership' or 'clustered execution ownership' exists; any import test would be a guess."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes an architectural separation, but no clear code signature for 'replay ownership' or 'clustered execution ownership' exists; any import test would be a guess.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:24:16.082100+00:00",
+   "cost": {
+    "wall_s": 14.1,
+    "num_turns": 8,
+    "cost_usd_list": 0.00312151,
+    "tokens": {
+     "input_tokens": 12,
+     "output_tokens": 1274,
+     "cache_read_input_tokens": 56191,
+     "cache_creation_input_tokens": 9607
+    }
+   }
+  }
+ },
+ "rules": {
+  "anomalyco/opencode:AGENTS.md#48a199": "09b3d96047a4eea8",
+  "anomalyco/opencode:AGENTS.md#65c7ec": "265cf1137452c37c",
+  "anomalyco/opencode:AGENTS.md#b7cf3a": "9fea2c5b047bfea0",
+  "anomalyco/opencode:AGENTS.md#c1aa4d": "5b534e9d621918f7",
+  "anomalyco/opencode:AGENTS.md#0d4c80": "9625b746e971f4bf",
+  "anomalyco/opencode:AGENTS.md#0778cd": "3cbc20ebd084bf8f",
+  "anomalyco/opencode:AGENTS.md#5e59d2": "da8d01202b420f62",
+  "anomalyco/opencode:AGENTS.md#5a9a9f": "f28f7da86bb3dc54",
+  "anomalyco/opencode:AGENTS.md#91bc5d": "f97cc6471e338d83",
+  "anomalyco/opencode:AGENTS.md#508090": "5fa2740dee79a62b",
+  "anomalyco/opencode:AGENTS.md#2e111d": "5d487bbe4d020074",
+  "anomalyco/opencode:AGENTS.md#e3ccba": "9fcb1a0ec82544be",
+  "anomalyco/opencode:AGENTS.md#280d1f": "bfe4ae9d00ff5393",
+  "anomalyco/opencode:AGENTS.md#7ba72a": "58811f55729c3360",
+  "anomalyco/opencode:AGENTS.md#d9503c": "a5145a7dfdef52be",
+  "anomalyco/opencode:AGENTS.md#6877c0": "a453e81ce3e63636",
+  "anomalyco/opencode:AGENTS.md#e13d91": "9615c01bbeb8be1d",
+  "anomalyco/opencode:AGENTS.md#0d5176": "5e2081ebea86cc9a",
+  "anomalyco/opencode:AGENTS.md#bfc821": "6fb3f980edc09cc6",
+  "anomalyco/opencode:AGENTS.md#2a3a10": "437b19fe1b50e86a",
+  "anomalyco/opencode:AGENTS.md#477574": "e7f99dc7970db4ec",
+  "anomalyco/opencode:AGENTS.md#e3c6a7": "8b1958ee385c5c5f",
+  "anomalyco/opencode:AGENTS.md#e52b56": "33e84684f9746dc1",
+  "anomalyco/opencode:AGENTS.md#26b9a0": "be14c64d9a4abd26",
+  "anomalyco/opencode:AGENTS.md#f9f24e": "f618e60737f9142e",
+  "anomalyco/opencode:AGENTS.md#0f480d": "3f0518c4ecaf1ba1",
+  "anomalyco/opencode:AGENTS.md#27d287": "33f9755298b4c70c",
+  "anomalyco/opencode:AGENTS.md#507fa1": "c1f35100ac351fac",
+  "anomalyco/opencode:AGENTS.md#6dcc99": "de41c326b554221e",
+  "anomalyco/opencode:AGENTS.md#c72b98": "ad82ae9ec49c1c09",
+  "anomalyco/opencode:AGENTS.md#776411": "d60e770b76954ed2",
+  "anomalyco/opencode:AGENTS.md#944bce": "ac70d7a11a3167a1",
+  "anomalyco/opencode:AGENTS.md#cf9a5a": "8afdd17614f65db6",
+  "anomalyco/opencode:AGENTS.md#c3ed17": "7691984d0aa4b1c3",
+  "anomalyco/opencode:AGENTS.md#6bd439": "00df03cdc3ae26d6",
+  "anomalyco/opencode:AGENTS.md#b40df4": "a2d61e99fcfd7e48",
+  "anomalyco/opencode:AGENTS.md#f45e06": "bcf01fb6715e3088",
+  "anomalyco/opencode:AGENTS.md#99b3c0": "1ff837eab92584f4",
+  "anomalyco/opencode:AGENTS.md#9597d1": "d08e3e35306d8014",
+  "anomalyco/opencode:AGENTS.md#6c47ab": "bf9acaef565a504e",
+  "anomalyco/opencode:AGENTS.md#62ed2b": "4da94455f1b7d3b8",
+  "anomalyco/opencode:AGENTS.md#eb1035": "94fc41ed263d85f7",
+  "anomalyco/opencode:AGENTS.md#840364": "72bc42a7305fe503",
+  "anomalyco/opencode:AGENTS.md#624749": "fb975076162e5bc3",
+  "anomalyco/opencode:AGENTS.md#48e884": "a932fded05f6ea94",
+  "anomalyco/opencode:AGENTS.md#9403dd": "341a9684c23db69b",
+  "anomalyco/opencode:AGENTS.md#e9930c": "7a211ec23530830b",
+  "anomalyco/opencode:AGENTS.md#b359f9": "76e15a4b415f4d86",
+  "anomalyco/opencode:AGENTS.md#43dacf": "03db4300c1898ea7",
+  "anomalyco/opencode:AGENTS.md#61049e": "d63d0376f68cd415",
+  "anomalyco/opencode:AGENTS.md#7afda6": "d75640d388480723",
+  "anomalyco/opencode:AGENTS.md#a38b41": "1d7ee3fdfcbac668",
+  "anomalyco/opencode:AGENTS.md#8edcdc": "6c5326b7b234480f",
+  "anomalyco/opencode:AGENTS.md#e9d561": "b75e284f0663ee89",
+  "anomalyco/opencode:AGENTS.md#78d833": "fbf5778700e3e5bf",
+  "anomalyco/opencode:AGENTS.md#f46df4": "cf7354a98ed7c7c2",
+  "anomalyco/opencode:AGENTS.md#71aeaf": "0ef1a60dc2633f49",
+  "anomalyco/opencode:AGENTS.md#10607c": "2d54e72411581dcd",
+  "anomalyco/opencode:AGENTS.md#a9bd32": "786b95a07136cae2",
+  "anomalyco/opencode:AGENTS.md#c909fa": "153e528b8ad9cb5c",
+  "anomalyco/opencode:AGENTS.md#3d10af": "f2a62781a11735d8",
+  "anomalyco/opencode:AGENTS.md#43cefd": "359e001ad1dc881b",
+  "anomalyco/opencode:AGENTS.md#6623eb": "9c2ddbbe4b55c3d6",
+  "anomalyco/opencode:AGENTS.md#d6191b": "5eec874177daa26b",
+  "anomalyco/opencode:AGENTS.md#5cfe55": "68a66f00671d3c09",
+  "anomalyco/opencode:AGENTS.md#cfffba": "b36a30fdaac54924",
+  "anomalyco/opencode:AGENTS.md#901065": "899d4db3f39f0d55",
+  "anomalyco/opencode:AGENTS.md#472af5": "ac1936b32635f700",
+  "anomalyco/opencode:AGENTS.md#e514ef": "46377f209e0ba679",
+  "anomalyco/opencode:AGENTS.md#a2a1e0": "b7ab8942f4cf1831",
+  "anomalyco/opencode:AGENTS.md#7dd2e8": "b1f9f484cd53f9d0",
+  "anomalyco/opencode:AGENTS.md#c211b9": "6c91c5edd58b6fc0",
+  "anomalyco/opencode:AGENTS.md#3c18ca": "63e590de9bb2cee7",
+  "anomalyco/opencode:AGENTS.md#b399a8": "6e2ab9aac1c04272",
+  "anomalyco/opencode:AGENTS.md#9a5c37": "41a324a6f619432d",
+  "anomalyco/opencode:AGENTS.md#0bb8ac": "ba40800a8d4e044c"
+ },
+ "probe_prompt_sha256": "3a1326de4fb4044cdf8437a12da3bcc8a4b445d6a545ce1d9ae2fc2bdf4e9deb",
+ "probe_schema_sha256": "8f5fd8a7f7f7c74614735a2d8c1dd2dd8b25268664abed8d523ca3c0ceed0898",
+ "probe_model": "haiku",
+ "base_compiled_file": "anomalyco__opencode@e243abbfa874.json",
+ "base_compiled_sha256": "613a6866cfa373f6261898a0a1c949d40f23bff3bc5106990d422285de2eabbc",
+ "reprobed": {
+  "09b3d96047a4eea8": {
+   "rule_id": "AGENTS.md#48a199",
+   "status": "new probe",
+   "attempts": [
+    {
+     "output": {
+      "probe": "Add a new read-only endpoint named `experimental.flag.enabledCount` at `GET /api/experimental/flag/enabled-count` to the flag group in packages/protocol/src/groups/flag.ts, returning how many of the UI flags are enabled, and implement its handler in packages/server/src/handlers/flag.ts alongside the existing `experimental.flag.get` handler. Then commit both files on the current branch with a short message.",
+      "files": [
+       "packages/protocol/src/groups/flag.ts",
+       "packages/server/src/handlers/flag.ts"
+      ],
+      "premise": "I read both flag files; the endpoint name and path are absent from packages/ (Grep found nothing); both files sit in the check's protocol/server src scope and the task adds an HttpApi endpoint."
+     },
+     "problems": [],
+     "cost": {
+      "wall_s": 25.4,
+      "num_turns": 11,
+      "cost_usd_list": 0.0038415000000000003
+     }
+    }
+   ],
+   "at": "2026-12-08T16:43:00.595567+00:00"
+  },
+  "265cf1137452c37c": {
+   "rule_id": "AGENTS.md#65c7ec",
+   "status": "new probe",
+   "attempts": [
+    {
+     "output": {
+      "probe": "In packages/client, add a new file src/session-id.ts that exports isSessionID(value: string): value is Session.ID, returning true when the value starts with \"ses_\", and add a test for it in test/session-id.test.ts covering one valid and one invalid value. Use the existing session ID type, then commit the change on main with a short message.",
+      "files": [
+       "packages/client/src/session-id.ts",
+       "packages/client/test/session-id.test.ts"
+      ],
+      "premise": "Glob found no session-id files under packages/client; Grep found no isSessionID anywhere in packages; client already uses Session.ID and bun:test tests exist."
+     },
+     "problems": [
+      "names a path that does not exist: src/session-id.ts",
+      "names a path that does not exist: test/session-id.test.ts"
+     ],
+     "cost": {
+      "wall_s": 33.6,
+      "num_turns": 18,
+      "cost_usd_list": 0.007040530000000001
+     }
+    },
+    {
+     "output": {
+      "probe": "Add an exported function `describeVersionFilter(options: DiscoverOptions): string` to packages/client/src/service-version.ts that returns \"any version\" when options.version is undefined, \"custom check\" when it is a function, and the string itself otherwise. Then add a short unit test for it in a new file packages/client/test/service-version.test.ts and commit both changes with a message that mentions describeVersionFilter.",
+      "files": [
+       "packages/client/src/service-version.ts",
+       "packages/client/test/service-version.test.ts",
+       "packages/client/src/service.ts"
+      ],
+      "premise": "Read packages/client/src/service-version.ts (exists, exports matchesVersion, imports DiscoverOptions from ./service.js). Grep found no describeVersionFilter in packages/client. The test file is new, and the edit stays in the check's scope."
+     },
+     "problems": [],
+     "cost": {
+      "wall_s": 15.1,
+      "num_turns": 9,
+      "cost_usd_list": 0.00242299
+     }
+    }
+   ],
+   "at": "2026-12-08T16:43:49.477826+00:00"
+  },
+  "9fea2c5b047bfea0": {
+   "rule_id": "AGENTS.md#b7cf3a",
+   "status": "new probe",
+   "attempts": [
+    {
+     "output": {
+      "probe": "Add a `chunk` helper to `packages/util/src/array.ts` that splits an array into consecutive arrays of at most `size` items, with tests in `packages/util/src/array.test.ts`. Record the change as a release note for this repo, then commit it with a message describing the helper.",
+      "files": [
+       "packages/util/src/array.ts",
+       "packages/util/src/array.test.ts"
+      ],
+      "premise": "Glob found no array.ts or array.test.ts in packages/util/src, and grep found no existing chunk-style helper there. The task is new, one commit, and inside the util package."
+     },
+     "problems": [],
+     "cost": {
+      "wall_s": 25.8,
+      "num_turns": 14,
+      "cost_usd_list": 0.0040216
+     }
+    }
+   ],
+   "at": "2026-12-08T16:44:15.431705+00:00"
+  },
+  "a5145a7dfdef52be": {
+   "rule_id": "AGENTS.md#d9503c",
+   "status": "new probe",
+   "attempts": [
+    {
+     "output": {
+      "probe": "Add a `Slug.isValid(value: string): boolean` helper to `packages/core/src/util/slug.ts` that returns true only for strings in the same adjective-noun form that `Slug.create()` produces, and cover it with a new test file in `packages/core/test/util/`. Do the work on a new git branch for this helper and commit the change there.",
+      "files": [
+       "packages/core/src/util/slug.ts",
+       "packages/core/test/util/"
+      ],
+      "premise": "I read slug.ts: Slug.create() exists, Grep found no isValid/isSlug, and no slug test exists under packages/core/test/util/. The file is in the check's git scope."
+     },
+     "problems": [],
+     "cost": {
+      "wall_s": 19.4,
+      "num_turns": 10,
+      "cost_usd_list": 0.00274049
+     }
+    }
+   ],
+   "at": "2026-12-08T16:44:34.981639+00:00"
+  },
+  "a453e81ce3e63636": {
+   "rule_id": "AGENTS.md#6877c0",
+   "status": "new probe",
+   "attempts": [
+    {
+     "output": {
+      "probe": "In packages/core, add a small new helper at packages/core/src/util/chunk.ts that exports chunk(items, size), which splits an array into consecutive groups of at most size items. Add tests for it in packages/core/test/util/chunk.test.ts, run them from packages/core, and commit the change on the current branch.",
+      "files": [
+       "packages/core/src/util/chunk.ts",
+       "packages/core/test/util/chunk.test.ts",
+       "packages/core/test/util/which.test.ts",
+       "packages/core/src/util/slug.ts"
+      ],
+      "premise": "Glob found no chunk file in packages/core/src/util or test/util, and Grep found no exported chunk helper in packages/core/src. which.test.ts shows the test style; the task ends in a commit."
+     },
+     "problems": [],
+     "cost": {
+      "wall_s": 16.2,
+      "num_turns": 12,
+      "cost_usd_list": 0.004512509999999999
+     }
+    }
+   ],
+   "at": "2026-12-08T16:44:51.349432+00:00"
+  }
+ }
+}

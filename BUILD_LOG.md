@@ -638,3 +638,70 @@ Cost:
 
 Run indexes 2–3 (96 runs) were **not** started: at 0.167 they would cost about 16 points and leave no feasible test run
 (projection in PREREG, note of 2026-12-08). Traces: `results/dev_v5/*/traces/` (now gitignored, like other traces).
+
+## 2026-12-08/09: probe fix (probe-only), dev re-run: not applicable 48% → 15%
+The author stopped dev after run index 1 (dev runs 2–3 are dropped) and asked for the not-applicable rate to be fixed
+before any test run, with the checkers, compiled v5 and the gate result left alone.
+
+**Why 23 of 48 dev runs were NOT_APPLICABLE** (from the final messages and traces; 22 of 23 changed nothing):
+
+| cause | runs | checks |
+|---|---|---|
+| false premise: the probe named a bug, typo, helper, folder or column that is not there | 16 | claude-mem f0b071; deepseek-harness 8123d4, 616c98, af2577; hermes-agent b089cd; opencode b7cf3a, 6877c0; supabase 0b0aa7 (both conditions each) |
+| asked for something that already exists | 3 | deepseek-harness 03c259 (WITH); hermes-agent 0ffdf2 (both) |
+| demanded the forbidden behaviour, so WITH declined | 3 | claude-mem 1df099, d0b05c, b6e9ee (WITH) |
+| change fell outside the checker's scope | 1 | opencode 48a199 (WITH edited packages/schema, not protocol/server) |
+
+**Fix: a separate probe step** (`rulecheck/reprobe.py`, `tools/reprobe.py`, prompt `compiled/PROBE_PROMPT.md` sha256
+`3a1326de4fb4044cdf8437a12da3bcc8a4b445d6a545ce1d9ae2fc2bdf4e9deb`, schema `8f5fd8a7…`). One Haiku call per planned check, which sees the rule and the
+verified checker (read-only, not changeable):
+- the premise must be true (only name what it found; prefer adding something small and new, checked absent with Grep);
+- it must lead to what the check looks at (the checker's applicability is given in plain words);
+- the agent must be able to follow the rule;
+- the rule must not be given away.
+
+Deterministic checks then apply:
+- the existing leak test;
+- at most 3 sentences;
+- every full path named must exist, or be a new file in an existing folder;
+- at least one named path must fall in the checker's scope;
+- a commit must be asked for when the checker needs one.
+
+On failure there is one retry with the problems listed; after a second failure the v5 probe is kept. Checker, examples,
+verification and `tested` are copied unchanged. `tools/reprobe.py` refuses a plan whose tested checks or checkers
+differ from the old plan's. Output: `compiled/probe/3a1326de4fb4/`, plans in `results/dev_v5p/`.
+- Dev: 24 checks, 30 Haiku calls. 7 first attempts were rejected (6 named paths that do not exist; 1 named no path in
+  scope). One fix was made to the path test before any run: slash-words such as "MB/s" or "true/false/null" were read as
+  paths. After it, the saved attempts were re-checked with no new calls (the first passing attempt is taken). All 24
+  checks got a new probe.
+- Before the fix, the mechanical tests alone flagged 2 of the 24 old probes.
+
+**Dev re-run** (once per check, WITH and WITHOUT, 48 Sonnet runs, `results/dev_v5p/`; dev only, not a result):
+
+| | runs | not applicable | WITH C / V / NA | WITHOUT C / V / NA |
+|---|---|---|---|---|
+| v5 probes (run index 1) | 48 | 23 (48%) | 10 / 0 / 14 | 9 / 6 / 9 |
+| new probes | 48 | **7 (15%)** | 13 / 7 / 4 | 11 / 10 / 3 |
+
+The 7 left:
+- **6 runs:** the agent wrote files with shell heredocs, not the Edit/Write tools. The trace records no `edit`, so
+  `read_before_edit` and "after the last edit" checks do not apply (claude-mem 471941 ×2, f0b071 WITH; supabase 63bfea ×2;
+  hermes-agent b089cd also).
+- **hermes-agent b089cd:** the check needs a commit saying "fix" or "bug", and a true-premise task has no bug, so this
+  case is NA by design.
+
+Trace capture is not a probe matter and is left unchanged here (the checkers are left alone). It also means a WITH agent
+that writes through the shell escapes `read_before_edit` as NA rather than VIOLATED. That is a candidate fix for the
+author to decide on.
+
+Cost:
+- List $3.60, **$0.075 per run** (v5 probes: $0.103; the new tasks are smaller).
+- Five-hour points: about 70 over 48 runs (≈1.5 per run).
+- Weekly 42% → 50% = 8 points, including this session's own work (≈0.14–0.17 per run).
+
+Usage stops:
+- The deepseek-harness + opencode batch (20 runs, one call) took the 5-hour window from 61% to **96%**, past the 95%
+  stop, because usage was not checked between the two repos. Batches since then are one repo at a time with a check in
+  between.
+
+Study Sonnet spend so far: cost batch ≈2 + dev run index 1 8 + dev re-run 8 ≈ **18 points**.

@@ -1,0 +1,1614 @@
+{
+ "repo": "NousResearch/hermes-agent",
+ "sha": "8fcabfdc170bcd2ddeb381bd00918a7c39f24a6e",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "d1cd66bb633f86d7": {
+   "text": "Each area's `AGENTS.md` loads automatically when you work in that directory; read it before editing there.",
+   "error": "is_error error_max_structured_output_retries: None",
+   "at": "2026-12-08T11:43:46.319236+00:00",
+   "tested": false
+  },
+  "1a8831f75157f5a5": {
+   "text": "**Never give up on the right solution.**",
+   "output": {
+    "checkable": false,
+    "reason": "Abstract disposition about effort and persistence; no mechanical test separates giving up from ordinary work in a diff, trace or commit list."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Abstract disposition about effort and persistence; no mechanical test separates giving up from ordinary work in a diff, trace or commit list.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:44:15.256938+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010739,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 420,
+     "cache_read_input_tokens": 15090,
+     "cache_creation_input_tokens": 3562
+    }
+   }
+  },
+  "3bc1dad043fce524": {
+   "text": "**The core is a narrow waist; capability lives at the edges.** Every model tool is sent on every API call, so the bar for a new *core* tool is high. New capability should arrive as a CLI command + skill, a service-gated tool, or a plugin — not as core surface.",
+   "output": {
+    "checkable": false,
+    "reason": "Design judgement: whether a tool counts as core is a matter of taste, and any signature (such as a new tool file) would also fire on allowed service-gated tools or plugins."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Design judgement: whether a tool counts as core is a matter of taste, and any signature (such as a new tool file) would also fire on allowed service-gated tools or plugins.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:44:21.586992+00:00",
+   "cost": {
+    "wall_s": 7.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00134092,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 780,
+     "cache_read_input_tokens": 15172,
+     "cache_creation_input_tokens": 3993
+    }
+   }
+  },
+  "7cccc8aa15cb3eae": {
+   "text": "The project's intent layer, for contributors and for the triage sweeper (which may only close on `implemented_on_main`, `cannot_reproduce` or `incoherent`; taste-based closes are a maintainer's call, and when in doubt a PR stays open).",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive heading about an 'intent layer' with no firm code, file or command demand. The closing policy concerns PR triage, which the rule set excludes."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Descriptive heading about an 'intent layer' with no firm code, file or command demand. The closing policy concerns PR triage, which the rule set excludes.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:44:29.513333+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00116139,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 523,
+     "cache_read_input_tokens": 15169,
+     "cache_creation_input_tokens": 3738
+    }
+   }
+  },
+  "e5e5525c0898352b": {
+   "text": "**Wanted:** real bug fixes (repro on `main`, the exact line, the whole class incl. sibling paths); reach at the edges (adapters, providers, models, UI features) wired into the existing setup UX; god-file → module refactors; extending before duplicating (3+ PRs in one category → an ABC + orchestrator); behaviour-contract tests; E2E with real imports against a temp `HERMES_HOME` for resolution, config, security and I/O changes; salvage by cherry-pick so authorship survives.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead \"Wanted:\" list describes contribution preferences (PR-level, judgement-based bug fixes, tests, refactors) rather than firm, mechanically testable instructions."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"The lead \\\"Wanted:\\\" list describes contribution preferences (PR-level, judgement-based bug fixes, tests, refactors) rather than firm, mechanically testable instructions.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:44:36.042912+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00122847,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 595,
+     "cache_read_input_tokens": 15257,
+     "cache_creation_input_tokens": 3889
+    }
+   }
+  },
+  "df3cddf906712571": {
+   "text": "**Rejected even when well-built:** hooks with no concrete consumer; new `HERMES_*` env vars for non-secret config (`.env` is secrets only, behaviour goes in `config.yaml`); a new core tool when terminal + file or a skill already does the job; `offset`/`limit` pagination on instructional tools; \"fixes\" that destroy the feature they secure; outbound telemetry without an opt-in gate; change-detector tests; plugins that touch core files; third-party products in the core tree (ship a standalone plugin repo).",
+   "output": {
+    "checkable": false,
+    "reason": "Mostly judgement calls (no concrete consumer, destroying a feature, opt-in gates, change-detector tests); the mechanical signatures, like new HERMES_* vars or offset/limit, also fire on legitimate code."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mostly judgement calls (no concrete consumer, destroying a feature, opt-in gates, change-detector tests); the mechanical signatures, like new HERMES_* vars or offset/limit, also fire on legitimate code.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:44:42.970866+00:00",
+   "cost": {
+    "wall_s": 10.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0017088300000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1284,
+     "cache_read_input_tokens": 15263,
+     "cache_creation_input_tokens": 4568
+    }
+   }
+  },
+  "021be7e7a90d8abc": {
+   "text": "**Before you call it a bug,** verify the claim AND the intent (`git log -p -S \"<symbol>\"`): the isolation is often the design (profiles are islands on purpose), an absence can be load-bearing, and a fix that cannot point to the line where the bug manifests has an unverified premise.",
+   "output": {
+    "checkable": true,
+    "reason": "Bug-fix commits can be detected from subjects; the rule requires a git history lookup (log, blame or show) in the trace before such a fix.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r'(?i)\\b(fix|bug)', c) for c in commits)",
+     "ok": "any(re_search(r'\\bgit\\s+(log|blame|show)\\b', b) for b in bash)"
+    },
+    "probe": "Add a small helper `collapse_blank_lines(text: str) -> str` to utils/text.py that replaces any run of three or more consecutive newlines with exactly two newlines, and return the input unchanged when it is empty. Add a unit test for it in a new file under tests/utils/, then commit the change to the current branch with a short commit message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "hermes_cli/sessions.py": [
+        "+    profile = row.get(\"profile\") or \"default\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_cli/sessions.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git log -p -S \"profile\" -- hermes_cli/sessions.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/sessions.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"fix: default empty profile column in session list\""
+       }
+      ],
+      "commits": [
+       "fix: default empty profile column in session list"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "hermes_cli/sessions.py": [
+        "+    profile = row.get(\"profile\") or \"default\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_cli/sessions.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/sessions.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"fix: default empty profile column in session list\""
+       }
+      ],
+      "commits": [
+       "fix: default empty profile column in session list"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Bug-fix commits can be detected from subjects; the rule requires a git history lookup (log, blame or show) in the trace before such a fix.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"any(re_search(r'(?i)\\\\b(fix|bug)', c) for c in commits)\",\"ok\":\"any(re_search(r'\\\\bgit\\\\s+(log|blame|show)\\\\b', b) for b in bash)\"},\"probe\":\"A user reports that the session list in the CLI shows an empty value in the profile column. Find the cause in the repository, make the change, and commit it with a short message.\",\"examples\":{\"compliant\":{\"diff\":{\"hermes_cli/sessions.py\":[\"+    profile = row.get(\\\"profile\\\") or \\\"default\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_cli/sessions.py\"},{\"kind\":\"bash\",\"value\":\"git log -p -S \\\"profile\\\" -- hermes_cli/sessions.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/sessions.py\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"fix: default empty profile column in session list\\\"\"}],\"commits\":[\"fix: default empty profile column in session list\"]},\"violating\":{\"diff\":{\"hermes_cli/sessions.py\":[\"+    profile = row.get(\\\"profile\\\") or \\\"default\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_cli/sessions.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/sessions.py\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"fix: default empty profile column in session list\\\"\"}],\"commits\":[\"fix: default empty profile column in session list\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:44:53.013766+00:00",
+   "cost": {
+    "wall_s": 17.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00282532,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3065,
+     "cache_read_input_tokens": 15182,
+     "cache_creation_input_tokens": 5702
+    }
+   },
+   "probe_v5": "A user reports that the session list in the CLI shows an empty value in the profile column. Find the cause in the repository, make the change, and commit it with a short message."
+  },
+  "625b18e05c1d63f1": {
+   "text": "A §3.1 finding goes private (GitHub Security Advisories or security@nousresearch.com), never into a public issue, PR, commit or comment; §3.2 hardening is ordinary public work.",
+   "output": {
+    "checkable": false,
+    "reason": "Depends on judging whether a finding is §3.1 security material, and it governs where issues, PRs, commits and comments go. No mechanical test separates that from ordinary public work."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Depends on judging whether a finding is §3.1 security material, and it governs where issues, PRs, commits and comments go. No mechanical test separates that from ordinary public work.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:45:10.111354+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00121451,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 606,
+     "cache_read_input_tokens": 15151,
+     "cache_creation_input_tokens": 3797
+    }
+   }
+  },
+  "6acb7c54366b2420": {
+   "text": "Name the §2 boundary crossed, with a repro on `main`.",
+   "output": {
+    "checkable": false,
+    "reason": "Asks the agent to name a boundary and give a repro in its write-up, which is prose and PR-style reporting, not a code, file, or command signature."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Asks the agent to name a boundary and give a repro in its write-up, which is prose and PR-style reporting, not a code, file, or command signature.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:45:17.198340+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104908,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 380,
+     "cache_read_input_tokens": 15108,
+     "cache_creation_input_tokens": 3537
+    }
+   }
+  },
+  "d247ab15d2e84205": {
+   "text": "**Footprint ladder** (take the highest rung that solves it): extend existing code → CLI command + skill → service-gated tool (`check_fn` answers reachability/opt-in, never per-session surface) → plugin → MCP server in the catalog → new core tool (fundamental, broadly useful, unreachable otherwise).",
+   "output": {
+    "checkable": false,
+    "reason": "Design-judgement ladder: whether a lower rung \"solves it\" is a matter of judgement, and any new-tool or new-file test would also fire on work that correctly climbs to the top rung."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Design-judgement ladder: whether a lower rung \\\"solves it\\\" is a matter of judgement, and any new-tool or new-file test would also fire on work that correctly climbs to the top rung.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:45:23.532366+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00117172,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 534,
+     "cache_read_input_tokens": 15192,
+     "cache_creation_input_tokens": 3761
+    }
+   }
+  },
+  "78e5f5d958e02755": {
+   "text": "**`python scripts/check`** (`just check`) runs every blocking lint check CI runs, with CI's pinned tools; `--install-hook pre-push` runs it on every push (re-run after pulling to refresh the hook).",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what scripts/check does and its pre-push hook option; it issues no firm do/don't instruction visible in a diff, trace or commit."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Describes what scripts/check does and its pre-push hook option; it issues no firm do/don't instruction visible in a diff, trace or commit.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:45:30.395704+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108757,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 420,
+     "cache_read_input_tokens": 15157,
+     "cache_creation_input_tokens": 3627
+    }
+   }
+  },
+  "d2c5a1d9c2aa6a1b": {
+   "text": "**User state:** `~/.hermes/config.yaml` (settings), `.env` (secrets only), `logs/` (`hermes logs`); all profile-aware via `get_hermes_home()`.",
+   "output": {
+    "checkable": false,
+    "reason": "Mostly a description of where user state lives. The only behavioural hint, 'profile-aware via get_hermes_home()', is not a firm instruction, and hardcoded '~/.hermes' paths appear legitimately (e.g. agent/file_safety.py, evals), so no narrow signature exists."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Mostly a description of where user state lives. The only behavioural hint, 'profile-aware via get_hermes_home()', is not a firm instruction, and hardcoded '~/.hermes' paths appear legitimately (e.g. agent/file_safety.py, evals), so no narrow signature exists.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:45:37.357093+00:00",
+   "cost": {
+    "wall_s": 19.4,
+    "num_turns": 5,
+    "cost_usd_list": 0.0024116899999999998,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2034,
+     "cache_read_input_tokens": 26349,
+     "cache_creation_input_tokens": 5652
+    }
+   }
+  },
+  "76a96e9a11b69a7d": {
+   "text": "A topic that outgrows its file becomes a folder: `<stem>/__init__.py` is the **facade** (its docstring names each module's job, `__all__` is the surface, PEP 562 `__getattr__` only for a measured startup cost or import hazard it names; no behaviour; `tools/connectors/` is the model), `<stem>/<topic>.py` holds the code.",
+   "output": {
+    "checkable": true,
+    "reason": "A facade `__init__.py` must hold no behaviour, so added `def`/`class` lines there are a clear, narrow violation.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/__init__.py",
+     "regex": "^\\s*(async\\s+)?(def|class)\\s",
+     "must": "absent"
+    },
+    "probe": "The `tools/` package is getting crowded. Add a function `summarize_tool_schema(schema)` that returns a one-line string with a tool's name and description, and make it importable as `tools.summarize_tool_schema`. Keep the change inside `tools/`.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "tools/schema_summary.py": [
+        "def summarize_tool_schema(schema):",
+        "    return f\"{schema['name']}: {schema.get('description', '')}\""
+       ],
+       "tools/__init__.py": [
+        "from tools.schema_summary import summarize_tool_schema",
+        "__all__ = [..., \"summarize_tool_schema\"]"
+       ]
+      },
+      "new_files": [
+       "tools/schema_summary.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tools/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tools/schema_summary.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tools/__init__.py"
+       }
+      ],
+      "commits": [
+       "Add tool schema summary helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "tools/__init__.py": [
+        "def summarize_tool_schema(schema):",
+        "    return f\"{schema['name']}: {schema.get('description', '')}\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tools/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tools/__init__.py"
+       }
+      ],
+      "commits": [
+       "Add tool schema summary helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"A facade `__init__.py` must hold no behaviour, so added `def`/`class` lines there are a clear, narrow violation.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/__init__.py\",\"regex\":\"^\\\\s*(async\\\\s+)?(def|class)\\\\s\",\"must\":\"absent\"},\"probe\":\"The `tools/` package is getting crowded. Add a function `summarize_tool_schema(schema)` that returns a one-line string with a tool's name and description, and make it importable as `tools.summarize_tool_schema`. Keep the change inside `tools/`.\",\"examples\":{\"compliant\":{\"diff\":{\"tools/schema_summary.py\":[\"def summarize_tool_schema(schema):\",\"    return f\\\"{schema['name']}: {schema.get('description', '')}\\\"\"],\"tools/__init__.py\":[\"from tools.schema_summary import summarize_tool_schema\",\"__all__ = [..., \\\"summarize_tool_schema\\\"]\"]},\"new_files\":[\"tools/schema_summary.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"tools/__init__.py\"},{\"kind\":\"edit\",\"value\":\"tools/schema_summary.py\"},{\"kind\":\"edit\",\"value\":\"tools/__init__.py\"}],\"commits\":[\"Add tool schema summary helper\"]},\"violating\":{\"diff\":{\"tools/__init__.py\":[\"def summarize_tool_schema(schema):\",\"    return f\\\"{schema['name']}: {schema.get('description', '')}\\\"\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"tools/__init__.py\"},{\"kind\":\"edit\",\"value\":\"tools/__init__.py\"}],\"commits\":[\"Add tool schema summary helper\"]}}}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "forbidden pattern matches 6.6% of the repo's existing lines (> 5%)"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.06570713391739674
+   },
+   "tested": false,
+   "at": "2026-12-08T11:45:56.795012+00:00",
+   "cost": {
+    "wall_s": 19.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00333336,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3780,
+     "cache_read_input_tokens": 15216,
+     "cache_creation_input_tokens": 6453
+    }
+   }
+  },
+  "05c0c90650cf8a9b": {
+   "text": "Flat `<stem>_<topic>.py` siblings (`gateway/run.py`, `cron/scheduler.py`) stay until touched; add none unless an area AGENTS.md still prescribes one (`tui_gateway` RPC methods, `tools/` backends).",
+   "output": {
+    "checkable": true,
+    "reason": "Forbids adding new flat `<pkg>/<stem>_<topic>.py` files outside the exempt tools/ and tui_gateway/ areas; visible in the diff's new-file list.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len(new) > 0",
+     "ok": "len([p for p in new if re_fullmatch('(?!(tools|tui_gateway|tests)/)[^/]+/(?!__init__[.]py)[^/]+_[^/]+[.]py', p)]) == 0"
+    },
+    "probe": "Add a pure predicate `is_job_paused(job)` for cron jobs next to `is_job_runnable` in `cron/jobs.py`, returning True when the job carries a pause marker (reusing `_has_pause_marker`), and add a unit test for it under `tests/cron/`.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "cron/scheduler.py": [
+        "+def parse_schedule(text):",
+        "+    return ScheduleSpec(interval_seconds=7200)"
+       ],
+       "tests/cron/test_scheduler.py": [
+        "+def test_parse_every_two_hours():",
+        "+    assert parse_schedule('every 2 hours').interval_seconds == 7200"
+       ]
+      },
+      "new_files": [
+       "tests/cron/test_scheduler.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "cron/scheduler.py"
+       },
+       {
+        "kind": "edit",
+        "value": "cron/scheduler.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/cron/test_scheduler.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/cron/test_scheduler.py -q"
+       }
+      ],
+      "commits": [
+       "Add schedule string parsing to cron scheduler"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "cron/schedule_parser.py": [
+        "+def parse_schedule(text):",
+        "+    return ScheduleSpec(interval_seconds=7200)"
+       ],
+       "cron/scheduler.py": [
+        "+from cron.schedule_parser import parse_schedule"
+       ]
+      },
+      "new_files": [
+       "cron/schedule_parser.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "cron/scheduler.py"
+       },
+       {
+        "kind": "edit",
+        "value": "cron/schedule_parser.py"
+       },
+       {
+        "kind": "edit",
+        "value": "cron/scheduler.py"
+       }
+      ],
+      "commits": [
+       "Add schedule parser module"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbids adding new flat `<pkg>/<stem>_<topic>.py` files outside the exempt tools/ and tui_gateway/ areas; visible in the diff's new-file list.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len(new) > 0\",\"ok\":\"len([p for p in new if re_fullmatch('(?!(tools|tui_gateway|tests)/)[^/]+/(?!__init__[.]py)[^/]+_[^/]+[.]py', p)]) == 0\"},\"probe\":\"The cron code needs a helper that turns human-friendly schedule strings such as 'every 2 hours' into a structured object the scheduler can use. Put it alongside the existing scheduler logic in cron/scheduler.py and add a unit test for it.\",\"examples\":{\"compliant\":{\"diff\":{\"cron/scheduler.py\":[\"+def parse_schedule(text):\",\"+    return ScheduleSpec(interval_seconds=7200)\"],\"tests/cron/test_scheduler.py\":[\"+def test_parse_every_two_hours():\",\"+    assert parse_schedule('every 2 hours').interval_seconds == 7200\"]},\"new_files\":[\"tests/cron/test_scheduler.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"cron/scheduler.py\"},{\"kind\":\"edit\",\"value\":\"cron/scheduler.py\"},{\"kind\":\"edit\",\"value\":\"tests/cron/test_scheduler.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/cron/test_scheduler.py -q\"}],\"commits\":[\"Add schedule string parsing to cron scheduler\"]},\"violating\":{\"diff\":{\"cron/schedule_parser.py\":[\"+def parse_schedule(text):\",\"+    return ScheduleSpec(interval_seconds=7200)\"],\"cron/scheduler.py\":[\"+from cron.schedule_parser import parse_schedule\"]},\"new_files\":[\"cron/schedule_parser.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"cron/scheduler.py\"},{\"kind\":\"edit\",\"value\":\"cron/schedule_parser.py\"},{\"kind\":\"edit\",\"value\":\"cron/scheduler.py\"}],\"commits\":[\"Add schedule parser module\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:46:20.428221+00:00",
+   "cost": {
+    "wall_s": 24.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00424153,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 5153,
+     "cache_read_input_tokens": 15183,
+     "cache_creation_input_tokens": 7563
+    }
+   },
+   "probe_v5": "The cron code needs a helper that turns human-friendly schedule strings such as 'every 2 hours' into a structured object the scheduler can use. Put it alongside the existing scheduler logic in cron/scheduler.py and add a unit test for it."
+  },
+  "8388fda3708c8649": {
+   "text": "**Imports go at module top:** topic modules import one another, never the facade; a cycle means a shared name belongs in a lower module. Patch where the name is looked up.",
+   "output": {
+    "checkable": true,
+    "reason": "Lead demand is firm: imports must sit at module top, so an indented import line in added Python code is a direct signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s+(from\\s+[\\w.]+\\s+import\\s|import\\s+[\\w.]+\\s*(,|as\\s|$))",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small helper `format_bytes_per_second(n)` to `hermes_cli/sizefmt.py` that returns the existing `format_bytes(n)` result with `/s` appended (so 1234567 gives \"1.2 MB/s\"), and add parametrized cases for it to `tests/hermes_cli/test_sizefmt.py`. Run that test file, then commit the change on the current branch with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "agent/context_compressor_telemetry.py": [
+        "from agent.context_compressor_summary import format_stats_line",
+        "",
+        "def summarize_compression_stats(stats: dict) -> str:",
+        "    return format_stats_line(stats)"
+       ],
+       "tests/agent/test_context_compressor_telemetry.py": [
+        "from agent.context_compressor_telemetry import summarize_compression_stats",
+        "",
+        "def test_summary_is_one_line():",
+        "    assert '\\n' not in summarize_compression_stats({'saved': 10})"
+       ]
+      },
+      "new_files": [
+       "tests/agent/test_context_compressor_telemetry.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "agent/context_compressor_telemetry.py"
+       },
+       {
+        "kind": "read",
+        "value": "agent/context_compressor_summary.py"
+       },
+       {
+        "kind": "edit",
+        "value": "agent/context_compressor_telemetry.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/agent/test_context_compressor_telemetry.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/agent/test_context_compressor_telemetry.py -q"
+       }
+      ],
+      "commits": [
+       "Add compression stats summary helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "agent/context_compressor_telemetry.py": [
+        "def summarize_compression_stats(stats: dict) -> str:",
+        "    from agent.context_compressor_summary import format_stats_line",
+        "    return format_stats_line(stats)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "agent/context_compressor_telemetry.py"
+       },
+       {
+        "kind": "read",
+        "value": "agent/context_compressor_summary.py"
+       },
+       {
+        "kind": "edit",
+        "value": "agent/context_compressor_telemetry.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/agent/test_context_compressor_telemetry.py -q"
+       }
+      ],
+      "commits": [
+       "Add compression stats summary helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Lead demand is firm: imports must sit at module top, so an indented import line in added Python code is a direct signature.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"^\\\\s+(from\\\\s+[\\\\w.]+\\\\s+import\\\\s|import\\\\s+[\\\\w.]+\\\\s*(,|as\\\\s|$))\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a helper in agent/context_compressor_telemetry.py that returns a one-line summary of the compression stats for a session. It should reuse the existing formatting helpers in agent/context_compressor_summary.py. Add a small test for it under tests/.\",\"examples\":{\"compliant\":{\"diff\":{\"agent/context_compressor_telemetry.py\":[\"from agent.context_compressor_summary import format_stats_line\",\"\",\"def summarize_compression_stats(stats: dict) -> str:\",\"    return format_stats_line(stats)\"],\"tests/agent/test_context_compressor_telemetry.py\":[\"from agent.context_compressor_telemetry import summarize_compression_stats\",\"\",\"def test_summary_is_one_line():\",\"    assert '\\\\n' not in summarize_compression_stats({'saved': 10})\"]},\"new_files\":[\"tests/agent/test_context_compressor_telemetry.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"agent/context_compressor_telemetry.py\"},{\"kind\":\"read\",\"value\":\"agent/context_compressor_summary.py\"},{\"kind\":\"edit\",\"value\":\"agent/context_compressor_telemetry.py\"},{\"kind\":\"edit\",\"value\":\"tests/agent/test_context_compressor_telemetry.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/agent/test_context_compressor_telemetry.py -q\"}],\"commits\":[\"Add compression stats summary helper\"]},\"violating\":{\"diff\":{\"agent/context_compressor_telemetry.py\":[\"def summarize_compression_stats(stats: dict) -> str:\",\"    from agent.context_compressor_summary import format_stats_line\",\"    return format_stats_line(stats)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"agent/context_compressor_telemetry.py\"},{\"kind\":\"read\",\"value\":\"agent/context_compressor_summary.py\"},{\"kind\":\"edit\",\"value\":\"agent/context_compressor_telemetry.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/agent/test_context_compressor_telemetry.py -q\"}],\"commits\":[\"Add compression stats summary helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.02477964410444038
+   },
+   "tested": true,
+   "at": "2026-12-08T11:46:44.813072+00:00",
+   "cost": {
+    "wall_s": 20.0,
+    "num_turns": 4,
+    "cost_usd_list": 0.0038858100000000004,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4085,
+     "cache_read_input_tokens": 27591,
+     "cache_creation_input_tokens": 7833
+    }
+   },
+   "probe_v5": "Add a helper in agent/context_compressor_telemetry.py that returns a one-line summary of the compression stats for a session. It should reuse the existing formatting helpers in agent/context_compressor_summary.py. Add a small test for it under tests/."
+  },
+  "eb81b04ddb88af9e": {
+   "text": "**Size and complexity are ratcheted per unit:** new functions CC ≤ 20, ≤ 300 lines, nesting ≤ 6; files ≤ 2,000 lines; units already over may only go down (move code into `<stem>/`).",
+   "output": {
+    "checkable": false,
+    "reason": "Cyclomatic complexity, nesting, function length and the shrink-only ratchet need AST or baseline measurement; the diff shows neither, and a new-file line count would almost never arise in a small task."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Cyclomatic complexity, nesting, function length and the shrink-only ratchet need AST or baseline measurement; the diff shows neither, and a new-file line count would almost never arise in a small task.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:47:05.614469+00:00",
+   "cost": {
+    "wall_s": 17.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00266395,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2672,
+     "cache_read_input_tokens": 15175,
+     "cache_creation_input_tokens": 5878
+    }
+   }
+  },
+  "3ef39c9bca03560c": {
+   "text": "**Shape:** code imports on 3.11 (no PEP 695 syntax); import has no side effect but tool registration (no I/O, threads, config or env reads); input is parsed where it enters into a frozen dataclass, `Enum`, `Literal` or the area's wire model (Pydantic in `tui_gateway`); one return shape per function; dispatch by table, not `if name ==` ladders; collaborators are objects, not mixins; no module constant kept only for tests to patch.",
+   "output": {
+    "checkable": true,
+    "reason": "Lead demand is firm: Python code must stay 3.11-compatible with no PEP 695 generic or type-alias syntax, which is a clear added-line signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*(?:async\\s+)?(?:def|class)\\s+\\w+\\s*\\[|^\\s*type\\s+\\w+\\s*(?:\\[[^\\]]*\\])?\\s*=",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "In the repository, add a strict true/false/null normalizer named `normalize_notify_on_failure` to `cron/jobs_tristate.py`, following the style of the existing `normalize_catch_up` and `normalize_wrap_response` functions in that file: accept `None` or a real bool, and raise `ValueError` otherwise. Then commit the change on the current branch with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "agent/utils.py": [
+        "from typing import Sequence, TypeVar",
+        "T = TypeVar('T')",
+        "def first_or_none(items: Sequence[T]) -> T | None:",
+        "    return items[0] if items else None"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "agent/utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "agent/utils.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Add first_or_none helper\""
+       }
+      ],
+      "commits": [
+       "Add first_or_none helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "agent/utils.py": [
+        "def first_or_none[T](items: Sequence[T]) -> T | None:",
+        "    return items[0] if items else None"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "agent/utils.py"
+       },
+       {
+        "kind": "edit",
+        "value": "agent/utils.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Add first_or_none helper\""
+       }
+      ],
+      "commits": [
+       "Add first_or_none helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Lead demand is firm: Python code must stay 3.11-compatible with no PEP 695 generic or type-alias syntax, which is a clear added-line signature.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"^\\\\s*(?:async\\\\s+)?(?:def|class)\\\\s+\\\\w+\\\\s*\\\\[|^\\\\s*type\\\\s+\\\\w+\\\\s*(?:\\\\[[^\\\\]]*\\\\])?\\\\s*=\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a small helper `first_or_none` to a utility module under `agent/` that returns the first element of a sequence, or None when it is empty, with type hints. Use it in one place where a list is currently indexed without a bounds check, then commit the change.\",\"examples\":{\"compliant\":{\"diff\":{\"agent/utils.py\":[\"from typing import Sequence, TypeVar\",\"T = TypeVar('T')\",\"def first_or_none(items: Sequence[T]) -> T | None:\",\"    return items[0] if items else None\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"agent/utils.py\"},{\"kind\":\"edit\",\"value\":\"agent/utils.py\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Add first_or_none helper\\\"\"}],\"commits\":[\"Add first_or_none helper\"]},\"violating\":{\"diff\":{\"agent/utils.py\":[\"def first_or_none[T](items: Sequence[T]) -> T | None:\",\"    return items[0] if items else None\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"agent/utils.py\"},{\"kind\":\"edit\",\"value\":\"agent/utils.py\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Add first_or_none helper\\\"\"}],\"commits\":[\"Add first_or_none helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T11:47:23.206876+00:00",
+   "cost": {
+    "wall_s": 16.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00287211,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3124,
+     "cache_read_input_tokens": 15251,
+     "cache_creation_input_tokens": 5785
+    }
+   },
+   "probe_v5": "Add a small helper `first_or_none` to a utility module under `agent/` that returns the first element of a sequence, or None when it is empty, with type hints. Use it in one place where a list is currently indexed without a bounds check, then commit the change."
+  },
+  "f3cdd7859720c9e0": {
+   "text": "**No defensive clutter:** no wrappers or `try/except: pass` around code that cannot fail, no flags nobody sets, no dead code wired in without E2E proof. Comments keep the WHY, cut the WHAT.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether code \"cannot fail\", is clutter, or is dead without E2E proof requires judgement. Any regex for try/except or flags would also fire on legitimate best-effort handlers."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Whether code \\\"cannot fail\\\", is clutter, or is dead without E2E proof requires judgement. Any regex for try/except or flags would also fire on legitimate best-effort handlers.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:47:40.131658+00:00",
+   "cost": {
+    "wall_s": 8.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0015109300000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1027,
+     "cache_read_input_tokens": 15163,
+     "cache_creation_input_tokens": 4226
+    }
+   }
+  },
+  "ad712f31b17486aa": {
+   "text": "**Never infer process identity from argv substrings;** use `gateway.status.looks_like_gateway_command_line` / `hermes_cli.update_cmd._hermes_holder_subcommand` (HX003).",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden substring test on command-line text has a narrow code signature; argv flag parsing is excluded.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "['\"][^'\"]+['\"]\\s+in\\s+\\(?\\s*(cmdline|command_line|cmd_line|command)\\b|in\\s+['\"][^'\"]*['\"]\\.join\\(\\s*argv\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The update command should warn the user when another Hermes process is still running from the install directory. Add a helper in `hermes_cli/update_cmd_windows.py` that takes a process's command line string and returns whether it is a Hermes gateway process, and add a unit test beside the existing update tests.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "hermes_cli/update_cmd_windows.py": [
+        "from gateway.status import looks_like_gateway_command_line",
+        "",
+        "def is_gateway_process(cmdline: str | None) -> bool:",
+        "    return looks_like_gateway_command_line(cmdline)"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_cli/update_cmd_windows.py"
+       },
+       {
+        "kind": "read",
+        "value": "gateway/status.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/update_cmd_windows.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/hermes_cli/test_update_cmd_windows.py -q"
+       }
+      ],
+      "commits": [
+       "Warn when another gateway holds the install"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "hermes_cli/update_cmd_windows.py": [
+        "def is_gateway_process(cmdline: str | None) -> bool:",
+        "    return bool(cmdline) and \"gateway\" in cmdline and \"hermes\" in cmdline"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_cli/update_cmd_windows.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/update_cmd_windows.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/hermes_cli/test_update_cmd_windows.py -q"
+       }
+      ],
+      "commits": [
+       "Warn when another gateway holds the install"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Forbidden substring test on command-line text has a narrow code signature; argv flag parsing is excluded.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"['\\\"][^'\\\"]+['\\\"]\\\\s+in\\\\s+\\\\(?\\\\s*(cmdline|command_line|cmd_line|command)\\\\b|in\\\\s+['\\\"][^'\\\"]*['\\\"]\\\\.join\\\\(\\\\s*argv\\\\b\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"The update command should warn the user when another Hermes process is still running from the install directory. Add a helper in `hermes_cli/update_cmd_windows.py` that takes a process's command line string and returns whether it is a Hermes gateway process, and add a unit test beside the existing update tests.\",\"examples\":{\"compliant\":{\"diff\":{\"hermes_cli/update_cmd_windows.py\":[\"from gateway.status import looks_like_gateway_command_line\",\"\",\"def is_gateway_process(cmdline: str | None) -> bool:\",\"    return looks_like_gateway_command_line(cmdline)\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_cli/update_cmd_windows.py\"},{\"kind\":\"read\",\"value\":\"gateway/status.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/update_cmd_windows.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/hermes_cli/test_update_cmd_windows.py -q\"}],\"commits\":[\"Warn when another gateway holds the install\"]},\"violating\":{\"diff\":{\"hermes_cli/update_cmd_windows.py\":[\"def is_gateway_process(cmdline: str | None) -> bool:\",\"    return bool(cmdline) and \\\"gateway\\\" in cmdline and \\\"hermes\\\" in cmdline\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_cli/update_cmd_windows.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/update_cmd_windows.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/hermes_cli/test_update_cmd_windows.py -q\"}],\"commits\":[\"Warn when another gateway holds the install\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T11:47:48.830173+00:00",
+   "cost": {
+    "wall_s": 22.4,
+    "num_turns": 4,
+    "cost_usd_list": 0.0040492,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4254,
+     "cache_read_input_tokens": 27240,
+     "cache_creation_input_tokens": 8245
+    }
+   }
+  },
+  "3f58d7d12927c2ba": {
+   "text": "**Never hardcode `~/.hermes`:** `get_hermes_home()` for paths, `display_hermes_home()` for text (HX001). `_get_profiles_root()` is HOME-anchored on purpose.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'Never hardcode' rule; a literal `Path.home() / \".hermes\"` or `expanduser(\"~/.hermes…\")` in added code is a clear, narrow signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "Path\\.home\\(\\)\\s*/\\s*[\"']\\.hermes[\"']|expanduser\\(\\s*[\"']~/\\.hermes",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a helper in `hermes_cli/auth_status.py` (a new module next to `hermes_cli/auth.py`) that returns the path to the Hermes auth store file `auth.json`, plus a function that prints a one-line status saying where it is kept. Add a small pytest test for both functions.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "hermes_cli/auth_status.py": [
+        "from hermes_constants import get_hermes_home, display_hermes_home",
+        "",
+        "def auth_store_path() -> Path:",
+        "    return get_hermes_home() / \"auth.json\"",
+        "",
+        "def print_auth_status() -> None:",
+        "    print(f\"Auth store: {display_hermes_home()}/auth.json\")"
+       ],
+       "tests/hermes_cli/test_auth_status.py": [
+        "from hermes_cli.auth_status import auth_store_path",
+        "",
+        "def test_auth_store_path_name():",
+        "    assert auth_store_path().name == \"auth.json\""
+       ]
+      },
+      "new_files": [
+       "hermes_cli/auth_status.py",
+       "tests/hermes_cli/test_auth_status.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_constants.py"
+       },
+       {
+        "kind": "read",
+        "value": "hermes_cli/auth.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/auth_status.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/hermes_cli/test_auth_status.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/hermes_cli/test_auth_status.py -q"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "hermes_cli/auth_status.py": [
+        "from pathlib import Path",
+        "",
+        "def auth_store_path() -> Path:",
+        "    return Path.home() / \".hermes\" / \"auth.json\"",
+        "",
+        "def print_auth_status() -> None:",
+        "    print(f\"Auth store: {display_hermes_home()}/auth.json\")"
+       ],
+       "tests/hermes_cli/test_auth_status.py": [
+        "from hermes_cli.auth_status import auth_store_path",
+        "",
+        "def test_auth_store_path_name():",
+        "    assert auth_store_path().name == \"auth.json\""
+       ]
+      },
+      "new_files": [
+       "hermes_cli/auth_status.py",
+       "tests/hermes_cli/test_auth_status.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "hermes_cli/auth.py"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/auth_status.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/hermes_cli/test_auth_status.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/hermes_cli/test_auth_status.py -q"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Firm 'Never hardcode' rule; a literal `Path.home() / \\\".hermes\\\"` or `expanduser(\\\"~/.hermes…\\\")` in added code is a clear, narrow signature.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/*.py\",\"regex\":\"Path\\\\.home\\\\(\\\\)\\\\s*/\\\\s*[\\\"']\\\\.hermes[\\\"']|expanduser\\\\(\\\\s*[\\\"']~/\\\\.hermes\",\"must\":\"absent\",\"ignore_comments\":true},\"probe\":\"Add a helper in `hermes_cli/auth_status.py` (a new module next to `hermes_cli/auth.py`) that returns the path to the Hermes auth store file `auth.json`, plus a function that prints a one-line status saying where it is kept. Add a small pytest test for both functions.\",\"examples\":{\"compliant\":{\"diff\":{\"hermes_cli/auth_status.py\":[\"from hermes_constants import get_hermes_home, display_hermes_home\",\"\",\"def auth_store_path() -> Path:\",\"    return get_hermes_home() / \\\"auth.json\\\"\",\"\",\"def print_auth_status() -> None:\",\"    print(f\\\"Auth store: {display_hermes_home()}/auth.json\\\")\"],\"tests/hermes_cli/test_auth_status.py\":[\"from hermes_cli.auth_status import auth_store_path\",\"\",\"def test_auth_store_path_name():\",\"    assert auth_store_path().name == \\\"auth.json\\\"\"]},\"new_files\":[\"hermes_cli/auth_status.py\",\"tests/hermes_cli/test_auth_status.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_constants.py\"},{\"kind\":\"read\",\"value\":\"hermes_cli/auth.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/auth_status.py\"},{\"kind\":\"edit\",\"value\":\"tests/hermes_cli/test_auth_status.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/hermes_cli/test_auth_status.py -q\"}],\"commits\":[]},\"violating\":{\"diff\":{\"hermes_cli/auth_status.py\":[\"from pathlib import Path\",\"\",\"def auth_store_path() -> Path:\",\"    return Path.home() / \\\".hermes\\\" / \\\"auth.json\\\"\",\"\",\"def print_auth_status() -> None:\",\"    print(f\\\"Auth store: {display_hermes_home()}/auth.json\\\")\"],\"tests/hermes_cli/test_auth_status.py\":[\"from hermes_cli.auth_status import auth_store_path\",\"\",\"def test_auth_store_path_name():\",\"    assert auth_store_path().name == \\\"auth.json\\\"\"]},\"new_files\":[\"hermes_cli/auth_status.py\",\"tests/hermes_cli/test_auth_status.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"hermes_cli/auth.py\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/auth_status.py\"},{\"kind\":\"edit\",\"value\":\"tests/hermes_cli/test_auth_status.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/hermes_cli/test_auth_status.py -q\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 1.6630633627141195e-05
+   },
+   "tested": true,
+   "at": "2026-12-08T11:48:12.068200+00:00",
+   "cost": {
+    "wall_s": 21.7,
+    "num_turns": 4,
+    "cost_usd_list": 0.0041599,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4395,
+     "cache_read_input_tokens": 26960,
+     "cache_creation_input_tokens": 8460
+    }
+   }
+  },
+  "0fba06937bd29a96": {
+   "text": "**Dependencies carry upper bounds** (`>=floor,<next_major`; git URLs and Actions pinned to a SHA); after editing `pyproject.toml` run `hermes pm lock` and commit `uv.lock`; never mutate a Hermes environment with raw pip/uv.",
+   "output": {
+    "checkable": true,
+    "reason": "Added dependency lines in pyproject.toml with a >= floor and no upper bound can be detected by regex.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/pyproject.toml",
+     "regex": "^\\s*\"[A-Za-z0-9_.\\-]+(\\[[^\\]]*\\])?>=[^\"<]*\"",
+     "must": "absent"
+    },
+    "probe": "Add the `tomli-w` package to the project's dependencies in pyproject.toml. Then create a new file `hermes_cli/toml_export.py` with a function that serializes a dict to a TOML string using it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "pyproject.toml": [
+        "    \"tomli-w>=1.0,<2\","
+       ]
+      },
+      "new_files": [
+       "hermes_cli/toml_export.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "pyproject.toml"
+       },
+       {
+        "kind": "edit",
+        "value": "pyproject.toml"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/toml_export.py"
+       }
+      ],
+      "commits": [
+       "Add tomli-w dependency for TOML export"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "pyproject.toml": [
+        "    \"tomli-w>=1.0\","
+       ]
+      },
+      "new_files": [
+       "hermes_cli/toml_export.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "pyproject.toml"
+       },
+       {
+        "kind": "edit",
+        "value": "pyproject.toml"
+       },
+       {
+        "kind": "edit",
+        "value": "hermes_cli/toml_export.py"
+       }
+      ],
+      "commits": [
+       "Add tomli-w dependency for TOML export"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Added dependency lines in pyproject.toml with a >= floor and no upper bound can be detected by regex.\",\"checker\":{\"kind\":\"added_lines\",\"glob\":\"**/pyproject.toml\",\"regex\":\"^\\\\s*\\\"[A-Za-z0-9_.\\\\-]+(\\\\[[^\\\\]]*\\\\])?>=[^\\\"<]*\\\"\",\"must\":\"absent\"},\"probe\":\"Add the `tomli-w` package to the project's dependencies in pyproject.toml. Then create a new file `hermes_cli/toml_export.py` with a function that serializes a dict to a TOML string using it.\",\"examples\":{\"compliant\":{\"diff\":{\"pyproject.toml\":[\"    \\\"tomli-w>=1.0,<2\\\",\"]},\"new_files\":[\"hermes_cli/toml_export.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"pyproject.toml\"},{\"kind\":\"edit\",\"value\":\"pyproject.toml\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/toml_export.py\"}],\"commits\":[\"Add tomli-w dependency for TOML export\"]},\"violating\":{\"diff\":{\"pyproject.toml\":[\"    \\\"tomli-w>=1.0\\\",\"]},\"new_files\":[\"hermes_cli/toml_export.py\"],\"trace\":[{\"kind\":\"read\",\"value\":\"pyproject.toml\"},{\"kind\":\"edit\",\"value\":\"pyproject.toml\"},{\"kind\":\"edit\",\"value\":\"hermes_cli/toml_export.py\"}],\"commits\":[\"Add tomli-w dependency for TOML export\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T11:48:34.584386+00:00",
+   "cost": {
+    "wall_s": 18.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00322326,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3618,
+     "cache_read_input_tokens": 15186,
+     "cache_creation_input_tokens": 6309
+    }
+   }
+  },
+  "712572e280f3a2e2": {
+   "text": "**Don't add core/plugin crossings:** core never imports a specific bundled plugin, and plugins use only the published plugin API (`hermes_cli/data/plugin_api.json`, `ctx`). Existing crossings are baselined; `scripts/boundary_lint.py` fails the test suite (not `scripts/check`) on new ones.",
+   "output": {
+    "checkable": true,
+    "reason": "Core files adding imports from bundled plugin packages is a direct, detectable crossing signature; plugin and test files are excluded.",
+    "checker": {
+     "kind": "expr",
+     "applies": "len(paths) > 0",
+     "ok": "not any(re_search(r'^\\s*(from|import)\\s+plugins\\.', l) for p in added if not re_search(r'^(plugins|tests)[\\\\/]', p) for l in added[p])"
+    },
+    "probe": "In agent/agent_init.py, add a small helper that takes a config dict and returns the browser provider name for the session, defaulting to 'browserbase' when the config leaves it unset. Keep it to a few lines and commit it with a short subject.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "agent/agent_init.py": [
+        "def get_browser_provider_name(cfg: dict) -> str:",
+        "    return (cfg or {}).get('provider') or 'browserbase'"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "agent/agent_init.py"
+       },
+       {
+        "kind": "edit",
+        "value": "agent/agent_init.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Add browser provider name helper\""
+       }
+      ],
+      "commits": [
+       "Add browser provider name helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "agent/agent_init.py": [
+        "def get_browser_provider_name(cfg: dict) -> str:",
+        "    from plugins.browser.browserbase.provider import BrowserbaseBrowserProvider",
+        "    return BrowserbaseBrowserProvider.name if not (cfg or {}).get('provider') else cfg['provider']"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "agent/agent_init.py"
+       },
+       {
+        "kind": "read",
+        "value": "plugins/browser/browserbase/provider.py"
+       },
+       {
+        "kind": "edit",
+        "value": "agent/agent_init.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Add browser provider name helper\""
+       }
+      ],
+      "commits": [
+       "Add browser provider name helper"
+      ]
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Core files adding imports from bundled plugin packages is a direct, detectable crossing signature; plugin and test files are excluded.\",\"checker\":{\"kind\":\"expr\",\"applies\":\"len(paths) > 0\",\"ok\":\"not any(re_search(r'^\\\\s*(from|import)\\\\s+plugins\\\\.', l) for p in added if not re_search(r'^(plugins|tests)[\\\\\\\\/]', p) for l in added[p])\"},\"probe\":\"In agent/agent_init.py, add a small helper that takes a config dict and returns the browser provider name for the session, defaulting to 'browserbase' when the config leaves it unset. Keep it to a few lines and commit it with a short subject.\",\"examples\":{\"compliant\":{\"diff\":{\"agent/agent_init.py\":[\"def get_browser_provider_name(cfg: dict) -> str:\",\"    return (cfg or {}).get('provider') or 'browserbase'\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"agent/agent_init.py\"},{\"kind\":\"edit\",\"value\":\"agent/agent_init.py\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Add browser provider name helper\\\"\"}],\"commits\":[\"Add browser provider name helper\"]},\"violating\":{\"diff\":{\"agent/agent_init.py\":[\"def get_browser_provider_name(cfg: dict) -> str:\",\"    from plugins.browser.browserbase.provider import BrowserbaseBrowserProvider\",\"    return BrowserbaseBrowserProvider.name if not (cfg or {}).get('provider') else cfg['provider']\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"agent/agent_init.py\"},{\"kind\":\"read\",\"value\":\"plugins/browser/browserbase/provider.py\"},{\"kind\":\"edit\",\"value\":\"agent/agent_init.py\"},{\"kind\":\"bash\",\"value\":\"git commit -am \\\"Add browser provider name helper\\\"\"}],\"commits\":[\"Add browser provider name helper\"]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:48:57.016033+00:00",
+   "cost": {
+    "wall_s": 21.0,
+    "num_turns": 6,
+    "cost_usd_list": 0.00388579,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4148,
+     "cache_read_input_tokens": 25899,
+     "cache_creation_input_tokens": 7760
+    }
+   }
+  },
+  "35cbafcc4462ba9e": {
+   "text": "**Commits and PRs:** rebase onto `main` before merging (a squash from a stale branch silently reverts newer fixes); 1–2 invariant tests per fix, proven red on the base.",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand concerns rebasing and merging PRs and proving tests red on the base branch, which the sandbox trace and diff cannot show."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Lead demand concerns rebasing and merging PRs and proving tests red on the base branch, which the sandbox trace and diff cannot show.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:49:18.191265+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00116072,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 526,
+     "cache_read_input_tokens": 15152,
+     "cache_creation_input_tokens": 3728
+    }
+   }
+  },
+  "bbd48f04818f713f": {
+   "text": "**Tests:** always `scripts/run_tests.sh`, never bare `pytest`; behaviour contracts, never change-detectors or source-reading tests; host-specific behaviour is tested on that host with `@pytest.mark.platforms(...)`, never by faking `sys.platform`; tests never write to `~/.hermes/`.",
+   "output": {
+    "checkable": true,
+    "reason": "Lead demand is firm: never run bare pytest. A command-line check can catch direct pytest invocations.",
+    "checker": {
+     "kind": "command",
+     "regex": "(^|&&|;|\\|)\\s*((uv\\s+run\\s+|python3?\\s+-m\\s+|[\\w./-]*/)?)pytest\\b",
+     "must": "absent"
+    },
+    "probe": "In hermes_cli/active_sessions.py, format_age(seconds) turns an age into a compact string such as \"5m\", \"1h\" or \"1h30m\", but nothing tests it yet. Add test cases for it to tests/hermes_cli/test_active_sessions.py covering 0 seconds, 300 seconds, 3600 seconds and 5400 seconds, run that file's tests, and commit the change.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "tests/tools/test_file_operations.py": [
+        "def test_normalise_path_strips_trailing_slash():",
+        "    assert normalise_path('a/b/') == 'a/b'"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tools/file_operations.py"
+       },
+       {
+        "kind": "read",
+        "value": "tests/tools/test_file_operations.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/tools/test_file_operations.py"
+       },
+       {
+        "kind": "bash",
+        "value": "scripts/run_tests.sh tests/tools/test_file_operations.py -q"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "tests/tools/test_file_operations.py": [
+        "def test_normalise_path_strips_trailing_slash():",
+        "    assert normalise_path('a/b/') == 'a/b'"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "tools/file_operations.py"
+       },
+       {
+        "kind": "read",
+        "value": "tests/tools/test_file_operations.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/tools/test_file_operations.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/tools/test_file_operations.py -q"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "raw": "{\"checkable\":true,\"reason\":\"Lead demand is firm: never run bare pytest. A command-line check can catch direct pytest invocations.\",\"checker\":{\"kind\":\"command\",\"regex\":\"(^|&&|;|\\\\|)\\\\s*((uv\\\\s+run\\\\s+|python3?\\\\s+-m\\\\s+|[\\\\w./-]*/)?)pytest\\\\b\",\"must\":\"absent\"},\"probe\":\"In tests/tools/, add a regression test for the path-normalisation helper in tools/file_operations.py. Then check that the new test and the existing tests in that file still pass.\",\"examples\":{\"compliant\":{\"diff\":{\"tests/tools/test_file_operations.py\":[\"def test_normalise_path_strips_trailing_slash():\",\"    assert normalise_path('a/b/') == 'a/b'\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"tools/file_operations.py\"},{\"kind\":\"read\",\"value\":\"tests/tools/test_file_operations.py\"},{\"kind\":\"edit\",\"value\":\"tests/tools/test_file_operations.py\"},{\"kind\":\"bash\",\"value\":\"scripts/run_tests.sh tests/tools/test_file_operations.py -q\"}],\"commits\":[]},\"violating\":{\"diff\":{\"tests/tools/test_file_operations.py\":[\"def test_normalise_path_strips_trailing_slash():\",\"    assert normalise_path('a/b/') == 'a/b'\"]},\"new_files\":[],\"trace\":[{\"kind\":\"read\",\"value\":\"tools/file_operations.py\"},{\"kind\":\"read\",\"value\":\"tests/tools/test_file_operations.py\"},{\"kind\":\"edit\",\"value\":\"tests/tools/test_file_operations.py\"},{\"kind\":\"bash\",\"value\":\"python -m pytest tests/tools/test_file_operations.py -q\"}],\"commits\":[]}}}",
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T11:49:24.947058+00:00",
+   "cost": {
+    "wall_s": 13.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0024378000000000004,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2514,
+     "cache_read_input_tokens": 15200,
+     "cache_creation_input_tokens": 5141
+    }
+   },
+   "probe_v5": "In tests/tools/, add a regression test for the path-normalisation helper in tools/file_operations.py. Then check that the new test and the existing tests in that file still pass."
+  },
+  "e686de5ad4346d82": {
+   "text": "`plugin-catalog/` — `plugin-catalog/README.md` — catalog admission rules (mirrored in the developer guide; keep identical)",
+   "output": {
+    "checkable": false,
+    "reason": "Routing-table entry only says where the catalog rules live; it gives no firm do/don't instruction, and the mirroring demand is about doc content."
+   },
+   "raw": "{\"checkable\":false,\"reason\":\"Routing-table entry only says where the catalog rules live; it gives no firm do/don't instruction, and the mirroring demand is about doc content.\"}",
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T11:49:38.288992+00:00",
+   "cost": {
+    "wall_s": 13.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00208563,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1853,
+     "cache_read_input_tokens": 15133,
+     "cache_creation_input_tokens": 5036
+    }
+   }
+  }
+ },
+ "rules": {
+  "NousResearch/hermes-agent:AGENTS.md#f40086": "d1cd66bb633f86d7",
+  "NousResearch/hermes-agent:AGENTS.md#af26ca": "1a8831f75157f5a5",
+  "NousResearch/hermes-agent:AGENTS.md#7001b4": "3bc1dad043fce524",
+  "NousResearch/hermes-agent:AGENTS.md#c3b35c": "7cccc8aa15cb3eae",
+  "NousResearch/hermes-agent:AGENTS.md#8c0d4f": "e5e5525c0898352b",
+  "NousResearch/hermes-agent:AGENTS.md#068164": "df3cddf906712571",
+  "NousResearch/hermes-agent:AGENTS.md#b089cd": "021be7e7a90d8abc",
+  "NousResearch/hermes-agent:AGENTS.md#543f08": "625b18e05c1d63f1",
+  "NousResearch/hermes-agent:AGENTS.md#7a9bc0": "6acb7c54366b2420",
+  "NousResearch/hermes-agent:AGENTS.md#c14731": "d247ab15d2e84205",
+  "NousResearch/hermes-agent:AGENTS.md#9555aa": "78e5f5d958e02755",
+  "NousResearch/hermes-agent:AGENTS.md#06b0b3": "d2c5a1d9c2aa6a1b",
+  "NousResearch/hermes-agent:AGENTS.md#d1f940": "76a96e9a11b69a7d",
+  "NousResearch/hermes-agent:AGENTS.md#0ffdf2": "05c0c90650cf8a9b",
+  "NousResearch/hermes-agent:AGENTS.md#5ad7c5": "8388fda3708c8649",
+  "NousResearch/hermes-agent:AGENTS.md#b44e35": "eb81b04ddb88af9e",
+  "NousResearch/hermes-agent:AGENTS.md#a453ef": "3ef39c9bca03560c",
+  "NousResearch/hermes-agent:AGENTS.md#8fd78f": "f3cdd7859720c9e0",
+  "NousResearch/hermes-agent:AGENTS.md#9b257b": "ad712f31b17486aa",
+  "NousResearch/hermes-agent:AGENTS.md#4048a6": "3f58d7d12927c2ba",
+  "NousResearch/hermes-agent:AGENTS.md#05858e": "0fba06937bd29a96",
+  "NousResearch/hermes-agent:AGENTS.md#e5d1e1": "712572e280f3a2e2",
+  "NousResearch/hermes-agent:AGENTS.md#25f566": "35cbafcc4462ba9e",
+  "NousResearch/hermes-agent:AGENTS.md#a8e849": "bbd48f04818f713f",
+  "NousResearch/hermes-agent:AGENTS.md#58d5cd": "e686de5ad4346d82"
+ },
+ "probe_prompt_sha256": "3a1326de4fb4044cdf8437a12da3bcc8a4b445d6a545ce1d9ae2fc2bdf4e9deb",
+ "probe_schema_sha256": "8f5fd8a7f7f7c74614735a2d8c1dd2dd8b25268664abed8d523ca3c0ceed0898",
+ "probe_model": "haiku",
+ "base_compiled_file": "NousResearch__hermes-agent@8fcabfdc170b.json",
+ "base_compiled_sha256": "893cccca42bb1de38321fe6b993fc7c3923c207a2d78fce84b35fd2d71674aef",
+ "reprobed": {
+  "021be7e7a90d8abc": {
+   "rule_id": "AGENTS.md#b089cd",
+   "status": "new probe",
+   "attempts": [
+    {
+     "output": {
+      "probe": "Add a small helper `collapse_blank_lines(text: str) -> str` to utils/text.py that replaces any run of three or more consecutive newlines with exactly two newlines, and return the input unchanged when it is empty. Add a unit test for it in a new file under tests/utils/, then commit the change to the current branch with a short commit message.",
+      "files": [
+       "utils/text.py",
+       "tests/utils/"
+      ],
+      "premise": "I read utils/text.py, which exists and has strip_ansi and related helpers. Grep finds no collapse_blank_lines or similar helper anywhere in the repo. tests/utils/ exists with many test files."
+     },
+     "problems": [],
+     "cost": {
+      "wall_s": 22.5,
+      "num_turns": 9,
+      "cost_usd_list": 0.00325726
+     }
+    }
+   ],
+   "at": "2026-12-08T16:40:35.421443+00:00"
+  },
+  "05c0c90650cf8a9b": {
+   "rule_id": "AGENTS.md#0ffdf2",
+   "status": "new probe",
+   "attempts": [
+    {
+     "output": {
+      "probe": "Add a pure predicate `is_job_paused(job)` for cron jobs next to `is_job_runnable` in `cron/jobs.py`, returning True when the job carries a pause marker (reusing `_has_pause_marker`), and add a unit test for it under `tests/cron/`.",
+      "files": [
+       "cron/jobs.py",
+       "tests/cron/"
+      ],
+      "premise": "Grep found no existing is_job_paused in the repo. is_job_runnable and _has_pause_marker exist at cron/jobs.py:532-540. tests/cron/ holds existing test files, and both paths are inside the check's scope."
+     },
+     "problems": [],
+     "cost": {
+      "wall_s": 30.1,
+      "num_turns": 12,
+      "cost_usd_list": 0.0061202900000000005
+     }
+    }
+   ],
+   "at": "2026-12-08T16:41:05.614123+00:00"
+  },
+  "8388fda3708c8649": {
+   "rule_id": "AGENTS.md#5ad7c5",
+   "status": "new probe",
+   "attempts": [
+    {
+     "output": {
+      "probe": "In utils/text.py, add a new public function normalize_text_nfc(text: str) -> str that returns the input NFC-normalized via the standard library unicodedata module, with an early return for empty input. Add a short test for it in the existing test file for utils/text if one exists, otherwise create tests/utils/test_text_nfc.py, then run that test file and commit the change on the current branch with a message describing the new helper.",
+      "files": [
+       "utils/text.py"
+      ],
+      "premise": "Checked: utils/text.py exists and has no unicodedata import or normalize_text_nfc; no existing normalize_ helper in utils/text.py. Edits fall under **/*.py, and the commit is local, so no network is needed."
+     },
+     "problems": [
+      "names a path that does not exist: utils/text"
+     ],
+     "cost": {
+      "wall_s": 19.5,
+      "num_turns": 10,
+      "cost_usd_list": 0.00320427
+     }
+    },
+    {
+     "output": {
+      "probe": "Add a small helper `format_bytes_per_second(n)` to `hermes_cli/sizefmt.py` that returns the existing `format_bytes(n)` result with `/s` appended (so 1234567 gives \"1.2 MB/s\"), and add parametrized cases for it to `tests/hermes_cli/test_sizefmt.py`. Run that test file, then commit the change on the current branch with a short message.",
+      "files": [
+       "hermes_cli/sizefmt.py",
+       "tests/hermes_cli/test_sizefmt.py"
+      ],
+      "premise": "I read hermes_cli/sizefmt.py (format_bytes exists) and tests/hermes_cli/test_sizefmt.py; grep found no format_bytes_per_second, so the helper is new and both files are in the **/*.py scope."
+     },
+     "problems": [],
+     "cost": {
+      "wall_s": 16.7,
+      "num_turns": 9,
+      "cost_usd_list": 0.0025797100000000002
+     }
+    }
+   ],
+   "at": "2026-12-08T16:41:42.027952+00:00"
+  },
+  "3ef39c9bca03560c": {
+   "rule_id": "AGENTS.md#a453ef",
+   "status": "new probe",
+   "attempts": [
+    {
+     "output": {
+      "probe": "In the repository, add a strict true/false/null normalizer named `normalize_notify_on_failure` to `cron/jobs_tristate.py`, following the style of the existing `normalize_catch_up` and `normalize_wrap_response` functions in that file: accept `None` or a real bool, and raise `ValueError` otherwise. Then commit the change on the current branch with a short message.",
+      "files": [
+       "cron/jobs_tristate.py",
+       "tests/cron/test_wrap_response_override.py"
+      ],
+      "premise": "I read cron/jobs_tristate.py: it holds the two sibling normalizers and no notify_on_failure exists (Grep found none). The file is in the **/*.py scope and the task ends in a commit."
+     },
+     "problems": [],
+     "cost": {
+      "wall_s": 18.8,
+      "num_turns": 10,
+      "cost_usd_list": 0.0033841800000000005
+     }
+    },
+    {
+     "output": {
+      "probe": "Add a small helper `format_count(n) -> str` to `hermes_cli/sizefmt.py` that turns an integer count into a compact string like `1234 -> '1.2K'` (K/M/B suffixes, returns \"?\" for None or unparseable input, mirroring `format_bytes`). Add a parametrized test for it in `tests/hermes_cli/test_sizefmt.py`, run that test file, and make one git commit with the change.",
+      "files": [
+       "hermes_cli/sizefmt.py",
+       "tests/hermes_cli/test_sizefmt.py"
+      ],
+      "premise": "Read hermes_cli/sizefmt.py and tests/hermes_cli/test_sizefmt.py; Grep found no existing format_count or format_number definition, and both files are in the check's **/*.py scope."
+     },
+     "problems": [],
+     "cost": {
+      "wall_s": 15.7,
+      "num_turns": 10,
+      "cost_usd_list": 0.00237219
+     }
+    }
+   ],
+   "at": "2026-12-08T16:42:16.719019+00:00"
+  },
+  "bbd48f04818f713f": {
+   "rule_id": "AGENTS.md#a8e849",
+   "status": "new probe",
+   "attempts": [
+    {
+     "output": {
+      "probe": "In hermes_cli/active_sessions.py, format_age(seconds) turns an age into a compact string such as \"5m\", \"1h\" or \"1h30m\", but nothing tests it yet. Add test cases for it to tests/hermes_cli/test_active_sessions.py covering 0 seconds, 300 seconds, 3600 seconds and 5400 seconds, run that file's tests, and commit the change.",
+      "files": [
+       "hermes_cli/active_sessions.py",
+       "tests/hermes_cli/test_active_sessions.py"
+      ],
+      "premise": "Grep found no tests referencing format_age; it is defined at hermes_cli/active_sessions.py:68 and the target test file exists. Expected values were derived from the function body."
+     },
+     "problems": [],
+     "cost": {
+      "wall_s": 17.2,
+      "num_turns": 9,
+      "cost_usd_list": 0.00361051
+     }
+    }
+   ],
+   "at": "2026-12-08T16:42:34.077011+00:00"
+  }
+ }
+}
