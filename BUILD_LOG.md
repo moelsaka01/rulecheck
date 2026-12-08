@@ -609,3 +609,32 @@ text was read.
 - v5 is the matcher (Deviation 6 item 5). Wilson 95%: v5 precision 0.75–0.94, recall 0.43–0.65 (descriptive).
 - Dev → gate: v5 precision 0.915 → 0.872, recall 0.596 → 0.539; the expected in-sample optimism, both still above
   the bars.
+
+## 2026-12-08: dev runs, run index 1 (Deviation 2 step 1): pipeline check and cost measurement
+Frozen v5 checks (24: opencode 5, claude-mem 5, supabase 4, deepseek-harness 5, hermes-agent 5), Sonnet, WITH and
+WITHOUT the instruction file, `--runs 1 --no-approval` (dev only, checks not reviewed). 48 runs in two batches:
+- Batch A, 13:07–15:12 UTC, the first four repos (38 runs). It hit the **5-hour limit (100%)** at the first hermes-agent
+  call: the 95% stop was overrun. The refused call recorded nothing. Cause: I projected at most ~0.8 five-hour points
+  per run, and the real figure was about twice that. The runner checks only the STOP file between runs, not usage.
+- Batch B, 15:38–16:23 UTC, hermes-agent alone (10 runs), with no other job running, for a clean reading.
+
+Pipeline (dev, not a result): 48/48 runs ended `success`. Every WITH run had the file loaded natively and every
+WITHOUT run had it removed. Outcomes: WITH 10 compliant / 0 violated / 14 not applicable; WITHOUT 9 / 6 / 9.
+**23 of 48 runs (48%) were NOT_APPLICABLE**: the task did not reach the rule. Mean agent wall time 31.5 s.
+
+Cost:
+| | runs | list $ | $/run | 5-hour pts | weekly pts |
+|---|---|---|---|---|---|
+| batch A | 38 | 3.481 | 0.092 | 37 → 100 (capped) | 30 → 36 |
+| batch B (clean) | 10 | 1.472 | 0.147 | 1 → 24 | 36 → 38 |
+| all dev, index 1 | 48 | 4.953 | 0.103 | — | **30 → 38 = 8** |
+
+- Weekly points per Sonnet run: **0.167** (8 / 48; an upper bound, since this session's own use while batch A ran is
+  included). Clean estimate: batch B gives about 15.6 five-hour points per list dollar, and five-hour to weekly is about
+  10.5 : 1 (batch A 63 : 6, batch B 23 : 2), so about 1.5 weekly points per list dollar, or about 0.15 per run.
+- Five-hour points per run: about 1.6–2.3, so at most about 45 runs per 5-hour window before the 95% stop.
+- WITH runs cost $0.112 and WITHOUT runs $0.094 (list), per run.
+- Study Sonnet spend so far: cost batch about 2 + dev 8 = **about 10 of the 40 points**.
+
+Run indexes 2–3 (96 runs) were **not** started: at 0.167 they would cost about 16 points and leave no feasible test run
+(projection in PREREG, note of 2026-12-08). Traces: `results/dev_v5/*/traces/` (now gitignored, like other traces).

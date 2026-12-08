@@ -380,3 +380,31 @@ rules compiled once with v5 and v3 (162 calls each, 0 failures; 8bb9544) → lab
 
 **Per Deviation 6 item 5, compiled v5 is the matcher.** Descriptive only (not a gate): Wilson 95% intervals for v5 are
 precision 0.75–0.94 and recall 0.43–0.65, so the recall margin over 0.5 is small. Nothing was changed after scoring.
+
+### Note, 2026-12-08: measured cost and the shrink decision (Deviation 2), before any test compile or run; awaiting the author's approval
+**Measured** (dev run index 1, 48 Sonnet runs, BUILD_LOG 2026-12-08): weekly usage 30% → 38%, so **0.167 weekly points
+per Sonnet run**. This is an upper bound: this session's own use while the batch ran is included. The clean
+hermes-agent batch implies about 0.15. List cost was $0.103 per run. Budget used so far: cost batch about 2 + dev 8 =
+**10 of 40; 30 left**.
+
+**Projection** (0.167 × runs; test = repos × rules × 2 conditions × 3 runs, assuming every repo fills its rule cap):
+
+| remaining plan | runs | points | fits in 30? |
+|---|---|---|---|
+| dev run indexes 2–3 (as planned: 3 runs each) | 96 | 16.0 | leaves 14.0 for test |
+| test, 15 repos × 5 rules | 450 | 75.0 | no |
+| test, 15 repos × 3 rules (shrink step 1) | 270 | 45.0 | no |
+| test, 12 repos × 3 rules | 216 | 36.0 | no |
+| test, 10 repos × 3 rules (shrink step 2, minimum) | 180 | 30.0 | only with no dev runs left: 30.0 of 30, no margin |
+
+**Decision under the fixed shrink order, with dev at 3 runs per check as planned:**
+- Step 1 (5 → 3 rules) does not fit: 45.0 > 14.0.
+- Step 2 (down to 10 repos) does not fit: 30.0 > 14.0.
+- **Step 3: no test run.**
+
+Dev run indexes 2–3 have therefore not been run. A test run is possible only if the dev plan stops at run index 1. That
+is a change to the author's step-1 instruction and needs their approval. Even then, the minimum (10 repos × 3 rules) uses
+the whole remaining budget at the measured upper-bound rate. The registered stop applies: if the cap is reached, the run
+stops and the incomplete repo is reported as lost. Repos with fewer than 3 tested rules after compile would lower the
+real cost, but the decision is made on the planned maximum, before compile. Nothing about the test repos has been
+compiled or run.
