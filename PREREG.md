@@ -342,3 +342,10 @@ are in `gate/SOURCES.json`. Only counts were printed; Claude has not read the ru
    **C 109 / J 53 / U 12 / NR 5**. Deviation 6's retune is tuned and scored against this standard only.
 4. **Order (the author's instruction).** The v5 retune does not start until the author has finished labelling the gate
    sheet and its sha256 has been recorded here. Everything else in Deviation 6 is unchanged.
+
+### Note, 2026-12-08: the author's blind gate labels are in (hash recorded before any use)
+`rater/gate_rules_labelled.csv`, **gate labels sha256 `d07854c251353aa1e23a9f185e32c83f5052945fef48d5d19d589df0e6bcda44`**.
+It was hashed before being opened, before any matcher touched a gate rule, and before the v5 retune began (Deviation 7,
+item 4). By the author's account it has 162 rows (C 76 / J 48 / NR 26 / U 12), all labelled by the author, blind to
+any matcher output. ChatGPT only corrected the spelling and grammar of the author's notes and changed no labels. Claude
+reads neither the labels nor the rule texts until `compiled-v5` is tagged (Deviation 6, item 3).
