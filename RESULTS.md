@@ -83,6 +83,9 @@ symlink to it; GEMINI.md and `.cursor/rules` never.
   - AGENTS.md: 10 of the 46 repos with an AGENTS.md (22%). In all 10 it sits next to a CLAUDE.md that does not
     import it. In 4 of those 10 the CLAUDE.md mentions AGENTS.md in prose without an `@` import, so the agent may
     open it itself, but it is not loaded automatically.
+  - How AGENTS.md is loaded in the other 36: no CLAUDE.md at all 27 (AGENTS.md is then loaded on its own, as
+    measured), `@AGENTS.md` import in CLAUDE.md 7, CLAUDE.md a symlink to AGENTS.md 2. (Not in the 46: in
+    mattpocock/skills AGENTS.md is itself a symlink to CLAUDE.md, so it is the same file and loaded.)
   - GEMINI.md: all 5 repos that have one.
   - `.cursor/rules`: both repos that have them.
 - **327 of 2,334 parsed rules (14%) are in never-loaded files**: AGENTS.md 267, GEMINI.md 27, `.cursor/rules` 33.
