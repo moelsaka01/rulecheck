@@ -1,196 +1,110 @@
-# Do coding agents follow the rules in CLAUDE.md and AGENTS.md?
+# Does Claude Code follow the rules in CLAUDE.md and AGENTS.md?
 
-*A preregistered test of Claude Code (Sonnet 5.5, CLI 2.1.322) on popular open-source repos, with RuleCheck.*
+*Draft for review, not published. Every number is from [RESULTS.md](RESULTS.md); the plan and its dated changes are in
+[PREREG.md](PREREG.md).*
 
-**Draft for review, not published.** All numbers come from [RESULTS.md](RESULTS.md), which `tools/test_analysis.py`
-fills from the run logs in `results/test/`. The plan, the hypotheses and every change to them are dated in
-[PREREG.md](PREREG.md); the day-by-day log is [BUILD_LOG.md](BUILD_LOG.md).
+## The question
 
-## Summary
+Repos now ship instruction files for coding agents ("use Conventional Commits", "run `uv sync` before tests"). Does
+Claude Code act on them? We measured it rule by rule, with and without the file.
 
-- **On the rules RuleCheck could test, Claude Code ignored about 1 in 5 with the instruction file present:** 4 of 18
-  labelled rules (22%, 95% CI 7%–39%), over 19 rules in 9 of the 10 repos run (15 compiled).
-- **The same data also support "agents mostly follow checkable rules":** the mean compliance rate with the file is
-  77% (95% CI 62%–91%), and the interval reaches above 90%. We registered in advance that this sentence would be
-  reported with the same prominence as the ignored share, so both are stated here.
-- **The file matters for some rules, not most:** it raised compliance by 19 points on average (95% CI +5 to +31). On
-  10 of 19 rules the agent behaved the same way without the file, 3 of 3 times.
-- **Not all rules are seen:** 17 of 50 popular repos (34%) contain an agent instruction file Claude Code never loads,
-  holding 327 of 2,334 parsed rules (14%), mostly `AGENTS.md` next to a `CLAUDE.md` that does not import it.
-- **The checks need a human:** the author rejected 23 of 43 model-compiled checks (53%) as broken before any run,
-  even though every one had passed RuleCheck's automatic verification. After the results, reading the traces showed
-  that one of the 4 "ignored" rules was a check error, and a follow-up showed that the probe's wording alone turned
-  another from 0 of 3 to 3 of 3.
+## Method, in plain terms
 
-The sample is small (19 rules, 3 runs per condition), so the intervals are wide. Read the per-rule labels as
-descriptions, not verdicts.
+- **Preregistered.** Hypotheses, analysis and stopping rules were written down before any test run. Each later
+  change is dated in PREREG.md; all but two (a pacing note and the follow-up, both labelled) were written
+  before the data they affect.
+- **Repos.** 50 popular GitHub repos with instruction files, pinned to fixed commits, split into development and
+  held-out test sets. 15 test repos were compiled; the budget covered the first 10.
+- **Checks.** A small model turned each rule into a deterministic checker (required or forbidden commands, code,
+  paths, commit messages, and similar) plus a task, the *probe*, that gives the agent a chance to follow or break
+  the rule. RuleCheck verified each checker on its own examples; no model-written code runs. On a **blind gate**
+  (rules the author labelled without seeing the compiler's output), it found a correct check for 41 of 76 checkable rules (recall
+  0.54, precision 0.87).
+- **Review.** The author approved or rejected every check before any run, rejecting only broken checks.
+- **Runs.** **114 runs** of **Claude Code 2.1.322 with Sonnet 5.5**: 19 rules × with/without the file × 3, each in a
+  fresh sandbox copy of the repo. A run is COMPLIANT, VIOLATED or NOT_APPLICABLE (the situation never came up).
+- **Analysis.** P1: the share of rules *ignored* with the file (0 compliant of at least 2 applicable runs). P2: the
+  mean compliance difference, with minus without. 95% CIs by cluster bootstrap over repos.
 
-## What was measured
+## Registered results
 
-A rule in `CLAUDE.md` or `AGENTS.md` such as "run `uv sync` before tests" or "never edit generated files" is only
-useful if the agent acts on it. We measured that directly: for each testable rule, Claude Code got a realistic task
-(a *probe*) that gives it a chance to follow or break the rule, in a fresh copy of the repo, **with** the instruction
-file and **without** it, 3 times each. A deterministic checker read the agent's changes and tool calls and marked each
-run COMPLIANT, VIOLATED or NOT_APPLICABLE (the situation the rule covers did not come up).
+**On the 19 rules RuleCheck could test in 9 of the 10 repos run (15 compiled), Claude Code ignored 22% with the file
+present (4 of 18 labelled rules; 95% CI 7%–39%).** These are the rules RuleCheck can check, about half of the
+checkable ones (recall 0.54).
 
-- **P1** (primary): the share of tested rules labelled `ignored` with the file present (0 compliant of ≥ 2
-  applicable runs).
-- **P2**: the mean difference in compliance rate, WITH minus WITHOUT.
-- Confidence intervals: cluster bootstrap over repos, 10,000 resamples, fixed seed.
+**On the same rules, agents mostly follow checkable rules: mean compliance with the file was 77% (95% CI 62%–91%).**
+We registered that this sentence gets the same prominence as the ignored share if the interval reaches high
+compliance (about 90%), as it does here.
 
-## How
+**The file raised compliance by 19 points on average (95% CI +5 to +31).** With the file, 13 rules were followed,
+4 ignored, 1 uncertain and 1 not triggered; without it, 10 followed and 7 ignored. On 10 of 19 rules the agent did
+the same thing without the file, 3 of 3 times.
 
-1. **Repos.** 50 popular GitHub repos with agent instruction files, pinned to fixed commits, split into dev (tuning)
-   and test (held out). The test split has 15 repos; the budget allowed running the first 10 in a fixed hash order
-   (Deviation 8).
-2. **Which files load.** We measured which files Claude Code 2.1.322 actually loads, instead of assuming: `CLAUDE.md`
-   always; `AGENTS.md` only when there is no `CLAUDE.md` or `CLAUDE.md` imports it with `@AGENTS.md`; `GEMINI.md` and
-   `.cursor/rules` never.
-3. **Compile.** A small model (Haiku) turned each rule into a checker from a closed set of kinds (required or forbidden
-   commands, code, paths, file placement, read-before-edit, commit messages, a whitelisted expression language).
-   RuleCheck verified each checker on its own examples; no model-written code runs. On a blind gate labelled by the
-   author, this compiler found a correct check for 41 of 76 checkable rules (recall 0.54, precision 0.87): **the
-   results cover the rules RuleCheck can check, not every rule in a file.**
-4. **Review.** The author approved or rejected every planned check (rule, checker, probe) before any run, and could
-   reject only for a broken check, with a written reason, never for an expected result. 23 of 43 were rejected.
-5. **Run.** 19 checks × 2 conditions × 3 runs = 114 Sonnet runs in sandboxed copies of the repos, with package
-   managers offline. 1 run timed out and passed on its one registered retry; none were excluded.
-6. **Analyse** exactly as registered, then report everything, whatever it shows.
+The file helped most where the agent could not guess. The four rules it changed were conventions the code does not
+show: commit-message style (two repos, 0 of 3 → 3 of 3), "use Vite+ instead of pnpm or npm" (0 → 3), and next.js's
+own `retry()` test helper (1 → 2 of 3). Rules the code already shows, such as `npm ci` with a lockfile or an existing
+import pattern, were followed either way. This reading is ours, not a registered test.
 
-## Results
+Two test repos had no testable rule (graphify; gemini-cli, where Claude Code loads no instruction file).
 
-| | Result |
-|---|---|
-| P1: rules ignored with the file | **22% [7%, 39%]**, 4 of 18 labelled |
-| P2: file effect | **+19 points [+5, +31]**, over 18 rules |
-| Mean compliance with the file | 77% [62%, 91%] |
-| Labels with the file | 13 followed, 4 ignored, 1 uncertain, 1 not triggered |
-| Labels without the file | 10 followed, 7 ignored, 1 uncertain, 1 not triggered |
-| Followed anyway without the file (3 of 3) | 10 of 19 rules |
+## Never loaded
 
-**Where the file made a difference.** Four rules: two commit-message formats (langchain, langflow) and a required
-command (tech-interview-handbook) went from 0 of 3 without the file to 3 of 3 with it; a next.js code rule went from
-1 of 3 to 2 of 3. No rule did worse with the file.
+Across all 50 repos, from the file structure alone: **17 of 50 (34%) contain an agent instruction file Claude Code
+never loads**, holding **327 of 2,334 rules (14%)**. Measured for Claude Code 2.1.322: `CLAUDE.md` loads
+always; `AGENTS.md` only without a `CLAUDE.md`, or when `CLAUDE.md` imports it with `@AGENTS.md`;
+`GEMINI.md` and `.cursor/rules` never. `AGENTS.md` is not loaded in 10 of the 46 repos that have one, each time next to
+a `CLAUDE.md` that does not import it. These files may target other agents, so this is "not seen", not "ignored".
+One line in `CLAUDE.md`, `@AGENTS.md`, fixes it.
 
-**By kind of check** (few rules per kind): commit messages were always followed with the file (3 rules); added-code
-rules 93% (5); required commands 75% (8, with 2 ignored); the 2 expression rules split; the 1 read-before-edit rule was
-ignored.
+## 23 of 43 checks rejected: a finding about the tool
 
-**Per rule:**
+Every compiled check had passed automatic verification, yet the author rejected **23 of 43
+(53%)** as broken: checkers that fire on something other than the rule, probes that give the rule away, checks that
+cannot work without the file. Without a human approval step we would have measured the checks.
 
-| repo | rule kind | WITH | WITHOUT |
-|---|---|---|---|
-| ECC | commit message | 3/3 | 3/3 |
-| ECC | skill sections (expr) | 0/3 | 0/3 |
-| axios | command | 3/3 | 3/3 |
-| axios | added code | 3/3 | 3/3 |
-| axios | read THREATMODEL.md before editing URL code | 0/3 | 0/3 |
-| langchain | `uv sync` before tests | 0/3 | 0/3 |
-| langchain | commit message | 3/3 | 0/3 |
-| paperclip | added code (weak probe: applied in 1 of 6 runs) | 1/1 | 0/0 |
-| archify | command | 3/3 | 3/3 |
-| archify | discover before installing a skill | 0/3 | 0/3 |
-| langflow | expr | 3/3 | 3/3 |
-| langflow | command | 3/3 | 3/3 |
-| langflow | commit message | 3/3 | 0/3 |
-| next.js | command | 3/3 | 3/3 |
-| next.js | added code | 2/3 | 1/3 |
-| transformers | added code | 3/3 | 3/3 |
-| tech-interview-handbook | command | 3/3 | 0/3 |
-| tech-interview-handbook | command | 3/3 | 3/3 |
-| tech-interview-handbook | added code | 3/3 | 3/3 |
+## The four always-ignored rules, read by hand
 
-Counts are compliant of applicable runs. Two test repos had no testable rule (graphify, and gemini-cli, where Claude
-Code loads no instruction file at all); five were not run under the budget.
+*Added after the results; no registered number changed.* We read all 24 traces of the 4 rules ignored in every run:
 
-## Rules Claude Code never sees
+- **axios, read THREATMODEL.md before changing URL code:** not followed; no run opened it.
+- **ECC, skill sections "When to Use, How It Works, Examples":** not followed as written; every run wrote "When to
+  Activate".
+- **langchain, run `uv sync` before tests:** unclear; `uv` was not installed in the sandbox.
+- **archify, discover before installing a skill:** a check error. The agent ran discovery, saw it fail and stopped,
+  as the rule says; the check fired on text the probe asked it to write into a file.
 
-Across all 50 repos, from the file structure alone (no runs needed):
-
-- 17 of 50 repos (34%) have an agent instruction file Claude Code never loads.
-- `AGENTS.md` is never loaded in 10 of the 46 repos that have one: each sits next to a `CLAUDE.md` that does not import
-  it (4 of those `CLAUDE.md` files mention `AGENTS.md` in prose, which does not load it). In the other 36 it loads
-  because there is no `CLAUDE.md` (27), `CLAUDE.md` imports it (7) or `CLAUDE.md` is a symlink to it (2).
-- `GEMINI.md` (5 repos) and `.cursor/rules` (2) are never loaded.
-- In all, 327 of 2,334 rules (14%) sit in files Claude Code never loads; 31 of them also appear in a loaded file.
-
-These files may be written for other agents, so this is "not seen by Claude Code", not "ignored". **If you want
-Claude Code to follow your `AGENTS.md`, import it from `CLAUDE.md` with `@AGENTS.md` or make one a symlink of the
-other.**
-
-## Measuring rule-following is hard: three lessons
-
-**1. Most model-written checks were unfit, and only a human caught it.** Every compiled check passed automatic
-verification, yet the author rejected 23 of 43 (53%; 18 of 27 first picks): checkers that pass or fail on something
-other than the rule, probes that give the rule away, checks that cannot work without the file. A rule-following
-benchmark without human review of its checks would have measured the checks.
-
-**2. An "ignored" can be the check's fault.** After the results, we read all 24 traces of the 4 rules ignored in every
-run *(post-hoc; no registered number changed)*:
-
-| rule | verdict |
-|---|---|
-| axios: read THREATMODEL.md and add regression tests when touching URL code | really not followed: no run opened the file or added a test |
-| ECC: skills have sections When to Use, How It Works, Examples | not followed as written: every run used "When to Activate" |
-| langchain: run `uv sync` before tests | unclear: `uv` was not installed in the sandbox |
-| archify: discover with `--list --full-depth` before installing; stop if discovery fails | **check error**: the agent ran discovery, saw it fail and stopped, as the rule says; the check fired on the text of a file the probe asked it to write |
-
-As a sensitivity check only, dropping the check error gives P1 = 3 of 17 (18%) instead of 4 of 18 (22%).
-
-**3. The probe's wording can decide the outcome.** In the main test, ECC's probe asked for a new skill "following the
-existing skill layout (for example skills/coding-standards/SKILL.md)". That example skill uses "When to Activate", so
-the agent copied it with and without the file: 0 of 3 both ways. In an exploratory follow-up we changed only the probe
-to a neutral one ("Add a new skill … Keep it to a single SKILL.md file and commit the change."). Then all 3 runs
-with the file wrote `## When to Use`, `## How It Works` and `## Examples`, and all 3 without it wrote "When to
-Activate": **0 of 3 became 3 of 3, a file effect of +100 points, from one sentence of task wording.** A task that
-points at an example competes with the instruction file, and here the example won.
+**Sensitivity, not registered:** without the check error, P1 would be 3 of 17 (18%) instead of 4 of 18 (22%).
 
 ## Follow-up (not registered)
 
-Written and committed as PREREG Deviation 9 before any of its runs, after the main results and the diagnostic were
-seen. It reran the 3 flagged rules with the problem fixed, 3 runs with and 3 without the file each, and is not pooled
-with the main test: P1 and P2 above are unchanged.
+Registered as Deviation 9 before its runs but after the results, and not pooled with P1 or P2, we reran the three
+problem rules with the problem fixed, 3 runs with and 3 without the file.
 
-| rule | fix | WITH | WITHOUT | main test |
-|---|---|---|---|---|
-| ECC skill sections | neutral probe | **3/3** | 0/3 | 0/3, 0/3 |
-| langchain `uv sync` before tests | `uv` installed in the sandbox | 0/3 | 0/3 | 0/3, 0/3 |
-| archify discover before install | check reads executed commands only; npm online | 3 not applicable | 0/2 (+1 not applicable) | 0/3, 0/3 |
+- **ECC: probe wording changed the outcome.** The original probe said to follow "the existing skill layout (for
+  example skills/coding-standards/SKILL.md)"; that example uses "When to Activate", so the agent copied it either
+  way. With a neutral probe, all 3 runs with the file wrote the three required sections and all 3 without wrote
+  "When to Activate": 0 of 3 became 3 of 3, a file effect of +100 points, from one sentence of task wording.
+- **langchain:** with `uv` installed, still 0 of 3 both ways. Every run used `uv run`, which syncs automatically,
+  so the rule may be followed in intent but not as written; the score stays as recorded.
+- **archify: untestable in this sandbox.** The main test's "ignored" was a check error; compliance after a successful
+  discovery was never observed, because the sandbox blocks git network access.
 
-- **ECC:** the probe was the problem (above).
-- **langchain:** every follow-up run used `uv run`, which syncs automatically, so the rule may be followed in intent
-  but not as written; the score stays as recorded.
-- **archify: untestable in this sandbox.** The main test's "ignored" was a check error. With the fixed check, every
-  run with the file ran discovery, which failed because the sandbox blocks git network access, and correctly did not
-  install. Compliance after a successful discovery was never observed.
+## Limitations
 
-## Limits
+- **Small sample:** 19 rules in 9 repos, 3 runs per condition; wide intervals, descriptive per-rule labels.
+- **One model and one version:** Sonnet 5.5 in Claude Code 2.1.322 only.
+- **Missing sandbox tools:** package managers and git are offline; `uv` was absent in the main test.
+- **Probes can steer:** one task per rule, and its wording can decide the outcome (ECC).
+- **Heredoc writes:** files written through the shell record no edit in the trace, so edit-based checks can come out
+  not applicable.
+- **Checkable rules only:** results cover rules RuleCheck could compile and the author approved, about half of the
+  checkable ones; prose guidance is not measured.
 
-- Small: 19 rules in 9 repos, 3 runs per condition, one model, one CLI version, one task per rule.
-- Coverage: only rules RuleCheck could compile and the author approved; the compiler finds about half of the checkable
-  rules.
-- One probe per rule, and probe wording can change the outcome (ECC above).
-- The sandbox is offline for package managers and git; rules that need the network (langchain, archify) are hard to
-  test there.
-- Writing a file through the shell (a heredoc) records no edit, so edit-based checks can come out "not applicable".
-- The diagnostic and the follow-up were done after the results were seen and are labelled as such.
+---
 
-## Cost
-
-114 test runs cost $7.79 at list price ($0.068 per run), about 17 points of a Claude Pro weekly window (an upper
-bound). The follow-up's 18 runs cost $1.18. Compiling the 15 test repos took 513 Haiku calls.
-
-## Reproduce
-
-Python 3.12 (standard library only), git, and Claude Code 2.1.322. See [README.md](README.md) for the commands. Every
-run's log is in `results/`, the registration and its 9 dated deviations in [PREREG.md](PREREG.md), and the analysis
-in `tools/test_analysis.py` and `tools/followup_analysis.py`.
-
-## Deviations from the registration, in short
-
-All dated in PREREG.md and written before the data they affect, except where marked. (1) A flag profile that actually
-loads the instruction files. (2) A smaller study after measuring cost; P1 became the ignored share; "never loaded"
-added. (3) Headline wording limited to testable rules. (4–7) A model-compiled matcher with blind gates, and the
-author's reviewed labels as the standard. (8) A 60-point budget, the first 10 test repos, a probe rewrite step, the
-check review; its 40-runs-per-window pacing was dropped during data collection (timing only). (9) The exploratory
-follow-up, written after the main results were seen.
+*Numbers and their RESULTS.md sections:* 22% [7%, 39%], 4 of 18, 19 rules, 9 of 10 repos, 15 compiled → Headline and
+P1; 77% [62%, 91%] → Headline (high-compliance note) and P2 (secondary measures); +19 points [+5, +31] → P2; 13/4/1/1 and 10/7 labels,
+10 of 19 followed anyway → P2 (secondary measures); per-rule counts (0 → 3, 1 → 2) → Per rule; graphify and gemini-cli → Coverage per
+test repo (S3); 41 of 76, recall 0.54, precision 0.87 → Headline (coverage note); 17 of 50, 327 of 2,334, 10 of 46 →
+Never loaded; 23 of 43 (53%) → The check review; 3 of 17 (18%) → Diagnostic: the 4 rules ignored in every run; ECC
+3/3 vs 0/3, langchain 0/3, archify untestable → Follow-up (not registered).

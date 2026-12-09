@@ -1,92 +1,74 @@
-# Launch plan (draft, nothing posted)
+# Launch drafts (nothing posted)
 
-Everything here is a draft for the author. Nothing is public until the author has gone through
-[PUBLIC_CHECKLIST.md](PUBLIC_CHECKLIST.md) and decides to publish. Numbers are from [RESULTS.md](RESULTS.md); keep any
-edited copy consistent with it.
+Drafts for the author. Nothing goes out until [PUBLIC_CHECKLIST.md](PUBLIC_CHECKLIST.md) is done. Numbers are from
+[RESULTS.md](RESULTS.md); if a number changes there, change it here. Rules for every draft: lead with "never loaded"
+and with "the file helps most where the agent can't guess"; give the ignored share (22%) and the compliance rate (77%)
+together; never write "agents ignore your rules"; no hype words.
 
-## What we are launching
+## Show HN
 
-1. **RuleCheck, the tool:** measures whether Claude Code follows the rules in a repo's `CLAUDE.md` / `AGENTS.md`
-   (with and without the file), and writes a tested hook and CI check for the rules it ignores.
-2. **The study:** a preregistered test on popular open-source repos ([WRITEUP.md](WRITEUP.md)).
+**Title:** Show HN: RuleCheck – does Claude Code follow your CLAUDE.md and AGENTS.md? (HN limit: 80 characters)
 
-## Messages, in order of importance
+**Text:**
 
-1. On the rules we could test, Claude Code ignored about 1 in 5 with the file present (4 of 18, 22%, CI 7–39%). The
-   same data support "it mostly follows checkable rules" (77% mean compliance, CI 62–91%). Say both, always together.
-2. A third of popular repos have an instruction file Claude Code never loads, mostly an `AGENTS.md` next to a
-   `CLAUDE.md` that does not import it. The fix is one line: `@AGENTS.md`.
-3. Measuring this is harder than it looks: 53% of model-written checks were broken on human review, one "ignored" was a
-   check error, and one sentence of task wording turned a rule from 0 of 3 to 3 of 3.
-
-## What not to say
-
-- Not "agents ignore 22% of rules": it is 22% of the 18 labelled rules RuleCheck could test, in 9 repos.
-- Not "agents follow rules 77% of the time" without the ignored share next to it, or the reverse.
-- Not "AGENTS.md is ignored": it is not *loaded* in 10 of 46 repos, which is a different thing.
-- Not that Claude Code is worse or better than other agents: only Claude Code was tested.
-- No per-rule label as a verdict: 3 runs per condition.
-- Do not fold the follow-up (exploratory, after the results) into P1 or P2.
-
-## Drafts
-
-### One line (repo description)
-
-> Does your coding agent follow your CLAUDE.md / AGENTS.md? RuleCheck measures it, with and without the file, and
-> enforces the rules it ignores.
-
-### Short post (for example Show HN)
-
-> **Show HN: RuleCheck – does Claude Code follow your CLAUDE.md?**
+> A third of the 50 popular repos I looked at have an agent instruction file that Claude Code never loads. Most are
+> an AGENTS.md next to a CLAUDE.md that doesn't import it; adding `@AGENTS.md` to CLAUDE.md fixes that.
 >
-> I built RuleCheck to measure whether a coding agent follows the rules in a repo's instruction files. It compiles
-> each checkable rule into a deterministic checker and a task, runs Claude Code on the task with and without the
-> file, and reports per rule. For rules the agent ignores it writes a Claude Code hook and a CI check, each tested on
+> For the files it does load, I built RuleCheck to measure what the rules change. It compiles each checkable rule into
+> a deterministic checker and a small task, runs Claude Code on the task with and without the file, and reports
+> compliance per rule. For rules the agent doesn't follow, it writes a Claude Code hook and a CI check, each tested on
 > the checker's examples first.
 >
-> I also ran a small preregistered study on popular repos (Claude Code 2.1.322, Sonnet 5.5, 114 runs). On the 19
-> rules it could test in 9 repos, Claude Code ignored 4 of 18 labelled rules with the file present (22%, CI 7–39%);
-> mean compliance was 77% (CI 62–91%), so "it mostly follows checkable rules" is also supported. The file raised
-> compliance by 19 points on average; on half the rules the agent did the same thing without it.
+> I ran a preregistered study with it: Claude Code 2.1.322, Sonnet 5.5, 114 runs, 19 rules in 9 repos. With the file
+> present, 4 of 18 labelled rules were not followed (22%, 95% CI 7–39%), and mean compliance was 77% (CI 62–91%), so
+> "it mostly follows checkable rules" is supported too. The file raised compliance by 19 points on average.
 >
-> Two things surprised me. A third of the 50 repos have an instruction file Claude Code never loads, usually an
-> AGENTS.md next to a CLAUDE.md that doesn't import it. And measuring this is fragile: I rejected 53% of the
-> model-written checks as broken, one "ignored" rule turned out to be a check error, and changing one sentence of a
-> task turned a rule from 0/3 to 3/3.
+> The file helped most where the agent couldn't guess: commit-message conventions and a project-specific tool went
+> from 0 of 3 to 3 of 3. Rules the agent follows anyway, such as using the lockfile, made no difference.
 >
-> Write-up, registration with all deviations, and every run log are in the repo. Small sample, wide intervals;
-> happy to hear what you'd test next.
+> Two cautions from doing this. I rejected 23 of 43 model-written checks as broken before any run, and one rule I had
+> scored as not followed was a check error. Also, task wording matters: in an unregistered follow-up, removing one
+> sentence ("follow the existing layout") turned a rule from 0 of 3 to 3 of 3.
+>
+> The sample is small and the intervals are wide. The write-up, the registration with every deviation, and all run
+> logs are in the repo.
 
-### Thread (X / Bluesky / LinkedIn), 6 posts
+## LinkedIn
 
-1. Does Claude Code follow the rules in your CLAUDE.md? I measured it on popular repos, with and without the file.
-   Preregistered, 114 runs, all logs public. 🧵
-2. On the 19 rules RuleCheck could test: 4 of 18 labelled rules ignored with the file present (22%, CI 7–39%).
-   Mean compliance 77% (CI 62–91%), so "mostly follows checkable rules" holds too. Both are true.
-3. The file raised compliance by 19 points on average. Biggest effects: commit message formats, 0/3 → 3/3. On half
-   the rules the agent did the same thing without the file.
-4. 17 of 50 repos have an instruction file Claude Code never loads. Usually AGENTS.md next to a CLAUDE.md that
-   doesn't import it. Fix: add `@AGENTS.md` to CLAUDE.md.
-5. Measuring this is fragile. 53% of model-written checks were broken on review. One "ignored" was a check error. One
-   sentence of task wording ("follow the existing layout") turned a rule from 0/3 to 3/3.
-6. RuleCheck is open source: measure your own repo, then enforce the ignored rules with a tested hook and CI check.
-   [link]
+> One in three of 50 popular open-source repos has an agent instruction file that Claude Code never loads, usually an
+> AGENTS.md sitting next to a CLAUDE.md that doesn't import it. One line, `@AGENTS.md`, fixes it.
+>
+> For the rules it does load, I measured the effect with RuleCheck, a tool I built: each rule becomes a deterministic
+> check and a task, and Claude Code runs the task with and without the file.
+>
+> In a preregistered study (114 runs, Sonnet 5.5), the file helped most where the agent couldn't guess: commit-message
+> conventions and a project-specific tool went from 0 of 3 to 3 of 3. Overall, 22% of 18 labelled rules were not
+> followed with the file present (CI 7–39%), and mean compliance was 77% (CI 62–91%).
+>
+> Measuring this takes care: I rejected 23 of 43 model-written checks as broken, and in a follow-up one sentence of
+> task wording changed a result from 0 of 3 to 3 of 3.
+>
+> The tool, write-up and all run logs are open source: [link]
 
-## Anticipated questions
+## X thread (5 posts)
 
-- **"n is tiny."** Yes: 19 rules, 3 runs per condition. The intervals are reported, and the study is preregistered
-  so the numbers are not cherry-picked. Running RuleCheck on your own repo is the point.
-- **"Your checks could be wrong."** Some were: 53% were rejected on review, and a post-hoc trace reading found one
-  check error among the 4 ignored rules (sensitivity: P1 18% without it). Both are in the write-up.
-- **"Why only Claude Code / Sonnet?"** Budget, and the loading behaviour is measured per CLI version. The tool pins
-  2.1.322.
-- **"Isn't 77% good?"** It may be; that sentence was registered to be reported with equal weight.
-- **"Why did you change the plan?"** Every change is dated in PREREG.md and, except the labelled follow-up, written
-  before the data it affects.
+1. 17 of 50 popular repos have an agent instruction file Claude Code never loads. Usually an AGENTS.md next to a
+   CLAUDE.md that doesn't import it. One line in CLAUDE.md fixes it: `@AGENTS.md`
+2. For the files it does load, I measured each rule with and without the file (Claude Code 2.1.322, Sonnet 5.5, 114
+   preregistered runs). The file helped most where the agent can't guess: commit conventions, project-specific tools.
+   0/3 → 3/3.
+3. Rules the agent follows anyway (use the lockfile, follow existing imports) made no difference: 10 of 19 were
+   followed with or without the file.
+4. Overall, with the file: 4 of 18 labelled rules not followed (22%, CI 7–39%); mean compliance 77% (CI 62–91%).
+   Small sample, wide intervals.
+5. Measuring this is fiddly: 23 of 43 model-written checks were broken, and in a follow-up one task sentence
+   flipped a result from 0/3 to 3/3. Tool, write-up and run logs: [link]
 
-## Sequence (suggested)
+## If asked
 
-1. Finish [PUBLIC_CHECKLIST.md](PUBLIC_CHECKLIST.md).
-2. Make the repo public; tag the release (for example `study-v1`) so the write-up points at fixed numbers.
-3. Post the write-up (blog or the repo), then the short post, then the thread.
-4. Watch for corrections; any change to a number goes into RESULTS.md and a dated note, not a silent edit.
+- **Sample size:** 19 rules, 3 runs per condition; the intervals are in every post. The study is preregistered, and
+  running RuleCheck on your own repo is the point.
+- **Wrong checks:** 53% were rejected on review, and a post-hoc read of the traces found one check error among the 4
+  rules never followed (without it, 18% instead of 22%; not registered).
+- **Other agents:** only Claude Code 2.1.322 was tested; loading behaviour was measured for that version.
+- **Changes to the plan:** each is dated in PREREG.md.

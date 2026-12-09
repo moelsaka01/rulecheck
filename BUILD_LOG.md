@@ -859,3 +859,19 @@ reset. The 40-runs-per-5-hour-window batching was a cost margin; window 2 used 3
   `results/lazygit/haiku_sample.jsonl` (1 line) and 3 files in `compiled/iter/ecd29a4d4798/` (1 line each). Nothing
   else changed: all 5 files still parse, no hash of them is cited anywhere, and `tools/test_analysis.py` gives the
   same RESULTS.md. Earlier commits keep the original text.
+
+## 2026-12-09: pre-public checklist decisions; write-up and launch drafts to the author's spec (nothing public)
+
+- Commit history kept as is (PREREG hashes and `test-freeze` stay valid); this repo's git `user.email` set to the
+  GitHub noreply address for all future commits (`.git/config` only).
+- Full-history secret scan (`git log -p --all`, same patterns, no new tools): no real credential; only prefixes and
+  placeholders (counts in PUBLIC_CHECKLIST.md).
+- Third-party: 75 copied instruction files from 47 repos (not 55: that count included RuleCheck's own data files).
+  Licences read at each pinned commit by `tools/third_party.py`: 29 MIT (hermes-agent's LICENSE is MIT plus an OAuth
+  notice; GitHub calls it "Other"), 18 Apache-2.0. All kept, attributed in THIRD_PARTY.md (copyright lines, MIT text,
+  3 Apache NOTICE files); data/third_party.json has each file's sha256. Nothing needed replacing.
+- Rater files stay public (author's decision).
+- WRITEUP.md rewritten to the spec (about 1,250 words, closing line mapping each number to its RESULTS.md section);
+  LAUNCH.md: Show HN (74-character title, 282 words), LinkedIn (168 words), 5-post X thread (each 238 characters or
+  fewer), leading with "never loaded" and "the file helps most where the agent can't guess" (an observation, not a
+  registered test).

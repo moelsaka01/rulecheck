@@ -97,3 +97,8 @@ repos (`PREREG.md`, with every deviation dated). Results will be in `RESULTS.md`
 
 Third-party instruction files in `corpus/` are excerpts from MIT, Apache-2.0 and BSD licensed repositories, with
 sources pinned in `corpus/SOURCES.json`. They remain under their own licences.
+
+## Third-party files
+
+The study data include agent instruction files copied from 47 public repositories, each under its own
+licence (all MIT or Apache-2.0). See [THIRD_PARTY.md](THIRD_PARTY.md).

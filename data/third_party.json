@@ -1,0 +1,933 @@
+[
+ {
+  "folder": "corpus",
+  "repo": "localsend/localsend",
+  "sha": "2da80e7877490586e5352262a3d96b59279b2c2a",
+  "files": [
+   "corpus/localsend__localsend/AGENTS.md",
+   "corpus/localsend__localsend/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [
+   "Copyright 2022-2026 Tien Do Nam"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/localsend__localsend/AGENTS.md": "eac7ca706e7fea2ac60cd4c1e2753a40569cabe2353acf5067388af7aa2ac722",
+   "corpus/localsend__localsend/CLAUDE.md": "d102ccec997cdd23cade9c3f58e2d9d5fb1cea7531938e4c7a8dbf5641156eb1"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "microsoft/playwright",
+  "sha": "2cfa0bc6777a4b385a39d02c398738c850f03602",
+  "files": [
+   "corpus/microsoft__playwright/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [],
+  "notice_file": "NOTICE",
+  "notice": "Playwright\nCopyright (c) Microsoft Corporation\n\nThis software contains code derived from the Puppeteer project (https://github.com/puppeteer/puppeteer),\navailable under the Apache 2.0 license (https://github.com/puppeteer/puppeteer/blob/master/LICENSE).",
+  "file_sha256": {
+   "corpus/microsoft__playwright/AGENTS.md": "da4c841387fc2d5bc304a049834213cb8da009e08460cb46f198730f634eb62c"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "angular/angular",
+  "sha": "37fba39d56fd05c71b39eaa5ebb3d1760863f1f9",
+  "files": [
+   "corpus/angular__angular/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2010-2026 Google LLC. https://angular.dev/license"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/angular__angular/AGENTS.md": "8255d936ee090bac39ee6a77031384e280beda40a6735b339bf4f949ac8993d4"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "ant-design/ant-design",
+  "sha": "4333525f4c6be21bad365f1f2b2a0dbeb48c8af5",
+  "files": [
+   "corpus/ant-design__ant-design/AGENTS.md",
+   "corpus/ant-design__ant-design/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2015-present Ant UED, https://xtech.antfin.com/"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/ant-design__ant-design/AGENTS.md": "486f8b6286a4ae6ee2ee5cb8e5ed65c556f48fcd8fecdc4ecd4aa442125cd1d9",
+   "corpus/ant-design__ant-design/CLAUDE.md": "486f8b6286a4ae6ee2ee5cb8e5ed65c556f48fcd8fecdc4ecd4aa442125cd1d9"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "mui/material-ui",
+  "sha": "eb5ec306519d879f57f56d2ee104a8ec395fc1b5",
+  "files": [
+   "corpus/mui__material-ui/AGENTS.md",
+   "corpus/mui__material-ui/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2014 Call-Em-All"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/mui__material-ui/AGENTS.md": "ce87e5b06e28024bb737ac3d4132249220f6f8ea3714b767216d3dc5c61e13c0",
+   "corpus/mui__material-ui/CLAUDE.md": "259d73f06a8e9db2798ab3fc24c4151afc27062d170e2c907f2b06cb18cce61a"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "vllm-project/vllm",
+  "sha": "b338d2085f78c39e0085b80daf79ba70f7021fc0",
+  "files": [
+   "corpus/vllm-project__vllm/AGENTS.md",
+   "corpus/vllm-project__vllm/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/vllm-project__vllm/AGENTS.md": "1dd83d57e57eace63d42bd52f0d1fe0a7811cda24cc38441e09e349d1e389547",
+   "corpus/vllm-project__vllm/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "microsoft/Web-Dev-For-Beginners",
+  "sha": "93b9967af14efd43246c713217dad40d7c27c2f5",
+  "files": [
+   "corpus/microsoft__Web-Dev-For-Beginners/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) Microsoft Corporation."
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/microsoft__Web-Dev-For-Beginners/AGENTS.md": "8efd7896c0f937cdde8da7ba758ab9c280e05348556c9b4914cfe862e7cd82b8"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "heygen-com/hyperframes",
+  "sha": "f00fff5892cc5d1300bf408f2ebaa037bd419956",
+  "files": [
+   "corpus/heygen-com__hyperframes/AGENTS.md",
+   "corpus/heygen-com__hyperframes/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [
+   "Copyright 2026 HeyGen, Inc."
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/heygen-com__hyperframes/AGENTS.md": "f1e982db6142cce4e479a5ac546a0a34aa6613b7d69ec60be5454588bb4953da",
+   "corpus/heygen-com__hyperframes/CLAUDE.md": "7b299a2787980ef3468a563d2a9fb9a96664e2aedd3e96ee2f18964957b4a3d1"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "nvm-sh/nvm",
+  "sha": "c5ed25a2e1bd700c9998db89810a08ff2e2b4621",
+  "files": [
+   "corpus/nvm-sh__nvm/AGENTS.md"
+  ],
+  "licence_file": "LICENSE.md",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2010 Tim Caswell",
+   "Copyright (c) 2014 Jordan Harband"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/nvm-sh__nvm/AGENTS.md": "9091a5f2cf8d65bca69ee5706614fb7eea3cf5e466eee18ac27465332ca929eb"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "Egonex-AI/Understand-Anything",
+  "sha": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
+  "files": [
+   "corpus/Egonex-AI__Understand-Anything/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 Yuxiang Lin",
+   "Copyright (c) 2026 Infinite Universe, Inc."
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/Egonex-AI__Understand-Anything/CLAUDE.md": "fffe31bac2b472c4b9d8303784dc1e81da4b40a6d1f633213bdc22edf2a5c6fd"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "louislam/uptime-kuma",
+  "sha": "d8e08ffb17a8ce7bfffaf362e303fb4f60be2048",
+  "files": [
+   "corpus/louislam__uptime-kuma/AGENTS.md",
+   "corpus/louislam__uptime-kuma/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2021 Louis Lam"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/louislam__uptime-kuma/AGENTS.md": "a6979260313efb4206e120c1e28d7edf17f66235bef3b1bf39c95c98b33bfcc4",
+   "corpus/louislam__uptime-kuma/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "infiniflow/ragflow",
+  "sha": "ab0327fd7c51386d961ee506ad16016c96d335a5",
+  "files": [
+   "corpus/infiniflow__ragflow/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/infiniflow__ragflow/AGENTS.md": "9b1e1fd3146ad73d6499ba95fe492595b1ed7aa5739d3d856d5af505f03f0595"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "OpenHands/OpenHands",
+  "sha": "fff263e1c68fb6dee971b2348620783f584dadbc",
+  "files": [
+   "corpus/OpenHands__OpenHands/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright © 2025 OpenHands contributors"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/OpenHands__OpenHands/AGENTS.md": "e0591bcd4c00c67cc2d75aa681ece95aaf510ad3312c7da02802fe49c3fe7fed"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "astral-sh/uv",
+  "sha": "03d0f8f8fec327067e9295136b3308018d76faee",
+  "files": [
+   "corpus/astral-sh__uv/AGENTS.md"
+  ],
+  "licence_file": "LICENSE-APACHE",
+  "licence": "Apache-2.0",
+  "copyright": [],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/astral-sh__uv/AGENTS.md": "25ee17fdaac7eb3f1c96437e356366b491b16c0dd73933a224187f593f0df208"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "home-assistant/core",
+  "sha": "7bfa817d6103dbca234474db032b6ba8c0f8f1f1",
+  "files": [
+   "corpus/home-assistant__core/AGENTS.md"
+  ],
+  "licence_file": "LICENSE.md",
+  "licence": "Apache-2.0",
+  "copyright": [],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/home-assistant__core/AGENTS.md": "54bcb2b869740afadcf5485d00b9ba11c40f664b4943762adcd7111285d834c5"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "microsoft/ML-For-Beginners",
+  "sha": "8e5c0dfffdb56181450363f9ccd880bc69737ae8",
+  "files": [
+   "corpus/microsoft__ML-For-Beginners/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) Microsoft Corporation."
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/microsoft__ML-For-Beginners/AGENTS.md": "d6d1389388616bba1688342868eb2899a272c9fdfc573df21468409cae782b96"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "cheaper-inference/OmniRoute",
+  "sha": "c99dcd69fab729a441607061fdefffa1efc057ef",
+  "files": [
+   "corpus/cheaper-inference__OmniRoute/AGENTS.md",
+   "corpus/cheaper-inference__OmniRoute/CLAUDE.md",
+   "corpus/cheaper-inference__OmniRoute/GEMINI.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 Cheaper Inference - Created by Diego Souza https://github.com/diegosouzapw"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/cheaper-inference__OmniRoute/AGENTS.md": "416b63bc2ea3f6c01892fdd8c9d26b2af6dab07674665796b698cfb6b782fe1c",
+   "corpus/cheaper-inference__OmniRoute/CLAUDE.md": "ddb6155e35563df2b129455830fcfdea7694cf989450fbd366e381645b852e56",
+   "corpus/cheaper-inference__OmniRoute/GEMINI.md": "8ce18538a6fafc686015b9d5c69e0f9f0f9ec4465173b96d09f5502067abaf1e"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "storybookjs/storybook",
+  "sha": "925c7d74b76dc291e1922eceafefe54af7dc2cde",
+  "files": [
+   "corpus/storybookjs__storybook/.cursor__rules__cursor-cloud.mdc",
+   "corpus/storybookjs__storybook/.cursor__rules__spy-mocking.mdc",
+   "corpus/storybookjs__storybook/.cursorrules",
+   "corpus/storybookjs__storybook/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2024 Storybook"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/storybookjs__storybook/.cursor__rules__cursor-cloud.mdc": "5cad4da08fb291a758b6305234c4be1fe631f1596c5d68afbc513647711af4ef",
+   "corpus/storybookjs__storybook/.cursor__rules__spy-mocking.mdc": "c98ef55dea653220b7ae0e35952cb0996493c020f17f6ee3e50ee6afb03cbc46",
+   "corpus/storybookjs__storybook/.cursorrules": "484255aa60cb53fc5dd56deed1ff5c538174f564c1ff81195c0fb305bc98f072",
+   "corpus/storybookjs__storybook/AGENTS.md": "1626141bce964bb6dedf1e3ded41831defe5c2a4f0db9a32b06431112263efba"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "opencv/opencv",
+  "sha": "3b1611ef32d358924ae1bc027d5dedb47f18b539",
+  "files": [
+   "corpus/opencv__opencv/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/opencv__opencv/AGENTS.md": "e9cef3c8586c4db053280ea8ac6c3cef9f08722f9e7fdc3e5077e702f5e759ea"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "mermaid-js/mermaid",
+  "sha": "07a4df85aabd3a72b192095706fdc4f9eeb6602c",
+  "files": [
+   "corpus/mermaid-js__mermaid/AGENTS.md",
+   "corpus/mermaid-js__mermaid/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2014 - 2022 Knut Sveidqvist"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/mermaid-js__mermaid/AGENTS.md": "fffe7b9cd9b44dd55e8468883927177510d468af74738a69e5832da0f1315d98",
+   "corpus/mermaid-js__mermaid/CLAUDE.md": "612b2af7675f59867d139b2940fa919c88dbd121ed5f2d33a3197c6abd45d473"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "pingdotgg/t3code",
+  "sha": "d8e049f9ed80700dbe21eb33a4f3f4922148c6e0",
+  "files": [
+   "corpus/pingdotgg__t3code/.cursor__rules__cursor-cloud.mdc",
+   "corpus/pingdotgg__t3code/AGENTS.md",
+   "corpus/pingdotgg__t3code/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 T3 Tools Inc."
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/pingdotgg__t3code/.cursor__rules__cursor-cloud.mdc": "9826d56f5edb145ddca9ee8917c9442169564586c63e8f34684b9959ce9e73cb",
+   "corpus/pingdotgg__t3code/AGENTS.md": "348f195774890cad9850fdda7997c281145354449047c04c16ec7eaedbde552f",
+   "corpus/pingdotgg__t3code/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "gohugoio/hugo",
+  "sha": "11898832e075404247e5de9b126f41291d111925",
+  "files": [
+   "corpus/gohugoio__hugo/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/gohugoio__hugo/AGENTS.md": "6fb24d46c2bdd6de453ee1bf215bbf7613e0205b80ff324ebd762c4942237a9e"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "sveltejs/svelte",
+  "sha": "653d2d0216a2c45b61b762421caaf0bd8b8104a4",
+  "files": [
+   "corpus/sveltejs__svelte/AGENTS.md"
+  ],
+  "licence_file": "LICENSE.md",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2016-2026 [Svelte Contributors](https://github.com/sveltejs/svelte/graphs/contributors)"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/sveltejs__svelte/AGENTS.md": "43c41bd42734c4c16ea310d605724975caf927eced93f7ce2039b4f273c24d28"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "rtk-ai/rtk",
+  "sha": "15bbde24ccd73d2c823edafad5037915133fed47",
+  "files": [
+   "corpus/rtk-ai__rtk/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [
+   "Copyright 2026 RTK AI Labs"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/rtk-ai__rtk/CLAUDE.md": "087740bb35d26dad4dd78487ebc4e5793737d7a6381930311161a164014b2bf6"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "career-ops-hq/career-ops",
+  "sha": "81f57923f13f8ef594bbc00d23900632379adaf4",
+  "files": [
+   "corpus/career-ops-hq__career-ops/AGENTS.md",
+   "corpus/career-ops-hq__career-ops/CLAUDE.md",
+   "corpus/career-ops-hq__career-ops/GEMINI.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 Santiago Fernández de Valderrama"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/career-ops-hq__career-ops/AGENTS.md": "00d5ab3bae74af0b3ef605599cb706e432b0ae2c1ccbcccafff85257e3374e93",
+   "corpus/career-ops-hq__career-ops/CLAUDE.md": "4e39c2b90691943c74674c606a8df38c0f1861266e9010e7093816d130062a9d",
+   "corpus/career-ops-hq__career-ops/GEMINI.md": "9236441abad7facfc30acc1ac779894dcfeb3c14c8dd41de9fc2407f6e517f3b"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "bytedance/deer-flow",
+  "sha": "80ffe5163bc820748ebf116c743865ef3648f54f",
+  "files": [
+   "corpus/bytedance__deer-flow/AGENTS.md",
+   "corpus/bytedance__deer-flow/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2025 Bytedance Ltd. and/or its affiliates",
+   "Copyright (c) 2025-2026 DeerFlow Authors"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/bytedance__deer-flow/AGENTS.md": "5c79601057d92b5f987f26a9cbdb942f4b2cc33ec5585167a3d6b5b31bf97738",
+   "corpus/bytedance__deer-flow/CLAUDE.md": "01ad6ee031d2755728562bebe4930558e9e724a327e94a9fe254362c21abc187"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "jesseduffield/lazygit",
+  "sha": "04325fff5c79c357c3935ac698d6c01a06755d2d",
+  "files": [
+   "corpus/jesseduffield__lazygit/AGENTS.md",
+   "corpus/jesseduffield__lazygit/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2018 Jesse Duffield"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/jesseduffield__lazygit/AGENTS.md": "2846862f79fbb8438a46aa492b475fdc71707ab5a7432b9f0647a21f08058a87",
+   "corpus/jesseduffield__lazygit/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "storytold/photocraft",
+  "sha": "94db50ca84ac3fe763ad523fb4f88108726818dc",
+  "files": [
+   "corpus/storytold__photocraft/AGENTS.md",
+   "corpus/storytold__photocraft/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE-APACHE",
+  "licence": "Apache-2.0",
+  "copyright": [],
+  "notice_file": "NOTICE",
+  "notice": "PhotoCraft\nCopyright (c) 2026 ArtCraft Team and the PhotoCraft contributors.\nLicensed under the MIT License or the Apache License, Version 2.0, at your option\n(LICENSE-MIT, LICENSE-APACHE).\n\nThe ArtCraft name, wordmark and logos in docs/brand/ are trademarks of the ArtCraft Team. They are\nnot open source and are not covered by the license above; their terms are in\ndocs/brand/LICENSE-brand.txt.\n\nThird-party material\n\nThis product bundles third-party material under its own licenses, listed below. The per-file\nlist (author, source, license) is in ATTRIBUTION.md.\n\nInter font (assets/fonts/Inter-*.ttf) — SIL Open Font License 1.1. See assets/fonts/OFL-Inter.txt.\nJetBrains Mono font (assets/fonts/JetBrainsMono-Regular.ttf) — SIL Open Font License 1.1. See assets/fonts/OFL-JetBrainsMono.txt.\nLucide icons (assets/icons/*.svg, except slice-knife.svg) — ISC; icons derived from Feather also MIT. See assets/icons/LICENSE-lucide.txt.\nSCOWL English word list (assets/dict/en_US-scowl-50.txt.gz) — SCOWL license. See assets/dict/LICENSE-SCOWL.txt.\nlibfacedetection face detection weights and network (crates/algo/data/libfacedetection.bin, crates/algo/src/faces/cnn.rs) — BSD-3-Clause, Copyright (c) 2015-2019, Shiqi Yu, all rights reserved. See crates/algo/data/LICENSE-libfacedetection.txt.\nInterface translations (embedded at build time from storytold/craft-i18n locales/<code>/common.tsv and photocraft.tsv, at the commit in craft-i18n.rev) — MIT OR Apache-2.0, Copyright (c) 2026 ArtCraft Team and the craft-i18n contributors; the license texts are the same as LICENSE-MIT and LICENSE-APACHE. Per-language credits and provenance: https://github.com/storytold/craft-i18n/blob/main/ATTRIBUTION.md\n\nBuilds made with craft-fonts (CRAFT_FONTS_DIR; all official releases) also embed the fonts listed in\nhttps://github.com/storytold/craft-fonts/blob/main/ATTRIBUTION.md (today BIZ UDPGothic, Shippori Mincho and\nBIZ UDMincho; not the web build), under the SIL Open Font License 1.1. Their licence texts\nship with the package as OFL-<family>.txt.\n\nLinux and FreeBSD Wayland window decorations\n-------------------------------------------\nsctk-adwaita 0.10.1 (https://github.com/PolyMeilex/sctk-adwaita,\ncommit d5f343c45c04d4a026db57f76760819b7325db00) is used by winit on Linux\nand FreeBSD for vector window controls. Its title-font features are disabled: no Cantarell\nfont is embedded by this dependency and no font file is added to this repo.\n\nsctk-adwaita's MIT licence:\n\nMIT License\n\nCopyright (c) 2022 Bartłomiej Maryńczak\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nThe egui-icons font subset is embedded from epaint_default_fonts by crates/ui-egui/build.rs\nand registered in the native and web fallback stacks by crates/ui-egui/src/egui_fonts.rs.\nIt is a subset of emoji-icon-font by John Slegers; the same upstream MIT license applies.\nSource: https://github.com/storytold/egui/tree/6d518fc799681571963842f95b55a6b68431b15a/crates/epaint_default_fonts/fonts\nOriginal: https://github.com/jslegers/emoji-icon-font\nThe following notice is reproduced verbatim from emoji-icon-font-mit-license.txt:\n\nMIT License\n\nCopyright (c) 2014 John Slegers\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\nOptional PDF reader (craft-pdf)\n\nPhotoCraft imports PDF pages through craft-pdf (https://github.com/storytold/craft-libs,\nMIT OR Apache-2.0), pinned to revision c5a1cbfb5f9049f9270955caffb5bee5997aebf7. It vendors\nHayro 0.7.1, hayro-interpret 0.7.0, hayro-syntax 0.7.2, hayro-jbig2 0.3.0 and\nhayro-cmap 0.1.0 (https://github.com/LaurenzV/hayro, MIT OR Apache-2.0). The reader bundles\nthe standard-14 Foxit fonts (BSD-3-Clause), Adobe CMaps (BSD-3-Clause) and a Compact ICC\nprofile by Clinton Ingram (CC0-1.0); per-file sources and hashes are in craft-libs\nATTRIBUTION.md. No PDF assets are copied into this repository, and PDFium is no longer used or\nshipped.\n\nLicence texts for the optional PDF reader\n\nHayro (MIT):\nCopyright (c) The Hayro Authors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\nStandard-14 Foxit fonts (BSD-3-Clause):\nCopyright 2014 PDFium Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n* Neither the name of Google Inc. nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\nAdobe CMaps (BSD-3-Clause):\nCopyright 1990-2023 Adobe. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\nRedistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\nRedistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\nNeither the name of Adobe nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\nCompact ICC profile: CC0 1.0 Universal (public domain dedication), by Clinton Ingram (saucecontrol/Compact-ICC-Profiles).\n\n---\n\nJPEG encoding dependency: jpeg-encoder 0.6.1\n\nSource: https://crates.io/crates/jpeg-encoder/0.6.1\nDeclared license: (MIT OR Apache-2.0) AND IJG.\nThis software is based in part on the work of the Independent JPEG Group.\n\nThe MIT license and unaltered upstream IJG and SIMD notices follow. The Apache-2.0\nalternative is also retained in licenses/jpeg-encoder-0.6.1 at the repository root.\nThe dependency is used unmodified; no encoder implementation is vendored here.\n\nLICENSE-MIT\n\nCopyright (c) 2021 Volker Ströbel <volkerstroebel@mysurdity.de>\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.\nOriginal src/fdct.rs opening notice\n\n/*\n * Ported from mozjpeg to rust\n *\n * This file was part of the Independent JPEG Group's software:\n * Copyright (C) 1991-1996, Thomas G. Lane.\n * libjpeg-turbo Modifications:\n * Copyright (C) 2015, 2020, D. R. Commander.\n *\n * Conditions of distribution and use:\n * In plain English:\n *\n * 1. We don't promise that this software works.  (But if you find any bugs,\n *    please let us know!)\n * 2. You can use this software for whatever you want.  You don't have to pay us.\n * 3. You may not pretend that you wrote this software.  If you use it in a\n *    program, you must acknowledge somewhere in your documentation that\n *    you've used the IJG code.\n *\n * In legalese:\n *\n * The authors make NO WARRANTY or representation, either express or implied,\n * with respect to this software, its quality, accuracy, merchantability, or\n * fitness for a particular purpose.  This software is provided \"AS IS\", and you,\n * its user, assume the entire risk as to its quality and accuracy.\n *\n * This software is copyright (C) 1991-2020, Thomas G. Lane, Guido Vollbeding.\n * All Rights Reserved except as specified below.\n *\n * Permission is hereby granted to use, copy, modify, and distribute this\n * software (or portions thereof) for any purpose, without fee, subject to these\n * conditions:\n * (1) If any part of the source code for this software is distributed, then this\n * README file must be included, with this copyright and no-warranty notice\n * unaltered; and any additions, deletions, or changes to the original files\n * must be clearly indicated in accompanying documentation.\n * (2) If only executable code is distributed, then the accompanying\n * documentation must state that \"this software is based in part on the work of\n * the Independent JPEG Group\".\n * (3) Permission for use of this software is granted only if the user accepts\n * full responsibility for any undesirable consequences; the authors accept\n * NO LIABILITY for damages of any kind.\n *\n * These conditions apply to any software derived from or based on the IJG code,\n * not just to the unmodified library.  If you use our work, you ought to\n * acknowledge us.\n *\n * Permission is NOT granted for the use of any IJG author's name or company name\n * in advertising or publicity relating to this software or products derived from\n * it.  This software may be referred to only as \"the Independent JPEG Group's\n * software\".\n *\n * We specifically permit and encourage the use of this software as the basis of\n * commercial products, provided that all warranty or liability claims are\n * assumed by the product vendor.\n *\n * This file contains a slower but more accurate integer implementation of the\n * forward DCT (Discrete Cosine Transform).\n *\n * A 2-D DCT can be done by 1-D DCT on each row followed by 1-D DCT\n * on each column.  Direct algorithms are also available, but they are\n * much more complex and seem not to be any faster when reduced to code.\n *\n * This implementation is based on an algorithm described in\n *   C. Loeffler, A. Ligtenberg and G. Moschytz, \"Practical Fast 1-D DCT\n *   Algorithms with 11 Multiplications\", Proc. Int'l. Conf. on Acoustics,\n *   Speech, and Signal Processing 1989 (ICASSP '89), pp. 988-991.\n * The primary algorithm described there uses 11 multiplies and 29 adds.\n * We use their alternate method with 12 multiplies and 32 adds.\n * The advantage of this method is that no data path contains more than one\n * multiplication; this allows a very simple and accurate implementation in\n * scaled fixed-point arithmetic, with a minimal number of shifts.\n */\n\nOriginal src/avx2/fdct.rs opening notice\n\n/*\n * Ported from mozjpeg / jfdctint-avx2.asm to rust\n * Copyright 2009 Pierre Ossman <ossman@cendio.se> for Cendio AB\n * Copyright (C) 2009, 2016, 2018, 2020, D. R. Commander.\n *\n * Based on the x86 SIMD extension for IJG JPEG library\n * Copyright (C) 1999-2006, MIYASAKA Masaru.\n */",
+  "file_sha256": {
+   "corpus/storytold__photocraft/AGENTS.md": "a0f39205d92251ff746f629b5371fa54a0907ee8b0739a5451ad0e41b9e14d2b",
+   "corpus/storytold__photocraft/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "ruvnet/ruflo",
+  "sha": "89c295b80a99d3c116798c1a59d93f19c214ddbe",
+  "files": [
+   "corpus/ruvnet__ruflo/AGENTS.md",
+   "corpus/ruvnet__ruflo/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2024-2026 ruvnet"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/ruvnet__ruflo/AGENTS.md": "a953f3742d5a7c902aa8d184620e29994d6c144acae5af93ffb0b05ff0b138f2",
+   "corpus/ruvnet__ruflo/CLAUDE.md": "84ab5c65ec46ae361a687c74f3b5420975de74455d35f98abeac80b2da2733ee"
+  },
+  "keep": true
+ },
+ {
+  "folder": "corpus",
+  "repo": "hugohe3/ppt-master",
+  "sha": "5f2ce775eec40082777c20f5d519ea2b6907fd38",
+  "files": [
+   "corpus/hugohe3__ppt-master/AGENTS.md",
+   "corpus/hugohe3__ppt-master/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2025-2026 Hugo He"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "corpus/hugohe3__ppt-master/AGENTS.md": "50d76d4aadec6773c729c73a8995e4ff62de7667a3b8d19569391436a1df2413",
+   "corpus/hugohe3__ppt-master/CLAUDE.md": "63aaec0eb8db256b19be8a2dba185e8e151c2fd207b2f001108239b3cb83140b"
+  },
+  "keep": true
+ },
+ {
+  "folder": "dev",
+  "repo": "anomalyco/opencode",
+  "sha": "e243abbfa874e25940e4c83e020c4b7d4cf2ada1",
+  "files": [
+   "dev/anomalyco__opencode/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2025 opencode"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "dev/anomalyco__opencode/AGENTS.md": "3f3b2d3f5014c118808fdd2f78168cf67573f5f630e2cba1ef976f22fc256327"
+  },
+  "keep": true
+ },
+ {
+  "folder": "dev",
+  "repo": "thedotmack/claude-mem",
+  "sha": "b1887292f0eb8026d74f7c23f32c1ca879291e70",
+  "files": [
+   "dev/thedotmack__claude-mem/AGENTS.md",
+   "dev/thedotmack__claude-mem/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [],
+  "notice_file": "NOTICE",
+  "notice": "Claude-Mem\nCopyright 2026 Alex Newman\n\nThis product includes software developed for the Claude-Mem project.\n\nLicensed under the Apache License, Version 2.0.\n\nIf other attributions are required by dependencies or included code, add them here.",
+  "file_sha256": {
+   "dev/thedotmack__claude-mem/AGENTS.md": "85f01eff668c2b5aa10cc5c3bcf49a62ee81960e9f8b70702c9c140c295e52e6",
+   "dev/thedotmack__claude-mem/CLAUDE.md": "e9554bcd58fc51511fe700d2b238170957a304850f568e6618b9b67766d211c3"
+  },
+  "keep": true
+ },
+ {
+  "folder": "dev",
+  "repo": "supabase/supabase",
+  "sha": "9140cc71a49e5d90fd83ce740655bb5c661ec2ff",
+  "files": [
+   "dev/supabase__supabase/AGENTS.md",
+   "dev/supabase__supabase/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [
+   "Copyright 2024 Supabase"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "dev/supabase__supabase/AGENTS.md": "1bd9623e66fd97d4d22ee6940bdaf6a1bd6331b5e92f8508b3494182fa1b827b",
+   "dev/supabase__supabase/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+  },
+  "keep": true
+ },
+ {
+  "folder": "dev",
+  "repo": "deepseek-ai/deepseek-harness",
+  "sha": "da0d9842537f4ce472691d53ad9467eaa5a0b0a8",
+  "files": [
+   "dev/deepseek-ai__deepseek-harness/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 DeepSeek"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "dev/deepseek-ai__deepseek-harness/AGENTS.md": "848e93a1441c0378793d2316d452064ca1d856083010e10b96dbc857170c57ee"
+  },
+  "keep": true
+ },
+ {
+  "folder": "dev",
+  "repo": "NousResearch/hermes-agent",
+  "sha": "8fcabfdc170bcd2ddeb381bd00918a7c39f24a6e",
+  "files": [
+   "dev/NousResearch__hermes-agent/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2025 Nous Research"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "dev/NousResearch__hermes-agent/AGENTS.md": "02aecdbf36b7d8230ae87c9112a76e9ede8b12cdd9bf2cd0b902c4aedbc6d599"
+  },
+  "keep": true
+ },
+ {
+  "folder": "gate",
+  "repo": "colbymchenry/codegraph",
+  "sha": "2571b3d11a82e945527ae2138d3f8ffa0cd89267",
+  "files": [
+   "gate/colbymchenry__codegraph/AGENTS.md",
+   "gate/colbymchenry__codegraph/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 Colby Mchenry"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "gate/colbymchenry__codegraph/AGENTS.md": "0ecb4f0911c38e06b1c2b89c09d96aeac01b84dfce710044bac5b205890aa9bd",
+   "gate/colbymchenry__codegraph/CLAUDE.md": "fe478c47fb6c6e3d55147720b68d8b9fa45e7b128531f26121b8f1794e8a05cf"
+  },
+  "keep": true
+ },
+ {
+  "folder": "gate",
+  "repo": "palantir/blueprint",
+  "sha": "b48e8a3bb4587fcf02f38adcb72b194ce9efcf1b",
+  "files": [
+   "gate/palantir__blueprint/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "gate/palantir__blueprint/AGENTS.md": "e3eb4619d1400542ad966b1bfc04b35717c37ca656a162c557e0005eec3caa4c"
+  },
+  "keep": true
+ },
+ {
+  "folder": "gate",
+  "repo": "marimo-team/marimo",
+  "sha": "748136961df0b38703f1306b815d152c49d29582",
+  "files": [
+   "gate/marimo-team__marimo/AGENTS.md",
+   "gate/marimo-team__marimo/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "gate/marimo-team__marimo/AGENTS.md": "c1013101a6205afb70437f70bae5bdf2cf184b375e68d35df6641b585392724e",
+   "gate/marimo-team__marimo/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+  },
+  "keep": true
+ },
+ {
+  "folder": "gate",
+  "repo": "Kilo-Org/kilocode",
+  "sha": "e3dedc5ab692910962d10905a4d7a8b68727d98e",
+  "files": [
+   "gate/Kilo-Org__kilocode/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 Kilo Code",
+   "Copyright (c) 2025 opencode"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "gate/Kilo-Org__kilocode/AGENTS.md": "657e8a9157a8eea1d64746d2a4818a499c7bdcafe3aea87f75c5237be7962d28"
+  },
+  "keep": true
+ },
+ {
+  "folder": "gate",
+  "repo": "emcie-co/parlant",
+  "sha": "81f79b7bb4df47569cb70d429bbe5c32d2631925",
+  "files": [
+   "gate/emcie-co__parlant/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [
+   "Copyright 2025 Emcie Co Ltd."
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "gate/emcie-co__parlant/AGENTS.md": "dc7a729179d095c14025920f0774ccf6aa4099f4ac5ff1604aa3661993440d10"
+  },
+  "keep": true
+ },
+ {
+  "folder": "gate",
+  "repo": "langchain-ai/langgraph",
+  "sha": "c3c96aea56269a2f1c4cc546b5b25547dd27bfaa",
+  "files": [
+   "gate/langchain-ai__langgraph/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2024 LangChain, Inc."
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "gate/langchain-ai__langgraph/AGENTS.md": "56db7b3d0384e39770a853f343d1e30f5b08aab5305f65ec0a5d60bb0170e0ca"
+  },
+  "keep": true
+ },
+ {
+  "folder": "gate",
+  "repo": "recharts/recharts",
+  "sha": "8c8ebc789b3e77b06328bab4d80f1b843ba68f84",
+  "files": [
+   "gate/recharts__recharts/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2015-present recharts"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "gate/recharts__recharts/AGENTS.md": "99f76727a1d1d33ad4b261e77c9bbc45ab3abe8210d0ac630b40ab0d8de52d23"
+  },
+  "keep": true
+ },
+ {
+  "folder": "gate",
+  "repo": "MemPalace/mempalace",
+  "sha": "f7f28547de0d2ef8f4285b57adff113e3c9a9f23",
+  "files": [
+   "gate/MemPalace__mempalace/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 MemPalace Contributors"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "gate/MemPalace__mempalace/CLAUDE.md": "7ab465d511e6004775eaeb7780fc6a60589631463bccf288d63e3d220ef52cde"
+  },
+  "keep": true
+ },
+ {
+  "folder": "gate",
+  "repo": "virgiliojr94/book-to-skill",
+  "sha": "7675fe1c59cd0999953a0935c5617185370724e9",
+  "files": [
+   "gate/virgiliojr94__book-to-skill/AGENTS.md",
+   "gate/virgiliojr94__book-to-skill/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE.md",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2025 virgiliojr94"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "gate/virgiliojr94__book-to-skill/AGENTS.md": "1a120765b38a28178126f25adf68e16ea5969be520aa2e34837d66dbee7fa3f5",
+   "gate/virgiliojr94__book-to-skill/CLAUDE.md": "80147c6cb70552ce9a3bbbe5e40302b0d5b7e1aa3bd139c4a737577babd09109"
+  },
+  "keep": true
+ },
+ {
+  "folder": "gate",
+  "repo": "exo-explore/exo",
+  "sha": "a60b95698ca81737d367443674dd5563cbc9559b",
+  "files": [
+   "gate/exo-explore__exo/.cursorrules",
+   "gate/exo-explore__exo/AGENTS.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [
+   "Copyright 2025 Exo Technologies Ltd"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "gate/exo-explore__exo/.cursorrules": "574c4d994c1258a842bf853e3edc80890fd09cedca287f6788fe364160838eb6",
+   "gate/exo-explore__exo/AGENTS.md": "9388cca9dfec71eea603277d2a1a3290c8cfeddc1a63043144fee80f6937e2e4"
+  },
+  "keep": true
+ },
+ {
+  "folder": "gate",
+  "repo": "NVIDIA/auto-ontology",
+  "sha": "63383ad84f660c3e5ca8bf85d6df22cc46c7312e",
+  "files": [
+   "gate/NVIDIA__auto-ontology/AGENTS.md",
+   "gate/NVIDIA__auto-ontology/CLAUDE.md"
+  ],
+  "licence_file": "LICENSE",
+  "licence": "Apache-2.0",
+  "copyright": [
+   "Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved."
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "gate/NVIDIA__auto-ontology/AGENTS.md": "d10d22af7f5c6bd5b5454d76c713748ead99ead599a37d4ae5a810db69ea82fb",
+   "gate/NVIDIA__auto-ontology/CLAUDE.md": "e54a0b2e485c9fd9246ef4b9a3d90e0aa9cf30e4a16549e3771b560c67d733fa"
+  },
+  "keep": true
+ },
+ {
+  "folder": "gate",
+  "repo": "ueberdosis/tiptap",
+  "sha": "484adbeeb15597750cc93cf9b9c733db65a7cea4",
+  "files": [
+   "gate/ueberdosis__tiptap/AGENTS.md"
+  ],
+  "licence_file": "LICENSE.md",
+  "licence": "MIT",
+  "copyright": [
+   "Copyright (c) 2025, Tiptap GmbH"
+  ],
+  "notice_file": null,
+  "notice": null,
+  "file_sha256": {
+   "gate/ueberdosis__tiptap/AGENTS.md": "6bb3dacae9ad7465290df5e1175d8cadcb263dc4e9bb7afb51c5fc61e0447c5a"
+  },
+  "keep": true
+ }
+]
