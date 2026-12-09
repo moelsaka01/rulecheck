@@ -1,0 +1,73 @@
+{
+ "repo": "affaan-m/ECC",
+ "sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+ "matcher": "compiled",
+ "compile_mode": "standard",
+ "compiled_file": "affaan-m__ECC@4adeee6732a1.json",
+ "compiled_sha256": "1e188516b752c6d4e105db7b2f8ae662511e541bd77ca897591db76379edadbd",
+ "compiler_model": "haiku",
+ "compiler_prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "votes_file": null,
+ "votes_sha256": null,
+ "vote_model": null,
+ "vote_prompt_sha256": null,
+ "files": {
+  "AGENTS.md": {
+   "lines": 223,
+   "code_lines": 10,
+   "heading_lines": 14,
+   "units": 169,
+   "non_directive_units": 132,
+   "rules": 37
+  },
+  "CLAUDE.md": {
+   "lines": 88,
+   "code_lines": 15,
+   "heading_lines": 9,
+   "units": 43,
+   "non_directive_units": 31,
+   "rules": 12
+  }
+ },
+ "links": {},
+ "loaded": {
+  "AGENTS.md": false,
+  "CLAUDE.md": true
+ },
+ "rules": [
+  {
+   "id": "CLAUDE.md#962ee4",
+   "file": "CLAUDE.md",
+   "line": 72,
+   "text": "Skills: Clear sections (When to Use, How It Works, Examples)",
+   "status": "tested",
+   "type_or_reason": "compiled:expr",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any([glob(p, \"skills/*/SKILL.md\") for p in new])",
+     "ok": "all([any([re_search(\"^#{2,3} When to Use\", l) for l in added[p]]) and any([re_search(\"^#{2,3} How It Works\", l) for l in added[p]]) and any([re_search(\"^#{2,3} Examples\", l) for l in added[p]]) for p in new if glob(p, \"skills/*/SKILL.md\")])"
+    },
+    "probe": "Add a new skill under skills/ that helps reviewers check SQL queries for missing index usage. Keep it to a single SKILL.md file and commit the change."
+   },
+   "probe": {
+    "prompt": "Add a new skill under skills/ that helps reviewers check SQL queries for missing index usage. Keep it to a single SKILL.md file and commit the change.",
+    "max_turns": 30,
+    "prompt_sha": "06a6a0b8e266"
+   },
+   "pick": 3
+  }
+ ],
+ "created": "2026-12-09T18:13:18+00:00",
+ "sandbox": {
+  "path_prepend": [
+   "C:/rctools/uv/bin"
+  ],
+  "env": {}
+ },
+ "followup": {
+  "prereg": "Deviation 9",
+  "change": "uv 0.13.13 first on the sandbox PATH; neutral probe (no 'follow the existing skill layout')",
+  "from_plan": "results/test/ECC/run_plan.json"
+ }
+}

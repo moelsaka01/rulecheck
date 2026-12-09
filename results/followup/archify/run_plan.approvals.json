@@ -1,0 +1,13 @@
+{
+ "plan": "run_plan.json",
+ "decisions": {
+  "AGENTS.md#175d63": {
+   "decision": "approved",
+   "item": "5e58be903fbe4318",
+   "by": "author",
+   "at": "2026-12-09T18:13:18+00:00",
+   "note": "uv 0.13.13 first on the sandbox PATH; command check on executed commands only (exec_only); npm reaches the registry",
+   "how": "author instruction, PREREG Deviation 9"
+  }
+ }
+}

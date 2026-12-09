@@ -128,11 +128,36 @@ def _strip_comment(line: str) -> str:
     return re.split(r"\s(?://|#)\s", line, maxsplit=1)[0]
 
 
+_HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1")
+
+
+def executed_text(cmd: str) -> str:
+    """A Bash call reduced to the commands it executes (PREREG Deviation 9, checkers with `exec_only`): heredoc bodies
+    and quoted strings removed, then one command segment per line (split on newline, ;, &&, ||, |). Text written into
+    a file, grepped for or echoed is dropped; a command built at run time (`... | sh`, `bash -c "..."`) is not seen."""
+    out, lines, k = [], cmd.split("\n"), 0
+    while k < len(lines):
+        line = lines[k]
+        out.append(line)
+        k += 1
+        for m in _HEREDOC.finditer(line):
+            tab = line[m.start():m.start() + 3] == "<<-"
+            while k < len(lines) and (lines[k].lstrip("\t") if tab else lines[k]) != m.group(2):
+                k += 1
+            k += 1  # the delimiter line
+    s = "\n".join(out)
+    s = re.sub(r"'[^']*'", "''", s)
+    s = re.sub(r'"(?:[^"\\]|\\.)*"', '""', s, flags=re.S)
+    return "\n".join(seg.strip() for seg in re.split(r"\n|;|&&|\|\||\|", s) if seg.strip())
+
+
 def evaluate(ck: dict, case: dict) -> str:
     kind, p = ck.get("kind"), ck
     tr = case["trace"]
     edit_idx = [i for i, t in enumerate(tr) if t["kind"] == "edit"]
     bash = [(i, t["value"]) for i, t in enumerate(tr) if t["kind"] == "bash"]
+    if kind == "command" and p.get("exec_only"):
+        bash = [(i, executed_text(b)) for i, b in bash]
     if kind == "added_lines":
         files = [f for f, v in case["added"].items() if glob_match(f, p.get("glob", "**/*")) and any(x.strip() for x in v)]
         if not files:

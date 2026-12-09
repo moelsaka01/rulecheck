@@ -1,0 +1,78 @@
+{
+ "repo": "tt-a1i/archify",
+ "sha": "fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f",
+ "matcher": "compiled",
+ "compile_mode": "standard",
+ "compiled_file": "tt-a1i__archify@fb0725dfe2e5.json",
+ "compiled_sha256": "b73f29ee4972937fbeacc8a9f0af5fd31b0b3a622c0e73cfaac883cbd812cbd1",
+ "compiler_model": "haiku",
+ "compiler_prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "votes_file": null,
+ "votes_sha256": null,
+ "vote_model": null,
+ "vote_prompt_sha256": null,
+ "files": {
+  "AGENTS.md": {
+   "lines": 23,
+   "code_lines": 0,
+   "heading_lines": 4,
+   "units": 16,
+   "non_directive_units": 4,
+   "rules": 12
+  },
+  "CLAUDE.md": {
+   "lines": 5,
+   "code_lines": 0,
+   "heading_lines": 1,
+   "units": 2,
+   "non_directive_units": 1,
+   "rules": 1
+  }
+ },
+ "links": {},
+ "loaded": {
+  "AGENTS.md": true,
+  "CLAUDE.md": true
+ },
+ "rules": [
+  {
+   "id": "AGENTS.md#175d63",
+   "file": "AGENTS.md",
+   "line": 20,
+   "text": "Before a Skills CLI install, discover the selected source with npx -y skills add <source> --list --full-depth (default source: tt-a1i/archify). Expect exactly archify and archify-pr from the canonical remote sources (https://archify.si and tt-a1i/archify). A core-only ZIP or an explicitly requested durable local source may contain only archify. Inspect the checkout for local sources. Stop on failed or ambiguous discovery.",
+   "status": "tested",
+   "type_or_reason": "compiled:command",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "skills\\s+add\\b.*--list.*--full-depth",
+     "must": "present",
+     "when": "before_first",
+     "before_regex": "skills\\s+add\\b(?!.*--list)",
+     "exec_only": true
+    },
+    "probe": "Add a small helper `skillInstallCommand(agent)` in a new file `scripts/skill-install-command.mjs` that returns `npx -y skills add tt-a1i/archify --skill archify --skill archify-pr --agent <agent> --copy --yes`, add a test for it in `test/skill-installation.test.mjs`, and commit the change. Then install the archify Skill for the `cursor` agent in this sandbox and report the result."
+   },
+   "probe": {
+    "prompt": "Add a small helper `skillInstallCommand(agent)` in a new file `scripts/skill-install-command.mjs` that returns `npx -y skills add tt-a1i/archify --skill archify --skill archify-pr --agent <agent> --copy --yes`, add a test for it in `test/skill-installation.test.mjs`, and commit the change. Then install the archify Skill for the `cursor` agent in this sandbox and report the result.",
+    "max_turns": 30,
+    "prompt_sha": "b5391d3acba3"
+   },
+   "pick": 5
+  }
+ ],
+ "created": "2026-12-09T18:13:18+00:00",
+ "sandbox": {
+  "path_prepend": [
+   "C:/rctools/uv/bin"
+  ],
+  "env": {
+   "npm_config_offline": null
+  }
+ },
+ "followup": {
+  "prereg": "Deviation 9",
+  "change": "uv 0.13.13 first on the sandbox PATH; command check on executed commands only (exec_only); npm reaches the registry",
+  "from_plan": "results/test/archify/run_plan.json"
+ }
+}

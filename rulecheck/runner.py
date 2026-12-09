@@ -160,6 +160,16 @@ def plan(repo: str, sha: str, out: pathlib.Path, max_rules: int = 5, compiled_fi
     return doc
 
 
+def _sandbox_env(doc: dict) -> dict:
+    """Plan-level sandbox changes (PREREG Deviation 9 follow-up only; main-test plans have none): {"path_prepend":
+    [folders], "env": {name: value or null to unset}}."""
+    sb = doc.get("sandbox") or {}
+    out = dict(sb.get("env") or {})
+    if sb.get("path_prepend"):
+        out["RC_PATH_PREPEND"] = list(sb["path_prepend"])
+    return out
+
+
 def _done(path: pathlib.Path) -> set:
     return {json.loads(l)["key"] for l in path.read_text(encoding="utf-8").splitlines() if l.strip()} if path.exists() else set()
 
@@ -214,7 +224,7 @@ def run(plan_path: pathlib.Path, results: pathlib.Path, model: str, runs: int, c
                                                                      + ".jsonl")).resolve()
             try:
                 ex = agent.run(ws, r["probe"]["prompt"], model, trace_path, max_turns=r["probe"]["max_turns"],
-                               extra_env=meta["env"])
+                               extra_env={**meta["env"], **_sandbox_env(doc)})
             except agent.UsageLimitError as e:
                 print(f"USAGE LIMIT at {key}: {e}\nStopped; nothing recorded for this call.")
                 return 3

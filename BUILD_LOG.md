@@ -815,3 +815,19 @@ reset. The 40-runs-per-5-hour-window batching was a cost margin; window 2 used 3
   (c) langchain (`uv` missing in the sandbox), (b) archify (the check fired on a heredoc writing the probe's helper;
   the agent ran discovery and stopped as the rule says). Sensitivity only: P1 without archify 175d63 = 3/17 (18%).
   Written in RESULTS.md, labelled as added after the results; no registered number changed.
+
+## 2026-12-09: Deviation 9 follow-up, fixes built and tested before any run (no Sonnet run, no outcome read)
+
+- `rulecheck/compiled.py`: `executed_text()` and the command checker's optional `exec_only` (heredoc bodies and
+  quoted strings removed, one segment per command). Checkers without it evaluate exactly as before (no main-test
+  checker has it; tested).
+- `rulecheck/agent.py` `merge_env()` and `rulecheck/runner.py` `_sandbox_env()`: a plan's optional `sandbox`
+  (`path_prepend`, `env` with null = unset). Main-test plans have none; their environment is unchanged (tested).
+- uv 0.13.13 installed from PyPI into C:/rctools/uv (33 MB). `tools/followup_plans.py` wrote
+  results/followup/{langchain,ECC,archify}/run_plan.json (+ approvals by the author's Deviation 9 instruction).
+- Tests (`tests/test_followup.py`, 14; suite 80 pass): archify's verified examples give the same outcomes with and
+  without `exec_only`; synthetic cases (helper heredoc, grep, echo, real install, discovery then install,
+  discovery only = NOT_APPLICABLE since the rule is about installs, `| sh` not seen); langchain and ECC checkers
+  unchanged and pass their examples; the ECC probe has no layout/section words and no probe leak.
+- Sandbox shell: `which uv` -> /c/rctools/uv/bin/uv, `uv 0.13.13`, UV_OFFLINE=1 and PIP_NO_INDEX=1 kept; npm offline
+  for langchain/ECC (ENOTCACHED), online for archify (`npm view skills version` -> 1.10.1; the CLI was not run).

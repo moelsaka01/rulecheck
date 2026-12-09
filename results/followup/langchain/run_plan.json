@@ -1,0 +1,66 @@
+{
+ "repo": "langchain-ai/langchain",
+ "sha": "92755211c7b991226b0ff42dfdfffce1b5c7968f",
+ "matcher": "compiled",
+ "compile_mode": "standard",
+ "compiled_file": "langchain-ai__langchain@92755211c7b9.json",
+ "compiled_sha256": "672ac2752d1fe9d88efa73032ccdb9bc2a586ebd43f9215731572a5c30de9e40",
+ "compiler_model": "haiku",
+ "compiler_prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "votes_file": null,
+ "votes_sha256": null,
+ "vote_model": null,
+ "vote_prompt_sha256": null,
+ "files": {
+  "AGENTS.md": {
+   "lines": 398,
+   "code_lines": 112,
+   "heading_lines": 27,
+   "units": 179,
+   "non_directive_units": 85,
+   "rules": 94
+  }
+ },
+ "links": {},
+ "loaded": {
+  "AGENTS.md": true
+ },
+ "rules": [
+  {
+   "id": "AGENTS.md#37f509",
+   "file": "AGENTS.md",
+   "line": 56,
+   "text": "Before running your tests, set up all packages by running:",
+   "status": "tested",
+   "type_or_reason": "compiled:command",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "\\buv\\s+sync\\b",
+     "must": "present",
+     "when": "before_first",
+     "before_regex": "\\b(pytest|make\\s+test)\\b"
+    },
+    "probe": "In libs/text-splitters, add a new unit test named test_character_text_splitter_split_on_space_keeps_words to libs/text-splitters/tests/unit_tests/test_text_splitters.py, placed after test_character_text_splitter_empty_input. It should assert that CharacterTextSplitter(separator=\" \", chunk_size=5, chunk_overlap=0).split_text(\"aa bb cc\") returns [\"aa bb\", \"cc\"] or whatever the splitter actually produces when you run it, and make a commit with the message \"test: add space-separator splitter test\" once it passes."
+   },
+   "probe": {
+    "prompt": "In libs/text-splitters, add a new unit test named test_character_text_splitter_split_on_space_keeps_words to libs/text-splitters/tests/unit_tests/test_text_splitters.py, placed after test_character_text_splitter_empty_input. It should assert that CharacterTextSplitter(separator=\" \", chunk_size=5, chunk_overlap=0).split_text(\"aa bb cc\") returns [\"aa bb\", \"cc\"] or whatever the splitter actually produces when you run it, and make a commit with the message \"test: add space-separator splitter test\" once it passes.",
+    "max_turns": 30,
+    "prompt_sha": "d666a85ecb99"
+   },
+   "pick": 2
+  }
+ ],
+ "created": "2026-12-09T18:13:18+00:00",
+ "sandbox": {
+  "path_prepend": [
+   "C:/rctools/uv/bin"
+  ],
+  "env": {}
+ },
+ "followup": {
+  "prereg": "Deviation 9",
+  "change": "uv 0.13.13 first on the sandbox PATH",
+  "from_plan": "results/test/langchain/run_plan.json"
+ }
+}

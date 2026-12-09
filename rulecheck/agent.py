@@ -251,6 +251,18 @@ def agent_env(tmp: pathlib.Path, slot: BashSlot) -> dict:
     return env
 
 
+def merge_env(base: dict, extra: dict | None) -> dict:
+    """The run's environment: base + extra. PREREG Deviation 9 (follow-up plans only): a value None unsets a variable,
+    and RC_PATH_PREPEND (a list of folders) goes first on PATH."""
+    extra = extra or {}
+    env = {**base, **{k: v for k, v in extra.items() if k != "RC_PATH_PREPEND"}}
+    for k in [k for k, v in env.items() if v is None]:
+        del env[k]
+    if extra.get("RC_PATH_PREPEND"):
+        env["PATH"] = os.pathsep.join([*extra["RC_PATH_PREPEND"], env.get("PATH", "")])
+    return env
+
+
 def run(ws: pathlib.Path, prompt: str, model: str, trace_path: pathlib.Path, max_turns: int = 30,
         timeout: int = 900, profile: str | None = None, extra_env: dict | None = None,
         json_schema: str | None = None) -> dict:
@@ -265,7 +277,7 @@ def run(ws: pathlib.Path, prompt: str, model: str, trace_path: pathlib.Path, max
     trace_path.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic()
     try:
-        cp = subprocess.run(cmd, cwd=ws, env={**agent_env(tmp, slot), **(extra_env or {})}, capture_output=True, text=True, timeout=timeout,
+        cp = subprocess.run(cmd, cwd=ws, env=merge_env(agent_env(tmp, slot), extra_env), capture_output=True, text=True, timeout=timeout,
                             encoding="utf-8", errors="replace")
     except subprocess.TimeoutExpired as e:
         partial = e.stdout or ""
