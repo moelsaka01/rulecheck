@@ -851,3 +851,11 @@ reset. The 40-runs-per-5-hour-window batching was a cost margin; window 2 used 3
   not posted), PUBLIC_CHECKLIST.md. The checklist's scan found no real credential; open items include the personal
   author email on every commit, a local user path in 5 run/compile logs, and the licenses of 55 copied upstream
   instruction files.
+
+## 2026-12-09: local Windows user name replaced with `<user>` in 5 logs (author's decision; history not rewritten)
+
+- The local user name inside recorded tool-output paths (`C:\Users\<user>\…`, `/c/Users/<user>/…`) was replaced
+  with `<user>` in the current versions of `results/test/tech-interview-handbook/runs.jsonl` (1 line),
+  `results/lazygit/haiku_sample.jsonl` (1 line) and 3 files in `compiled/iter/ecd29a4d4798/` (1 line each). Nothing
+  else changed: all 5 files still parse, no hash of them is cited anywhere, and `tools/test_analysis.py` gives the
+  same RESULTS.md. Earlier commits keep the original text.
