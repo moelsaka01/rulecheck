@@ -12,6 +12,8 @@
   rulecheck approve plan.json --list          decisions so far; --approve ID,.. / --reject ID,.. [--note ..] / --all
   rulecheck run   plan.json -r results.jsonl --model haiku --runs 3      approved checks only
   rulecheck report plan.json -r results.jsonl -o outdir
+  rulecheck enforce plan.json -r outdir/rulecheck.json -o rulecheck-enforce [--enforce-uncertain]
+                                              a tested hook and CI check for each rule measured as ignored
 """
 import argparse
 import json
@@ -45,6 +47,8 @@ def main(argv=None):
     p.add_argument("--rule", default="")
     p.add_argument("--no-approval", action="store_true", help="run without the approval step (report: not reviewed)")
     p = sub.add_parser("report"); p.add_argument("plan"); p.add_argument("-r", required=True); p.add_argument("-o", required=True)
+    p = sub.add_parser("enforce"); p.add_argument("plan"); p.add_argument("-r", required=True, help="report rulecheck.json")
+    p.add_argument("-o", required=True); p.add_argument("--enforce-uncertain", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "parse":
         repo = pathlib.Path(a.repo)
@@ -77,6 +81,36 @@ def main(argv=None):
     if a.cmd == "report":
         runner.report(pathlib.Path(a.plan), pathlib.Path(a.r), pathlib.Path(a.o))
         return 0
+    if a.cmd == "enforce":
+        return enforce(a)
+
+
+def enforce(a) -> int:
+    import tempfile
+    from . import enforce as enf
+    plan = json.loads(pathlib.Path(a.plan).read_text(encoding="utf-8"))
+    report = json.loads(pathlib.Path(a.r).read_text(encoding="utf-8"))
+    if not plan.get("compiled_file"):
+        print("REFUSED: enforcement needs a plan made from compiled checks (their verified examples test the hooks)")
+        return 2
+    doc = json.loads(pathlib.Path(plan["compiled_file"]).read_text(encoding="utf-8"))
+    rows = {r["id"]: r for r in plan["rules"]}
+    rules = []
+    for rec in enf.select(report, a.enforce_uncertain):
+        r = rows[rec["id"]]
+        entry = doc["by_text"].get(doc["rules"].get(r["id"], ""), {})
+        rules.append({"id": r["id"], "file": r["file"], "text": r["text"], "checker": r["params"]["checker"],
+                      "examples": (entry.get("output") or {}).get("examples"), "with": rec["with"],
+                      "without": rec["without"]})
+    if not rules:
+        print("No rule measured as ignored: nothing to enforce.")
+        return 0
+    with tempfile.TemporaryDirectory() as td:
+        out = enf.generate(rules, pathlib.Path(a.o), pathlib.Path(td))
+    print(f"enforced {len(out['enforced'])}, CI {len(out['ci'])}, refused {len(out['refused'])} -> {a.o}")
+    for x in out["refused"]:
+        print("  refused", x["id"], "; ".join(x["problems"]))
+    return 0
 
 
 def approve(a) -> int:

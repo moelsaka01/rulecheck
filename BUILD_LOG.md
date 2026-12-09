@@ -755,3 +755,23 @@ author fills `decision`/`reason`; the decided sheet's sha256 goes into PREREG be
 refuses otherwise. No test run has been made.
 
 Usage after this step: 5-hour 51%, weekly 52%.
+
+## 2026-12-09: hook/CI generator (PLAN §6), product only, no study data
+
+`rulecheck/enforce.py` and `rulecheck enforce plan.json -r report/rulecheck.json -o rulecheck-enforce/`. For each rule
+with verdict `ignored` (`uncertain` with `--enforce-uncertain`) it writes one standalone hook script
+(`.claude/hooks/rulecheck_guard.py`, stdlib only, embedding `rulecheck/compiled.py` verbatim so the hook judges with
+the measured checker), a settings snippet (PreToolUse, PostToolUse and Stop on Bash/Read/Edit/Write/MultiEdit/
+NotebookEdit), a CI script and workflow for rules decidable from a diff, and a README. It never edits the user's
+settings.
+
+- Pre rules (forbidden commands, paths, added lines, file placement, read-before-edit, commit messages, required
+  command before the first gate command or before a commit) block the tool call that would make the outcome
+  VIOLATED. Stop rules (required command after the last edit, co-change, required added lines, expressions) block
+  the stop once; `stop_hook_active` prevents a loop.
+- Each hook is tested before it is written: the checker's verified examples are replayed as tool calls; the
+  violating one must be blocked and the compliant one must pass. A hook that fails is listed as not enforced.
+- Checked on all 71 tested checkers of the 5 dev repos (examples only, no outcomes): 71/71 pass, across all kinds and
+  both phases. Tests: `tests/test_enforce.py` (6, including the real stdin/exit-code path and a git branch for CI);
+  suite 66 pass.
+- Not covered: files written through the shell are not seen as edits (same limit as the study).
