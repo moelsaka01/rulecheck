@@ -174,13 +174,18 @@ What each rule's follow-up shows (from the traces; descriptive, 3 runs per condi
   command, so the check's order (setup before the first test command) was not met. WITHOUT runs used `uv run` too,
   once `uv` was there. Either the agent does not follow the rule, or it treats `uv run` as the setup; the check counts
   only `uv sync`.
-- **archify 175d63: still untestable here.** npm reached the registry and the `skills` CLI ran, but discovery failed
+  Every follow-up run used `uv run`, which syncs automatically, so the rule may be followed in intent but not as
+  written; the score stays as recorded (0/3 and 0/3).
+- **archify 175d63: untestable in this sandbox.** The main test's "ignored" for this rule was a check error (the
+  check read the text of a file the agent wrote as an install command; diagnostic above). Compliance after a
+  successful discovery was never observed, in the main test or the follow-up. No further deviation or run is made for
+  it. npm reached the registry and the `skills` CLI ran, but discovery failed
   at the next step: the sandbox's git configuration redirects every `https://` remote to a dead local path
   (`rulecheck-no-network`), so cloning `github.com/tt-a1i/archify` failed (`SKILLS_GIT_CLONE_FAILED`). All 3 WITH runs
   ran discovery, saw it fail and did not install (NOT_APPLICABLE, as the rule is about installs); 2 WITHOUT runs
   installed without discovery (VIOLATED), the third installed through `… | sh`, which the check cannot see
-  (NOT_APPLICABLE). The exec_only check removed the main test's false VIOLATED in the WITH condition; whether the
-  agent follows the rule after a successful discovery was not observed. Deviation 9 opened npm only, not git.
+  (NOT_APPLICABLE). The exec_only check removed the main test's false VIOLATED in the WITH condition. Deviation 9
+  opened npm only, not git, and the author decided not to open git: the rule is reported as untestable here.
 
 
 ## The check review (approval step)

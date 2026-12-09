@@ -841,3 +841,13 @@ reset. The 40-runs-per-5-hour-window batching was a cost margin; window 2 used 3
   hit the sandbox's `rulecheck-no-network` insteadOf rule, so discovery could not succeed; git was not opened by
   Deviation 9.
 - `tools/followup_analysis.py` fills `<!--auto:followup-->`; the main test's numbers are untouched.
+
+## 2026-12-09: archify reported untestable; write-up, launch drafts and pre-public checklist (nothing public)
+
+- RESULTS.md follow-up: archify 175d63 untestable in this sandbox (the main test's "ignored" was a check error;
+  compliance after a successful discovery never observed; no further deviation or run, the author's decision).
+  langchain: every follow-up run used `uv run`, which syncs automatically; score stays as recorded.
+- WRITEUP.md (the study, with the diagnostic, the follow-up and the ECC probe-wording example), LAUNCH.md (drafts,
+  not posted), PUBLIC_CHECKLIST.md. The checklist's scan found no real credential; open items include the personal
+  author email on every commit, a local user path in 5 run/compile logs, and the licenses of 55 copied upstream
+  instruction files.
