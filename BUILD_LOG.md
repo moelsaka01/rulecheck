@@ -790,3 +790,8 @@ reset. The 40-runs-per-5-hour-window batching was a cost margin; window 2 used 3
 - Windows so far: window 1 (reset 10:20 UTC) ECC 12, axios 18, langchain 10 = 40; window 2 langchain 2, paperclip 6,
   archify 12 (+1 timeout retry), langflow 18 = 38. Window 2 continues with next.js 12, transformers 6,
   tech-interview-handbook 18.
+
+- 14:05 UTC: the author stopped the test mid-repo, to continue later. transformers has 4 of 6 runs saved (r0 and r1,
+  both conditions). Its r2 WITH run was in progress when stopped: nothing was written for it (not a result, not a
+  failure) and it reruns from the start on resume, since the runner skips only keys already saved. Left:
+  transformers 2 runs, tech-interview-handbook 18. Usage at 13:53 UTC: 5-hour 46%, weekly 66%.
