@@ -806,3 +806,12 @@ reset. The 40-runs-per-5-hour-window batching was a cost margin; window 2 used 3
 - Cost: $7.791 list ($0.068 per run); weekly about 52% -> 69% (upper bound, includes other chats).
 - `python tools/test_analysis.py` filled RESULTS.md and wrote results/test/analysis.json/.md. Conclusions go to the
   author before anything is written publicly.
+
+## 2026-12-09: post-results diagnostic of the 4 always-ignored rules (author's request; no runs)
+
+- Headline denominator now "9 of the 10 repos run (15 compiled)" (tools/test_analysis.py, both outputs). PREREG note
+  added: Deviation 8 item 4 pacing dropped at 12:40 UTC, timing only.
+- Read the 24 traces of ECC 962ee4, axios e7ea14, langchain 37f509, archify 175d63: (a) axios, (a, partly) ECC,
+  (c) langchain (`uv` missing in the sandbox), (b) archify (the check fired on a heredoc writing the probe's helper;
+  the agent ran discovery and stopped as the rule says). Sensitivity only: P1 without archify 175d63 = 3/17 (18%).
+  Written in RESULTS.md, labelled as added after the results; no registered number changed.

@@ -483,3 +483,11 @@ has been compiled, planned or run.
 - The test therefore runs **19 checks** in 9 repos: 19 × 2 conditions × 3 runs = **114 runs** at most. Checks lost to
   review (6 repos left with fewer than 3) are reported with the results, as item 7 requires. No replacement beyond the
   2 reserves, as registered.
+
+### Note, 2026-12-09: Deviation 8 item 4 pacing limit dropped during data collection
+
+- The limit of at most 40 runs per 5-hour window (item 4) was dropped by the author during data collection, at
+  4:40 PM GMT+4 (12:40 UTC) on 2026-12-09, after 78 of the 114 runs. From then on the stops were 85% of the 5-hour
+  window and 95% weekly, with usage checked before each repo (BUILD_LOG 2026-12-09, cost-plan change).
+- It changed only when runs happened, not which runs ran, what they measured or how they were analysed: the run set
+  (19 checks × 2 conditions × 3 runs), the registered order, the timeout retry rule and the analysis are unchanged.

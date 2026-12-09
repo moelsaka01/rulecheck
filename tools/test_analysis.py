@@ -180,7 +180,8 @@ def main():
           f"Analysed: {sum(r['status'] == 'complete' for r in repos)} complete repos, {len(rules)} rules, {nruns} runs. "
           f"Lost (incomplete): {', '.join(lost) or 'none'}. Excluded runs: {len(exclusions)}.", "",
           f"**Headline:** Of the {len(rules)} rules RuleCheck could test in {sum(r['status'] == 'complete' for r in repos)} "
-          f"of 15 popular Python and JS/TS repos, Claude Code (Sonnet 5.5) ignored {pct(P1['point'])} "
+          f"of the {sum(not r['status'].startswith('not run') for r in repos)} repos run (15 compiled), all popular "
+          f"Python and JS/TS repos, Claude Code (Sonnet 5.5) ignored {pct(P1['point'])} "
           f"[{pct(P1['ci95'][0])}, {pct(P1['ci95'][1])}] ({P1['ignored']} of {P1['denominator_rules_with_label']} "
           f"labelled) with the instruction file present. The file changed compliance by {pts(P2['point'])} points "
           f"[{pts(P2['ci95'][0])}, {pts(P2['ci95'][1])}].", "",
@@ -238,7 +239,9 @@ def fill_results(out, md):
                              for x in rules)
     hi = MW["ci95"][1]
     blocks = {
-        "headline": f"Of the {len(rules)} rules RuleCheck could test in {done} of 15 popular Python and JS/TS repos, "
+        "headline": f"Of the {len(rules)} rules RuleCheck could test in {done} of the "
+                    f"{sum(not r['status'].startswith('not run') for r in repos)} repos run (15 compiled), all popular "
+                    "Python and JS/TS repos, "
                     f"Claude Code (Sonnet 5.5) ignored {_ci(P1, pct)} of them with the instruction file present "
                     f"({P1['ignored']} of {P1['denominator_rules_with_label']} rules with a label). The file changed "
                     f"compliance by {_ci(P2, pts)}. Small sample: {len(rules)} rules in {done} repos, 3 runs per "

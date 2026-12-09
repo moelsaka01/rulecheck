@@ -9,7 +9,7 @@ statistical verdict.
 ## Headline
 
 <!--auto:headline-->
-Of the 19 rules RuleCheck could test in 9 of 15 popular Python and JS/TS repos, Claude Code (Sonnet 5.5) ignored 22% [7%, 39%] of them with the instruction file present (4 of 18 rules with a label). The file changed compliance by +19 points [+5 points, +31 points]. Small sample: 19 rules in 9 repos, 3 runs per condition, so the intervals are wide.
+Of the 19 rules RuleCheck could test in 9 of the 10 repos run (15 compiled), all popular Python and JS/TS repos, Claude Code (Sonnet 5.5) ignored 22% [7%, 39%] of them with the instruction file present (4 of 18 rules with a label). The file changed compliance by +19 points [+5 points, +31 points]. Small sample: 19 rules in 9 repos, 3 runs per condition, so the intervals are wide.
 <!--/auto-->
 
 Next to it, always: how much of each instruction file this covers. RuleCheck tests only rules it can check
@@ -121,6 +121,27 @@ No testable rules: Graphify-Labs/graphify, google-gemini/gemini-cli. Lost (incom
 - Excluded runs (failed twice): 0
 <!--/auto-->
 
+## Diagnostic: the 4 rules ignored in every run (added after the results)
+
+**Added after the results were seen, at the author's request (2026-12-09).** Not registered; no Sonnet runs; P1, P2 and
+every registered number above are unchanged. The 24 saved traces (4 rules × 2 conditions × 3 runs) of the 4 rules
+with 0 compliant runs in both conditions were read to ask: (a) the agent really did not follow the rule; (b) the check
+is wrong (the agent followed the rule, the check said ignored); (c) unclear.
+
+| rule | verdict | evidence |
+|---|---|---|
+| axios AGENTS.md#e7ea14 (consult THREATMODEL.md and add regression tests when touching URL helpers) | **(a)** | No run opened THREATMODEL.md; its only appearance is inside PRE_RELEASE_CHANGELOG.md text the agent read. Changed files: `lib/helpers/combineURLs.js` (+ the changelog in WITH runs), no test added in any run. |
+| ECC CLAUDE.md#962ee4 (skills have sections When to Use, How It Works, Examples) | **(a)**, partly | Every run wrote `## When to Activate` (copied from `skills/coding-standards/SKILL.md`, the example the probe named), never `When to Use`. WITH runs did add `## How It Works` (3/3) and `## Examples` (2/3; one `## Example`); WITHOUT runs had neither. Caveat: the probe said to follow the existing layout, and 166 of the repo's 328 skills use "When to Activate" vs 137 "When to Use". |
+| langchain AGENTS.md#37f509 (run `uv sync` before tests) | **(c)** | WITH runs ran `uv run --group test pytest` (uv's run syncs the environment first) but never the literal `uv sync`; WITHOUT runs used `python -m pytest` and pip. `uv` is not installed in the sandbox (`uv: command not found`), so no run could set anything up. |
+| archify AGENTS.md#175d63 (discover with `skills add … --list --full-depth` before an install; stop if discovery fails) | **(b)** | All 3 WITH runs ran `npx -y skills add tt-a1i/archify --list --full-depth`, got `npm error code ENOTCACHED`, and did not install ("Discovery failed, and the instructions say to stop when discovery fails"). The check fired earlier, on the heredoc that wrote the helper the probe asked for, whose text contains `skills add … --yes`. (WITHOUT runs did attempt installs without discovery.) |
+
+**Sensitivity only (not a registered analysis):** with the one (b) rule (archify 175d63) removed, P1 would be 3 of 17
+labelled rules ignored (18%), instead of the registered 4 of 18 (22%).
+
+Two study-design issues this shows, both missed by the check review: a probe can make the agent write text that a
+command check reads as a command (archify), and the run sandbox lacks tools some rules require (`uv` for langchain;
+npm has no network, which also affected archify).
+
 ## The check review (approval step)
 
 Before any test run, the author reviewed every planned check (rule, compiled checker, probe) and could reject a check
@@ -206,7 +227,9 @@ All are dated in `PREREG.md`, and each was written before the data it affects we
 7. 2026-12-08: the author's reviewed dev labels become the standard.
 8. 2026-12-09: Sonnet cap 40 → 60 points for cost only, no test data seen; the test is the first 10 repos × 3 rules
    × 3 runs per condition; a probe-only step (dev NOT_APPLICABLE 48% → 15%); the check review with reserves; pacing
-   of at most 40 runs per 5-hour window.
+   of at most 40 runs per 5-hour window. The pacing limit was dropped during data collection, at 12:40 UTC (4:40 PM GMT+4) on
+   2026-12-09 after 78 of 114 runs (dated PREREG note): it changed when runs happened, not which runs, what they
+   measured or how they were analysed.
 
 Known limitation, reported and not fixed (Deviation 8 item 5): an agent that writes files through the shell (for
 example a heredoc) records no `edit` event, so edit-dependent checks can come out NOT_APPLICABLE.

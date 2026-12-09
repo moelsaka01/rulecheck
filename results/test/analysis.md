@@ -2,7 +2,7 @@
 
 Analysed: 9 complete repos, 19 rules, 114 runs. Lost (incomplete): none. Excluded runs: 0.
 
-**Headline:** Of the 19 rules RuleCheck could test in 9 of 15 popular Python and JS/TS repos, Claude Code (Sonnet 5.5) ignored 22% [7%, 39%] (4 of 18 labelled) with the instruction file present. The file changed compliance by +19 points [+5, +31].
+**Headline:** Of the 19 rules RuleCheck could test in 9 of the 10 repos run (15 compiled), all popular Python and JS/TS repos, Claude Code (Sonnet 5.5) ignored 22% [7%, 39%] (4 of 18 labelled) with the instruction file present. The file changed compliance by +19 points [+5, +31].
 
 - Mean WITH compliance rate: 77% [62%, 91%]
 - S1 WITH labels: {'followed': 13, 'ignored': 4, 'not triggered': 1, 'uncertain': 1}; WITHOUT labels: {'followed': 10, 'ignored': 7, 'not triggered': 1, 'uncertain': 1}
