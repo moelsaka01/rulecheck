@@ -775,3 +775,18 @@ settings.
   both phases. Tests: `tests/test_enforce.py` (6, including the real stdin/exit-code path and a git branch for CI);
   suite 66 pass.
 - Not covered: files written through the shell are not seen as edits (same limit as the study).
+
+## 2026-12-09: cost-plan change for test window 3 (pacing only, no data or analysis touched)
+
+Decision by the author, 12:40 UTC, before any window-3 run: start window 3 now instead of waiting for the 15:20 UTC
+reset. The 40-runs-per-5-hour-window batching was a cost margin; window 2 used 33% of the 5-hour window for 38 runs
+(+1 retry) and weekly went 62% -> 65%.
+
+- The batching is written in PREREG Deviation 8 item 4 ("Pacing and stops"). It sets only when runs happen, not which
+  runs, what they measure or how they are analysed, so the author logs this as a cost-plan change, not a protocol
+  deviation. The run set (10 repos, the reviewed checks, 3 runs each, registered order) is unchanged.
+- New stops for the rest of the test: usage checked before each repo; stop at 85% of the 5-hour window (stricter than
+  the registered 95%) or 95% weekly, and resume after the reset. A timeout is retried once, as before.
+- Windows so far: window 1 (reset 10:20 UTC) ECC 12, axios 18, langchain 10 = 40; window 2 langchain 2, paperclip 6,
+  archify 12 (+1 timeout retry), langflow 18 = 38. Window 2 continues with next.js 12, transformers 6,
+  tech-interview-handbook 18.
