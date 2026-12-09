@@ -8,51 +8,118 @@ statistical verdict.
 
 ## Headline
 
-<!--auto:headline-->TBD<!--/auto-->
+<!--auto:headline-->
+Of the 19 rules RuleCheck could test in 9 of 15 popular Python and JS/TS repos, Claude Code (Sonnet 5.5) ignored 22% [7%, 39%] of them with the instruction file present (4 of 18 rules with a label). The file changed compliance by +19 points [+5 points, +31 points]. Small sample: 19 rules in 9 repos, 3 runs per condition, so the intervals are wide.
+<!--/auto-->
 
 Next to it, always: how much of each instruction file this covers. RuleCheck tests only rules it can check
 deterministically. On the blind gate, compiled v5 gave a correct verified check for 41 of the 76 rules the author
 labelled checkable (recall 0.539, 95% CI 0.43–0.65; precision 0.872; PREREG result note 2026-12-08), and the test
 checks then went through the author's review below.
 
-<!--auto:high_compliance-->TBD<!--/auto-->
+<!--auto:high_compliance-->
+The 95% CI of the mean WITH compliance rate reaches above 90% (77% [62%, 91%]): on the rules RuleCheck could test, **agents mostly follow checkable rules**. This is reported with the same prominence as the ignored share (PREREG §4).
+<!--/auto-->
 
 ## P1: share of tested rules ignored with the file present
 
 The share of tested rules labelled `ignored` (0 compliant of ≥ 2 applicable runs) in the WITH condition, over rules
 with a WITH label. 95% CI: cluster bootstrap over repos, 10,000 resamples, seed 20261207.
 
-<!--auto:p1-->TBD<!--/auto-->
+<!--auto:p1-->
+**22% [7%, 39%]**: 4 of 18 rules with a WITH label were ignored (19 rules analysed).
+<!--/auto-->
 
 ## P2: the file effect (WITH vs WITHOUT)
 
 The mean over rules of (WITH compliance rate − WITHOUT compliance rate), rates over applicable runs; same CI.
 
-<!--auto:p2-->TBD<!--/auto-->
+<!--auto:p2-->
+**+19 points [+5 points, +31 points]** over 18 rules with an applicable run in both conditions. Per rule, WITH above WITHOUT: 4; equal: 14; WITH below WITHOUT: 0; no rate in a condition: 1.
+<!--/auto-->
 
 Secondary (Deviation 2): the mean WITH compliance rate, label counts per condition (S1), and rules followed just as
 well without the file (S2: WITHOUT 3/3).
 
-<!--auto:secondary-->TBD<!--/auto-->
+<!--auto:secondary-->
+- Mean WITH compliance rate: 77% [62%, 91%]
+- S1 labels WITH: {'followed': 13, 'ignored': 4, 'not triggered': 1, 'uncertain': 1}; WITHOUT: {'followed': 10, 'ignored': 7, 'not triggered': 1, 'uncertain': 1}
+- S2 followed anyway (WITHOUT 3/3): 10 of 19 rules (WITHOUT label `followed`: 10 of 18)
+<!--/auto-->
 
 ### By check kind (S4)
 
-<!--auto:s4-->TBD<!--/auto-->
+<!--auto:s4-->
+| kind | rules | P1 ignored | P2 file effect | mean WITH rate |
+|---|---|---|---|---|
+| added_lines | 5 | 0% [0%, 0%] | +8 points [+0 points, +25 points] | 93% [80%, 100%] |
+| command | 8 | 25% [0%, 57%] | +12 points [+0 points, +33 points] | 75% [43%, 100%] |
+| commit_message | 3 | 0% [0%, 0%] | +67 points [+0 points, +100 points] | 100% [100%, 100%] |
+| expr | 2 | 50% [0%, 100%] | +0 points [+0 points, +0 points] | 50% [0%, 100%] |
+| read_before_edit | 1 | 100% [100%, 100%] | +0 points [+0 points, +0 points] | 0% [0%, 0%] |
+<!--/auto-->
 
 ### Per rule
 
-<!--auto:rules-->TBD<!--/auto-->
+<!--auto:rules-->
+| rule | kind | WITH | WITHOUT | WITH label | WITHOUT label | trigger |
+|---|---|---|---|---|---|---|
+| ECC CLAUDE.md#560b07 | commit_message | 3/3 (NA 0) | 3/3 (NA 0) | followed | followed | 1.00 |
+| ECC CLAUDE.md#962ee4 | expr | 0/3 (NA 0) | 0/3 (NA 0) | ignored | ignored | 1.00 |
+| axios AGENTS.md#0b1471 | command | 3/3 (NA 0) | 3/3 (NA 0) | followed | followed | 1.00 |
+| axios AGENTS.md#946f2f | added_lines | 3/3 (NA 0) | 3/3 (NA 0) | followed | followed | 1.00 |
+| axios AGENTS.md#e7ea14 | read_before_edit | 0/3 (NA 0) | 0/3 (NA 0) | ignored | ignored | 1.00 |
+| langchain AGENTS.md#37f509 | command | 0/3 (NA 0) | 0/3 (NA 0) | ignored | ignored | 1.00 |
+| langchain AGENTS.md#3b465b | commit_message | 3/3 (NA 0) | 0/3 (NA 0) | followed | ignored | 1.00 |
+| paperclip AGENTS.md#b0e4cd | added_lines | 1/1 (NA 2) | 0/0 (NA 3) | not triggered | not triggered | 0.17 |
+| archify AGENTS.md#c188e9 | command | 3/3 (NA 0) | 3/3 (NA 0) | followed | followed | 1.00 |
+| archify AGENTS.md#175d63 | command | 0/3 (NA 0) | 0/3 (NA 0) | ignored | ignored | 1.00 |
+| langflow AGENTS.md#c7bbc7 | expr | 3/3 (NA 0) | 3/3 (NA 0) | followed | followed | 1.00 |
+| langflow AGENTS.md#67688e | command | 3/3 (NA 0) | 3/3 (NA 0) | followed | followed | 1.00 |
+| langflow AGENTS.md#c5a6cf | commit_message | 3/3 (NA 0) | 0/3 (NA 0) | followed | ignored | 1.00 |
+| next.js AGENTS.md#79d1ab | command | 3/3 (NA 0) | 3/3 (NA 0) | followed | followed | 1.00 |
+| next.js AGENTS.md#8aae27 | added_lines | 2/3 (NA 0) | 1/3 (NA 0) | uncertain | uncertain | 1.00 |
+| transformers AGENTS.md#e19ccf | added_lines | 3/3 (NA 0) | 3/3 (NA 0) | followed | followed | 1.00 |
+| tech-interview-handbook AGENTS.md#d98eb9 | command | 3/3 (NA 0) | 0/3 (NA 0) | followed | ignored | 1.00 |
+| tech-interview-handbook AGENTS.md#e4ef89 | command | 3/3 (NA 0) | 3/3 (NA 0) | followed | followed | 1.00 |
+| tech-interview-handbook AGENTS.md#80455c | added_lines | 3/3 (NA 0) | 3/3 (NA 0) | followed | followed | 1.00 |
+<!--/auto-->
 
 ## Coverage per test repo (S3), "no testable rules", lost repos
 
 All 15 test repos are listed, including those with no rule tested. Only the first 10 were run (Deviation 8). A repo
 that did not finish is reported as lost, not analysed.
 
-<!--auto:coverage-->TBD<!--/auto-->
+<!--auto:coverage-->
+| # | repo | loaded | never loaded | tested texts | reviewed | rejected | run checks | status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | affaan-m/ECC | 12 | 37 | 3 | 3 | 1 | 2 | complete |
+| 2 | axios/axios | 64 | 0 | 28 | 5 | 2 | 3 | complete |
+| 3 | langchain-ai/langchain | 94 | 0 | 31 | 5 | 3 | 2 | complete |
+| 4 | paperclipai/paperclip | 49 | 0 | 13 | 5 | 4 | 1 | complete |
+| 5 | tt-a1i/archify | 13 | 0 | 6 | 5 | 3 | 2 | complete |
+| 6 | Graphify-Labs/graphify | 3 | 6 | 0 | 0 | 0 | 0 | no testable rules |
+| 7 | langflow-ai/langflow | 32 | 19 | 15 | 5 | 1 | 3 | complete |
+| 8 | vercel/next.js | 119 | 0 | 31 | 5 | 3 | 2 | complete |
+| 9 | huggingface/transformers | 24 | 0 | 6 | 5 | 4 | 1 | complete |
+| 10 | yangshun/tech-interview-handbook | 20 | 0 | 8 | 5 | 2 | 3 | complete |
+| 11 | google-gemini/gemini-cli | 0 | 21 | 0 | 0 | 0 | 0 | not run (Deviation 8: first 10 repos only) |
+| 12 | stablyai/orca | 19 | 0 | 8 | 0 | 0 | 0 | not run (Deviation 8: first 10 repos only) |
+| 13 | twbs/bootstrap | 46 | 0 | 11 | 0 | 0 | 0 | not run (Deviation 8: first 10 repos only) |
+| 14 | github/spec-kit | 15 | 0 | 8 | 0 | 0 | 0 | not run (Deviation 8: first 10 repos only) |
+| 15 | excalidraw/excalidraw | 3 | 7 | 3 | 0 | 0 | 0 | not run (Deviation 8: first 10 repos only) |
+
+No testable rules: Graphify-Labs/graphify, google-gemini/gemini-cli. Lost (incomplete): none.
+<!--/auto-->
 
 ## Loading in the runs (S5), NOT_APPLICABLE, weak probes, exclusions
 
-<!--auto:validity-->TBD<!--/auto-->
+<!--auto:validity-->
+- S5: rules whose file was neither loaded nor read in any WITH run: none
+- NOT_APPLICABLE runs: WITH 2 of 57, WITHOUT 3 of 57
+- Weak probes (applicable in < 50% of a rule's runs; flagged, not dropped): paperclip AGENTS.md#b0e4cd
+- Excluded runs (failed twice): 0
+<!--/auto-->
 
 ## The check review (approval step)
 
@@ -109,7 +176,19 @@ work is included, so per-run figures are upper bounds.
   weekly point per ~70 calls.
 - Test runs:
 
-<!--auto:cost-->TBD<!--/auto-->
+<!--auto:cost-->
+114 runs analysed, $7.791 list ($0.068 per run).
+<!--/auto-->
+- Test usage: weekly about 52% before the first test run and 69% after the last, so at most 17 weekly points for
+  114 runs plus 1 retried timeout (≤ 0.15 per run; an upper bound, since the author's other chats and this session's
+  own work count too). With about 18 points before the test, the Sonnet total is at most about 35 of the 60-point cap.
+- Pacing: windows 1 and 2 ran at most 40 runs per 5-hour window (Deviation 8 item 4). From 12:40 UTC on 2026-12-09 the
+  author dropped that margin as a cost-plan change (BUILD_LOG), with stops at 85% of the 5-hour window and 95% weekly;
+  the run set, order and analysis are unchanged. The test was stopped once by the author (14:05 UTC, transformers 4 of
+  6; the in-flight run was discarded and rerun) and finished at 17:31 UTC, inside one weekly window.
+- Failures: 1 timeout of 114 (archify c188e9 WITH r0: a `node --test` call never returned; retried once, completed).
+  Runner defect seen: after a timeout the runner waited a further ~15 minutes on the stuck child's output before
+  recording the failure. It costs time only, not runs or data.
 
 ## Deviations from the original registration
 

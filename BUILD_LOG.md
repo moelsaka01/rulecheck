@@ -795,3 +795,14 @@ reset. The 40-runs-per-5-hour-window batching was a cost margin; window 2 used 3
   both conditions). Its r2 WITH run was in progress when stopped: nothing was written for it (not a result, not a
   failure) and it reruns from the start on resume, since the runner skips only keys already saved. Left:
   transformers 2 runs, tech-interview-handbook 18. Usage at 13:53 UTC: 5-hour 46%, weekly 66%.
+
+## 2026-12-09: test runs complete (Sonnet, 10 repos), analysis filled
+
+- 114 runs (19 checks in 9 repos × WITH/WITHOUT × 3; graphify had none). Windows: 1 = ECC 12, axios 18, langchain
+  10; 2 = langchain 2, paperclip 6, archify 12, langflow 18, then (cost-plan change) next.js 12, transformers 4;
+  after the author's stop and resume, in the next 5-hour window: transformers 2, tech-interview-handbook 18.
+- Failures: 1 timeout (archify c188e9 WITH r0), retried once and completed; 0 excluded. The runner waited ~15 min
+  past the 900 s timeout on the stuck `node` child before recording it (time only).
+- Cost: $7.791 list ($0.068 per run); weekly about 52% -> 69% (upper bound, includes other chats).
+- `python tools/test_analysis.py` filled RESULTS.md and wrote results/test/analysis.json/.md. Conclusions go to the
+  author before anything is written publicly.
