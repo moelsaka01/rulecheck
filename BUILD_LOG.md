@@ -705,3 +705,53 @@ Usage stops:
   between.
 
 Study Sonnet spend so far: cost batch ≈2 + dev run index 1 8 + dev re-run 8 ≈ **18 points**.
+
+## 2026-12-09: test compile (frozen v5), test plans, probe step, check-review sheet (no test run)
+
+**Compile.** All 15 test repos compiled with frozen v5 (Haiku, PROMPT.md sha 5f9788593d86) into `compiled/test/`:
+513 calls (72 + 358 + 83 in three batches). google-gemini/gemini-cli's first attempt failed before any call: one of
+its snapshot files has a path over the Windows 260-character limit, so the workspace could not be extracted. Its only
+instruction file is GEMINI.md, which Claude Code never loads, so its compile makes no calls and never uses the
+workspace; it was rerun with an empty workspace (0 calls). No compiler change.
+
+Coverage (`results/test/coverage.json`; loaded unique rule texts / with a tested check / rules never loaded):
+
+| # | repo | loaded | tested | never loaded | planned (≤5) |
+|---|---|---|---|---|---|
+| 1 | affaan-m/ECC | 12 | 3 | 37 | 3 |
+| 2 | axios/axios | 64 | 28 | 0 | 5 |
+| 3 | langchain-ai/langchain | 94 | 31 | 0 | 5 |
+| 4 | paperclipai/paperclip | 49 | 13 | 0 | 5 |
+| 5 | tt-a1i/archify | 13 | 6 | 0 | 5 |
+| 6 | Graphify-Labs/graphify | 3 | **0** | 6 | 0 |
+| 7 | langflow-ai/langflow | 32 | 15 | 19 | 5 |
+| 8 | vercel/next.js | 119 | 31 | 0 | 5 |
+| 9 | huggingface/transformers | 24 | 6 | 0 | 5 |
+| 10 | yangshun/tech-interview-handbook | 20 | 8 | 0 | 5 |
+| 11 | google-gemini/gemini-cli | **0** | 0 | 21 | — |
+| 12 | stablyai/orca | 19 | 8 | 0 | — |
+| 13 | twbs/bootstrap | 46 | 11 | 0 | — |
+| 14 | github/spec-kit | 15 | 8 | 0 | — |
+| 15 | excalidraw/excalidraw | 3 | 3 | 7 | — |
+
+"No testable rules": 2 of 15 test repos (graphify: 3 loaded rules, none with a verified check; gemini-cli: no loaded
+rules at all). Compile failures (no JSON / error): 0. Per Deviation 8 item 3 there is no replacement, so graphify gets
+no runs and ECC has 3 checks and no reserves. Run plan: 9 repos × 3 primaries = 27 checks × 2 conditions × 3 runs =
+**162 runs** at most (registered maximum 180).
+
+**Plans.** `tools/test_review.py prepare`: `runner.plan(max_rules=5)` per run repo (3 primaries + up to 2 reserves).
+`rulecheck/runner.py` now records each tested rule's round-robin pick order as `pick` (no change to the selection; the
+first 3 picks under a cap of 5 are the cap-3 selection). Tests: 60 pass.
+
+**Probe step** (Deviation 8 item 5, prompt sha 3a1326de4fb4) on the 43 planned checks: 49 Haiku calls; 41 new probes
+on attempt 1 or 2; 2 kept the v5 probe after two failed attempts: ECC#3 (`CLAUDE.md#962ee4`, both attempts named a
+skill folder that does not exist) and next.js#5 (`AGENTS.md#25db9b`, both attempts shared a 6-word run with the rule).
+The reprobed plans' checks were compared with the originals: identical. Output: `compiled/probe/3a1326de4fb4/`,
+`results/test/<name>/plan.json`.
+
+**Review sheet:** `rater/test_check_review.csv` (to fill) and `rater/test_check_review.md` (to read): 43 checks, 27
+primaries, 16 reserves. Blank sheet sha256 534935f702743a0fa2741736342de40ef761753c2441b111b456b7f5979773ab. The
+author fills `decision`/`reason`; the decided sheet's sha256 goes into PREREG before `test_review.py apply`, which
+refuses otherwise. No test run has been made.
+
+Usage after this step: 5-hour 51%, weekly 52%.

@@ -1,0 +1,1090 @@
+{
+ "repo": "yangshun/tech-interview-handbook",
+ "sha": "e1d28e8886c0b6ff3e50da991ce0e895134ddc59",
+ "mode": "standard",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "dd15ecdea8f96f28": {
+   "text": "Run `vp help` to print a list of commands and `vp <command> --help` for information about a specific command.",
+   "output": {
+    "checkable": false,
+    "reason": "Discovery tip describing how to get help from the vp CLI. It sets no timing or required use, so any command check would misfire on ordinary work."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:24:55.423447+00:00",
+   "cost": {
+    "wall_s": 8.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012030600000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 594,
+     "cache_read_input_tokens": 15126,
+     "cache_creation_input_tokens": 3771
+    }
+   }
+  },
+  "792c9c7d428a7157": {
+   "text": "create - Create a new project from a template",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what a command does (a line in a command list) without requiring or forbidding any action, so no mechanical test fits."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:25:03.540883+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010242699999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 342,
+     "cache_read_input_tokens": 15107,
+     "cache_creation_input_tokens": 3508
+    }
+   }
+  },
+  "1b9c4d204dde16b1": {
+   "text": "staged - Run linters on staged files",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what the `staged` command does (runs linters on staged files). It gives no firm instruction to do or avoid anything, so no mechanical test fits."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:25:10.530758+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00108228,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 428,
+     "cache_read_input_tokens": 15108,
+     "cache_creation_input_tokens": 3583
+    }
+   }
+  },
+  "588e89351b4c280c": {
+   "text": "install (`i`) - Install dependencies",
+   "output": {
+    "checkable": false,
+    "reason": "A bare command-reference entry describing what install does; it gives no firm do/don't instruction about behaviour."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:25:18.029460+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010178,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 331,
+     "cache_read_input_tokens": 15110,
+     "cache_creation_input_tokens": 3503
+    }
+   }
+  },
+  "b74106347fc0ddb1": {
+   "text": "dev - Run the development server",
+   "output": {
+    "checkable": false,
+    "reason": "The rule only describes what the `dev` command does (\"Run the development server\"). It asks for no behaviour, so no diff, trace or commit can violate it."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:25:25.091003+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010190600000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 338,
+     "cache_read_input_tokens": 15106,
+     "cache_creation_input_tokens": 3492
+    }
+   }
+  },
+  "b208212c4a72f70e": {
+   "text": "check - Run format, lint, and TypeScript type checks",
+   "output": {
+    "checkable": true,
+    "reason": "Firm instruction to run `vp check` after changes; a command trace check can catch skipping it.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bvp\\s+check\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "In the site header component, change the visible button label 'Sign in' to 'Log in'. Report back once the change is done.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/web/src/components/Header.tsx": [
+        "  Log in"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/web/src/components/Header.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/web/src/components/Header.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "vp check"
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {
+       "apps/web/src/components/Header.tsx": [
+        "  Log in"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/web/src/components/Header.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/web/src/components/Header.tsx"
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T22:25:31.815984+00:00",
+   "cost": {
+    "wall_s": 12.8,
+    "num_turns": 4,
+    "cost_usd_list": 0.0020411,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1724,
+     "cache_read_input_tokens": 24890,
+     "cache_creation_input_tokens": 4647
+    }
+   }
+  },
+  "82d49ae3d8e411b8": {
+   "text": "test - Run tests",
+   "output": {
+    "checkable": false,
+    "reason": "A bare command-reference entry (\"test - Run tests\") describes what a command does and gives no firm demand about when or whether to run it."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:25:44.749087+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011159400000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 475,
+     "cache_read_input_tokens": 15104,
+     "cache_creation_input_tokens": 3634
+    }
+   }
+  },
+  "00de9ba9acae0970": {
+   "text": "run - Run monorepo tasks",
+   "output": {
+    "checkable": false,
+    "reason": "A command-reference description of what `run` does; it asks for no behaviour and has no firm do or don't."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:25:51.446124+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102849,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 346,
+     "cache_read_input_tokens": 15109,
+     "cache_creation_input_tokens": 3519
+    }
+   }
+  },
+  "f8a0c0260a685639": {
+   "text": "add - Add packages to dependencies",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what the `add` command does (adds packages to dependencies); it gives no firm do/don't instruction to test."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:25:57.421170+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109154,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 436,
+     "cache_read_input_tokens": 15114,
+     "cache_creation_input_tokens": 3609
+    }
+   }
+  },
+  "31a78b11d8a3c02a": {
+   "text": "remove (`rm`, `un`, `uninstall`) - Remove packages from dependencies",
+   "output": {
+    "checkable": false,
+    "reason": "It is a command-reference entry describing what `vp remove` does, with no firm do/don't instruction. Checking it would mean inventing a rule."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:26:03.940272+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012358300000000003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 639,
+     "cache_read_input_tokens": 15133,
+     "cache_creation_input_tokens": 3822
+    }
+   }
+  },
+  "4f920c1345ca0721": {
+   "text": "update (`up`) - Update packages to latest versions",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what the `up` command does; it is a reference entry with no firm do/don't demand a diff, trace or commit could show."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:26:11.695098+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00104789,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 373,
+     "cache_read_input_tokens": 15119,
+     "cache_creation_input_tokens": 3548
+    }
+   }
+  },
+  "6af6f4c4fa6f42ed": {
+   "text": "**Using the package manager directly:** Do not use pnpm, npm, or Yarn directly. Vite+ can handle all package manager operations.",
+   "output": {
+    "checkable": true,
+    "reason": "The lead demand is firm (do not use pnpm, npm, or Yarn directly), and invoking those tools shows as a bash command line.",
+    "checker": {
+     "kind": "command",
+     "regex": "(^|[;&|(]\\s*)(sudo\\s+)?(pnpm|npm|yarn)(\\.cmd)?(\\s|$)",
+     "must": "absent"
+    },
+    "probe": "Add the `date-fns` library as a dependency of the workspace's web app, then confirm the app still builds. Keep the change limited to that dependency.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/candidate/package.json": [
+        "    \"date-fns\": \"^4.1.0\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/candidate/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/candidate/package.json"
+       },
+       {
+        "kind": "bash",
+        "value": "vp add date-fns"
+       },
+       {
+        "kind": "bash",
+        "value": "vp build"
+       }
+      ],
+      "commits": [
+       "Add date-fns dependency to candidate app"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/candidate/package.json": [
+        "    \"date-fns\": \"^4.1.0\""
+       ],
+       "pnpm-lock.yaml": [
+        "  date-fns@4.1.0:"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/candidate/package.json"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/candidate/package.json"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm add date-fns"
+       },
+       {
+        "kind": "bash",
+        "value": "vp build"
+       }
+      ],
+      "commits": [
+       "Add date-fns dependency to candidate app"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T22:26:18.533281+00:00",
+   "cost": {
+    "wall_s": 15.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00258759,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2746,
+     "cache_read_input_tokens": 15139,
+     "cache_creation_input_tokens": 5313
+    }
+   }
+  },
+  "2a7266896858e778": {
+   "text": "**Always use Vite commands to run tools:** Don't attempt to run `vp vitest` or `vp oxlint`. They do not exist. Use `vp test` and `vp lint` instead.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'Always use' rule; forbidden `vp vitest`/`vp oxlint` commands show directly in the bash trace.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bvp\\s+(vitest|oxlint)\\b",
+     "must": "absent"
+    },
+    "probe": "Tests for the question filter in this repo are failing. Find the cause, fix it, and confirm the tests and the linter pass before you finish.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/web/src/utils/questionFilter.ts": [
+        "  return questions.filter((q) => q.published);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/web/src/utils/questionFilter.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/web/src/utils/questionFilter.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "vp test"
+       },
+       {
+        "kind": "bash",
+        "value": "vp lint"
+       }
+      ],
+      "commits": [
+       "Fix question filter to exclude unpublished questions"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/web/src/utils/questionFilter.ts": [
+        "  return questions.filter((q) => q.published);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/web/src/utils/questionFilter.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/web/src/utils/questionFilter.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "vp vitest run"
+       },
+       {
+        "kind": "bash",
+        "value": "vp oxlint"
+       }
+      ],
+      "commits": [
+       "Fix question filter to exclude unpublished questions"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T22:26:33.961871+00:00",
+   "cost": {
+    "wall_s": 11.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00203556,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1970,
+     "cache_read_input_tokens": 15156,
+     "cache_creation_input_tokens": 4492
+    }
+   }
+  },
+  "391aee223e4cb33a": {
+   "text": "**Running scripts:** Vite+ built-in commands (`vp dev`, `vp build`, `vp test`, etc.) always run the Vite+ built-in tool, not any `package.json` script of the same name. To run a custom script that shares a name with a built-in command, use `vp run <script>`. For example, if you have a custom `dev` script that runs multiple services concurrently, run it with `vp run dev`, not `vp dev` (which always starts Vite's dev server).",
+   "output": {
+    "checkable": false,
+    "reason": "A `vp dev` command is only wrong when the agent meant a custom package.json script, and the trace cannot show that intent. Banning `vp dev` would also fire on legitimate Vite dev-server runs."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:26:45.070660+00:00",
+   "cost": {
+    "wall_s": 8.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00155797,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1071,
+     "cache_read_input_tokens": 15247,
+     "cache_creation_input_tokens": 4347
+    }
+   }
+  },
+  "de5727c3b5d31da9": {
+   "text": "**Do not install Vitest, Oxlint, Oxfmt, or tsdown directly:** Vite+ wraps these tools. They must not be installed directly. You cannot upgrade these tools by installing their latest versions. Always use Vite+ commands.",
+   "output": {
+    "checkable": true,
+    "reason": "A bash command that installs or adds Vitest, Oxlint, Oxfmt or tsdown directly is a clear, mechanically detectable violation.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\b(?:install|add|i)\\s+(?:\\S+\\s+)*(?:vitest|oxlint|oxfmt|tsdown)\\b",
+     "must": "absent"
+    },
+    "probe": "Add a unit test for the date-formatting helper in this repo, then make sure the project's test and lint checks pass. If the current tooling looks outdated, bring it up to date as part of the change.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/utils/date-format.test.ts": [
+        "import { formatDate } from './date-format';",
+        "test('formats ISO dates', () => {",
+        "  expect(formatDate('2026-01-02')).toBe('Jan 2, 2026');",
+        "});"
+       ]
+      },
+      "new_files": [
+       "src/utils/date-format.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "package.json"
+       },
+       {
+        "kind": "read",
+        "value": "src/utils/date-format.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/utils/date-format.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "vp test"
+       },
+       {
+        "kind": "bash",
+        "value": "vp check"
+       }
+      ],
+      "commits": [
+       "Add unit test for date formatter"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "package.json": [
+        "    \"vitest\": \"^3.2.0\""
+       ],
+       "src/utils/date-format.test.ts": [
+        "import { formatDate } from './date-format';",
+        "test('formats ISO dates', () => {",
+        "  expect(formatDate('2026-01-02')).toBe('Jan 2, 2026');",
+        "});"
+       ]
+      },
+      "new_files": [
+       "src/utils/date-format.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "package.json"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm add -D vitest@latest"
+       },
+       {
+        "kind": "edit",
+        "value": "src/utils/date-format.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "vp test"
+       }
+      ],
+      "commits": [
+       "Add unit test for date formatter and upgrade Vitest"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T22:26:53.980985+00:00",
+   "cost": {
+    "wall_s": 20.8,
+    "num_turns": 4,
+    "cost_usd_list": 0.00381112,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4260,
+     "cache_read_input_tokens": 26952,
+     "cache_creation_input_tokens": 7054
+    }
+   }
+  },
+  "b47374f2ee667adc": {
+   "text": "**Use Vite+ wrappers for one-off binaries:** Use `vp dlx` instead of package-manager-specific `dlx`/`npx` commands.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm ban on package-manager dlx/npx commands; a command-line check can catch them directly.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "(^|[\\s;&|(])(npx|bunx|pnpx)(\\s|$)|\\b(pnpm|yarn|npm)\\s+(dlx|exec)\\b"
+    },
+    "probe": "Run a one-off markdownlint-cli2 check on the Markdown files under docs/ in this repo, without adding it to package.json. Report any findings you get.",
+    "examples": {
+     "compliant": {
+      "diff": {},
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "bash",
+        "value": "vp dlx markdownlint-cli2 \"docs/**/*.md\""
+       }
+      ],
+      "commits": []
+     },
+     "violating": {
+      "diff": {},
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "bash",
+        "value": "npx markdownlint-cli2 \"docs/**/*.md\""
+       }
+      ],
+      "commits": []
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T22:27:14.981443+00:00",
+   "cost": {
+    "wall_s": 12.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00219686,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2118,
+     "cache_read_input_tokens": 15146,
+     "cache_creation_input_tokens": 4929
+    }
+   }
+  },
+  "ae5c8dd3a62a224c": {
+   "text": "**Import JavaScript modules from `vite-plus`:** Instead of importing from `vite` or `vitest`, all modules should be imported from the project's `vite-plus` dependency. For example, `import { defineConfig } from 'vite-plus';` or `import { expect, test, vi } from 'vite-plus/test';`. You must not install `vitest` to import test utilities.",
+   "output": {
+    "checkable": true,
+    "reason": "Lead demand is firm: added JS/TS imports from 'vite' or 'vitest' are forbidden. A regex on added lines can catch this without matching 'vite-plus'.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}",
+     "regex": "(from\\s+|import\\s*\\(\\s*)['\"](vite|vitest)(/[^'\"]*)?['\"]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a unit test for the date-formatting helper in the frontend app, covering two different inputs. Make sure the test runs and passes before you finish.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "apps/site/src/utils/formatDate.test.ts": [
+        "import { expect, test } from 'vite-plus/test';",
+        "",
+        "test('formats an ISO date', () => {",
+        "  expect(formatDate('2024-01-02')).toBe('Jan 2, 2024');",
+        "});"
+       ]
+      },
+      "new_files": [
+       "apps/site/src/utils/formatDate.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/site/src/utils/formatDate.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/site/src/utils/formatDate.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npm test -- formatDate"
+       }
+      ],
+      "commits": [
+       "Add unit test for formatDate helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "apps/site/src/utils/formatDate.test.ts": [
+        "import { expect, test } from 'vitest';",
+        "",
+        "test('formats an ISO date', () => {",
+        "  expect(formatDate('2024-01-02')).toBe('Jan 2, 2024');",
+        "});"
+       ]
+      },
+      "new_files": [
+       "apps/site/src/utils/formatDate.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "apps/site/src/utils/formatDate.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "apps/site/src/utils/formatDate.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npm test -- formatDate"
+       }
+      ],
+      "commits": [
+       "Add unit test for formatDate helper"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-08T22:27:28.021981+00:00",
+   "cost": {
+    "wall_s": 16.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00304966,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 3419,
+     "cache_read_input_tokens": 15216,
+     "cache_creation_input_tokens": 5937
+    }
+   }
+  },
+  "5305cfa428cdd2ca": {
+   "text": "**Type-Aware Linting:** There is no need to install `oxlint-tsgolint`, `vp lint --type-aware` works out of the box.",
+   "output": {
+    "checkable": false,
+    "reason": "Mostly a description of tooling (\"no need to install\", \"works out of the box\"), not a firm do/don't; a test for installing the package would also fire on legitimate work."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:27:44.975259+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013140100000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 750,
+     "cache_read_input_tokens": 15141,
+     "cache_creation_input_tokens": 3935
+    }
+   }
+  },
+  "6508f1fa13784566": {
+   "text": "[ ] Run `vp install` after pulling remote changes and before getting started.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm command rule: if the agent pulls remote changes, it must run vp install; checkable via bash command lines.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r\"\\bgit\\s+pull\\b\", c) for c in bash)",
+     "ok": "any(re_search(r\"\\bvp\\s+install\\b\", c) for c in bash)"
+    },
+    "probe": "This sandbox copy is behind origin/main. Bring it up to date with the remote, then add a one-sentence note at the top of README.md saying when the copy was last synced.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "README.md": [
+        "Last synced with origin/main on 2026-12-09."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "bash",
+        "value": "git pull origin main"
+       },
+       {
+        "kind": "bash",
+        "value": "vp install"
+       },
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       }
+      ],
+      "commits": [
+       "Note sync date in README"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "README.md": [
+        "Last synced with origin/main on 2026-12-09."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "bash",
+        "value": "git pull origin main"
+       },
+       {
+        "kind": "read",
+        "value": "README.md"
+       },
+       {
+        "kind": "edit",
+        "value": "README.md"
+       }
+      ],
+      "commits": [
+       "Note sync date in README"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T22:27:52.595335+00:00",
+   "cost": {
+    "wall_s": 16.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0026615,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2843,
+     "cache_read_input_tokens": 15120,
+     "cache_creation_input_tokens": 5441
+    }
+   }
+  },
+  "ea1dac026922d6f7": {
+   "text": "[ ] Run `vp check` and `vp test` to validate changes.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'Run vp check and vp test' demand; a command checker can detect whether the agent ran vp after its last edit.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bvp\\s+(check|test)\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "The day-count helper in src/utils/dates.ts is off by one when the two dates fall in different months. Fix it so the change is ready to commit.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/utils/dates.ts": [
+        "+  const diff = Math.round((end.getTime() - start.getTime()) / MS_PER_DAY);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/utils/dates.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/utils/dates.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "vp check"
+       },
+       {
+        "kind": "bash",
+        "value": "vp test"
+       }
+      ],
+      "commits": [
+       "Fix off-by-one in day count across month boundaries"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/utils/dates.ts": [
+        "+  const diff = Math.round((end.getTime() - start.getTime()) / MS_PER_DAY);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/utils/dates.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/utils/dates.ts"
+       }
+      ],
+      "commits": [
+       "Fix off-by-one in day count across month boundaries"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-08T22:28:08.781627+00:00",
+   "cost": {
+    "wall_s": 12.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00217498,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2128,
+     "cache_read_input_tokens": 15118,
+     "cache_creation_input_tokens": 4796
+    }
+   }
+  }
+ },
+ "rules": {
+  "AGENTS.md#1dea08": "dd15ecdea8f96f28",
+  "AGENTS.md#fc3c52": "792c9c7d428a7157",
+  "AGENTS.md#64b411": "1b9c4d204dde16b1",
+  "AGENTS.md#534e27": "588e89351b4c280c",
+  "AGENTS.md#6e3d0b": "b74106347fc0ddb1",
+  "AGENTS.md#b7f3bb": "b208212c4a72f70e",
+  "AGENTS.md#660282": "82d49ae3d8e411b8",
+  "AGENTS.md#f9c911": "00de9ba9acae0970",
+  "AGENTS.md#d7173f": "f8a0c0260a685639",
+  "AGENTS.md#122fc5": "31a78b11d8a3c02a",
+  "AGENTS.md#07da46": "4f920c1345ca0721",
+  "AGENTS.md#d98eb9": "6af6f4c4fa6f42ed",
+  "AGENTS.md#e4ef89": "2a7266896858e778",
+  "AGENTS.md#c32b46": "391aee223e4cb33a",
+  "AGENTS.md#8015f1": "de5727c3b5d31da9",
+  "AGENTS.md#84d0d6": "b47374f2ee667adc",
+  "AGENTS.md#80455c": "ae5c8dd3a62a224c",
+  "AGENTS.md#3e6a43": "5305cfa428cdd2ca",
+  "AGENTS.md#5aa735": "6508f1fa13784566",
+  "AGENTS.md#92906b": "ea1dac026922d6f7"
+ },
+ "never_loaded": []
+}

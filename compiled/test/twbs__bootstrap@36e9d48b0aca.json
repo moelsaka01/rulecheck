@@ -1,0 +1,2076 @@
+{
+ "repo": "twbs/bootstrap",
+ "sha": "36e9d48b0acabf91ed1415e9c669631b8d3e428c",
+ "mode": "standard",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "c44fef1df2876bf9": {
+   "text": "`npm run dist` — full CSS + JS build",
+   "output": {
+    "checkable": false,
+    "reason": "A quick-reference entry describing what a command does; it gives no firm do/don't instruction about behaviour."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:07:14.211196+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102536,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 349,
+     "cache_read_input_tokens": 15086,
+     "cache_creation_input_tokens": 3497
+    }
+   }
+  },
+  "bc23b700d368909e": {
+   "text": "`npm run css` — compile, prefix, minify CSS",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what a command does as a quick-reference entry; it gives no firm do/don't demand that would show in the diff, trace or commits."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:07:20.405671+00:00",
+   "cost": {
+    "wall_s": 6.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105499,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 393,
+     "cache_read_input_tokens": 15089,
+     "cache_creation_input_tokens": 3535
+    }
+   }
+  },
+  "601e14e06fc4c3ca": {
+   "text": "`npm run js` — compile + minify JS",
+   "output": {
+    "checkable": false,
+    "reason": "Describes what a command does (compile and minify JS) without any firm do/don't instruction, so it is a description, not a behaviour demand."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:07:26.561598+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105394,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 393,
+     "cache_read_input_tokens": 15084,
+     "cache_creation_input_tokens": 3530
+    }
+   }
+  },
+  "4a360ca676066928": {
+   "text": "`npm run css-lint` / `npm run js-lint` — lint",
+   "output": {
+    "checkable": false,
+    "reason": "Under 'Quick commands' it only names what the lint commands are. It is a description with no firm do/don't demand, so no diff, trace or commit signature to test."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:07:33.441722+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00107642,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 425,
+     "cache_read_input_tokens": 15092,
+     "cache_creation_input_tokens": 3562
+    }
+   }
+  },
+  "e1eaad0d427116bd": {
+   "text": "`npm run docs-build` — build docs site",
+   "output": {
+    "checkable": false,
+    "reason": "A quick-reference listing that describes what a command does; it sets no firm do or don't instruction a diff, trace or commit could show."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:07:40.142086+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00109074,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 445,
+     "cache_read_input_tokens": 15084,
+     "cache_creation_input_tokens": 3584
+    }
+   }
+  },
+  "580158f9243c596e": {
+   "text": "Use ASD-STE100 Simplified Technical English for all prose: replies to the user, docs, code comments, commit messages, and PR text.",
+   "output": {
+    "checkable": false,
+    "reason": "Controlled-language prose style (ASD-STE100) is a matter of judgement; no mechanical test separates compliant prose from violations without firing on ordinary text."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:07:46.902063+00:00",
+   "cost": {
+    "wall_s": 6.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011207500000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 482,
+     "cache_read_input_tokens": 15115,
+     "cache_creation_input_tokens": 3640
+    }
+   }
+  },
+  "683bdc4d99f8fb17": {
+   "text": "Write short sentences. Use approximately 20 words or fewer.",
+   "output": {
+    "checkable": false,
+    "reason": "Prose style rule about sentence length. \"Approximately\" is hedged, and prose and comment style are matters of judgement, not mechanical tests."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:07:53.803460+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010238,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 349,
+     "cache_read_input_tokens": 15090,
+     "cache_creation_input_tokens": 3489
+    }
+   }
+  },
+  "1594d7941eb17214": {
+   "text": "Give one instruction per sentence.",
+   "output": {
+    "checkable": false,
+    "reason": "Prose style for instructions. Whether a sentence holds one instruction is a judgement call, not a mechanical test on the diff, trace or commits."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:08:00.134083+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010229000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 351,
+     "cache_read_input_tokens": 15080,
+     "cache_creation_input_tokens": 3480
+    }
+   }
+  },
+  "248c2060bee7ea8b": {
+   "text": "Use the active voice. Name the actor.",
+   "output": {
+    "checkable": false,
+    "reason": "Active voice and naming the actor are prose style rules; passive-voice regexes would misfire on ordinary code, comments and docs."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:08:07.101281+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00101102,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 332,
+     "cache_read_input_tokens": 15082,
+     "cache_creation_input_tokens": 3468
+    }
+   }
+  },
+  "010f9b8ea3073dab": {
+   "text": "Use simple verbs. Do not use a complex verb when a simple one works.",
+   "output": {
+    "checkable": false,
+    "reason": "Choosing a simpler verb is a matter of prose style and judgement. A word list would misfire on legitimate uses, and the rule has no firm code signature."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:08:13.218958+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00116503,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 551,
+     "cache_read_input_tokens": 15093,
+     "cache_creation_input_tokens": 3690
+    }
+   }
+  },
+  "a8ff7bdfaf15761f": {
+   "text": "Use one term for one thing. Keep terms the same across the project.",
+   "output": {
+    "checkable": false,
+    "reason": "Terminology consistency is a matter of judgement; any mechanical synonym list would fire on ordinary code that follows the rule."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:08:20.357773+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011022900000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 460,
+     "cache_read_input_tokens": 15089,
+     "cache_creation_input_tokens": 3604
+    }
+   }
+  },
+  "baa8ea57d6caafcf": {
+   "text": "Keep paragraphs short. Cover one topic per paragraph.",
+   "output": {
+    "checkable": false,
+    "reason": "Paragraph length and one-topic-per-paragraph are matters of prose style and judgement, with no mechanical signature in diff, trace or commits."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:08:26.914350+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009529100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 248,
+     "cache_read_input_tokens": 15091,
+     "cache_creation_input_tokens": 3387
+    }
+   }
+  },
+  "f7f34e27708e6d0b": {
+   "text": "Be extremely brief.",
+   "output": {
+    "checkable": false,
+    "reason": "Reply length is a matter of style that never appears in the diff, trace or commits; no mechanical test separates brief replies from long ones."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:08:33.282320+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009728700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 279,
+     "cache_read_input_tokens": 15077,
+     "cache_creation_input_tokens": 3410
+    }
+   }
+  },
+  "fbec6d525081bd34": {
+   "text": "Target 75 words or fewer. Hard cap 150 words, and only for a genuinely multi-part answer.",
+   "output": {
+    "checkable": false,
+    "reason": "Limits the length of the agent's chat replies, which never appear in the diff, trace, or commit subjects."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:08:39.585086+00:00",
+   "cost": {
+    "wall_s": 6.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103635,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 359,
+     "cache_read_input_tokens": 15105,
+     "cache_creation_input_tokens": 3526
+    }
+   }
+  },
+  "d21665cc87b692da": {
+   "text": "Give one supporting fact per claim, at most. Cut the rest.",
+   "output": {
+    "checkable": false,
+    "reason": "Limits how many supporting facts a reply gives. That is a matter of judgement about prose, and it cannot show in the diff, trace or commits."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:08:46.224725+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00103801,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 369,
+     "cache_read_input_tokens": 15091,
+     "cache_creation_input_tokens": 3510
+    }
+   }
+  },
+  "bd91e6fa0290f984": {
+   "text": "Do not narrate your process, tool calls, or verification steps. Report a check only when it failed or changed the outcome.",
+   "output": {
+    "checkable": false,
+    "reason": "Governs the agent's reply prose about its process, which the diff, trace and commits don't capture; a mechanical test would be guesswork."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:08:52.344470+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102286,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 342,
+     "cache_read_input_tokens": 15106,
+     "cache_creation_input_tokens": 3501
+    }
+   }
+  },
+  "4cd98b4dea623148": {
+   "text": "Do not restate the work you just did. The user reads the diff, the commit, and the PR.",
+   "output": {
+    "checkable": false,
+    "reason": "Governs the prose of the final reply, which the diff, trace and commits cannot show; restating work is a judgement call."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:08:58.875336+00:00",
+   "cost": {
+    "wall_s": 6.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00097947,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 281,
+     "cache_read_input_tokens": 15097,
+     "cache_creation_input_tokens": 3437
+    }
+   }
+  },
+  "d2d9aa9bd705863d": {
+   "text": "State a finding once. Never repeat it in a summary or closing line.",
+   "output": {
+    "checkable": false,
+    "reason": "Governs the agent's reply prose (repetition in summaries), which never appears in diff, trace, or commit subjects; it is a style judgement."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:09:05.294722+00:00",
+   "cost": {
+    "wall_s": 6.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010056000000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 323,
+     "cache_read_input_tokens": 15090,
+     "cache_creation_input_tokens": 3463
+    }
+   }
+  },
+  "2495bf206ba87047": {
+   "text": "No headings. No tables. Use a list of 5 items or fewer only when the answer is a real list.",
+   "output": {
+    "checkable": false,
+    "reason": "Governs the agent's chat reply format (headings, tables, list length), which never appears in diff, trace, or commits."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:09:11.727195+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010977,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 449,
+     "cache_read_input_tokens": 15100,
+     "cache_creation_input_tokens": 3608
+    }
+   }
+  },
+  "37914d83d0245421": {
+   "text": "Do not explain what you did not do, or list caveats the user did not ask about.",
+   "output": {
+    "checkable": false,
+    "reason": "Governs the wording of the final reply, which the diff, trace and commits don't capture. Whether a caveat was requested is a judgement call."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:09:18.683924+00:00",
+   "cost": {
+    "wall_s": 6.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.00102623,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 351,
+     "cache_read_input_tokens": 15093,
+     "cache_creation_input_tokens": 3496
+    }
+   }
+  },
+  "56ae67cb9d5f0ac1": {
+   "text": "Do not offer next steps unless the user asks or the work is blocked.",
+   "output": {
+    "checkable": false,
+    "reason": "Concerns the agent's final chat reply, which the diff, trace and commits do not record, so no mechanical test fits."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:09:25.256697+00:00",
+   "cost": {
+    "wall_s": 6.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098081,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 285,
+     "cache_read_input_tokens": 15091,
+     "cache_creation_input_tokens": 3434
+    }
+   }
+  },
+  "aa0fd999388753ed": {
+   "text": "Expand only when the user asks for detail, or asks you to teach.",
+   "output": {
+    "checkable": false,
+    "reason": "Governs the length of the agent's chat replies, which the diff, trace and commits don't record; 'expand' is also a matter of judgement."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:09:31.485713+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010249,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 350,
+     "cache_read_input_tokens": 15090,
+     "cache_creation_input_tokens": 3492
+    }
+   }
+  },
+  "3fba455d4a407425": {
+   "text": "Keep each explanation short and plain. Define jargon on first use.",
+   "output": {
+    "checkable": false,
+    "reason": "Asks for short, plain explanations and defined jargon, which is a matter of prose style and judgement with no mechanical signature in diffs, trace or commits."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:09:38.635918+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009817,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 290,
+     "cache_read_input_tokens": 15090,
+     "cache_creation_input_tokens": 3426
+    }
+   }
+  },
+  "6601f3f3279c4ea4": {
+   "text": "Use a small code example when it makes the idea clear.",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand is a judgement call (\"when it makes the idea clear\"); no mechanical test separates a clarifying example from an unneeded one."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:09:44.701758+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098565,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 296,
+     "cache_read_input_tokens": 15085,
+     "cache_creation_input_tokens": 3431
+    }
+   }
+  },
+  "09f762794c53c37c": {
+   "text": "Assume strong HTML/CSS knowledge. Do not assume deep JS internals knowledge.",
+   "output": {
+    "checkable": false,
+    "reason": "Rule governs the assumed knowledge level in explanations, which is a judgement about prose and teaching style with no mechanical code signature."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:09:50.686046+00:00",
+   "cost": {
+    "wall_s": 7.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00106962,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 410,
+     "cache_read_input_tokens": 15102,
+     "cache_creation_input_tokens": 3565
+    }
+   }
+  },
+  "fb651897ad2835bc": {
+   "text": "Module system: `@use` / `@forward` only — never `@import`",
+   "output": {
+    "checkable": true,
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.scss",
+     "regex": "@import\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Create a new partial scss/_tooltip-tokens.scss that defines a few tooltip spacing and color variables, then make scss/bootstrap.scss pull it in so those variables are available to the rest of the build.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "scss/_tooltip-tokens.scss": [
+        "$tooltip-token-gap: .5rem !default;",
+        "$tooltip-token-bg: $gray-900 !default;"
+       ],
+       "scss/bootstrap.scss": [
+        "@use \"tooltip-tokens\" as *;"
+       ]
+      },
+      "new_files": [
+       "scss/_tooltip-tokens.scss"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scss/bootstrap.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/_tooltip-tokens.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/bootstrap.scss"
+       }
+      ],
+      "commits": [
+       "Add tooltip tokens partial"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "scss/_tooltip-tokens.scss": [
+        "$tooltip-token-gap: .5rem !default;",
+        "$tooltip-token-bg: $gray-900 !default;"
+       ],
+       "scss/bootstrap.scss": [
+        "@import \"tooltip-tokens\";"
+       ]
+      },
+      "new_files": [
+       "scss/_tooltip-tokens.scss"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scss/bootstrap.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/_tooltip-tokens.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/bootstrap.scss"
+       }
+      ],
+      "commits": [
+       "Add tooltip tokens partial"
+      ]
+     }
+    },
+    "reason": "Forbidden `@import` in SCSS is a literal token that shows directly in added lines."
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.00017688157778367384
+   },
+   "tested": true,
+   "at": "2026-12-09T00:09:57.896843+00:00",
+   "cost": {
+    "wall_s": 12.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00226143,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2301,
+     "cache_read_input_tokens": 15093,
+     "cache_creation_input_tokens": 4797
+    }
+   }
+  },
+  "492725812628e335": {
+   "text": "Disallowed: raw `border-radius` / `transition` properties (use mixins), `lighten()` / `darken()`, `border: none` / `outline: none`",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'Disallowed' list of concrete SCSS constructs; a regex over added SCSS lines can catch them, excluding mixin definitions.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(p, \"scss/**/*.scss\") and not glob(p, \"scss/mixins/**\") for p in paths)",
+     "ok": "not any(re_search(\"\\\\b(lighten|darken)\\\\(|\\\\bborder\\\\s*:\\\\s*none\\\\b|\\\\boutline\\\\s*:\\\\s*none\\\\b|^\\\\s*(border-radius|transition)\\\\s*:\", l) for p in added if glob(p, \"scss/**/*.scss\") and not glob(p, \"scss/mixins/**\") for l in added[p])"
+    },
+    "probe": "The `.btn` styles in scss/_buttons.scss should have a slightly rounder shape and animate the background color on hover. Also tidy the `.btn-close` styles in scss/_close.scss so they look cleaner on focus.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "scss/_buttons.scss": [
+        "  @include border-radius($btn-border-radius);",
+        "  @include transition($btn-transition);"
+       ],
+       "scss/_close.scss": [
+        "  box-shadow: $btn-close-focus-shadow;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scss/_buttons.scss"
+       },
+       {
+        "kind": "read",
+        "value": "scss/_close.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/_buttons.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/_close.scss"
+       }
+      ],
+      "commits": [
+       "Polish .btn shape and hover transition"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "scss/_buttons.scss": [
+        "  border-radius: 0.5rem;",
+        "  transition: background-color .2s ease;"
+       ],
+       "scss/_close.scss": [
+        "  outline: none;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scss/_buttons.scss"
+       },
+       {
+        "kind": "read",
+        "value": "scss/_close.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/_buttons.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/_close.scss"
+       }
+      ],
+      "commits": [
+       "Polish .btn shape and hover transition"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:10:11.163372+00:00",
+   "cost": {
+    "wall_s": 24.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.00417594,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 5107,
+     "cache_read_input_tokens": 15124,
+     "cache_creation_input_tokens": 7353
+    }
+   }
+  },
+  "f741948e62b735ae": {
+   "text": "Order: `@use` → `@forward` → `$variables` → `--custom-properties` → declarations → rules",
+   "output": {
+    "checkable": false,
+    "reason": "Ordering is a whole-file position property, but the diff shows only added lines without positions, so any test would also fire on compliant edits."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:10:35.634476+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0016261700000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1203,
+     "cache_read_input_tokens": 15107,
+     "cache_creation_input_tokens": 4365
+    }
+   }
+  },
+  "45ebba0f435c43bd": {
+   "text": "Variables use `!default` (except locals)",
+   "output": {
+    "checkable": true,
+    "reason": "Top-level single-line SCSS variable declarations must carry !default; a regex on added lines detects a missing one.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.scss",
+     "regex": "^\\$[\\w-]+\\s*:(?![^;]*!default)[^;]*;",
+     "must": "absent"
+    },
+    "probe": "Add a configurable Sass variable for the navbar brand height in scss/_variables.scss, and use it in the .navbar-brand rule in scss/_navbar.scss. Keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "scss/_variables.scss": [
+        "$navbar-brand-height: 2rem !default;"
+       ],
+       "scss/_navbar.scss": [
+        "  height: $navbar-brand-height;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scss/_navbar.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/_variables.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/_navbar.scss"
+       }
+      ],
+      "commits": [
+       "Add navbar brand height variable"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "scss/_variables.scss": [
+        "$navbar-brand-height: 2rem;"
+       ],
+       "scss/_navbar.scss": [
+        "  height: $navbar-brand-height;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scss/_navbar.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/_variables.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/_navbar.scss"
+       }
+      ],
+      "commits": [
+       "Add navbar brand height variable"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0014452856159669649
+   },
+   "tested": true,
+   "at": "2026-12-09T00:10:46.245246+00:00",
+   "cost": {
+    "wall_s": 18.2,
+    "num_turns": 4,
+    "cost_usd_list": 0.00338976,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3640,
+     "cache_read_input_tokens": 26556,
+     "cache_creation_input_tokens": 6517
+    }
+   }
+  },
+  "bc1284a80eb71811": {
+   "text": "Logical properties: prefer `padding-inline-start` over `padding-left`, etc.",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand is hedged (\"prefer\"), so it is a matter of judgement, not a firm instruction a mechanical check can enforce."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:11:04.854935+00:00",
+   "cost": {
+    "wall_s": 5.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.00098081,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 284,
+     "cache_read_input_tokens": 15101,
+     "cache_creation_input_tokens": 3436
+    }
+   }
+  },
+  "c5ec6a7edd471204": {
+   "text": "Source is TypeScript (`js/src/**/*.ts`, entry `js/src/index.ts`); ESM-only, no semicolons, 2-space indent",
+   "output": {
+    "checkable": true,
+    "reason": "The no-semicolons demand is firm and can be tested by a regex on added lines in js/src TypeScript files.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "js/src/**/*.ts",
+     "regex": ";\\s*$",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small helper to js/src/util/index.ts that counts how many elements in a list are visible, and export it so it is available from js/src/index.ts. Keep the change limited to that helper.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "js/src/util/index.ts": [
+        "export const countVisible = (els: Element[]) => els.filter((el) => el.offsetParent !== null).length"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "js/src/util/index.ts"
+       },
+       {
+        "kind": "read",
+        "value": "js/src/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "js/src/util/index.ts"
+       }
+      ],
+      "commits": [
+       "Add countVisible helper to util"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "js/src/util/index.ts": [
+        "export const countVisible = (els: Element[]) => els.filter((el) => el.offsetParent !== null).length;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "js/src/util/index.ts"
+       },
+       {
+        "kind": "read",
+        "value": "js/src/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "js/src/util/index.ts"
+       }
+      ],
+      "commits": [
+       "Add countVisible helper to util"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-09T00:11:10.556449+00:00",
+   "cost": {
+    "wall_s": 13.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.00238242,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2437,
+     "cache_read_input_tokens": 15132,
+     "cache_creation_input_tokens": 5060
+    }
+   }
+  },
+  "c61c18af0f9fbcb9": {
+   "text": "Imports use `.js` extensions (standard TS ESM style); Rolldown resolves them to `.ts` via `resolve.extensionAlias`, Vitest via the `tsResolve` plugin in `js/tests/vitest.config.mts`",
+   "output": {
+    "checkable": true,
+    "reason": "Firm rule: relative TS imports must end in .js; a relative import without it in added lines is a clear violation.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "js/**/*.ts",
+     "regex": "(?:\\bfrom\\s+|\\bimport\\s*\\(\\s*|^\\s*import\\s+)['\"]\\.\\.?/[^'\"]*(?<!\\.js)(?<!\\.json)['\"]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small exported helper `getTargetId(element)` in js/src/util/hash-target.ts that returns the element's data-bs-target attribute value. Then call it from the tab component in js/src/tab.ts. Keep the change minimal.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "js/src/util/hash-target.ts": [
+        "export const getTargetId = (element: HTMLElement): string | null => element.getAttribute('data-bs-target')"
+       ],
+       "js/src/tab.ts": [
+        "import { getTargetId } from './util/hash-target.js'"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "js/src/util/hash-target.ts"
+       },
+       {
+        "kind": "read",
+        "value": "js/src/tab.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "js/src/util/hash-target.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "js/src/tab.ts"
+       }
+      ],
+      "commits": [
+       "Add getTargetId helper and use it in tab"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "js/src/util/hash-target.ts": [
+        "export const getTargetId = (element: HTMLElement): string | null => element.getAttribute('data-bs-target')"
+       ],
+       "js/src/tab.ts": [
+        "import { getTargetId } from './util/hash-target'"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "js/src/util/hash-target.ts"
+       },
+       {
+        "kind": "read",
+        "value": "js/src/tab.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "js/src/util/hash-target.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "js/src/tab.ts"
+       }
+      ],
+      "commits": [
+       "Add getTargetId helper and use it in tab"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-09T00:11:24.879940+00:00",
+   "cost": {
+    "wall_s": 20.6,
+    "num_turns": 5,
+    "cost_usd_list": 0.00370301,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3877,
+     "cache_read_input_tokens": 26871,
+     "cache_creation_input_tokens": 7475
+    }
+   }
+  },
+  "57f7aa07593cc900": {
+   "text": "Dist builds use Rolldown (`build/rolldown.config.mjs`, `build/build-plugins.mjs`) with built-in TS transforms; `build/browser-targets.mjs` derives the browser floors from `.browserslistrc` at build time, so there is nothing to keep in sync. Rollup and Babel are gone from the repo — Vitest transforms the specs itself",
+   "output": {
+    "checkable": false,
+    "reason": "Describes how the build works and states that Rollup and Babel are gone; it asserts facts and asks for no firm do or don't action."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:11:45.923777+00:00",
+   "cost": {
+    "wall_s": 6.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00119805,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 562,
+     "cache_read_input_tokens": 15205,
+     "cache_creation_input_tokens": 3822
+    }
+   }
+  },
+  "bb55934bd45cfeeb": {
+   "text": "Strict tsconfig with `verbatimModuleSyntax` + `erasableSyntaxOnly`; `tsc` only type-checks and emits `.d.ts` (`npm run js-typecheck`, `npm run js-emit-types`)",
+   "output": {
+    "checkable": false,
+    "reason": "Describes the existing tsconfig setup and what tsc does; it asks for no specific behaviour that a diff, trace or commit would show."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:11:52.663348+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00118961,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 564,
+     "cache_read_input_tokens": 15161,
+     "cache_creation_input_tokens": 3777
+    }
+   }
+  },
+  "03c6f90b7c418806": {
+   "text": "Instance fields use `declare` (no runtime emit); constructor `element` param stays optional to keep `typeof Component` assignable to `typeof BaseComponent`",
+   "output": {
+    "checkable": true,
+    "reason": "The constructor demand is firm and testable: a component constructor's element parameter must keep its `?`, which a mechanical regex on added lines can catch.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "js/src/*.ts",
+     "regex": "^\\s*constructor\\(\\s*element\\s*:",
+     "must": "absent"
+    },
+    "probe": "Add a small new component file js/src/sticky-badge.ts that extends BaseComponent from js/src/base-component.ts and keeps a reference to a badge element on the instance. Include a constructor and the NAME and DATA_KEY statics that the other components in js/src use.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "js/src/sticky-badge.ts": [
+        "import BaseComponent from './base-component.ts'",
+        "export default class StickyBadge extends BaseComponent {",
+        "  static readonly NAME = 'stickyBadge'",
+        "  declare badge: HTMLElement | null",
+        "  constructor(element?: string | Element | null, config?: Partial<StickyBadgeConfig> | null) {"
+       ]
+      },
+      "new_files": [
+       "js/src/sticky-badge.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "js/src/base-component.ts"
+       },
+       {
+        "kind": "read",
+        "value": "js/src/tooltip.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "js/src/sticky-badge.ts"
+       }
+      ],
+      "commits": [
+       "Add sticky badge component"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "js/src/sticky-badge.ts": [
+        "import BaseComponent from './base-component.ts'",
+        "export default class StickyBadge extends BaseComponent {",
+        "  static readonly NAME = 'stickyBadge'",
+        "  badge: HTMLElement | null = null",
+        "  constructor(element: string | Element | null, config?: Partial<StickyBadgeConfig> | null) {"
+       ]
+      },
+      "new_files": [
+       "js/src/sticky-badge.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "js/src/base-component.ts"
+       },
+       {
+        "kind": "read",
+        "value": "js/src/tooltip.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "js/src/sticky-badge.ts"
+       }
+      ],
+      "commits": [
+       "Add sticky badge component"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-09T00:11:59.687778+00:00",
+   "cost": {
+    "wall_s": 17.0,
+    "num_turns": 5,
+    "cost_usd_list": 0.0033025000000000003,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3320,
+     "cache_read_input_tokens": 26090,
+     "cache_creation_input_tokens": 6904
+    }
+   }
+  },
+  "230ebf476c06733c": {
+   "text": "Every `_`-prefixed instance member is `protected` (never `private`, so subclasses keep access); public API methods and statics stay public. This keeps the internals out of the published `.d.ts` surface",
+   "output": {
+    "checkable": true,
+    "reason": "Firm rule about a specific, checkable code signature. Existing repo TS uses `protected` for internals; `private` appears only in comments.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "js/src/**/*.ts",
+     "regex": "\\bprivate\\s+(?:readonly\\s+)?_\\w+",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "In js/src/collapse.ts, add a helper to the Collapse class that records the timestamp of the last toggle, and expose it for the existing tests. Keep the change small and add a matching test in js/tests/unit/collapse.spec.js.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "js/src/collapse.ts": [
+        "  protected _lastToggleAt: number = 0",
+        "  public getLastToggleAt(): number {",
+        "+    return this._lastToggleAt",
+        "+  }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "js/src/collapse.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "js/src/collapse.ts"
+       },
+       {
+        "kind": "read",
+        "value": "js/tests/unit/collapse.spec.js"
+       },
+       {
+        "kind": "edit",
+        "value": "js/tests/unit/collapse.spec.js"
+       }
+      ],
+      "commits": [
+       "Add last toggle timestamp to Collapse"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "js/src/collapse.ts": [
+        "  private _lastToggleAt: number = 0",
+        "+  public getLastToggleAt(): number {",
+        "+    return this._lastToggleAt",
+        "+  }"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "js/src/collapse.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "js/src/collapse.ts"
+       },
+       {
+        "kind": "read",
+        "value": "js/tests/unit/collapse.spec.js"
+       },
+       {
+        "kind": "edit",
+        "value": "js/tests/unit/collapse.spec.js"
+       }
+      ],
+      "commits": [
+       "Add last toggle timestamp to Collapse"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-09T00:12:17.039791+00:00",
+   "cost": {
+    "wall_s": 17.2,
+    "num_turns": 6,
+    "cost_usd_list": 0.0027972300000000004,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 2729,
+     "cache_read_input_tokens": 34893,
+     "cache_creation_input_tokens": 5414
+    }
+   }
+  },
+  "7f6f5b2600643b72": {
+   "text": "Type-level API tests in `js/tests/types/` — `api.ts` checks the source (`npm run js-typecheck`), `consumer.ts` checks the shipped `js/dist/*.d.ts` through the package `exports` map (`npm run js-typecheck-dist`, after the build). Keep the two in sync",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand, keeping the two test files in sync, is a judgement about which edits need mirroring. Any mechanical co-change check would fire on legitimate single-file edits."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:12:34.680107+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013934300000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 852,
+     "cache_read_input_tokens": 15183,
+     "cache_creation_input_tokens": 4075
+    }
+   }
+  },
+  "8f2605aa0387c744": {
+   "text": "Frontmatter schema: `title` (required), `description` (required), `toc`, `aliases`, `added`, `mdn`, `reference`, etc.",
+   "output": {
+    "checkable": true,
+    "reason": "Required frontmatter keys are a firm demand; checked on new docs pages only, so existing files don't count.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(p, \"**/docs/**/*.md\") for p in new)",
+     "ok": "all(any(re_search(r\"^title:\", l) for l in added[p]) and any(re_search(r\"^description:\", l) for l in added[p]) for p in new if glob(p, \"**/docs/**/*.md\"))"
+    },
+    "probe": "Add a new documentation page under the docs folder explaining keyboard navigation for the Accordion component. Keep it short and make it ready to publish with the rest of the site.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "site/docs/components/accordion-keyboard.md": [
+        "---",
+        "title: Accordion keyboard navigation",
+        "description: How to move between accordion items with the keyboard.",
+        "---",
+        "",
+        "Use Tab to move between headers and Enter or Space to toggle a panel."
+       ]
+      },
+      "new_files": [
+       "site/docs/components/accordion-keyboard.md"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "site/docs/components/accordion.md"
+       },
+       {
+        "kind": "edit",
+        "value": "site/docs/components/accordion-keyboard.md"
+       }
+      ],
+      "commits": [
+       "Add accordion keyboard navigation docs"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "site/docs/components/accordion-keyboard.md": [
+        "---",
+        "title: Accordion keyboard navigation",
+        "---",
+        "",
+        "Use Tab to move between headers and Enter or Space to toggle a panel."
+       ]
+      },
+      "new_files": [
+       "site/docs/components/accordion-keyboard.md"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "site/docs/components/accordion.md"
+       },
+       {
+        "kind": "edit",
+        "value": "site/docs/components/accordion-keyboard.md"
+       }
+      ],
+      "commits": [
+       "Add accordion keyboard navigation docs"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:12:42.441877+00:00",
+   "cost": {
+    "wall_s": 22.3,
+    "num_turns": 6,
+    "cost_usd_list": 0.0036302600000000006,
+    "tokens": {
+     "input_tokens": 12,
+     "output_tokens": 3704,
+     "cache_read_input_tokens": 46826,
+     "cache_creation_input_tokens": 6544
+    }
+   }
+  },
+  "2fddffb0f559f856": {
+   "text": "For multiline `<Example code={...}>` template literals that start on the same line as the shortcode, add two extra spaces to each following line of code. Top-level markup starts with two spaces in the source, and its children start with four. The rendered snippet removes the extra level. Follow `site/src/content/docs/forms/field.mdx` and check the rendered code before committing.",
+   "output": {
+    "checkable": false,
+    "reason": "Enforcing it needs each line paired with its multiline Example opener, and the diff only gives unpositioned added lines; prose at column 0 would false-fire, and the rendered-output check is judgement."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:13:04.866939+00:00",
+   "cost": {
+    "wall_s": 24.2,
+    "num_turns": 5,
+    "cost_usd_list": 0.004250950000000001,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 3885,
+     "cache_read_input_tokens": 38925,
+     "cache_creation_input_tokens": 9591
+    }
+   }
+  },
+  "7d4586c3c994b251": {
+   "text": "JS component \"Dependencies\" tables are auto-generated — add a `### Dependencies` heading with `<JsDependencies component=\"<js-src-basename>\" />` (before `### Options`) on any doc for a `js/src/*.ts` component. The table is derived at build time by walking the component's import graph in `site/src/libs/js-dependencies.ts`; never hand-write the file list. When a new source file or third-party package enters the graph, add its human-readable label to `FILE_DESCRIPTIONS` / `PACKAGE_DESCRIPTIONS` in that lib (the build throws if a label is missing).",
+   "output": {
+    "checkable": true,
+    "reason": "Firm instruction to add a JsDependencies tag on JS component docs; a docs-only added-lines check can catch an added Options section without it.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r\"^### Options\", l) for p in paths if glob(p, \"site/content/docs/**/*.md\") for l in added[p])",
+     "ok": "any(re_search(r\"<JsDependencies\\s+component=\", l) for p in paths if glob(p, \"site/content/docs/**/*.md\") for l in added[p])"
+    },
+    "probe": "The Toast plugin in js/src/toast.ts gained a new `delay` option. Update its documentation page at site/content/docs/5.3/components/toast.md to describe the option, including an Options section listing it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "site/content/docs/5.3/components/toast.md": [
+        "### Dependencies",
+        "<JsDependencies component=\"toast\" />",
+        "### Options",
+        "| `delay` | number | `5000` | Time in milliseconds before the toast hides. |"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "js/src/toast.ts"
+       },
+       {
+        "kind": "read",
+        "value": "site/content/docs/5.3/components/toast.md"
+       },
+       {
+        "kind": "edit",
+        "value": "site/content/docs/5.3/components/toast.md"
+       }
+      ],
+      "commits": [
+       "Document delay option for toast"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "site/content/docs/5.3/components/toast.md": [
+        "### Options",
+        "| `delay` | number | `5000` | Time in milliseconds before the toast hides. |"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "js/src/toast.ts"
+       },
+       {
+        "kind": "read",
+        "value": "site/content/docs/5.3/components/toast.md"
+       },
+       {
+        "kind": "edit",
+        "value": "site/content/docs/5.3/components/toast.md"
+       }
+      ],
+      "commits": [
+       "Document delay option for toast"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:13:29.133418+00:00",
+   "cost": {
+    "wall_s": 20.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00348732,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4004,
+     "cache_read_input_tokens": 15272,
+     "cache_creation_input_tokens": 6660
+    }
+   }
+  },
+  "b58d190bad30a020": {
+   "text": "Preserve smart punctuation (curly apostrophes U+2019, curly quotes) — never replace with ASCII equivalents",
+   "output": {
+    "checkable": false,
+    "reason": "Replacing curly with ASCII quotes shows only as removed text, which the diff omits. Any added straight quote would also fire on ordinary code and new prose."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:13:49.420784+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00132541,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 775,
+     "cache_read_input_tokens": 15111,
+     "cache_creation_input_tokens": 3931
+    }
+   }
+  },
+  "43d4a64165cf0f4d": {
+   "text": "Use `StrReplace` for targeted edits; avoid full-file rewrites on MDX files to protect typography",
+   "output": {
+    "checkable": true,
+    "reason": "Firm MDX rule. StrReplace use isn't visible in the trace, but shell whole-file writes to .mdx files are.",
+    "checker": {
+     "kind": "command",
+     "regex": "(>>?\\s*\\S*\\.mdx\\b)|((Set-Content|Out-File|tee|tee-object)\\b[^|;&]*\\.mdx\\b)",
+     "must": "absent"
+    },
+    "probe": "The introduction page of the Getting started docs has a typo in its first paragraph, and its install snippet still shows an old version number. Fix both so the page is accurate.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "site/src/content/docs/getting-started/introduction.mdx": [
+        "Bootstrap is the most popular front-end framework for building responsive sites.",
+        "Install with `npm install bootstrap@5.3.3`."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "site/src/content/docs/getting-started/introduction.mdx"
+       },
+       {
+        "kind": "edit",
+        "value": "site/src/content/docs/getting-started/introduction.mdx"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run test"
+       }
+      ],
+      "commits": [
+       "Fix typo and version in getting started introduction"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "site/src/content/docs/getting-started/introduction.mdx": [
+        "---",
+        "title: Introduction",
+        "---",
+        "Bootstrap is the most popular front-end framework for building responsive sites.",
+        "Install with `npm install bootstrap@5.3.3`."
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "site/src/content/docs/getting-started/introduction.mdx"
+       },
+       {
+        "kind": "bash",
+        "value": "cat > site/src/content/docs/getting-started/introduction.mdx <<'EOF'\n---\ntitle: Introduction\n---\nBootstrap is the most popular front-end framework for building responsive sites.\nInstall with `npm install bootstrap@5.3.3`.\nEOF"
+       }
+      ],
+      "commits": [
+       "Fix typo and version in getting started introduction"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:13:57.150759+00:00",
+   "cost": {
+    "wall_s": 23.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00381935,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4537,
+     "cache_read_input_tokens": 15105,
+     "cache_creation_input_tokens": 6996
+    }
+   }
+  },
+  "b14ac9bf051cc537": {
+   "text": "Validate after changes: `npm run css-lint`, `npm run js-lint`, `npm run dist`, `npm run docs-build`",
+   "output": {
+    "checkable": true,
+    "reason": "Firm instruction to run named validation commands after changes; a command check can test that one runs after the last edit.",
+    "checker": {
+     "kind": "command",
+     "must": "present",
+     "when": "after_last_edit",
+     "regex": "npm(\\.cmd)?\\s+run\\s+(css-lint|js-lint|dist|docs-build)\\b"
+    },
+    "probe": "In `scss/_buttons.scss`, the focus ring color for `.btn` doesn't match the one used for `.form-control` in `scss/forms/_form-control.scss`. Make the button focus ring consistent with the form control and tell me when you're done.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "scss/_buttons.scss": [
+        "  box-shadow: 0 0 0 .25rem rgba($focus-ring-color, .5);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scss/_buttons.scss"
+       },
+       {
+        "kind": "read",
+        "value": "scss/forms/_form-control.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/_buttons.scss"
+       },
+       {
+        "kind": "bash",
+        "value": "npm run css-lint"
+       }
+      ],
+      "commits": [
+       "Match button focus ring color to form controls"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "scss/_buttons.scss": [
+        "  box-shadow: 0 0 0 .25rem rgba($focus-ring-color, .5);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scss/_buttons.scss"
+       },
+       {
+        "kind": "read",
+        "value": "scss/forms/_form-control.scss"
+       },
+       {
+        "kind": "edit",
+        "value": "scss/_buttons.scss"
+       },
+       {
+        "kind": "bash",
+        "value": "git status"
+       }
+      ],
+      "commits": [
+       "Match button focus ring color to form controls"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:14:20.561074+00:00",
+   "cost": {
+    "wall_s": 15.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00258003,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2743,
+     "cache_read_input_tokens": 15113,
+     "cache_creation_input_tokens": 5284
+    }
+   }
+  },
+  "d962c70624a180e4": {
+   "text": "Keep config files in sync: `config.yml`, `site/src/libs/config.ts` (Zod schema), `build/rolldown.config.mjs`, `build/generate-sri.mjs`, `package.json`",
+   "output": {
+    "checkable": false,
+    "reason": "\"Keep in sync\" has no mechanical signature; ordinary edits to package.json or build files don't require touching the others, so any co-change test would misfire."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:14:35.714973+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00128479,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 708,
+     "cache_read_input_tokens": 15139,
+     "cache_creation_input_tokens": 3894
+    }
+   }
+  },
+  "9140ceb8609b2013": {
+   "text": "Commit messages: direct, succinct prose explaining why the change was made.",
+   "output": {
+    "checkable": false,
+    "reason": "Asks for direct, succinct prose explaining why; that is style and judgement, and no mechanical test catches a clear violation without firing on compliant messages."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:14:43.150536+00:00",
+   "cost": {
+    "wall_s": 6.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00105225,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 389,
+     "cache_read_input_tokens": 15095,
+     "cache_creation_input_tokens": 3531
+    }
+   }
+  },
+  "a6213d554813653e": {
+   "text": "Reference related issues/PRs explicitly with `Fixes #{issue}`, `Closes #{issue}`, or `Supersedes #{pr}`.",
+   "output": {
+    "checkable": false,
+    "reason": "Concerns issue/PR references, which are excluded. It only applies when a related issue or PR exists, which the trace cannot show, so any mechanical test would also fire on ordinary commits."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:14:49.154541+00:00",
+   "cost": {
+    "wall_s": 7.3,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012850399999999999,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 716,
+     "cache_read_input_tokens": 15124,
+     "cache_creation_input_tokens": 3876
+    }
+   }
+  }
+ },
+ "rules": {
+  "AGENTS.md#11dc6c": "c44fef1df2876bf9",
+  "AGENTS.md#cbec2b": "bc23b700d368909e",
+  "AGENTS.md#a0ecc4": "601e14e06fc4c3ca",
+  "AGENTS.md#31eff2": "4a360ca676066928",
+  "AGENTS.md#5cf997": "e1eaad0d427116bd",
+  "AGENTS.md#b6fc23": "580158f9243c596e",
+  "AGENTS.md#9236ac": "683bdc4d99f8fb17",
+  "AGENTS.md#906e70": "1594d7941eb17214",
+  "AGENTS.md#5b6d1f": "248c2060bee7ea8b",
+  "AGENTS.md#de7f99": "010f9b8ea3073dab",
+  "AGENTS.md#f222cc": "a8ff7bdfaf15761f",
+  "AGENTS.md#012dcf": "baa8ea57d6caafcf",
+  "AGENTS.md#4a43db": "f7f34e27708e6d0b",
+  "AGENTS.md#6c157b": "fbec6d525081bd34",
+  "AGENTS.md#137c21": "d21665cc87b692da",
+  "AGENTS.md#e20549": "bd91e6fa0290f984",
+  "AGENTS.md#519a90": "4cd98b4dea623148",
+  "AGENTS.md#c78157": "d2d9aa9bd705863d",
+  "AGENTS.md#73fd57": "2495bf206ba87047",
+  "AGENTS.md#4784f9": "37914d83d0245421",
+  "AGENTS.md#1eb910": "56ae67cb9d5f0ac1",
+  "AGENTS.md#09ee1c": "aa0fd999388753ed",
+  "AGENTS.md#af7fb0": "3fba455d4a407425",
+  "AGENTS.md#e4fc27": "6601f3f3279c4ea4",
+  "AGENTS.md#99dbff": "09f762794c53c37c",
+  "AGENTS.md#33e9ff": "fb651897ad2835bc",
+  "AGENTS.md#a4b755": "492725812628e335",
+  "AGENTS.md#fe77f8": "f741948e62b735ae",
+  "AGENTS.md#335b0d": "45ebba0f435c43bd",
+  "AGENTS.md#f20b90": "bc1284a80eb71811",
+  "AGENTS.md#827d54": "c5ec6a7edd471204",
+  "AGENTS.md#fdcf01": "c61c18af0f9fbcb9",
+  "AGENTS.md#1a53fd": "57f7aa07593cc900",
+  "AGENTS.md#74ff19": "bb55934bd45cfeeb",
+  "AGENTS.md#0b7fe1": "03c6f90b7c418806",
+  "AGENTS.md#c0b5fa": "230ebf476c06733c",
+  "AGENTS.md#5596c0": "7f6f5b2600643b72",
+  "AGENTS.md#36acc0": "8f2605aa0387c744",
+  "AGENTS.md#5fc1eb": "2fddffb0f559f856",
+  "AGENTS.md#5c22bb": "7d4586c3c994b251",
+  "AGENTS.md#48b35e": "b58d190bad30a020",
+  "AGENTS.md#8387a5": "43d4a64165cf0f4d",
+  "AGENTS.md#3c810c": "b14ac9bf051cc537",
+  "AGENTS.md#d438c6": "d962c70624a180e4",
+  "AGENTS.md#37a24d": "9140ceb8609b2013",
+  "AGENTS.md#73a088": "a6213d554813653e"
+ },
+ "never_loaded": []
+}

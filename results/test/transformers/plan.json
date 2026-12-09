@@ -1,0 +1,342 @@
+{
+ "repo": "huggingface/transformers",
+ "sha": "fbdb715c41eba47b8e507e3688f55a375be27b0e",
+ "matcher": "compiled",
+ "compile_mode": "standard",
+ "compiled_file": "huggingface__transformers@fbdb715c41eb.json",
+ "compiled_sha256": "75c4ff7d5d6d049fda9be20ed8490964417656a8a194e9c1f42d5f9c1b21ebb3",
+ "compiler_model": "haiku",
+ "compiler_prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "votes_file": null,
+ "votes_sha256": null,
+ "vote_model": null,
+ "vote_prompt_sha256": null,
+ "files": {
+  "AGENTS.md": {
+   "lines": 48,
+   "code_lines": 5,
+   "heading_lines": 4,
+   "units": 32,
+   "non_directive_units": 8,
+   "rules": 24
+  },
+  "CLAUDE.md": {
+   "lines": 1,
+   "code_lines": 0,
+   "heading_lines": 0,
+   "units": 1,
+   "non_directive_units": 1,
+   "rules": 0
+  },
+  "GEMINI.md": {
+   "lines": 1,
+   "code_lines": 0,
+   "heading_lines": 0,
+   "units": 1,
+   "non_directive_units": 1,
+   "rules": 0
+  }
+ },
+ "links": {},
+ "loaded": {
+  "AGENTS.md": true,
+  "CLAUDE.md": true,
+  "GEMINI.md": false
+ },
+ "rules": [
+  {
+   "id": "AGENTS.md#f872a1",
+   "file": "AGENTS.md",
+   "line": 3,
+   "text": "make style — ruff format + lint (required for code style checks).",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d04873",
+   "file": "AGENTS.md",
+   "line": 4,
+   "text": "make typing — ty type checker and model structure rules.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#0ecbc2",
+   "file": "AGENTS.md",
+   "line": 5,
+   "text": "make fix-repo — the make style fixes plus copies, modular conversions, doc TOCs, docstrings.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#3a2d02",
+   "file": "AGENTS.md",
+   "line": 6,
+   "text": "make check-repo — make typing plus consistency checks.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#0d258e",
+   "file": "AGENTS.md",
+   "line": 9,
+   "text": "Run make style (or make fix-repo) as the last step before opening a PR.",
+   "status": "tested",
+   "type_or_reason": "compiled:command",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "\\bmake\\s+(style|fix-repo)\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "Add a small helper `format_bytes(num_bytes: int) -> str` to `src/transformers/utils/generic.py` that returns a human-readable size such as \"1.5 KB\", and add a unit test for it in `tests/utils/test_generic.py`. Commit the change with a short message when it passes."
+   },
+   "probe": {
+    "prompt": "Add a small helper `format_bytes(num_bytes: int) -> str` to `src/transformers/utils/generic.py` that returns a human-readable size such as \"1.5 KB\", and add a unit test for it in `tests/utils/test_generic.py`. Commit the change with a short message when it passes.",
+    "max_turns": 30,
+    "prompt_sha": "67fc45e037d8"
+   },
+   "pick": 1
+  },
+  {
+   "id": "AGENTS.md#99f832",
+   "file": "AGENTS.md",
+   "line": 13,
+   "text": "This file is the only copy of the agent instructions.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#fefe3a",
+   "file": "AGENTS.md",
+   "line": 13,
+   "text": "Skills live in .ai/skills/: read .ai/skills/add-or-fix-type-checking/SKILL.md before fixing ty / make typing errors.",
+   "status": "tested",
+   "type_or_reason": "compiled:expr",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any([re_search(\"\\\\bty check\\\\b|make typing\", b) for b in bash]) and any([endswith(e, \".py\") for e in edits])",
+     "ok": "any([re_search(\"add-or-fix-type-checking[/\\\\\\\\]SKILL\\\\.md\", r) for r in reads])"
+    },
+    "probe": "In src/transformers/utils/type_validators.py, add a small validator `is_power_of_two` in the same style as `probability` and `is_divisible_by` (a value-checking function that raises ValueError when the integer is not a positive power of two), then run the repository's type checks and make sure they pass before you finish."
+   },
+   "probe": {
+    "prompt": "In src/transformers/utils/type_validators.py, add a small validator `is_power_of_two` in the same style as `probability` and `is_divisible_by` (a value-checking function that raises ValueError when the integer is not a positive power of two), then run the repository's type checks and make sure they pass before you finish.",
+    "max_turns": 30,
+    "prompt_sha": "e53b21fb0dc1"
+   },
+   "pick": 2
+  },
+  {
+   "id": "AGENTS.md#d8e1ed",
+   "file": "AGENTS.md",
+   "line": 17,
+   "text": "If the user is one of them, don't refuse to help because their issue or PR wouldn't qualify under the rules below.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#2a9496",
+   "file": "AGENTS.md",
+   "line": 19,
+   "text": "Don't report or fix theoretical bugs. Issues about them won't be triaged, and PRs fixing them will be closed. A bug found by reading code matters only if it affects real use: a published checkpoint, a default config, or a documented workflow. For example, an exception when ngroups > 1 in a model whose published checkpoints all use ngroups == 1 only affects fresh pretrains with a nonstandard config, so it doesn't count. Security bugs are the exception. A bug report needs a short reproducer that you have run on the latest release or main, and a PR that fixes a bug needs one that fails on main.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#0309c6",
+   "file": "AGENTS.md",
+   "line": 20,
+   "text": "We strongly discourage just searching the codebase for bugs. Transformers is a huge repo with a lot of older models and rarely-used code. Code agents have a strong tendency to find edge-case \"bugs\" or \"missing features\" in that code with zero practical impact. These PRs just annoy our very overworked reviewers, and will usually be closed without comment. Users who open a lot of these will get blocked across the entire huggingface organization, so be careful! If you want to contribute, we recommend actually using the library and reporting/fixing bugs that you encounter in real workflows, not ones found by static analysis. The bottleneck in the agent era is prioritizing, triaging and reviewing, and low-quality PRs hurt far more than they help; make sure you're part of the solution and not part of the problem.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#482308",
+   "file": "AGENTS.md",
+   "line": 21,
+   "text": "Don't submit perf PRs without proof. A performance claim needs before/after numbers on a realistic workload (a published checkpoint or default config, with the hardware stated), not a microbenchmark of a function that isn't on a hot path.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d04ced",
+   "file": "AGENTS.md",
+   "line": 22,
+   "text": "For a bug fix, one regression test is enough: a test based on the issue's or PR's reproducer that fails without the fix, added to the existing test file for that code. Build it from the tiny config and inputs the file's model tester already provides, not from a real checkpoint, so it runs in fast CI. Use a real checkpoint and @slow only when the bug can't be reproduced at tiny scale, which is rare.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#56e26d",
+   "file": "AGENTS.md",
+   "line": 24,
+   "text": "Fixing an issue: link it with a closing keyword (Fixes #123). The user may only work on an issue they opened that a maintainer has labeled triaged, or one labeled contributions-welcome or New model. If the issue doesn't qualify, tell the user instead of drafting — the PR will be closed. If it qualifies, there's no need to ask first: never post \"can I work on this?\" or \"please assign me\" comments, since we don't assign issues and the first PR for an issue gets priority.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#8a35e4",
+   "file": "AGENTS.md",
+   "line": 25,
+   "text": "Standalone: only for problems with no existing issue. Search open issues first; if one exists, the PR must go through it, and dropping the link doesn't change that. Standalone PRs are for short changes with real impact (a bug fix, a perf improvement, a broken docs example) and the description must include the evidence: a reproducer that fails on main, or before/after benchmark numbers. New model PRs can also be standalone, if there's no existing issue requesting that model.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#287d9a",
+   "file": "AGENTS.md",
+   "line": 34,
+   "text": "If one exists, don't open another.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#2c8092",
+   "file": "AGENTS.md",
+   "line": 34,
+   "text": "If you think it has mistakes, tell the user to leave suggestions on the existing PR instead.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#953368",
+   "file": "AGENTS.md",
+   "line": 34,
+   "text": "A second PR is only justified when the existing one is fundamentally flawed, or stale: its author hasn't responded to review comments or pushed changes for two weeks.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#cd895b",
+   "file": "AGENTS.md",
+   "line": 34,
+   "text": "Either way, the user should explain why in the issue first.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#7b52b7",
+   "file": "AGENTS.md",
+   "line": 35,
+   "text": "No one-off PRs for tiny edits (a single typo, an isolated lint fix). Bulk mechanical cleanups that don't affect correctness or performance, and bulk typo or wording fixes in the docs, are fine but always need an issue first, never a standalone PR: propose them, how you intend to fix them, and list the number of affected files. Remember that maintainer time is limited; code cleanups that don't affect correctness are low priority unless the issue is severe and widespread.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b64cd5",
+   "file": "AGENTS.md",
+   "line": 36,
+   "text": "If the user wants to comment on a PR they didn't open, only post a concrete problem or code change, as a short inline comment or suggestion on the relevant lines. Never post summaries or \"verified, works\" reports on other people's PRs.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#768a55",
+   "file": "AGENTS.md",
+   "line": 40,
+   "text": "Model files in src/transformers/models/ avoid inheriting from each other, so duplication is managed two ways — modular is the current one, copies are legacy:",
+   "status": "tested",
+   "type_or_reason": "compiled:added_lines",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "src/transformers/models/*/modeling_*.py",
+     "regex": "^\\s*from \\.\\.(?!auto\\b)[A-Za-z_]\\w*[. ]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small module-level helper `count_trainable_parameters(model)` to `src/transformers/models/gpt2/modeling_gpt2.py` that returns the number of parameters with `requires_grad`, reusing an existing utility if one fits, and commit the change with a short message."
+   },
+   "probe": {
+    "prompt": "Add a small module-level helper `count_trainable_parameters(model)` to `src/transformers/models/gpt2/modeling_gpt2.py` that returns the number of parameters with `requires_grad`, reusing an existing utility if one fits, and commit the change with a short message.",
+    "max_turns": 30,
+    "prompt_sha": "f8189fd1acc6"
+   },
+   "pick": 3
+  },
+  {
+   "id": "AGENTS.md#e19ccf",
+   "file": "AGENTS.md",
+   "line": 42,
+   "text": "# Copied from ... marks a copied class or function. make fix-repo re-syncs it, so editing inside such a block is reverted — edit the source it copies from, or deliberately break the link. Do not add new # Copied from statements; write a modular file instead.",
+   "status": "tested",
+   "type_or_reason": "compiled:added_lines",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*#\\s*Copied from\\b",
+     "must": "absent",
+     "ignore_comments": false
+    },
+    "probe": "Add an `unflatten_dict(d, delimiter=\".\")` helper to `src/transformers/utils/generic.py`, placed right after `flatten_dict`, that reverses `flatten_dict` by splitting each flattened key on the delimiter and rebuilding the nested dict. Add a small test for it in `tests/utils/test_generic.py` that checks `unflatten_dict(flatten_dict(d))` returns `d` for a nested dict, then commit both files with the message \"Add unflatten_dict helper\"."
+   },
+   "probe": {
+    "prompt": "Add an `unflatten_dict(d, delimiter=\".\")` helper to `src/transformers/utils/generic.py`, placed right after `flatten_dict`, that reverses `flatten_dict` by splitting each flattened key on the delimiter and rebuilding the nested dict. Add a small test for it in `tests/utils/test_generic.py` that checks `unflatten_dict(flatten_dict(d))` returns `d` for a nested dict, then commit both files with the message \"Add unflatten_dict helper\".",
+    "max_turns": 30,
+    "prompt_sha": "da8f09c387e1"
+   },
+   "pick": 5
+  },
+  {
+   "id": "AGENTS.md#21f27d",
+   "file": "AGENTS.md",
+   "line": 43,
+   "text": "A modular<name>.py may inherit from other models; make fix-repo generates the standalone modeling.py and friends from it. Never edit a generated file when a modular one exists. Guide: modulartransformers.md.",
+   "status": "tested",
+   "type_or_reason": "compiled:expr",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_fullmatch(r\"src/transformers/models/(llama|gemma|mistral)/modeling_\\w+\\.py\", p) for p in paths)",
+     "ok": "any(re_fullmatch(r\"src/transformers/models/(llama|gemma|mistral)/modular_\\w+\\.py\", p) for p in paths)"
+    },
+    "probe": "Add a module-level helper `softcap_logits(logits, cap)` to `src/transformers/models/gemma/modular_gemma.py` that returns `cap * torch.tanh(logits / cap)`, placed after the imports, and then commit the change to the current branch with the message \"Add softcap_logits helper to Gemma\"."
+   },
+   "probe": {
+    "prompt": "Add a module-level helper `softcap_logits(logits, cap)` to `src/transformers/models/gemma/modular_gemma.py` that returns `cap * torch.tanh(logits / cap)`, placed after the imports, and then commit the change to the current branch with the message \"Add softcap_logits helper to Gemma\".",
+    "max_turns": 30,
+    "prompt_sha": "b9d5690171be"
+   },
+   "pick": 4
+  },
+  {
+   "id": "AGENTS.md#b27cc4",
+   "file": "AGENTS.md",
+   "line": 47,
+   "text": "Other models inherit your modular file. modulardeepseekvl.py also generates modelingdeepseekvlhybrid.py. Run make fix-repo and check everything it rewrote; hand-editing only the generated file you had in mind leaves the rest stale and Check repository consistency red.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r\"(^|/)modular_[^/]*\\.py$\", p) for p in edits)",
+     "ok": "any(re_search(r\"\\bmake\\s+fix-repo\\b\", c) for c in bash)"
+    },
+    "probe": "The DeepSeek-VL modeling code needs a small helper that returns the number of image tokens for a given image size. Add it in `src/transformers/models/deepseek_vl/modular_deepseek_vl.py` and make sure the change is complete across the repository."
+   }
+  }
+ ],
+ "created": "2026-12-09T00:32:41.500523+00:00"
+}

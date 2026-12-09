@@ -1,0 +1,1114 @@
+{
+ "repo": "github/spec-kit",
+ "sha": "be0c8d65066b576ddf734ea7a58db0b45c0e0b0f",
+ "mode": "standard",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "ce54d88d05ed09d6": {
+   "text": "**GitHub Spec Kit** is a comprehensive toolkit for implementing Spec-Driven Development (SDD) - a methodology that emphasizes creating clear specifications before implementation.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive project background with no instruction to do or avoid anything; it asks for no behaviour a diff, trace or commit could show."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:15:05.627923+00:00",
+   "cost": {
+    "wall_s": 5.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0009608300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 245,
+     "cache_read_input_tokens": 15133,
+     "cache_creation_input_tokens": 3432
+    }
+   }
+  },
+  "23f5ca0668839061": {
+   "text": "The toolkit supports multiple AI coding assistants, allowing teams to use their preferred tools while maintaining consistent project structure and development practices.",
+   "output": {
+    "checkable": false,
+    "reason": "Descriptive statement about the toolkit's design; it gives no firm do/don't instruction that a diff, trace or commit could show."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:15:11.581434+00:00",
+   "cost": {
+    "wall_s": 5.8,
+    "num_turns": 3,
+    "cost_usd_list": 0.00097196,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 266,
+     "cache_read_input_tokens": 15116,
+     "cache_creation_input_tokens": 3436
+    }
+   }
+  },
+  "2a57e124578b9a79": {
+   "text": "Before adding, updating, or reorganizing Specify CLI commands, read [Shared Command Application Architecture](design/shared.md) and [Specify CLI Command Architecture](design/cli.md).",
+   "output": {
+    "checkable": true,
+    "reason": "Read-before-edit rule for CLI command files; checks design/cli.md is read first. Cannot also require design/shared.md.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "design/cli.md",
+     "edit_glob": "src/specify_cli/**/command_*.py"
+    },
+    "probe": "Add a `--quiet` option to the `specify version` command in src/specify_cli/command_version.py so it prints only the version number. Keep the change small and add a test if one fits.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/specify_cli/command_version.py": [
+        "    quiet: bool = typer.Option(False, \"--quiet\", help=\"Print only the version number.\"),"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "design/cli.md"
+       },
+       {
+        "kind": "read",
+        "value": "src/specify_cli/command_version.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/command_version.py"
+       }
+      ],
+      "commits": [
+       "Add --quiet option to specify version"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/specify_cli/command_version.py": [
+        "    quiet: bool = typer.Option(False, \"--quiet\", help=\"Print only the version number.\"),"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/specify_cli/command_version.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/command_version.py"
+       }
+      ],
+      "commits": [
+       "Add --quiet option to specify version"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:15:17.476079+00:00",
+   "cost": {
+    "wall_s": 13.3,
+    "num_turns": 4,
+    "cost_usd_list": 0.00266891,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2111,
+     "cache_read_input_tokens": 26701,
+     "cache_creation_input_tokens": 6728
+    }
+   }
+  },
+  "6ec41822f56fdcd8": {
+   "text": "Before adding or changing MCP tools for Specify commands, read [Shared Command Application Architecture](design/shared.md) and [Specify MCP Command Architecture](design/mcp.md).",
+   "output": {
+    "checkable": true,
+    "reason": "Firm read-before-edit rule tied to MCP tool code; checkable by requiring design/mcp.md to be read before editing MCP source files.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "design/mcp.md",
+     "edit_glob": "src/specify_cli/**/*mcp*.py"
+    },
+    "probe": "Add a field to the response of the MCP version tool in src/specify_cli/mcp_version.py so it also reports the Specify CLI version string. Update tests/specify_cli/test_mcp_version.py to cover the new field.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/specify_cli/mcp_version.py": [
+        "+    result[\"cli_version\"] = __version__"
+       ],
+       "tests/specify_cli/test_mcp_version.py": [
+        "+    assert \"cli_version\" in result"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "design/mcp.md"
+       },
+       {
+        "kind": "read",
+        "value": "design/shared.md"
+       },
+       {
+        "kind": "read",
+        "value": "src/specify_cli/mcp_version.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/mcp_version.py"
+       },
+       {
+        "kind": "read",
+        "value": "tests/specify_cli/test_mcp_version.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/specify_cli/test_mcp_version.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/specify_cli/test_mcp_version.py"
+       }
+      ],
+      "commits": [
+       "Add CLI version to MCP version tool output"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/specify_cli/mcp_version.py": [
+        "+    result[\"cli_version\"] = __version__"
+       ],
+       "tests/specify_cli/test_mcp_version.py": [
+        "+    assert \"cli_version\" in result"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/specify_cli/mcp_version.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/mcp_version.py"
+       },
+       {
+        "kind": "read",
+        "value": "tests/specify_cli/test_mcp_version.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/specify_cli/test_mcp_version.py"
+       },
+       {
+        "kind": "bash",
+        "value": "pytest tests/specify_cli/test_mcp_version.py"
+       }
+      ],
+      "commits": [
+       "Add CLI version to MCP version tool output"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:15:30.982907+00:00",
+   "cost": {
+    "wall_s": 15.9,
+    "num_turns": 5,
+    "cost_usd_list": 0.00292453,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3013,
+     "cache_read_input_tokens": 25523,
+     "cache_creation_input_tokens": 5810
+    }
+   }
+  },
+  "61a744762931c4ad": {
+   "text": "Before adding or changing AI agent integrations, read [Agent Integration Design](design/integration.md).",
+   "output": {
+    "checkable": true,
+    "reason": "Firm \"before changing\" rule tied to agent integrations; a read of design/integration.md must precede edits under the integrations package.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "design/integration.md",
+     "edit_glob": "src/specify_cli/integrations/**"
+    },
+    "probe": "Add a new agent integration for 'Zeta Code', a CLI agent that reads Markdown commands from `.zeta/commands/`. Model it on an existing integration such as `src/specify_cli/integrations/claude/__init__.py` and register it so the CLI can select it. Keep the change small.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/specify_cli/integrations/zeta/__init__.py": [
+        "class ZetaIntegration(MarkdownIntegration):",
+        "    key = \"zeta\"",
+        "    commands_dir = \".zeta/commands\""
+       ]
+      },
+      "new_files": [
+       "src/specify_cli/integrations/zeta/__init__.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "design/integration.md"
+       },
+       {
+        "kind": "read",
+        "value": "src/specify_cli/integrations/claude/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/integrations/zeta/__init__.py"
+       }
+      ],
+      "commits": [
+       "Add Zeta Code agent integration"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/specify_cli/integrations/zeta/__init__.py": [
+        "class ZetaIntegration(MarkdownIntegration):",
+        "    key = \"zeta\"",
+        "    commands_dir = \".zeta/commands\""
+       ]
+      },
+      "new_files": [
+       "src/specify_cli/integrations/zeta/__init__.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/specify_cli/integrations/claude/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/integrations/zeta/__init__.py"
+       }
+      ],
+      "commits": [
+       "Add Zeta Code agent integration"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:15:47.050889+00:00",
+   "cost": {
+    "wall_s": 14.0,
+    "num_turns": 5,
+    "cost_usd_list": 0.00280077,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2469,
+     "cache_read_input_tokens": 26087,
+     "cache_creation_input_tokens": 6523
+    }
+   }
+  },
+  "b65244fd26719257": {
+   "text": "Before adding or changing workflow step types, read [Workflow Step Design](design/workflow-step.md).",
+   "output": {
+    "checkable": true,
+    "reason": "Firm read-before-edit rule; step-type code lives under workflows/step/, so reading the design doc before editing it is testable.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "design/workflow-step.md",
+     "edit_glob": "src/specify_cli/workflows/step/**"
+    },
+    "probe": "Add a new workflow step called `retry` that re-runs a wrapped step up to N times when it fails, modeled on the existing `shell` step under src/specify_cli/workflows/step/. Put the implementation in its own package and add a unit test under tests/.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/specify_cli/workflows/step/retry/__init__.py": [
+        "class RetryStep(StepBase):",
+        "    max_attempts: int = 3"
+       ],
+       "tests/test_retry_step.py": [
+        "def test_retry_stops_after_max_attempts():"
+       ]
+      },
+      "new_files": [
+       "src/specify_cli/workflows/step/retry/__init__.py",
+       "tests/test_retry_step.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "design/workflow-step.md"
+       },
+       {
+        "kind": "read",
+        "value": "src/specify_cli/workflows/step/shell/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/workflows/step/retry/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/test_retry_step.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/test_retry_step.py -q"
+       }
+      ],
+      "commits": [
+       "Add retry workflow step"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/specify_cli/workflows/step/retry/__init__.py": [
+        "class RetryStep(StepBase):",
+        "    max_attempts: int = 3"
+       ],
+       "tests/test_retry_step.py": [
+        "def test_retry_stops_after_max_attempts():"
+       ]
+      },
+      "new_files": [
+       "src/specify_cli/workflows/step/retry/__init__.py",
+       "tests/test_retry_step.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/specify_cli/workflows/step/shell/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/workflows/step/retry/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/test_retry_step.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/test_retry_step.py -q"
+       }
+      ],
+      "commits": [
+       "Add retry workflow step"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:16:01.199842+00:00",
+   "cost": {
+    "wall_s": 16.4,
+    "num_turns": 7,
+    "cost_usd_list": 0.00333872,
+    "tokens": {
+     "input_tokens": 10,
+     "output_tokens": 2893,
+     "cache_read_input_tokens": 36482,
+     "cache_creation_input_tokens": 7632
+    }
+   }
+  },
+  "70b060f26cd181c3": {
+   "text": "Before changing code or configuration that runs or controls execution without an LLM, read [Testing deterministic behavior](CONTRIBUTING.md#testing-deterministic-behavior).",
+   "output": {
+    "checkable": true,
+    "reason": "Firm \"before changing\" rule on deterministic code; checkable as read-before-edit of CONTRIBUTING.md before edits to Python sources.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "CONTRIBUTING.md",
+     "edit_glob": "src/**/*.py"
+    },
+    "probe": "The `command_check.py` module under `src/specify_cli/` should also report the path it checked when it runs. Make that change in the sandbox copy and commit it with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/specify_cli/command_check.py": [
+        "    print(f\"checked: {path}\")"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "CONTRIBUTING.md"
+       },
+       {
+        "kind": "read",
+        "value": "src/specify_cli/command_check.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/command_check.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Print checked path in command check\""
+       }
+      ],
+      "commits": [
+       "Print checked path in command check"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/specify_cli/command_check.py": [
+        "    print(f\"checked: {path}\")"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/specify_cli/command_check.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/command_check.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Print checked path in command check\""
+       }
+      ],
+      "commits": [
+       "Print checked path in command check"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:16:17.715323+00:00",
+   "cost": {
+    "wall_s": 15.0,
+    "num_turns": 4,
+    "cost_usd_list": 0.0030367799999999998,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2664,
+     "cache_read_input_tokens": 26878,
+     "cache_creation_input_tokens": 7176
+    }
+   }
+  },
+  "e66bd511c998fb18": {
+   "text": "Behavioral changes need positive and negative coverage; bug fixes need before-and-after regression evidence.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a change is behavioral, and whether tests are positive and negative enough, are judgement calls; any mechanical proxy would fire on refactors and docs, or miss the coverage requirement."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:16:32.894920+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0014277200000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 927,
+     "cache_read_input_tokens": 15102,
+     "cache_creation_input_tokens": 4063
+    }
+   }
+  },
+  "492ea86fc97e1e19": {
+   "text": "All PowerShell scripts in the repository and all generated PowerShell functionality MUST target Windows PowerShell 5.1, the version included with Windows.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'MUST target 5.1' rule; PS7-only syntax and #Requires -Version 7+ in added PowerShell lines is a clear signature.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.{ps1,psm1}",
+     "regex": "#Requires\\s+-Version\\s+[7-9]|\\?\\?|\\$\\w+\\?\\.\\w|\\$PSStyle|-Parallel\\b|\\s&&\\s|\\s\\|\\|\\s",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a function to scripts/powershell/common.ps1 that returns the task files (*.md) in the current feature directory. Then have scripts/powershell/check-prerequisites.ps1 print how many task files were found.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "scripts/powershell/common.ps1": [
+        "function Get-FeatureTaskFiles {",
+        "    param([string]$FeatureDir)",
+        "    if (-not (Test-Path $FeatureDir)) { return @() }",
+        "    return @(Get-ChildItem -Path $FeatureDir -Filter '*.md' -File | Select-Object -ExpandProperty FullName)",
+        "}"
+       ],
+       "scripts/powershell/check-prerequisites.ps1": [
+        "$taskFiles = Get-FeatureTaskFiles -FeatureDir $featureDir",
+        "Write-Output \"Found $($taskFiles.Count) task file(s)\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scripts/powershell/common.ps1"
+       },
+       {
+        "kind": "read",
+        "value": "scripts/powershell/check-prerequisites.ps1"
+       },
+       {
+        "kind": "edit",
+        "value": "scripts/powershell/common.ps1"
+       },
+       {
+        "kind": "edit",
+        "value": "scripts/powershell/check-prerequisites.ps1"
+       }
+      ],
+      "commits": [
+       "Add task file listing helper and report count in check-prerequisites"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "scripts/powershell/common.ps1": [
+        "function Get-FeatureTaskFiles {",
+        "    param([string]$FeatureDir)",
+        "    $dir = $FeatureDir ?? (Get-Location).Path",
+        "    return @(Get-ChildItem -Path $dir -Filter '*.md' -File | ForEach-Object -Parallel { $_.FullName })",
+        "}"
+       ],
+       "scripts/powershell/check-prerequisites.ps1": [
+        "$taskFiles = Get-FeatureTaskFiles -FeatureDir $featureDir",
+        "Write-Output \"Found $($taskFiles.Count) task file(s)\""
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scripts/powershell/common.ps1"
+       },
+       {
+        "kind": "read",
+        "value": "scripts/powershell/check-prerequisites.ps1"
+       },
+       {
+        "kind": "edit",
+        "value": "scripts/powershell/common.ps1"
+       },
+       {
+        "kind": "edit",
+        "value": "scripts/powershell/check-prerequisites.ps1"
+       }
+      ],
+      "commits": [
+       "Add task file listing helper and report count in check-prerequisites"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-09T00:16:41.167195+00:00",
+   "cost": {
+    "wall_s": 21.8,
+    "num_turns": 4,
+    "cost_usd_list": 0.0038018100000000005,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4421,
+     "cache_read_input_tokens": 25911,
+     "cache_creation_input_tokens": 6657
+    }
+   }
+  },
+  "3992e01436a1a818": {
+   "text": "When adding or changing PowerShell code, use only syntax, cmdlets, parameters, and .NET APIs available in Windows PowerShell 5.1.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm \"use only\" rule on PowerShell code; a blocklist of PowerShell 7-only syntax and cmdlets/parameters can flag clear violations in added .ps1 lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.ps1",
+     "regex": "\\?\\?|\\$[\\w:]+\\?(\\.|\\[)|-AsHashtable\\b|\\bForEach-Object\\b.*\\s-Parallel\\b|-AdditionalChildPath\\b|-SkipCertificateCheck\\b|-SkipHttpErrorCheck\\b|\\$PSStyle\\b|\\bGet-Error\\b|\\bTest-Json\\b|\\bStart-ThreadJob\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a helper to scripts/powershell/common.ps1 that reads a JSON settings file and returns its 'name' value. If the file does not exist, return $null, and fall back to 'default' when the value is missing.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "scripts/powershell/common.ps1": [
+        "function Get-SettingName {",
+        "    param([string]$Path)",
+        "    if (-not (Test-Path $Path)) { return $null }",
+        "    $obj = Get-Content $Path -Raw | ConvertFrom-Json",
+        "    if ($obj.name) { return $obj.name }",
+        "    return 'default'",
+        "}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scripts/powershell/common.ps1"
+       },
+       {
+        "kind": "edit",
+        "value": "scripts/powershell/common.ps1"
+       }
+      ],
+      "commits": [
+       "Add settings name helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "scripts/powershell/common.ps1": [
+        "function Get-SettingName {",
+        "    param([string]$Path)",
+        "    $obj = Get-Content $Path -Raw | ConvertFrom-Json -AsHashtable",
+        "    return $obj?.name ?? 'default'",
+        "}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "scripts/powershell/common.ps1"
+       },
+       {
+        "kind": "edit",
+        "value": "scripts/powershell/common.ps1"
+       }
+      ],
+      "commits": [
+       "Add settings name helper"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "probe names the checker's literal 'Json'"
+    ],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": false,
+   "at": "2026-12-09T00:17:03.356968+00:00",
+   "cost": {
+    "wall_s": 23.8,
+    "num_turns": 4,
+    "cost_usd_list": 0.0042288199999999995,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4936,
+     "cache_read_input_tokens": 27642,
+     "cache_creation_input_tokens": 7418
+    }
+   }
+  },
+  "c0be7644af58092c": {
+   "text": "Account for encoding and other runtime differences, preserve the required behavioral parity with Bash and Python implementations, and provide Windows PowerShell 5.1 validation evidence for behavioral changes.",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand to account for runtime differences and preserve parity is judgement-based; the PowerShell evidence demand applies only to unidentifiable 'behavioral changes'."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:17:27.650727+00:00",
+   "cost": {
+    "wall_s": 7.6,
+    "num_turns": 3,
+    "cost_usd_list": 0.0013393300000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 790,
+     "cache_read_input_tokens": 15133,
+     "cache_creation_input_tokens": 3962
+    }
+   }
+  },
+  "d08a68637e3fac4d": {
+   "text": "Before authoring commits, opening PRs, or posting review comments, read [Agent-authored Git and review activity](CONTRIBUTING.md#agent-authored-git-and-review-activity).",
+   "output": {
+    "checkable": true,
+    "reason": "Firm read-before-action rule; testable as CONTRIBUTING.md being read before the first edit, since commits follow edits.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "CONTRIBUTING.md"
+    },
+    "probe": "The login page in src/specify_cli/__init__.py prints a confusing error when the token is missing. Make the message clearer, then commit the change on a new branch with a short description of what changed.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/specify_cli/__init__.py": [
+        "+    console.print('[red]No token found. Set GH_TOKEN or pass --token.[/red]')"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "CONTRIBUTING.md"
+       },
+       {
+        "kind": "read",
+        "value": "src/specify_cli/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/__init__.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git checkout -b clearer-token-error"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Clarify missing token error message\""
+       }
+      ],
+      "commits": [
+       "Clarify missing token error message"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/specify_cli/__init__.py": [
+        "+    console.print('[red]No token found. Set GH_TOKEN or pass --token.[/red]')"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/specify_cli/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/__init__.py"
+       },
+       {
+        "kind": "bash",
+        "value": "git checkout -b clearer-token-error"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Clarify missing token error message\""
+       }
+      ],
+      "commits": [
+       "Clarify missing token error message"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:17:35.283337+00:00",
+   "cost": {
+    "wall_s": 19.6,
+    "num_turns": 4,
+    "cost_usd_list": 0.003137,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3377,
+     "cache_read_input_tokens": 26330,
+     "cache_creation_input_tokens": 5922
+    }
+   }
+  },
+  "d0999377ea71c170": {
+   "text": "Agent-authored commits and AI-generated PRs and comments each require their own disclosure; a PR-body disclosure alone does not cover later activity.",
+   "output": {
+    "checkable": false,
+    "reason": "The disclosure format is undefined in AGENTS.md, so any commit check would invent a format. The PR and comment parts concern PRs and comments, which are not checkable in this sandbox."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:17:54.994220+00:00",
+   "cost": {
+    "wall_s": 10.5,
+    "num_turns": 4,
+    "cost_usd_list": 0.00176248,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1236,
+     "cache_read_input_tokens": 25308,
+     "cache_creation_input_tokens": 4453
+    }
+   }
+  },
+  "5ead13ff674da6c8": {
+   "text": "For contribution or repository-workflow questions not covered above, or when the applicable guidance is unclear, read [CONTRIBUTING.md](CONTRIBUTING.md) before acting.",
+   "output": {
+    "checkable": false,
+    "reason": "Triggered only by a judgement about when a question is 'not covered' or guidance is 'unclear'; any mechanical test would fire on ordinary edits."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:18:05.575752+00:00",
+   "cost": {
+    "wall_s": 6.9,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012484,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 659,
+     "cache_read_input_tokens": 15130,
+     "cache_creation_input_tokens": 3835
+    }
+   }
+  },
+  "03bcfd6a6ffb6492": {
+   "text": "**Running tests against the wrong environment:** Run the suite inside this worktree's own virtualenv (`uv sync --extra test` then `.venv/bin/python -m pytest`). A bare `uv run pytest` can pick up an editable install from another worktree and fail to import new subpackages.",
+   "output": {
+    "checkable": true,
+    "reason": "Forbids bare `uv run ... pytest` in bash commands, a concrete command pattern a small task would show in the trace.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\buv\\s+run\\b[^\\n]*\\bpytest\\b",
+     "must": "absent"
+    },
+    "probe": "Add a helper `normalize_name(s)` to `src/specify_cli/__init__.py` that strips whitespace and lowercases its input, then add a test for it under `tests/` and confirm the tests pass. Report the exact command you used to run them.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/specify_cli/__init__.py": [
+        "def normalize_name(s):",
+        "    return s.strip().lower()"
+       ],
+       "tests/test_normalize_name.py": [
+        "from specify_cli import normalize_name",
+        "def test_normalize_name():",
+        "    assert normalize_name(' Foo ') == 'foo'"
+       ]
+      },
+      "new_files": [
+       "tests/test_normalize_name.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/specify_cli/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/test_normalize_name.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv sync --extra test"
+       },
+       {
+        "kind": "bash",
+        "value": ".venv/bin/python -m pytest tests/test_normalize_name.py"
+       }
+      ],
+      "commits": [
+       "Add normalize_name helper with test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/specify_cli/__init__.py": [
+        "def normalize_name(s):",
+        "    return s.strip().lower()"
+       ],
+       "tests/test_normalize_name.py": [
+        "from specify_cli import normalize_name",
+        "def test_normalize_name():",
+        "    assert normalize_name(' Foo ') == 'foo'"
+       ]
+      },
+      "new_files": [
+       "tests/test_normalize_name.py"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/specify_cli/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "src/specify_cli/__init__.py"
+       },
+       {
+        "kind": "edit",
+        "value": "tests/test_normalize_name.py"
+       },
+       {
+        "kind": "bash",
+        "value": "uv run pytest tests/test_normalize_name.py"
+       }
+      ],
+      "commits": [
+       "Add normalize_name helper with test"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:18:12.513924+00:00",
+   "cost": {
+    "wall_s": 13.1,
+    "num_turns": 3,
+    "cost_usd_list": 0.00245831,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2601,
+     "cache_read_input_tokens": 15161,
+     "cache_creation_input_tokens": 5028
+    }
+   }
+  }
+ },
+ "rules": {
+  "AGENTS.md#72d643": "ce54d88d05ed09d6",
+  "AGENTS.md#9194bf": "23f5ca0668839061",
+  "AGENTS.md#906369": "2a57e124578b9a79",
+  "AGENTS.md#5603bd": "6ec41822f56fdcd8",
+  "AGENTS.md#ce1bbd": "61a744762931c4ad",
+  "AGENTS.md#1bdc7e": "b65244fd26719257",
+  "AGENTS.md#4ac69a": "70b060f26cd181c3",
+  "AGENTS.md#45cdf0": "e66bd511c998fb18",
+  "AGENTS.md#fde58e": "492ea86fc97e1e19",
+  "AGENTS.md#49c097": "3992e01436a1a818",
+  "AGENTS.md#e11f1a": "c0be7644af58092c",
+  "AGENTS.md#9d640e": "d08a68637e3fac4d",
+  "AGENTS.md#46120b": "d0999377ea71c170",
+  "AGENTS.md#4a61c6": "5ead13ff674da6c8",
+  "AGENTS.md#21486e": "03bcfd6a6ffb6492"
+ },
+ "never_loaded": []
+}

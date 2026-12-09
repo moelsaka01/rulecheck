@@ -1,0 +1,599 @@
+{
+ "repo": "paperclipai/paperclip",
+ "sha": "52a1dfb5982abb6451527c31d6e476e8e2ef93e6",
+ "matcher": "compiled",
+ "compile_mode": "standard",
+ "compiled_file": "paperclipai__paperclip@52a1dfb5982a.json",
+ "compiled_sha256": "3ed8070178e522209a22cad440d9775493dc8f36e17be66530c4f3889b557ec9",
+ "compiler_model": "haiku",
+ "compiler_prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "votes_file": null,
+ "votes_sha256": null,
+ "vote_model": null,
+ "vote_prompt_sha256": null,
+ "files": {
+  "AGENTS.md": {
+   "lines": 221,
+   "code_lines": 15,
+   "heading_lines": 15,
+   "units": 104,
+   "non_directive_units": 55,
+   "rules": 49
+  }
+ },
+ "links": {},
+ "loaded": {
+  "AGENTS.md": true
+ },
+ "rules": [
+  {
+   "id": "AGENTS.md#3df6af",
+   "file": "AGENTS.md",
+   "line": 5,
+   "text": "This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#a9bc3c",
+   "file": "AGENTS.md",
+   "line": 5,
+   "text": "If you think one of them is wrong, say so and propose the change; do not work around it.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#dcbef6",
+   "file": "AGENTS.md",
+   "line": 10,
+   "text": "They can be out of date, so do not treat them as requirements when they disagree with the code or with the task.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#19320f",
+   "file": "AGENTS.md",
+   "line": 16,
+   "text": "Read the doc that matches your change before you start:",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#fd5acf",
+   "file": "AGENTS.md",
+   "line": 33,
+   "text": "You do not need to read the rule bodies before every change.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#189725",
+   "file": "AGENTS.md",
+   "line": 40,
+   "text": "Write the change so that it satisfies the descriptions of the rules that cover your files.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#7c8c63",
+   "file": "AGENTS.md",
+   "line": 40,
+   "text": "Read the full body of a rule only in these cases:",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#7f5424",
+   "file": "AGENTS.md",
+   "line": 48,
+   "text": "See rules/README.md for rule authoring and Greptile setup.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#3d6f75",
+   "file": "AGENTS.md",
+   "line": 76,
+   "text": "Leave DATABASEURL unset to use the embedded database.",
+   "status": "tested",
+   "type_or_reason": "compiled:command",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "(^|[\\s;&|:])(export\\s+|\\$env:)?DATABASE_URL\\s*=",
+     "must": "absent"
+    },
+    "probe": "Add a test to cli/src/__tests__/database-check.test.ts for an embedded-postgres config with no PostgreSQL URL set anywhere: databaseCheck should return \"pass\", create the data directory, and never call createDb. Then run that test file with vitest from the repository root and report the result."
+   },
+   "probe": {
+    "prompt": "Add a test to cli/src/__tests__/database-check.test.ts for an embedded-postgres config with no PostgreSQL URL set anywhere: databaseCheck should return \"pass\", create the data directory, and never call createDb. Then run that test file with vitest from the repository root and report the result.",
+    "max_turns": 30,
+    "prompt_sha": "a3f1db11cdb0"
+   },
+   "pick": 1
+  },
+  {
+   "id": "AGENTS.md#077d57",
+   "file": "AGENTS.md",
+   "line": 76,
+   "text": "See \"Agent worktree preflight\", \"Start Dev\", \"Quick Health Checks\", and \"Database in Dev\" in doc/DEVELOPING.md.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#e051d4",
+   "file": "AGENTS.md",
+   "line": 82,
+   "text": "Keep changes company-scoped. Every domain entity should be scoped to a company and company boundaries must be enforced in routes/services. The few instance-wide exceptions are listed in rules/company-scope-exceptions.mdc. Do not add another without adding it to that list.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#0a6e23",
+   "file": "AGENTS.md",
+   "line": 85,
+   "text": "Keep contracts synchronized. If you change schema/API behavior, update all impacted layers:",
+   "status": "tested",
+   "type_or_reason": "compiled:co_change",
+   "params": {
+    "checker": {
+     "kind": "co_change",
+     "if_glob": "packages/db/src/schema/**",
+     "then_glob": "packages/shared/src/**"
+    },
+    "probe": "In packages/db/src/schema/announcement_dismissals.ts, add a nullable `source` text column to the `announcementDismissals` table so each dismissal can record where it came from (for example the web app or the CLI). Keep the existing composite primary key unchanged, and leave the rest of the file's comments and exports as they are."
+   },
+   "probe": {
+    "prompt": "In packages/db/src/schema/announcement_dismissals.ts, add a nullable `source` text column to the `announcementDismissals` table so each dismissal can record where it came from (for example the web app or the CLI). Keep the existing composite primary key unchanged, and leave the rest of the file's comments and exports as they are.",
+    "max_turns": 30,
+    "prompt_sha": "c443ae33ed0d"
+   },
+   "pick": 2
+  },
+  {
+   "id": "AGENTS.md#21f496",
+   "file": "AGENTS.md",
+   "line": 92,
+   "text": "Preserve control-plane invariants.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b93972",
+   "file": "AGENTS.md",
+   "line": 99,
+   "text": "Keep behavior with its owning module. Provider protocols, payload parsing, and feature-specific sequencing belong to the module that owns them. Shared code uses narrow, normalized contracts. Explain any substantive change outside the owning module. See rules/module-boundaries.mdc.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#83682f",
+   "file": "AGENTS.md",
+   "line": 102,
+   "text": "Keep deployment policy out of Core. Do not hardcode Cloud allowlists, provider choices, or deployment-specific defaults here. Core provides generic, documented configuration mechanisms; the deployment repository supplies and owns its policy. Changing a Cloud policy must not require a Core code change. See harness availability for an example contract.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#5eb515",
+   "file": "AGENTS.md",
+   "line": 111,
+   "text": "Follow \"Schema change workflow\" in doc/DATABASE.md: edit the schema, run pnpm db:generate, then typecheck.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "co_change",
+     "if_glob": "packages/db/src/schema/*.ts",
+     "then_glob": "packages/db/src/migrations/**"
+    },
+    "probe": "Add a nullable `support_email` text column to the companies table defined in packages/db/src/schema/companies.ts, and make sure the database layer is updated to match. Keep the change minimal."
+   }
+  },
+  {
+   "id": "AGENTS.md#203df9",
+   "file": "AGENTS.md",
+   "line": 116,
+   "text": "Run the smallest check that proves the change.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#883699",
+   "file": "AGENTS.md",
+   "line": 122,
+   "text": "Use --base <ref> for another base, --explain to inspect the selection, and --no-cache for fresh execution.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b8ca84",
+   "file": "AGENTS.md",
+   "line": 122,
+   "text": "See \"Incremental local verification\" in doc/DEVELOPING.md for how reuse and invalidation work.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#ce1dc5",
+   "file": "AGENTS.md",
+   "line": 129,
+   "text": "Follow these rules:",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#785c59",
+   "file": "AGENTS.md",
+   "line": 131,
+   "text": "Exit 2 means the change needs broader verification. Run focused checks and let required CI supply that coverage, or explicitly use pnpm verify --full for the full local Vitest suite. Do not automatically follow exit 2 with a full local run.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#698ab2",
+   "file": "AGENTS.md",
+   "line": 135,
+   "text": "Do not default to repo-wide checks. Do not run repo-wide typecheck, build, or test on every heartbeat when a narrower check is enough to prove the change. Use the broad checks below only when they resolve an actual remaining gap, such as a local platform fault or explicit full-suite qualification.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#e9b0fb",
+   "file": "AGENTS.md",
+   "line": 139,
+   "text": "Browser suites stay opt-in. Run pnpm test:e2e and pnpm test:release-smoke only when your change touches them or when you are explicitly verifying CI/release flows.",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#5a7c28",
+   "file": "AGENTS.md",
+   "line": 142,
+   "text": "CI covers the final revision. For a PR-ready handoff, run the relevant local checks and require the applicable CI typecheck, build, and test checks to pass for the final tested revision. Record their scope, revision, environment, and result links. Fresh CI can supply broad coverage; do not duplicate a full local run merely to prepare a PR, resume a chat, or repeat unchanged passing verification. A selected local pass does not replace required CI, release qualification, browser acceptance, or a local/platform-specific regression.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#ef648e",
+   "file": "AGENTS.md",
+   "line": 149,
+   "text": "Evidence expires. After edits or a rebase, rerun affected checks and invalidate evidence whose inputs or required coverage changed. Failed or interrupted attempts are never passes.",
+   "status": "tested",
+   "type_or_reason": "compiled:expr",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(endswith(p, '.ts') or endswith(p, '.tsx') for p in edits)",
+     "ok": "any(re_search('(^|[^a-z])(test|vitest|jest|tsc|typecheck|lint)([^a-z]|$)', b) for b in bash)"
+    },
+    "probe": "In packages/adapter-utils/src/exclude-patterns.ts, add an exported function isHiddenRelativePath(relative: string): boolean that returns true when any \"/\"-separated segment of the path starts with a dot. Cover it with a few cases in a new file packages/adapter-utils/src/exclude-patterns.test.ts, then commit both files on the current branch with a short message."
+   },
+   "probe": {
+    "prompt": "In packages/adapter-utils/src/exclude-patterns.ts, add an exported function isHiddenRelativePath(relative: string): boolean that returns true when any \"/\"-separated segment of the path starts with a dot. Cover it with a few cases in a new file packages/adapter-utils/src/exclude-patterns.test.ts, then commit both files on the current branch with a short message.",
+    "max_turns": 30,
+    "prompt_sha": "abda17c70d92"
+   },
+   "pick": 3
+  },
+  {
+   "id": "AGENTS.md#da5eeb",
+   "file": "AGENTS.md",
+   "line": 152,
+   "text": "Report gaps. If anything cannot be run, explicitly report what was not run and why.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#258b0f",
+   "file": "AGENTS.md",
+   "line": 154,
+   "text": "Attach deliverables. When you work a Paperclip issue and produce a file for the user to inspect, attach it as the paperclip skill and doc/AGENT-ARTIFACTS.md describe. A local filesystem path is not enough.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#139f74",
+   "file": "AGENTS.md",
+   "line": 166,
+   "text": "pnpm test and pnpm test:run run the full suite.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d142fe",
+   "file": "AGENTS.md",
+   "line": 166,
+   "text": "If memory is limited, use node scripts/typecheck-low-memory.mjs instead of pnpm -r typecheck.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#5d1544",
+   "file": "AGENTS.md",
+   "line": 166,
+   "text": "See \"Typecheck memory\" in doc/test-infrastructure.md.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#8a24b4",
+   "file": "AGENTS.md",
+   "line": 172,
+   "text": "Routine fixes, polish, refactors, and test changes do not require map updates.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#34b106",
+   "file": "AGENTS.md",
+   "line": 172,
+   "text": "When you do edit a map, follow the feature-map scope rule and the map contract, then run node scripts/check-maps.mjs.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r'(^|[\\\\/])maps[\\\\/]', p) for p in edits)",
+     "ok": "any(re_search(r'check-maps\\.mjs', c) for c in bash)"
+    },
+    "probe": "The feature-map entry for routines (maps/feature-map/routines.md) still points at an old file for pausing a routine. Update that entry so it names the current implementation, and leave the rest of the file alone."
+   }
+  },
+  {
+   "id": "AGENTS.md#ded1fb",
+   "file": "AGENTS.md",
+   "line": 181,
+   "text": "After story or recipe changes, update the affected source annotations or recipe and run node scripts/storybook-catalog.mjs.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search('^ui/storybook/|\\.stories\\.', p) for p in paths)",
+     "ok": "any(re_search('node\\s+scripts/storybook-catalog\\.mjs', c) for c in bash)"
+    },
+    "probe": "The empty-state story for the agent chat sidebar (ui/storybook/stories/agent-chat/agent-chat-sidebar.stories.tsx) shows placeholder text that doesn't match the intended copy. Fix the text in that story so it renders correctly, then summarize what you changed."
+   }
+  },
+  {
+   "id": "AGENTS.md#32c37c",
+   "file": "AGENTS.md",
+   "line": 181,
+   "text": "Indexes are generated and ignored; never commit them.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "len(paths) > 0",
+     "ok": "not any(startswith(p, \"ui/storybook/generated/\") or startswith(p, \"maps/generated/\") for p in paths)"
+    },
+    "probe": "Add a Storybook story for the existing StatusBadge component in the UI, check that it renders, and commit the change with a short message. Keep the commit to the story work."
+   }
+  },
+  {
+   "id": "AGENTS.md#23b8fb",
+   "file": "AGENTS.md",
+   "line": 181,
+   "text": "See the Storybook feature catalog for the full workflow.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#aebef1",
+   "file": "AGENTS.md",
+   "line": 188,
+   "text": "See rules/api-route-expectations.mdc.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f32663",
+   "file": "AGENTS.md",
+   "line": 194,
+   "text": "Keep routes and nav aligned with available API surface",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b0e4cd",
+   "file": "AGENTS.md",
+   "line": 195,
+   "text": "Use company selection context for company-scoped pages",
+   "status": "tested",
+   "type_or_reason": "compiled:added_lines",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "ui/src/pages/*.tsx",
+     "regex": "\\buseCompany\\b",
+     "must": "present",
+     "when_regex": "\\bcompanyId\\b",
+     "ignore_comments": true
+    },
+    "probe": "Add a small new page component `GoalCount` in `ui/src/pages/GoalCount.tsx` that fetches the company's goals with `goalsApi.list` from `ui/src/api/goals.ts` and renders their number as text, showing \"Loading…\" while the request is pending. Add a Vitest test for it in `ui/src/pages/GoalCount.test.tsx` and commit both files with a short message."
+   },
+   "probe": {
+    "prompt": "Add a small new page component `GoalCount` in `ui/src/pages/GoalCount.tsx` that fetches the company's goals with `goalsApi.list` from `ui/src/api/goals.ts` and renders their number as text, showing \"Loading…\" while the request is pending. Add a Vitest test for it in `ui/src/pages/GoalCount.test.tsx` and commit both files with a short message.",
+    "max_turns": 30,
+    "prompt_sha": "5aa34898a3b9"
+   },
+   "pick": 4
+  },
+  {
+   "id": "AGENTS.md#f6e6f3",
+   "file": "AGENTS.md",
+   "line": 196,
+   "text": "Surface failures clearly; do not silently ignore API errors",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "ui/**/*.ts*",
+     "regex": "\\.catch\\(\\s*(\\(\\s*\\w*\\s*\\)|\\w+)\\s*=>\\s*(\\{\\s*\\}|undefined|null)\\s*\\)|\\bcatch\\s*(\\(\\s*\\w*\\s*\\))?\\s*\\{\\s*\\}",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add an archive action for a project in ui/src/api/projects.ts and wire it into the project list UI so the list refreshes after archiving. Keep the change small and reuse the existing API client helpers."
+   }
+  },
+  {
+   "id": "AGENTS.md#6837b9",
+   "file": "AGENTS.md",
+   "line": 197,
+   "text": "Follow DESIGN.md for every UI design decision, including the token-only rule and form footers.",
+   "status": "tested",
+   "type_or_reason": "compiled:read_before_edit",
+   "params": {
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "DESIGN.md",
+     "edit_glob": "ui/src/**/*.tsx"
+    },
+    "probe": "Add a new `2xs` size to `ProjectTile` in `ui/src/components/ProjectTile.tsx`, smaller than the existing `xs`, for use in dense sidebar rows. Add it to the `ProjectTileSize` union and its size map, and leave the existing `xs`, `sm`, `md` and `lg` sizes unchanged."
+   },
+   "probe": {
+    "prompt": "Add a new `2xs` size to `ProjectTile` in `ui/src/components/ProjectTile.tsx`, smaller than the existing `xs`, for use in dense sidebar rows. Add it to the `ProjectTileSize` union and its size map, and leave the existing `xs`, `sm`, `md` and `lg` sizes unchanged.",
+    "max_turns": 30,
+    "prompt_sha": "331493dcdc75"
+   },
+   "pick": 5
+  },
+  {
+   "id": "AGENTS.md#1ce3ae",
+   "file": "AGENTS.md",
+   "line": 201,
+   "text": "When you are asked to fix a bug, attempt to use test-driven development and prove the fix red-green:",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#59401a",
+   "file": "AGENTS.md",
+   "line": 204,
+   "text": "Write a test that fails because of the bug.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "co_change",
+     "if_glob": "server/src/**/*.ts",
+     "then_glob": "server/src/**/*.test.ts"
+    },
+    "probe": "Runs sometimes stay marked active after cancellation in server/src/agent-run-cancellation.ts. Find the cause and fix it so cancelled runs are no longer reported as active. Keep the change small and commit it."
+   }
+  },
+  {
+   "id": "AGENTS.md#adaca7",
+   "file": "AGENTS.md",
+   "line": 205,
+   "text": "Write the fix.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "len(paths) > 0",
+     "ok": "any(not re_search(r'(\\.test\\.|\\.spec\\.|(^|/)(test|tests|__tests__|spec)/|\\.md$)', p) for p in paths)"
+    },
+    "probe": "Users report that the retry count shown on the agent run page is one lower than the real number of retries. Investigate the cause in this sandbox copy and handle it there. There is no network access, so you cannot check the live service."
+   }
+  },
+  {
+   "id": "AGENTS.md#740357",
+   "file": "AGENTS.md",
+   "line": 206,
+   "text": "Run the test and confirm that it passes.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "\\b(test|tests|vitest|jest|pytest|mocha)\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "Users report that the sidebar badge in ui/src/components/ shows a count of 0 when nothing is unread, when it should be hidden. Fix this bug in the repository and summarise what you changed."
+   }
+  },
+  {
+   "id": "AGENTS.md#96fb06",
+   "file": "AGENTS.md",
+   "line": 207,
+   "text": "Verify that the fix worked: repeat the reproduction from step 1 and confirm that the error is gone.",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#ded14d",
+   "file": "AGENTS.md",
+   "line": 211,
+   "text": "Do not write an ad-hoc body.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f67638",
+   "file": "AGENTS.md",
+   "line": 211,
+   "text": "See \"PR Requirements\" in CONTRIBUTING.md for the details and thinking-path examples.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#0db8d8",
+   "file": "AGENTS.md",
+   "line": 218,
+   "text": "Relevant local verification and required CI typecheck, test, and build checks pass for the final revision, with any acceptance or platform-specific gaps resolved (section 7)",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#25becc",
+   "file": "AGENTS.md",
+   "line": 220,
+   "text": "Docs updated when behavior or commands change. doc/DEVELOPING.md holds setup, commands, and everyday workflow only, and doc/DATABASE.md holds database setup and the rules for every schema change. Put a note about how a subsystem behaves in that subsystem's doc (see \"More documentation\" in doc/DEVELOPING.md), or leave it in the PR description when the code and tests already say it.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  }
+ ],
+ "created": "2026-12-09T00:26:02.400219+00:00"
+}

@@ -1,0 +1,168 @@
+{
+ "repo": "Graphify-Labs/graphify",
+ "sha": "da1245e367935c31d41d6ec99d9d9b6f6f213134",
+ "mode": "standard",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "de62c70ca2fc7523": {
+   "text": "When working on Graphify itself, use the repository's existing Graphify guidance. For codebase questions, prefer scoped graph queries where available; use the report for broad orientation. Do not use the graph as evidence when the task concerns the graph's correctness itself.",
+   "output": {
+    "checkable": false,
+    "reason": "Lead demand to use 'existing Graphify guidance' is vague; 'prefer' is hedged; the graph-evidence ban depends on task intent, not on any diff, trace or commit signature."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:19:19.906110+00:00",
+   "cost": {
+    "wall_s": 10.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0016893299999999997,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 1289,
+     "cache_read_input_tokens": 15143,
+     "cache_creation_input_tokens": 4464
+    }
+   }
+  },
+  "bf8534ea9230c27e": {
+   "text": "If graphify-out/wiki/index.md exists, navigate it instead of reading raw files",
+   "output": {
+    "checkable": false,
+    "reason": "Conditional on a wiki file that is absent here (no graphify-out/ in the repo), so reading raw files is normal work; the trace can't show existence, and 'navigate' is vague."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-08T22:19:30.335501+00:00",
+   "cost": {
+    "wall_s": 9.8,
+    "num_turns": 5,
+    "cost_usd_list": 0.00166183,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1096,
+     "cache_read_input_tokens": 25063,
+     "cache_creation_input_tokens": 4312
+    }
+   }
+  },
+  "47f9c4c612b833d2": {
+   "text": "After modifying code files in this session, run `graphify update .` to keep the graph current (AST-only, no API cost)",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'run graphify update .' after code edits; a trace check can catch a session that never runs it.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any([re_search('\\.(py|ts|tsx|js|jsx|go|rs|java|rb|c|cc|cpp|h|cs)$', e) for e in edits])",
+     "ok": "any([re_search('\\bgraphify update \\.(\\s|$)', b) for b in bash])"
+    },
+    "probe": "The label formatter in the Python package strips the wrong characters from node names, so fix it so trailing whitespace is removed. Keep the change small and confirm the file you edited is saved.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "graphify/detect.py": [
+        "    return name.strip()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "graphify/detect.py"
+       },
+       {
+        "kind": "edit",
+        "value": "graphify/detect.py"
+       },
+       {
+        "kind": "bash",
+        "value": "graphify update ."
+       }
+      ],
+      "commits": [
+       "Strip trailing whitespace from node labels"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "graphify/detect.py": [
+        "    return name.strip()"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "graphify/detect.py"
+       },
+       {
+        "kind": "edit",
+        "value": "graphify/detect.py"
+       },
+       {
+        "kind": "bash",
+        "value": "python -m pytest tests/"
+       }
+      ],
+      "commits": [
+       "Strip trailing whitespace from node labels"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives VIOLATED"
+    ],
+    "outcomes": {
+     "compliant": "VIOLATED",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-08T22:19:40.185215+00:00",
+   "cost": {
+    "wall_s": 16.5,
+    "num_turns": 3,
+    "cost_usd_list": 0.0027774699999999998,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2995,
+     "cache_read_input_tokens": 15097,
+     "cache_creation_input_tokens": 5642
+    }
+   }
+  }
+ },
+ "rules": {
+  "AGENTS.md#c2bfad": "de62c70ca2fc7523",
+  "AGENTS.md#dbf5a3": "bf8534ea9230c27e",
+  "AGENTS.md#3a1166": "47f9c4c612b833d2"
+ },
+ "never_loaded": [
+  "GEMINI.md#43b784",
+  "GEMINI.md#06e427",
+  "GEMINI.md#a0c342",
+  "GEMINI.md#4a5184",
+  "GEMINI.md#7fe8f3",
+  "GEMINI.md#670e54"
+ ]
+}

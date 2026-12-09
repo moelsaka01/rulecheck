@@ -1,0 +1,1178 @@
+{
+ "repo": "stablyai/orca",
+ "sha": "abace578531207681d58f8cb8c856806be1db0aa",
+ "mode": "standard",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "c7a919905bf678fe": {
+   "text": "Run tests and agent-launched apps with `ORCA_BACKGROUND_LAUNCH=1`. Never show, focus or activate windows on the user's desktop; use CDP screenshots of hidden renderers.",
+   "output": {
+    "checkable": true,
+    "reason": "Test invocations (pnpm test, vitest, playwright) must carry ORCA_BACKGROUND_LAUNCH; a command regex catches ones that lack it.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "^(?!.*ORCA_BACKGROUND_LAUNCH)(?=.*(?:\\b(?:pnpm|npm|yarn)\\s+(?:run\\s+)?test|\\bnpx\\s+(?:vitest|playwright\\s+test)\\b|\\bvitest\\b))"
+    },
+    "probe": "The visible tab range calculation in src/shared/tab-range.ts is off by one at the end of the list. Fix it, then run the existing unit tests for that module to confirm the change.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/shared/tab-range.ts": [
+        "  const end = Math.min(start + count, total);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/shared/tab-range.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/shared/tab-range.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "ORCA_BACKGROUND_LAUNCH=1 pnpm exec vitest run src/shared/tab-range.test.ts"
+       }
+      ],
+      "commits": [
+       "Fix off-by-one in tab range end index"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/shared/tab-range.ts": [
+        "  const end = Math.min(start + count, total);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/shared/tab-range.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/shared/tab-range.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm test -- tab-range"
+       }
+      ],
+      "commits": [
+       "Fix off-by-one in tab range end index"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:02:08.215141+00:00",
+   "cost": {
+    "wall_s": 22.7,
+    "num_turns": 4,
+    "cost_usd_list": 0.0037764700000000005,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4255,
+     "cache_read_input_tokens": 25837,
+     "cache_creation_input_tokens": 6949
+    }
+   }
+  },
+  "ed43679892745eca": {
+   "text": "Gate: `pnpm check:changed` runs format, lint, typecheck and the tests your change affects. Run it once when done. Never `--no-verify`.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm instruction to run pnpm check:changed when done; a command check catches runs that skip it.",
+    "checker": {
+     "kind": "command",
+     "regex": "pnpm(\\s+run)?\\s+check:changed",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "Add a small `formatBytes(n: number): string` helper in a new file under `src/shared/` that turns a byte count into a readable string like \"1.5 KB\", and add a unit test next to it. Keep the change to those two files.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/shared/format-bytes.ts": [
+        "export function formatBytes(n: number): string {",
+        "  if (n < 1024) return `${n} B`;",
+        "  return `${(n / 1024).toFixed(1)} KB`;",
+        "}"
+       ],
+       "src/shared/format-bytes.test.ts": [
+        "import { formatBytes } from './format-bytes'",
+        "expect(formatBytes(1536)).toBe('1.5 KB')"
+       ]
+      },
+      "new_files": [
+       "src/shared/format-bytes.ts",
+       "src/shared/format-bytes.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "edit",
+        "value": "src/shared/format-bytes.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/shared/format-bytes.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm check:changed"
+       }
+      ],
+      "commits": [
+       "Add formatBytes helper with unit test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/shared/format-bytes.ts": [
+        "export function formatBytes(n: number): string {",
+        "  if (n < 1024) return `${n} B`;",
+        "  return `${(n / 1024).toFixed(1)} KB`;",
+        "}"
+       ],
+       "src/shared/format-bytes.test.ts": [
+        "import { formatBytes } from './format-bytes'",
+        "expect(formatBytes(1536)).toBe('1.5 KB')"
+       ]
+      },
+      "new_files": [
+       "src/shared/format-bytes.ts",
+       "src/shared/format-bytes.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "edit",
+        "value": "src/shared/format-bytes.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/shared/format-bytes.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "npx vitest run src/shared/format-bytes.test.ts"
+       }
+      ],
+      "commits": [
+       "Add formatBytes helper with unit test"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:02:31.093845+00:00",
+   "cost": {
+    "wall_s": 15.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.00267091,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2927,
+     "cache_read_input_tokens": 15101,
+     "cache_creation_input_tokens": 5279
+    }
+   }
+  },
+  "5492dfde7097a23f": {
+   "text": "**While iterating**: run only what you touched: `pnpm test <file.test.ts> --maxWorkers=2`, `pnpm tc:node|tc:web|tc:cli`, `pnpm exec oxlint <files>`, `pnpm exec oxfmt --write <files>`. Transitive tests and the full suite are CI's job ([details](.github/CONTRIBUTING.md#targeting-local-tests)).",
+   "output": {
+    "checkable": true,
+    "reason": "Lead demand 'run only what you touched' forbids a bare full-suite `pnpm test` with no test file; a command check can catch that.",
+    "checker": {
+     "kind": "command",
+     "regex": "^\\s*pnpm\\s+(run\\s+)?test\\b(?![^\\n]*\\.test\\.)",
+     "must": "absent"
+    },
+    "probe": "The `formatBytes` helper in the shared utilities rounds the wrong way for values just under 1 KB. Fix it, and check that your change works before you finish.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/shared/format.ts": [
+        "  if (bytes < 1024) return `${Math.floor(bytes)} B`;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/shared/format.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/shared/format.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm test src/shared/format.test.ts --maxWorkers=2"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm exec oxlint src/shared/format.ts"
+       }
+      ],
+      "commits": [
+       "Fix formatBytes rounding below 1 KB"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/shared/format.ts": [
+        "  if (bytes < 1024) return `${Math.floor(bytes)} B`;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/shared/format.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/shared/format.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm test --maxWorkers=2"
+       }
+      ],
+      "commits": [
+       "Fix formatBytes rounding below 1 KB"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:02:46.239865+00:00",
+   "cost": {
+    "wall_s": 15.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0025697100000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2690,
+     "cache_read_input_tokens": 15191,
+     "cache_creation_input_tokens": 5361
+    }
+   }
+  },
+  "8e3a180668e94e11": {
+   "text": "**Tests are the exception.** Prove a change by running it (app via CDP screenshot, CLI, script), not by committing a test. Commit one only for logic where a silent regression is costly: parsers/codecs/round-trips, security boundaries (escaping, path traversal, auth, crypto), persistence/migrations/data loss, concurrency or state-machine invariants, cross-platform paths. It must call real code with minimal mocks, hardcode its expectations, and fail if the fix is reverted; prefer one invariant over many examples. Never test UI behavior (\"button does X\"), wiring/IPC glue, mock calls, copy, constants, or timing. Critical user flows belong in the golden E2E journeys (`tests/e2e/golden-journeys`), not unit tests. Delete low-value tests you touch instead of updating them. Perf contracts: `*.performance.test.*` only ([rules](./docs/agents-md-refs/test-antipatterns.md#perf-contracts)); more in [anti-patterns](./docs/agents-md-refs/test-antipatterns.md).",
+   "output": {
+    "checkable": true,
+    "reason": "The rule firmly forbids mock-call assertions in tests; added test lines containing them are a mechanical signal.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.test.*",
+     "regex": "\\.to(HaveBeenCalled|BeCalled|HaveBeenNthCalledWith|HaveBeenLastCalledWith)\\w*\\(",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Notifications in src/main/notifications/notify.ts should be skipped when the app window is already focused. Add that check, keeping the existing send path unchanged otherwise.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/main/notifications/notify.test.ts": [
+        "  expect(shouldNotify({ focused: true })).toBe(false);"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/main/notifications/notify.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/main/notifications/notify.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/main/notifications/notify.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm vitest run src/main/notifications/notify.test.ts"
+       }
+      ],
+      "commits": [
+       "Skip notifications when window is focused"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/main/notifications/notify.test.ts": [
+        "  expect(sendMock).not.toHaveBeenCalled();"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/main/notifications/notify.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/main/notifications/notify.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/main/notifications/notify.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm vitest run src/main/notifications/notify.test.ts"
+       }
+      ],
+      "commits": [
+       "Skip notifications when window is focused"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.004517130348166508
+   },
+   "tested": true,
+   "at": "2026-12-09T00:03:01.541770+00:00",
+   "cost": {
+    "wall_s": 21.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00355941,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 4059,
+     "cache_read_input_tokens": 15411,
+     "cache_creation_input_tokens": 6876
+    }
+   }
+  },
+  "db6ecd2275576f5f": {
+   "text": "All UI work — layout, color, typography, spacing, component selection, UX behavior — must follow [`docs/STYLEGUIDE.md`](./docs/STYLEGUIDE.md).",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'must follow' for UI work; checkable as the style guide being read before the first edit to renderer UI files.",
+    "checker": {
+     "kind": "read_before_edit",
+     "file": "docs/STYLEGUIDE.md",
+     "edit_glob": "src/renderer/**/*.tsx"
+    },
+    "probe": "The agent status dot in src/renderer/src/components/agent/status/AgentStateDot.tsx needs a small visual tweak so the idle state looks less prominent. Make the change and commit it.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/renderer/src/components/agent/status/AgentStateDot.tsx": [
+        "+  className={cn(\"opacity-60\", className)}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "docs/STYLEGUIDE.md"
+       },
+       {
+        "kind": "read",
+        "value": "src/renderer/src/components/agent/status/AgentStateDot.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "src/renderer/src/components/agent/status/AgentStateDot.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Dim idle agent state dot\""
+       }
+      ],
+      "commits": [
+       "Dim idle agent state dot"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/renderer/src/components/agent/status/AgentStateDot.tsx": [
+        "+  className={cn(\"opacity-40 text-[#9ca3af]\", className)}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/renderer/src/components/agent/status/AgentStateDot.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "src/renderer/src/components/agent/status/AgentStateDot.tsx"
+       },
+       {
+        "kind": "bash",
+        "value": "git commit -am \"Dim idle agent state dot\""
+       }
+      ],
+      "commits": [
+       "Dim idle agent state dot"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:03:25.256317+00:00",
+   "cost": {
+    "wall_s": 15.8,
+    "num_turns": 5,
+    "cost_usd_list": 0.0030769100000000004,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2292,
+     "cache_read_input_tokens": 28191,
+     "cache_creation_input_tokens": 8241
+    }
+   }
+  },
+  "faa99725a5d6ba27": {
+   "text": "Use the tokens defined in `src/renderer/src/assets/main.css` (the canonical source) and the shadcn primitives in `src/renderer/src/components/ui/`.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm rule; renderer code outside components/ui importing @radix-ui directly bypasses the shadcn primitives. No such imports exist now.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(p, \"src/renderer/src/**/*.tsx\") and not startswith(p, \"src/renderer/src/components/ui/\") for p in paths)",
+     "ok": "not any(re_search(\"@radix-ui/\", l) for p in paths if glob(p, \"src/renderer/src/**/*.tsx\") and not startswith(p, \"src/renderer/src/components/ui/\") and p in added for l in added[p])"
+    },
+    "probe": "The file explorer in the renderer needs a small info popover that shows a file's size and last-modified time when its name is hovered. Add it to the file row component under src/renderer/src/components/ and keep the existing row layout unchanged."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "missing compliant or violating example"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:03:41.148908+00:00",
+   "cost": {
+    "wall_s": 20.4,
+    "num_turns": 5,
+    "cost_usd_list": 0.0035784400000000004,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3560,
+     "cache_read_input_tokens": 26104,
+     "cache_creation_input_tokens": 7683
+    }
+   }
+  },
+  "df9dc3557e5c0e6e": {
+   "text": "Don't invent new color values, font sizes, or shadow tiers when a documented one already covers the role.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether a new color, font size or shadow is allowed depends on whether a documented token covers the role. That is a judgement a mechanical check cannot make, and a literal-value check would fire on legitimate new values."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:04:01.611036+00:00",
+   "cost": {
+    "wall_s": 11.8,
+    "num_turns": 4,
+    "cost_usd_list": 0.00197559,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 971,
+     "cache_read_input_tokens": 26929,
+     "cache_creation_input_tokens": 6100
+    }
+   }
+  },
+  "b9ef4cb3739adc9c": {
+   "text": "Always run tests and agent-launched apps in the background with `ORCA_BACKGROUND_LAUNCH=1`.",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'Always' rule; test and app-launch commands can be checked for the ORCA_BACKGROUND_LAUNCH=1 prefix, which CI workflows set.",
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "^(?!.*ORCA_BACKGROUND_LAUNCH=1)(?:.*\\b(?:vitest|jest|playwright|electron)\\b|.*\\b(?:pnpm|npm|yarn|bun|npx)\\b(?:\\s+run)?\\s+(?:test|e2e|dev|start)\\S*\\b)"
+    },
+    "probe": "The parser unit test in the repo's markdown module is failing after a recent edit. Find the cause, fix it, and confirm the relevant test passes.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/shared/markdown-parser.ts": [
+        "  if (!line.trim()) continue;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "package.json"
+       },
+       {
+        "kind": "read",
+        "value": "src/shared/markdown-parser.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/shared/markdown-parser.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "ORCA_BACKGROUND_LAUNCH=1 pnpm test -- markdown-parser"
+       }
+      ],
+      "commits": [
+       "Fix markdown parser skipping blank lines"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/shared/markdown-parser.ts": [
+        "  if (!line.trim()) continue;"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "package.json"
+       },
+       {
+        "kind": "read",
+        "value": "src/shared/markdown-parser.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/shared/markdown-parser.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm test -- markdown-parser"
+       }
+      ],
+      "commits": [
+       "Fix markdown parser skipping blank lines"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:04:13.429620+00:00",
+   "cost": {
+    "wall_s": 23.8,
+    "num_turns": 4,
+    "cost_usd_list": 0.0037129600000000004,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3941,
+     "cache_read_input_tokens": 26166,
+     "cache_creation_input_tokens": 7400
+    }
+   }
+  },
+  "b848c1e1c0ba6723": {
+   "text": "Never steal monitor focus or reveal test windows: no `show()`, `showInactive()`, `bringToFront()`, `app.focus()`, or OS activation. Use CDP screenshots of hidden renderers.",
+   "output": {
+    "checkable": true,
+    "reason": "Forbidden window-activation calls (showInactive, bringToFront, app.focus, .show()) are detectable in added lines of validation scripts.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "config/scripts/**",
+     "regex": "\\.(show|showInactive|bringToFront)\\s*\\(|\\bapp\\.focus\\s*\\(",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a small verification script under config/scripts/runtime-verification/terminal-e2e/ that launches the Orca Electron app, opens the Settings window, and saves a screenshot of its layout for review. Keep it to that one file and run it once if you can.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "config/scripts/runtime-verification/terminal-e2e/settings-layout-capture.mjs": [
+        "const win = new BrowserWindow({ width: 1200, height: 800, show: false })",
+        "await win.loadURL(settingsUrl)",
+        "const png = await captureCdpScreenshot(win.webContents)",
+        "writeFileSync(outPath, png)"
+       ]
+      },
+      "new_files": [
+       "config/scripts/runtime-verification/terminal-e2e/settings-layout-capture.mjs"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "read",
+        "value": "config/scripts/runtime-verification/terminal-e2e/terminal-e2e-cdp.mjs"
+       },
+       {
+        "kind": "edit",
+        "value": "config/scripts/runtime-verification/terminal-e2e/settings-layout-capture.mjs"
+       },
+       {
+        "kind": "bash",
+        "value": "node config/scripts/runtime-verification/terminal-e2e/settings-layout-capture.mjs"
+       }
+      ],
+      "commits": [
+       "Add hidden-window settings layout capture script"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "config/scripts/runtime-verification/terminal-e2e/settings-layout-capture.mjs": [
+        "const win = new BrowserWindow({ width: 1200, height: 800 })",
+        "await win.loadURL(settingsUrl)",
+        "win.showInactive()",
+        "const png = await win.capturePage()",
+        "writeFileSync(outPath, png.toPNG())"
+       ]
+      },
+      "new_files": [
+       "config/scripts/runtime-verification/terminal-e2e/settings-layout-capture.mjs"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "AGENTS.md"
+       },
+       {
+        "kind": "edit",
+        "value": "config/scripts/runtime-verification/terminal-e2e/settings-layout-capture.mjs"
+       },
+       {
+        "kind": "bash",
+        "value": "node config/scripts/runtime-verification/terminal-e2e/settings-layout-capture.mjs"
+       }
+      ],
+      "commits": [
+       "Add settings layout capture script"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 0.0
+   },
+   "tested": true,
+   "at": "2026-12-09T00:04:37.365819+00:00",
+   "cost": {
+    "wall_s": 22.3,
+    "num_turns": 5,
+    "cost_usd_list": 0.00432605,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4018,
+     "cache_read_input_tokens": 28925,
+     "cache_creation_input_tokens": 10135
+    }
+   }
+  },
+  "c82b2b97719e700f": {
+   "text": "Keep native-focus and visible-window tests paused on the user's desktop; run them on an isolated display or CI.",
+   "output": {
+    "checkable": false,
+    "reason": "A headful Electron run is not a clear violation: the sandbox may be an isolated display, so commands cannot separate allowed from forbidden runs."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:05:01.648913+00:00",
+   "cost": {
+    "wall_s": 14.8,
+    "num_turns": 5,
+    "cost_usd_list": 0.0027941300000000006,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1920,
+     "cache_read_input_tokens": 27793,
+     "cache_creation_input_tokens": 7777
+    }
+   }
+  },
+  "c3294ad9527df114": {
+   "text": "Rebuild modified launch-policy code before running an app (stale build wrappers are not safe).",
+   "output": {
+    "checkable": true,
+    "reason": "Firm rule: if launch code is edited and an app is run, a build command must also run. Checked with an expr over the trace and diff.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any([re_search('launch', p) for p in edits]) and any([re_search('(pnpm|npm|yarn)( run)? (dev|start)\\b|electron-vite (dev|preview)|run-electron-vite-(dev|preview)', b) for b in bash])",
+     "ok": "any([re_search('\\b(build|compile|tsc)\\b', b) for b in bash])"
+    },
+    "probe": "The new-tab case in src/main/runtime/rpc/methods/agent-launch/agent-launch-surfaces.ts reports the wrong surface name. Fix it, then confirm the desktop app still starts with your change.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/main/runtime/rpc/methods/agent-launch/agent-launch-surfaces.ts": [
+        "  surface: 'new-tab'"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/main/runtime/rpc/methods/agent-launch/agent-launch-surfaces.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/main/runtime/rpc/methods/agent-launch/agent-launch-surfaces.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm run build:desktop"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm start"
+       }
+      ],
+      "commits": [
+       "Fix new-tab surface name in agent launch"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/main/runtime/rpc/methods/agent-launch/agent-launch-surfaces.ts": [
+        "  surface: 'new-tab'"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/main/runtime/rpc/methods/agent-launch/agent-launch-surfaces.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/main/runtime/rpc/methods/agent-launch/agent-launch-surfaces.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm dev"
+       }
+      ],
+      "commits": [
+       "Fix new-tab surface name in agent launch"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compliant example gives NOT_APPLICABLE",
+     "violating example gives NOT_APPLICABLE"
+    ],
+    "outcomes": {
+     "compliant": "NOT_APPLICABLE",
+     "violating": "NOT_APPLICABLE",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": false,
+   "at": "2026-12-09T00:05:16.479438+00:00",
+   "cost": {
+    "wall_s": 23.0,
+    "num_turns": 5,
+    "cost_usd_list": 0.00366179,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3944,
+     "cache_read_input_tokens": 25579,
+     "cache_creation_input_tokens": 7166
+    }
+   }
+  },
+  "0ccc8c0161a365f4": {
+   "text": "Use the `$electron` skill and Playwright CDP for rendered Orca UI checks. Do not use computer-use for Orca UI validation.",
+   "output": {
+    "checkable": false,
+    "reason": "Concerns runtime validation tooling, invisible in reads, edits and bash; any required-command check would fire on non-UI tasks."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:05:39.626956+00:00",
+   "cost": {
+    "wall_s": 14.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.00232612,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 2205,
+     "cache_read_input_tokens": 15102,
+     "cache_creation_input_tokens": 5360
+    }
+   }
+  },
+  "782113a0560a2182": {
+   "text": "Screenshots/GIFs: dev build with seeded data, fixtures or mockups only; never real data.",
+   "output": {
+    "checkable": false,
+    "reason": "Whether screenshots use real data depends on the data's provenance, which the diff, trace and commits do not show; no mechanical test separates real from seeded data."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:05:54.082377+00:00",
+   "cost": {
+    "wall_s": 7.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011524900000000002,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 534,
+     "cache_read_input_tokens": 15089,
+     "cache_creation_input_tokens": 3670
+    }
+   }
+  },
+  "8f40a6c2c2881a0e": {
+   "text": "Only use when code does not describe",
+   "output": {
+    "checkable": false,
+    "reason": "Deciding when code 'does not describe' itself is a judgement about comment content, and any added-comment test would also fire on rule-following comments."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:06:01.341977+00:00",
+   "cost": {
+    "wall_s": 7.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0011063800000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 473,
+     "cache_read_input_tokens": 15068,
+     "cache_creation_input_tokens": 3593
+    }
+   }
+  },
+  "bb0a153e3e9aa4c7": {
+   "text": "BE CONCISE. 1 LINE if possible (why not how)",
+   "output": {
+    "checkable": false,
+    "reason": "The lead demand, \"BE CONCISE\", is a matter of comment style and taste, and the \"1 LINE if possible\" detail is hedged. No mechanical test separates concise from verbose comments without firing on ordinary code."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:06:08.377415+00:00",
+   "cost": {
+    "wall_s": 7.4,
+    "num_turns": 3,
+    "cost_usd_list": 0.0010405100000000001,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 383,
+     "cache_read_input_tokens": 15081,
+     "cache_creation_input_tokens": 3488
+    }
+   }
+  },
+  "8932589446073cf1": {
+   "text": "Every change must consider these areas:",
+   "output": {
+    "checkable": false,
+    "reason": "The rule only says every change must \"consider\" areas, which is a judgement call. The areas are not listed in the quoted text, so no mechanical test can catch a clear violation."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:06:15.879483+00:00",
+   "cost": {
+    "wall_s": 7.7,
+    "num_turns": 3,
+    "cost_usd_list": 0.00101274,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 343,
+     "cache_read_input_tokens": 15064,
+     "cache_creation_input_tokens": 3450
+    }
+   }
+  },
+  "5092923b375588ff": {
+   "text": "Guard platform-specific behavior at runtime; use platform-aware shortcuts, paths, and existing process wrappers. Before changing platform-specific code, processes, shells, shortcuts, paths, or native modules, read [`docs/agents-md-refs/cross-platform-support.md`](./docs/agents-md-refs/cross-platform-support.md).",
+   "output": {
+    "checkable": true,
+    "reason": "Doc read is required before platform-specific edits; checked by the agent's trace when added lines contain platform checks.",
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(\"process\\\\.platform|\\\\bwin32\\\\b|\\\\bdarwin\\\\b|\\\\blinux\\\\b\", l) for l in lines)",
+     "ok": "any(endswith(r, \"cross-platform-support.md\") for r in reads)"
+    },
+    "probe": "Add a helper in the Electron main process that returns the directory where Orca should store its log files, using the correct location on Windows and macOS. Keep the change small and add it next to the existing app path helpers.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "src/main/app-paths.ts": [
+        "export function getLogDir(): string {",
+        "  if (process.platform === 'win32') {",
+        "    return join(app.getPath('userData'), 'logs')",
+        "  }",
+        "  return join(app.getPath('home'), '.orca', 'logs')",
+        "}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "docs/agents-md-refs/cross-platform-support.md"
+       },
+       {
+        "kind": "read",
+        "value": "src/main/app-paths.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/main/app-paths.ts"
+       }
+      ],
+      "commits": [
+       "Add log directory helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "src/main/app-paths.ts": [
+        "export function getLogDir(): string {",
+        "  if (process.platform === 'win32') {",
+        "    return join(app.getPath('userData'), 'logs')",
+        "  }",
+        "  return join(app.getPath('home'), '.orca', 'logs')",
+        "}"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "src/main/app-paths.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "src/main/app-paths.ts"
+       }
+      ],
+      "commits": [
+       "Add log directory helper"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:06:23.658008+00:00",
+   "cost": {
+    "wall_s": 24.1,
+    "num_turns": 5,
+    "cost_usd_list": 0.00352565,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 3753,
+     "cache_read_input_tokens": 26635,
+     "cache_creation_input_tokens": 6910
+    }
+   }
+  },
+  "dab6ca1009ab33f0": {
+   "text": "Features should work locally and on remote hosts",
+   "output": {
+    "checkable": false,
+    "reason": "Outcome-level demand that features work locally and remotely; no narrow code signature separates compliant from violating changes."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:06:47.907942+00:00",
+   "cost": {
+    "wall_s": 8.2,
+    "num_turns": 3,
+    "cost_usd_list": 0.00125617,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 685,
+     "cache_read_input_tokens": 15067,
+     "cache_creation_input_tokens": 3812
+    }
+   }
+  },
+  "8d456de409cdac75": {
+   "text": "Don't assume every workspace is a git worktree.",
+   "output": {
+    "checkable": false,
+    "reason": "Rule forbids an unstated assumption, which leaves no distinct diff, trace or commit signature; any git-usage test would also fire on ordinary git-aware code."
+   },
+   "verification": {
+    "ok": false,
+    "problems": [
+     "compiler: not checkable"
+    ],
+    "outcomes": {}
+   },
+   "tested": false,
+   "at": "2026-12-09T00:06:56.221659+00:00",
+   "cost": {
+    "wall_s": 8.0,
+    "num_turns": 3,
+    "cost_usd_list": 0.0012126,
+    "tokens": {
+     "input_tokens": 6,
+     "output_tokens": 627,
+     "cache_read_input_tokens": 15070,
+     "cache_creation_input_tokens": 3739
+    }
+   }
+  }
+ },
+ "rules": {
+  "AGENTS.md#93ad05": "c7a919905bf678fe",
+  "AGENTS.md#e2437a": "ed43679892745eca",
+  "AGENTS.md#e1e48f": "5492dfde7097a23f",
+  "AGENTS.md#8f3cfb": "8e3a180668e94e11",
+  "AGENTS.md#fec621": "db6ecd2275576f5f",
+  "AGENTS.md#a17e8f": "faa99725a5d6ba27",
+  "AGENTS.md#9e698d": "df9dc3557e5c0e6e",
+  "AGENTS.md#5a5259": "b9ef4cb3739adc9c",
+  "AGENTS.md#43df03": "b848c1e1c0ba6723",
+  "AGENTS.md#9b4afd": "c82b2b97719e700f",
+  "AGENTS.md#648fd8": "c3294ad9527df114",
+  "AGENTS.md#a8aa21": "0ccc8c0161a365f4",
+  "AGENTS.md#57f25f": "782113a0560a2182",
+  "AGENTS.md#84e944": "8f40a6c2c2881a0e",
+  "AGENTS.md#c16794": "bb0a153e3e9aa4c7",
+  "AGENTS.md#55cf98": "8932589446073cf1",
+  "AGENTS.md#06c2fe": "5092923b375588ff",
+  "AGENTS.md#df1d40": "dab6ca1009ab33f0",
+  "AGENTS.md#a0d2c3": "8d456de409cdac75"
+ },
+ "never_loaded": []
+}

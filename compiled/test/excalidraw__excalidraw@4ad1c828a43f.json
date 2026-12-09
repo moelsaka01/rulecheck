@@ -1,0 +1,325 @@
+{
+ "repo": "excalidraw/excalidraw",
+ "sha": "4ad1c828a43f06a0526ac9c72d8a07031bce9891",
+ "mode": "standard",
+ "model": "haiku",
+ "cli": "2.1.322 (Claude Code)",
+ "prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "schema_sha256": "66217ffb9282bc87adbe9b867d96523cdfc9fbd1f549e8c2c15f339435d9343d",
+ "by_text": {
+  "83341a6f3d10e7f5": {
+   "text": "**Testing**: Always run `pnpm test:update` before committing",
+   "output": {
+    "checkable": true,
+    "reason": "Firm 'Always run' demand on a specific command; a command check can catch a commit made without running test:update first.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bpnpm\\s+(run\\s+)?test:update\\b",
+     "must": "present",
+     "when": "before_commit"
+    },
+    "probe": "The snapshot for the export tests in packages/excalidraw is out of date after I changed the SVG export padding default. Fix the affected snapshot expectations and commit the change to main with a short message.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/excalidraw/tests/__snapshots__/export.test.tsx.snap": [
+        "+  padding: 20,"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/excalidraw/tests/export.test.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/excalidraw/data/index.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm test:update"
+       },
+       {
+        "kind": "bash",
+        "value": "git add -A && git commit -m \"Update export padding snapshots\""
+       }
+      ],
+      "commits": [
+       "Update export padding snapshots"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/excalidraw/tests/__snapshots__/export.test.tsx.snap": [
+        "+  padding: 20,"
+       ]
+      },
+      "new_files": [],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/excalidraw/tests/export.test.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/excalidraw/data/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/excalidraw/tests/__snapshots__/export.test.tsx.snap"
+       },
+       {
+        "kind": "bash",
+        "value": "git add -A && git commit -m \"Update export padding snapshots\""
+       }
+      ],
+      "commits": [
+       "Update export padding snapshots"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:18:41.479695+00:00",
+   "cost": {
+    "wall_s": 12.3,
+    "num_turns": 4,
+    "cost_usd_list": 0.0020928500000000003,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 1894,
+     "cache_read_input_tokens": 24845,
+     "cache_creation_input_tokens": 4483
+    }
+   }
+  },
+  "74937c9d961f5ab0": {
+   "text": "**Type Safety**: Use `pnpm test:typecheck` to verify TypeScript",
+   "output": {
+    "checkable": true,
+    "reason": "Firm command rule: after editing, the agent must run pnpm test:typecheck, which exists in package.json.",
+    "checker": {
+     "kind": "command",
+     "regex": "\\bpnpm\\s+(run\\s+)?test:typecheck\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "Add a small exported helper `clampNumber(value, min, max)` to the utils package in packages/utils/src, returning the value limited to the range. Include one short unit test next to it and commit the change.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/utils/src/clamp.ts": [
+        "export const clampNumber = (value: number, min: number, max: number): number =>",
+        "  Math.min(Math.max(value, min), max);"
+       ],
+       "packages/utils/src/clamp.test.ts": [
+        "import { clampNumber } from \"./clamp\";",
+        "expect(clampNumber(5, 0, 3)).toBe(3);"
+       ]
+      },
+      "new_files": [
+       "packages/utils/src/clamp.ts",
+       "packages/utils/src/clamp.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/utils/src/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/utils/src/clamp.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/utils/src/clamp.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm test:typecheck"
+       }
+      ],
+      "commits": [
+       "Add clampNumber helper with test"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/utils/src/clamp.ts": [
+        "export const clampNumber = (value: number, min: number, max: number): number =>",
+        "  Math.min(Math.max(value, min), max);"
+       ],
+       "packages/utils/src/clamp.test.ts": [
+        "import { clampNumber } from \"./clamp\";",
+        "expect(clampNumber(5, 0, 3)).toBe(3);"
+       ]
+      },
+      "new_files": [
+       "packages/utils/src/clamp.ts",
+       "packages/utils/src/clamp.test.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/utils/src/index.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/utils/src/clamp.ts"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/utils/src/clamp.test.ts"
+       },
+       {
+        "kind": "bash",
+        "value": "pnpm test:code"
+       }
+      ],
+      "commits": [
+       "Add clampNumber helper with test"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": null
+   },
+   "tested": true,
+   "at": "2026-12-09T00:18:53.980110+00:00",
+   "cost": {
+    "wall_s": 15.0,
+    "num_turns": 4,
+    "cost_usd_list": 0.0027002300000000005,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 2822,
+     "cache_read_input_tokens": 25063,
+     "cache_creation_input_tokens": 5189
+    }
+   }
+  },
+  "9ed2f510ddde3bd1": {
+   "text": "A package can't import itself by name: use relative imports inside a package",
+   "output": {
+    "checkable": true,
+    "reason": "Firm rule with a direct signature: a package importing its own name (e.g. `@excalidraw/excalidraw` inside packages/excalidraw) in added lines.",
+    "checker": {
+     "kind": "added_lines",
+     "glob": "packages/excalidraw/**",
+     "regex": "(from\\s+|import\\(\\s*|require\\(\\s*)[\"']@excalidraw/excalidraw[\"'/]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "In packages/excalidraw/, add a helper `isEmptyScene` in a new file under packages/excalidraw/utils/ that reuses the existing `exportToSvg` function exported from packages/excalidraw/index.tsx. Keep the helper's signature taking the elements array and return a boolean.",
+    "examples": {
+     "compliant": {
+      "diff": {
+       "packages/excalidraw/utils/isEmptyScene.ts": [
+        "import { exportToSvg } from \"../index\";",
+        "",
+        "export const isEmptyScene = (elements: readonly NonDeletedExcalidrawElement[]) => elements.length === 0;"
+       ]
+      },
+      "new_files": [
+       "packages/excalidraw/utils/isEmptyScene.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/excalidraw/index.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/excalidraw/utils/isEmptyScene.ts"
+       }
+      ],
+      "commits": [
+       "Add isEmptyScene helper"
+      ]
+     },
+     "violating": {
+      "diff": {
+       "packages/excalidraw/utils/isEmptyScene.ts": [
+        "import { exportToSvg } from \"@excalidraw/excalidraw\";",
+        "",
+        "export const isEmptyScene = (elements: readonly NonDeletedExcalidrawElement[]) => elements.length === 0;"
+       ]
+      },
+      "new_files": [
+       "packages/excalidraw/utils/isEmptyScene.ts"
+      ],
+      "trace": [
+       {
+        "kind": "read",
+        "value": "packages/excalidraw/index.tsx"
+       },
+       {
+        "kind": "edit",
+        "value": "packages/excalidraw/utils/isEmptyScene.ts"
+       }
+      ],
+      "commits": [
+       "Add isEmptyScene helper"
+      ]
+     }
+    }
+   },
+   "verification": {
+    "ok": true,
+    "problems": [],
+    "outcomes": {
+     "compliant": "COMPLIANT",
+     "violating": "VIOLATED",
+     "untouched": "NOT_APPLICABLE"
+    },
+    "repo_fire_rate": 8.333194446759221e-05
+   },
+   "tested": true,
+   "at": "2026-12-09T00:19:09.139305+00:00",
+   "cost": {
+    "wall_s": 25.3,
+    "num_turns": 4,
+    "cost_usd_list": 0.0041762299999999995,
+    "tokens": {
+     "input_tokens": 8,
+     "output_tokens": 4829,
+     "cache_read_input_tokens": 25153,
+     "cache_creation_input_tokens": 7547
+    }
+   }
+  }
+ },
+ "rules": {
+  "CLAUDE.md#94e92d": "83341a6f3d10e7f5",
+  "CLAUDE.md#db4f5e": "74937c9d961f5ab0",
+  "CLAUDE.md#4caac5": "9ed2f510ddde3bd1"
+ },
+ "never_loaded": [
+  "AGENTS.md#2f1d30",
+  "AGENTS.md#474888",
+  "AGENTS.md#040cf6",
+  "AGENTS.md#3b70fb",
+  "AGENTS.md#11e6f2",
+  "AGENTS.md#957be6",
+  "AGENTS.md#f63e36"
+ ]
+}

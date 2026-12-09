@@ -125,7 +125,7 @@ def plan(repo: str, sha: str, out: pathlib.Path, max_rules: int = 5, compiled_fi
         if st == "tested" and kind not in seen_types:
             seen_types.append(kind)
     queues = {t: [x for x, (st, k, _) in typed if st == "tested" and k == t] for t in seen_types}
-    chosen = set()
+    chosen, order = set(), []  # order: the cap's round-robin pick order (recorded as "pick")
     while any(queues.values()) and len(chosen) < max_rules:
         for t in seen_types:
             while queues[t] and len(chosen) < max_rules:
@@ -133,6 +133,7 @@ def plan(repo: str, sha: str, out: pathlib.Path, max_rules: int = 5, compiled_fi
                 st, kind, p = m(x)
                 if not _selftest(kind, p) and _probe(kind, p, cache, sha, files) is not None:
                     chosen.add(x.id)
+                    order.append(x.id)
                     break
     for r in rules:
         st, kind, p = m(r)
@@ -149,6 +150,7 @@ def plan(repo: str, sha: str, out: pathlib.Path, max_rules: int = 5, compiled_fi
                 row.update(status="not tested", type_or_reason=f"over the cap of {max_rules} rules")
             else:
                 row["probe"] = pr
+                row["pick"] = order.index(r.id) + 1
                 tested += 1
         rows.append(row)
     doc = {"repo": repo, "sha": sha, **mmeta, "files": per_file, "links": links, "loaded": loaded,
