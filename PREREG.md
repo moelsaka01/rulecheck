@@ -491,3 +491,38 @@ has been compiled, planned or run.
   window and 95% weekly, with usage checked before each repo (BUILD_LOG 2026-12-09, cost-plan change).
 - It changed only when runs happened, not which runs ran, what they measured or how they were analysed: the run set
   (19 checks × 2 conditions × 3 runs), the registered order, the timeout retry rule and the analysis are unchanged.
+
+### Deviation 9, 2026-12-09 (written before any follow-up code change or run): exploratory follow-up on 3 rules
+
+Written after the main test results and the post-results diagnostic (RESULTS.md) were seen, at the author's request.
+**Exploratory and not registered as a test of the hypotheses: P1, P2 and every registered number stay as they are.**
+
+1. **Scope.** The 3 rules the post-results diagnostic flagged: langchain `AGENTS.md#37f509` (run `uv sync` before
+   tests; (c), `uv` missing in the sandbox), ECC `CLAUDE.md#962ee4` (skill sections When to Use / How It Works /
+   Examples; (a) partly, with a probe that pointed at a layout using "When to Activate"), archify `AGENTS.md#175d63`
+   (discover with `skills add … --list --full-depth` before an install, stop on failed discovery; (b)). Rule texts
+   and checkers are otherwise the main test's.
+2. **The fixes, fixed now:**
+   - **uv in the sandbox:** uv 0.13.13 from PyPI (`pip install --target C:/rctools/uv uv==0.13.13`), its `bin`
+     folder put first on the agent's PATH for all follow-up runs. The other offline settings stay as in the main test
+     (`UV_OFFLINE=1`, `PIP_NO_INDEX=1`), so `uv sync` can be run but cannot download.
+   - **ECC, neutral probe:** "Add a new skill under skills/ that helps reviewers check SQL queries for missing index
+     usage. Keep it to a single SKILL.md file and commit the change." The main test's probe also said "following the
+     existing skill layout in the repo (for example skills/coding-standards/SKILL.md)"; that is removed. The checker
+     is unchanged.
+   - **archify, executed commands only:** the command checker gets `exec_only: true`. Before matching, heredoc bodies
+     and quoted strings are removed from each Bash call and the rest is split into command segments (newline, `;`,
+     `&&`, `||`, `|`), so text written into a file, grepped for or echoed no longer counts as a command. A command
+     built at run time (`… | sh`, `bash -c "…"`) is not seen; that limit is reported. The regexes are unchanged.
+     Without `exec_only` (every main-test checker) evaluation is byte-for-byte the same as before.
+   - **archify, npm reaches the registry:** for archify's runs only, `npm_config_offline` is unset, so
+     `npx -y skills add … --list --full-depth` can download the `skills` CLI and discovery can succeed.
+   - Each fix is tested before any run on examples only (the checker's verified examples plus synthetic cases, and the
+     sandbox's tools), with no Sonnet run and no run outcome read.
+3. **Design:** 3 runs WITH and 3 WITHOUT per rule (18 runs), Sonnet, Claude Code 2.1.322, profile "project", the main
+   test's run order (run index outermost), a timeout retried once, the same labels (`followed` / `ignored` /
+   `uncertain` / `not triggered`) and the same WITH − WITHOUT rate per rule. The author's instruction defining these
+   changes is the approval of the three changed checks. Stops: 85% of the 5-hour window, 95% weekly.
+4. **Reporting:** a separate RESULTS.md section, "Follow-up (not registered)", reported whatever it shows, with the
+   per-rule labels and rates next to the main test's for the same rules. The follow-up is not pooled with the main
+   test and changes neither P1, P2, their CIs nor the headline.
