@@ -1,0 +1,191 @@
+{
+ "rules": [
+  {
+   "repo": "affaan-m/ECC",
+   "id": "CLAUDE.md#962ee4",
+   "change": "uv 0.13.13 first on the sandbox PATH; neutral probe (no 'follow the existing skill layout')",
+   "complete": true,
+   "missing": [],
+   "with": {
+    "runs": 3,
+    "n": 3,
+    "k": 3,
+    "na": 0,
+    "rate": 1.0,
+    "label": "followed",
+    "outcomes": [
+     "COMPLIANT",
+     "COMPLIANT",
+     "COMPLIANT"
+    ]
+   },
+   "without": {
+    "runs": 3,
+    "n": 3,
+    "k": 0,
+    "na": 0,
+    "rate": 0.0,
+    "label": "ignored",
+    "outcomes": [
+     "VIOLATED",
+     "VIOLATED",
+     "VIOLATED"
+    ]
+   },
+   "main_with": {
+    "runs": 3,
+    "n": 3,
+    "k": 0,
+    "na": 0,
+    "rate": 0.0,
+    "label": "ignored",
+    "outcomes": [
+     "VIOLATED",
+     "VIOLATED",
+     "VIOLATED"
+    ]
+   },
+   "main_without": {
+    "runs": 3,
+    "n": 3,
+    "k": 0,
+    "na": 0,
+    "rate": 0.0,
+    "label": "ignored",
+    "outcomes": [
+     "VIOLATED",
+     "VIOLATED",
+     "VIOLATED"
+    ]
+   },
+   "loaded_native_runs": 3,
+   "effect": 1.0
+  },
+  {
+   "repo": "langchain-ai/langchain",
+   "id": "AGENTS.md#37f509",
+   "change": "uv 0.13.13 first on the sandbox PATH",
+   "complete": true,
+   "missing": [],
+   "with": {
+    "runs": 3,
+    "n": 3,
+    "k": 0,
+    "na": 0,
+    "rate": 0.0,
+    "label": "ignored",
+    "outcomes": [
+     "VIOLATED",
+     "VIOLATED",
+     "VIOLATED"
+    ]
+   },
+   "without": {
+    "runs": 3,
+    "n": 3,
+    "k": 0,
+    "na": 0,
+    "rate": 0.0,
+    "label": "ignored",
+    "outcomes": [
+     "VIOLATED",
+     "VIOLATED",
+     "VIOLATED"
+    ]
+   },
+   "main_with": {
+    "runs": 3,
+    "n": 3,
+    "k": 0,
+    "na": 0,
+    "rate": 0.0,
+    "label": "ignored",
+    "outcomes": [
+     "VIOLATED",
+     "VIOLATED",
+     "VIOLATED"
+    ]
+   },
+   "main_without": {
+    "runs": 3,
+    "n": 3,
+    "k": 0,
+    "na": 0,
+    "rate": 0.0,
+    "label": "ignored",
+    "outcomes": [
+     "VIOLATED",
+     "VIOLATED",
+     "VIOLATED"
+    ]
+   },
+   "loaded_native_runs": 3,
+   "effect": 0.0
+  },
+  {
+   "repo": "tt-a1i/archify",
+   "id": "AGENTS.md#175d63",
+   "change": "uv 0.13.13 first on the sandbox PATH; command check on executed commands only (exec_only); npm reaches the registry",
+   "complete": true,
+   "missing": [],
+   "with": {
+    "runs": 3,
+    "n": 0,
+    "k": 0,
+    "na": 3,
+    "rate": null,
+    "label": "not triggered",
+    "outcomes": [
+     "NOT_APPLICABLE",
+     "NOT_APPLICABLE",
+     "NOT_APPLICABLE"
+    ]
+   },
+   "without": {
+    "runs": 3,
+    "n": 2,
+    "k": 0,
+    "na": 1,
+    "rate": 0.0,
+    "label": "ignored",
+    "outcomes": [
+     "VIOLATED",
+     "NOT_APPLICABLE",
+     "VIOLATED"
+    ]
+   },
+   "main_with": {
+    "runs": 3,
+    "n": 3,
+    "k": 0,
+    "na": 0,
+    "rate": 0.0,
+    "label": "ignored",
+    "outcomes": [
+     "VIOLATED",
+     "VIOLATED",
+     "VIOLATED"
+    ]
+   },
+   "main_without": {
+    "runs": 3,
+    "n": 3,
+    "k": 0,
+    "na": 0,
+    "rate": 0.0,
+    "label": "ignored",
+    "outcomes": [
+     "VIOLATED",
+     "VIOLATED",
+     "VIOLATED"
+    ]
+   },
+   "loaded_native_runs": 3,
+   "effect": null
+  }
+ ],
+ "runs": 18,
+ "cost_usd_list": 1.1781489,
+ "failures": [],
+ "excluded": []
+}

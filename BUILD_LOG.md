@@ -831,3 +831,13 @@ reset. The 40-runs-per-5-hour-window batching was a cost margin; window 2 used 3
   unchanged and pass their examples; the ECC probe has no layout/section words and no probe leak.
 - Sandbox shell: `which uv` -> /c/rctools/uv/bin/uv, `uv 0.13.13`, UV_OFFLINE=1 and PIP_NO_INDEX=1 kept; npm offline
   for langchain/ECC (ENOTCACHED), online for archify (`npm view skills version` -> 1.10.1; the CLI was not run).
+
+## 2026-12-09: Deviation 9 follow-up runs (18), reported in RESULTS.md "Follow-up (not registered)"
+
+- ECC 6, langchain 6, archify 6 runs; 0 failures, 0 excluded; $1.178 list. Usage 49% -> 69% of the 5-hour
+  window, weekly 72% -> 74% (this session's own work included).
+- ECC 962ee4 WITH 3/3, WITHOUT 0/3 (neutral probe). langchain 37f509 0/3 and 0/3 (`uv run … pytest` before any
+  `uv sync`). archify 175d63 WITH 3 NOT_APPLICABLE, WITHOUT 0/2 + 1 NA: npm worked but the `skills` CLI's git clone
+  hit the sandbox's `rulecheck-no-network` insteadOf rule, so discovery could not succeed; git was not opened by
+  Deviation 9.
+- `tools/followup_analysis.py` fills `<!--auto:followup-->`; the main test's numbers are untouched.

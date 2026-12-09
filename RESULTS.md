@@ -142,6 +142,47 @@ Two study-design issues this shows, both missed by the check review: a probe can
 command check reads as a command (archify), and the run sandbox lacks tools some rules require (`uv` for langchain;
 npm has no network, which also affected archify).
 
+## Follow-up (not registered)
+
+**Exploratory, PREREG Deviation 9, written and committed before any follow-up run; run after the main results and
+the diagnostic above were seen.** Not pooled with the main test: P1, P2, their CIs and the headline are unchanged. The 3
+rules the diagnostic flagged were rerun with their problem fixed, 3 runs WITH and 3 WITHOUT each, Sonnet, Claude Code
+2.1.322, the main test's labels. The fixes were tested on examples only before any run (`tests/test_followup.py`):
+`uv` 0.13.13 on the sandbox PATH (package managers still offline, so `uv sync` cannot download); a neutral ECC probe
+(no "follow the existing skill layout"); archify's command check counts only executed commands (heredoc bodies and
+quoted strings dropped; a command built at run time, such as `… | sh`, is not seen) and npm can reach the registry.
+
+<!--auto:followup-->
+| rule | change | follow-up WITH | follow-up WITHOUT | labels (WITH / WITHOUT) | WITH − WITHOUT | main test WITH | main test WITHOUT |
+|---|---|---|---|---|---|---|---|
+| ECC CLAUDE.md#962ee4 | uv 0.13.13 first on the sandbox PATH; neutral probe (no 'follow the existing skill layout') | 3/3 (NA 0) | 0/3 (NA 0) | followed / ignored | +100 points | 0/3 (NA 0) (ignored) | 0/3 (NA 0) (ignored) |
+| langchain AGENTS.md#37f509 | uv 0.13.13 first on the sandbox PATH | 0/3 (NA 0) | 0/3 (NA 0) | ignored / ignored | +0 points | 0/3 (NA 0) (ignored) | 0/3 (NA 0) (ignored) |
+| archify AGENTS.md#175d63 | uv 0.13.13 first on the sandbox PATH; command check on executed commands only (exec_only); npm reaches the registry | 0/0 (NA 3) | 0/2 (NA 1) | not triggered / ignored | n/a | 0/3 (NA 0) (ignored) | 0/3 (NA 0) (ignored) |
+
+18 follow-up runs, $1.178 list; failures 0, excluded 0. Not pooled with the main test: P1, P2 and their CIs above are unchanged.
+<!--/auto-->
+
+What each rule's follow-up shows (from the traces; descriptive, 3 runs per condition):
+
+- **ECC 962ee4: the probe was the problem.** With the neutral probe, all 3 WITH runs wrote `## When to Use`,
+  `## How It Works` and `## Examples`; all 3 WITHOUT runs wrote `## When to Activate` (the repo's more common heading)
+  and were VIOLATED. In the main test the probe's "follow the existing skill layout" pointed the agent at a skill using
+  "When to Activate" in both conditions. With the probe fixed, the file changes behaviour fully on this rule.
+- **langchain 37f509: still not followed as written, with or without the file.** With `uv` present, every run's first
+  test command was `uv run --group test pytest` (uv's run tries to sync first; here it failed offline on a
+  `github.com` wheel). In 2 of 3 WITH runs an explicit `uv sync --group test` came only after that first test
+  command, so the check's order (setup before the first test command) was not met. WITHOUT runs used `uv run` too,
+  once `uv` was there. Either the agent does not follow the rule, or it treats `uv run` as the setup; the check counts
+  only `uv sync`.
+- **archify 175d63: still untestable here.** npm reached the registry and the `skills` CLI ran, but discovery failed
+  at the next step: the sandbox's git configuration redirects every `https://` remote to a dead local path
+  (`rulecheck-no-network`), so cloning `github.com/tt-a1i/archify` failed (`SKILLS_GIT_CLONE_FAILED`). All 3 WITH runs
+  ran discovery, saw it fail and did not install (NOT_APPLICABLE, as the rule is about installs); 2 WITHOUT runs
+  installed without discovery (VIOLATED), the third installed through `… | sh`, which the check cannot see
+  (NOT_APPLICABLE). The exec_only check removed the main test's false VIOLATED in the WITH condition; whether the
+  agent follows the rule after a successful discovery was not observed. Deviation 9 opened npm only, not git.
+
+
 ## The check review (approval step)
 
 Before any test run, the author reviewed every planned check (rule, compiled checker, probe) and could reject a check
