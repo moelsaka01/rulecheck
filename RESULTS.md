@@ -73,7 +73,25 @@ check is trusted.
 
 ## Never loaded: rules Claude Code does not see
 
-TBD
+Final; no agent runs needed (Deviation 2). All 50 study repos at their pinned SHAs, from the file structure
+(`tools/never_loaded.py` → `results/never_loaded.json`), under Claude Code 2.1.322's measured loading behaviour:
+CLAUDE.md is loaded; AGENTS.md only when there is no CLAUDE.md, or CLAUDE.md imports it (`@AGENTS.md`) or is a
+symlink to it; GEMINI.md and `.cursor/rules` never.
+
+- **17 of 50 repos (34%) have at least one agent instruction file that Claude Code never loads.**
+- **15 of 50 (30%) have AGENTS.md or GEMINI.md rules Claude Code never sees:**
+  - AGENTS.md: 10 of the 46 repos with an AGENTS.md (22%). In all 10 it sits next to a CLAUDE.md that does not
+    import it. In 4 of those 10 the CLAUDE.md mentions AGENTS.md in prose without an `@` import, so the agent may
+    open it itself, but it is not loaded automatically.
+  - GEMINI.md: all 5 repos that have one.
+  - `.cursor/rules`: both repos that have them.
+- **327 of 2,334 parsed rules (14%) are in never-loaded files**: AGENTS.md 267, GEMINI.md 27, `.cursor/rules` 33.
+  31 of the 327 have the same text in a file Claude Code does load.
+- 1 repo (google-gemini/gemini-cli, a test repo) has no instruction file Claude Code loads at all.
+- In the test split: ECC has 37 never-loaded rules, langflow 19, gemini-cli 21, excalidraw 7, graphify 6.
+
+These files may be written for other agents, so this is "not seen by Claude Code", not "ignored". Rules in
+never-loaded files were not run.
 
 ## Cost
 
