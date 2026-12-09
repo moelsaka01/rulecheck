@@ -67,10 +67,10 @@ Checked in WRITEUP.md and LAUNCH.md on 2026-12-09; re-check after any edit.
 - [x] **Checked:** the test suite passes (80 tests).
 - [ ] **To do:** after making the repo public, check that the README's `git clone https://github.com/moelsaka01/rulecheck`
   works and `python -m rulecheck.cli selftest` passes on a clean machine.
-- [ ] **To do:** tag the release the write-up cites (for example `study-v1`); `test-freeze` already marks the frozen
+- [x] **Done:** the release the write-up cites is tagged `v1.0-study` (pushed); `test-freeze` marks the frozen
   checks.
-- [ ] **To do:** note the external tools the follow-up used: uv 0.13.13 from PyPI at `C:/rctools/uv` (outside the
-  repo), and that the sandbox blocks git network access.
+- [x] **Done:** the follow-up's external tool is recorded in BUILD_LOG (2026-12-09): uv 0.13.13 from PyPI at
+  `C:/rctools/uv`, outside the repo; the sandbox blocks git network access (RESULTS.md).
 
 ## 6. Known defects, stated publicly
 

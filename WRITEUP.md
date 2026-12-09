@@ -15,9 +15,11 @@ Claude Code act on them? We measured it rule by rule, with and without the file.
   before the data they affect.
 - **Repos.** 50 popular GitHub repos with instruction files, pinned to fixed commits, split into development and
   held-out test sets. 15 test repos were compiled; the budget covered the first 10.
-- **Checks.** A small model turned each rule into a deterministic checker (required or forbidden commands, code,
-  paths, commit messages, and similar) plus a task, the *probe*, that gives the agent a chance to follow or break
-  the rule. RuleCheck verified each checker on its own examples; no model-written code runs. On a **blind gate**
+- **Checks.** For each rule, a small model picks one of RuleCheck's fixed checker types (required or forbidden
+  commands, code, paths, commit messages, and similar) and fills in its parameters: patterns, paths, and for one
+  type a short expression in a restricted language that RuleCheck checks against a whitelist before evaluating it.
+  It never writes code that runs. The model also writes a task, the *probe*, that gives the agent a chance to follow or break the rule. RuleCheck verified each checker on its own
+  examples. On a **blind gate**
   (rules the author labelled without seeing the compiler's output), it found a correct check for 41 of 76 checkable rules (recall
   0.54, precision 0.87).
 - **Review.** The author approved or rejected every check before any run, rejecting only broken checks.
@@ -83,7 +85,7 @@ problem rules with the problem fixed, 3 runs with and 3 without the file.
 - **ECC: probe wording changed the outcome.** The original probe said to follow "the existing skill layout (for
   example skills/coding-standards/SKILL.md)"; that example uses "When to Activate", so the agent copied it either
   way. With a neutral probe, all 3 runs with the file wrote the three required sections and all 3 without wrote
-  "When to Activate": 0 of 3 became 3 of 3, a file effect of +100 points, from one sentence of task wording.
+  "When to Activate": 0 of 3 became 3 of 3 (3 runs each, unregistered), from one sentence of task wording.
 - **langchain:** with `uv` installed, still 0 of 3 both ways. Every run used `uv run`, which syncs automatically,
   so the rule may be followed in intent but not as written; the score stays as recorded.
 - **archify: untestable in this sandbox.** The main test's "ignored" was a check error; compliance after a successful

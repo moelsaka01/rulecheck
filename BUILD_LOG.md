@@ -875,3 +875,16 @@ reset. The 40-runs-per-5-hour-window batching was a cost margin; window 2 used 3
   LAUNCH.md: Show HN (74-character title, 282 words), LinkedIn (168 words), 5-post X thread (each 238 characters or
   fewer), leading with "never loaded" and "the file helps most where the agent can't guess" (an observation, not a
   registered test).
+
+## 2026-12-09: final edits before release; tag v1.0-study (nothing public)
+
+- WRITEUP.md: the Method now says what the compiler model writes (it picks a fixed checker type and fills in its
+  parameters, including, for one type, an expression checked against a whitelist; it never writes code that runs).
+  README's compile step says the same. ECC follow-up: "+100 points" replaced with "3 runs each, unregistered".
+- LAUNCH.md: Show HN adds that the traces of the 4 never-followed rules showed one clear case of not following; the
+  others were a check error, a misleading task and a missing tool (298 words). LinkedIn: "A third of 50 popular".
+- **External tool used by the follow-up, outside the repo:** uv 0.13.13, installed from PyPI with
+  `pip install --target C:/rctools/uv uv==0.13.13`; the sandbox puts `C:/rctools/uv/bin` first on PATH
+  (`tools/followup_plans.py`, `UV_BIN`; each `results/followup/*/run_plan.json`, `sandbox.path_prepend`). To rerun
+  the follow-up elsewhere, install the same version and change that path.
+- Tagged the commit with this entry as `v1.0-study`: the version WRITEUP.md and LAUNCH.md describe.

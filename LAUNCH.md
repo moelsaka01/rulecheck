@@ -26,16 +26,17 @@ together; never write "agents ignore your rules"; no hype words.
 > The file helped most where the agent couldn't guess: commit-message conventions and a project-specific tool went
 > from 0 of 3 to 3 of 3. Rules the agent follows anyway, such as using the lockfile, made no difference.
 >
-> Two cautions from doing this. I rejected 23 of 43 model-written checks as broken before any run, and one rule I had
-> scored as not followed was a check error. Also, task wording matters: in an unregistered follow-up, removing one
-> sentence ("follow the existing layout") turned a rule from 0 of 3 to 3 of 3.
+> Two cautions. I rejected 23 of 43 model-written checks as broken before any run. And reading the traces of the 4
+> rules never followed showed only one clear case of the agent not following a rule; the others were a check error, a
+> misleading task and a missing tool. In an unregistered follow-up, removing the misleading sentence ("follow the
+> existing layout") turned that rule from 0 of 3 to 3 of 3.
 >
 > The sample is small and the intervals are wide. The write-up, the registration with every deviation, and all run
 > logs are in the repo.
 
 ## LinkedIn
 
-> One in three of 50 popular open-source repos has an agent instruction file that Claude Code never loads, usually an
+> A third of 50 popular open-source repos has an agent instruction file that Claude Code never loads, usually an
 > AGENTS.md sitting next to a CLAUDE.md that doesn't import it. One line, `@AGENTS.md`, fixes it.
 >
 > For the rules it does load, I measured the effect with RuleCheck, a tool I built: each rule becomes a deterministic

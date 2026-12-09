@@ -14,8 +14,10 @@ Code hook and a CI check, and tests both before writing them.
    `CLAUDE.md` that does not import it).
 2. **Compile** each rule into a checker from a closed set of kinds (forbidden or required commands, protected paths,
    forbidden or required code, file placement, files changed together, read-before-edit, commit messages, and a small
-   whitelisted expression language). A model (Haiku) writes the checker; RuleCheck verifies it deterministically on
-   its own examples and, for forbidden-code checks, on the untouched repo. No model-written code runs.
+   whitelisted expression language). A model (Haiku) picks the kind and fills in its parameters (patterns, paths, or
+   an expression that RuleCheck checks against a whitelist before evaluating it); it never writes code that runs.
+   RuleCheck verifies each checker deterministically on its own examples and, for forbidden-code checks, on the
+   untouched repo.
 3. **Approve.** You see each rule, its checker and its probe, and approve or reject it. Only approved checks run.
 4. **Run** the probe in a fresh sandbox copy of the repo, WITH and WITHOUT the instruction files, several times each.
    The checker judges each run from the agent's changes and tool-call trace: COMPLIANT, VIOLATED or NOT_APPLICABLE.
