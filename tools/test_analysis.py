@@ -204,7 +204,85 @@ def main():
         md.append(f"| {r['order']} | {r['repo']} | {r['rules_loaded']} | {r['never_loaded']} | {r['tested_texts']} | "
                   f"{r['reviewed']} | {r['rejected_in_review']} | {r['run_checks']} | {r['status']} |")
     (T / "analysis.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    fill_results(out, md)
     print("\n".join(md[:14]))
+
+
+def _ci(d, f):
+    return f"{f(d['point'])} [{f(d['ci95'][0])}, {f(d['ci95'][1])}]" if d["point"] is not None else "— (no rule)"
+
+
+def table(md, head):
+    """The markdown table in md that starts with the line beginning `head`."""
+    i = next(j for j, l in enumerate(md) if l.startswith(head))
+    j = i
+    while j < len(md) and md[j].startswith("|"):
+        j += 1
+    return "\n".join(md[i:j])
+
+
+def fill_results(out, md):
+    """Write the numbers into RESULTS.md between <!--auto:KEY--> and <!--/auto--> (text outside is not touched)."""
+    import re
+    pct = lambda v: "—" if v is None else f"{100 * v:.0f}%"
+    pts = lambda v: "—" if v is None else f"{100 * v:+.0f} points"
+    rules, repos = out["rules"], out["repos"]
+    done = sum(r["status"] == "complete" for r in repos)
+    P1, P2, MW = out["P1_ignored_share"], out["P2_file_effect"], out["mean_with_rate"]
+    lab, s2 = out["S1_labels"], out["S2_followed_anyway"]
+    fe = collections.Counter("helps" if x["with"]["rate"] is not None and x["without"]["rate"] is not None
+                             and x["with"]["rate"] > x["without"]["rate"] else
+                             "hurts" if x["with"]["rate"] is not None and x["without"]["rate"] is not None
+                             and x["with"]["rate"] < x["without"]["rate"] else
+                             "same" if x["with"]["rate"] is not None and x["without"]["rate"] is not None else "n/a"
+                             for x in rules)
+    hi = MW["ci95"][1]
+    blocks = {
+        "headline": f"Of the {len(rules)} rules RuleCheck could test in {done} of 15 popular Python and JS/TS repos, "
+                    f"Claude Code (Sonnet 5.5) ignored {_ci(P1, pct)} of them with the instruction file present "
+                    f"({P1['ignored']} of {P1['denominator_rules_with_label']} rules with a label). The file changed "
+                    f"compliance by {_ci(P2, pts)}. Small sample: {len(rules)} rules in {done} repos, 3 runs per "
+                    "condition, so the intervals are wide.",
+        "high_compliance": ("The 95% CI of the mean WITH compliance rate reaches above 90% "
+                            f"({_ci(MW, pct)}): on the rules RuleCheck could test, **agents mostly follow checkable "
+                            "rules**. This is reported with the same prominence as the ignored share (PREREG §4).")
+        if hi is not None and hi > 0.9 else
+        (f"The 95% CI of the mean WITH compliance rate ({_ci(MW, pct)}) stays below 90%, so the data do not support "
+         "\"agents mostly follow checkable rules\" (PREREG §4)." if hi is not None else "— (no rule)"),
+        "p1": f"**{_ci(P1, pct)}**: {P1['ignored']} of {P1['denominator_rules_with_label']} rules with a WITH label "
+              f"were ignored ({P1['rules']} rules analysed).",
+        "p2": f"**{_ci(P2, pts)}** over {P2['rules_with_both_rates']} rules with an applicable run in both conditions. "
+              f"Per rule, WITH above WITHOUT: {fe['helps']}; equal: {fe['same']}; WITH below WITHOUT: {fe['hurts']}; "
+              f"no rate in a condition: {fe['n/a']}.",
+        "secondary": f"- Mean WITH compliance rate: {_ci(MW, pct)}\n- S1 labels WITH: {lab['with']}; WITHOUT: "
+                     f"{lab['without']}\n- S2 followed anyway (WITHOUT 3/3): {s2['without_3_of_3']} of {len(rules)} "
+                     f"rules (WITHOUT label `followed`: {s2['without_followed_label']} of "
+                     f"{s2['rules_with_without_label']})",
+        "s4": "\n".join(["| kind | rules | P1 ignored | P2 file effect | mean WITH rate |", "|---|---|---|---|---|"] +
+                        [f"| {k} | {v['P1']['rules']} | {_ci(v['P1'], pct)} | {_ci(v['P2'], pts)} | "
+                         f"{_ci(v['mean_with_rate'], pct)} |" for k, v in out["S4_by_kind"].items()]),
+        "rules": table(md, "| rule |"),
+        "coverage": table(md, "| # |") + f"\n\nNo testable rules: {', '.join(out['no_testable_rules']) or 'none'}. "
+                    f"Lost (incomplete): {', '.join(out['lost_repos']) or 'none'}.",
+        "validity": f"- S5: rules whose file was neither loaded nor read in any WITH run: "
+                    f"{', '.join(out['S5_never_loaded_in_with_runs']) or 'none'}\n"
+                    f"- NOT_APPLICABLE runs: WITH {out['not_applicable']['with']['runs']} of "
+                    f"{out['not_applicable']['with']['of']}, WITHOUT {out['not_applicable']['without']['runs']} of "
+                    f"{out['not_applicable']['without']['of']}\n"
+                    f"- Weak probes (applicable in < 50% of a rule's runs; flagged, not dropped): "
+                    f"{', '.join(w['repo'].split('/')[1] + ' ' + w['id'] for w in out['weak_probes']) or 'none'}\n"
+                    f"- Excluded runs (failed twice): {len(out['exclusions'])}",
+        "cost": f"{out['runs_analysed']} runs analysed, ${out['list_cost_usd']} list "
+                f"(${out['list_cost_usd'] / out['runs_analysed']:.3f} per run)." if out["runs_analysed"] else "TBD",
+    }
+    p = ROOT / "RESULTS.md"
+    text = p.read_text(encoding="utf-8")
+    for k, v in blocks.items():
+        text, n = re.subn(rf"<!--auto:{k}-->.*?<!--/auto-->", lambda m: f"<!--auto:{k}-->\n{v}\n<!--/auto-->", text,
+                          flags=re.S)
+        if n != 1:
+            raise SystemExit(f"RESULTS.md: marker {k} found {n} times")
+    p.write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
