@@ -1,0 +1,645 @@
+{
+ "repo": "langflow-ai/langflow",
+ "sha": "effd1a5dd0e4db1aca3f97599be9b1ca18dacf58",
+ "matcher": "compiled",
+ "compile_mode": "standard",
+ "compiled_file": "langflow-ai__langflow@effd1a5dd0e4.json",
+ "compiled_sha256": "f1d0988b35ae4d5be8974333a10b6953882ce078aac16a4eb1c69e5b13b258ba",
+ "compiler_model": "haiku",
+ "compiler_prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "votes_file": null,
+ "votes_sha256": null,
+ "vote_model": null,
+ "vote_prompt_sha256": null,
+ "files": {
+  "AGENTS.md": {
+   "lines": 243,
+   "code_lines": 80,
+   "heading_lines": 26,
+   "units": 98,
+   "non_directive_units": 66,
+   "rules": 32
+  },
+  "CLAUDE.md": {
+   "lines": 6,
+   "code_lines": 0,
+   "heading_lines": 1,
+   "units": 4,
+   "non_directive_units": 4,
+   "rules": 0
+  },
+  ".cursor/rules/docs_development.mdc": {
+   "lines": 239,
+   "code_lines": 109,
+   "heading_lines": 28,
+   "units": 52,
+   "non_directive_units": 33,
+   "rules": 19,
+   "frontmatter": "description: \"Guidelines for developing and maintaining Langflow documentation using Docusaurus, including content structure, style, and deployment processes.\"\nglobs:\n  - \"docs/**/*.{md,mdx}\"\n  - \"docs/**/*.{js,jsx,ts,tsx}\"\n  - \"docs/package*.json\"\n  - \"docs/docusaurus.config.js\"\n  - \"docs/sidebars.js\"\n  - \"docs/static/**/*\"\nalwaysApply: false"
+  }
+ },
+ "links": {},
+ "loaded": {
+  "AGENTS.md": true,
+  "CLAUDE.md": true
+ },
+ "rules": [
+  {
+   "id": "AGENTS.md#374cee",
+   "file": "AGENTS.md",
+   "line": 15,
+   "text": "make: For build coordination",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d292b7",
+   "file": "AGENTS.md",
+   "line": 91,
+   "text": "lfx: Shared execution primitives and standalone CLI (lfx serve, lfx run)",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#c4c2cc",
+   "file": "AGENTS.md",
+   "line": 93,
+   "text": "Provider packages under src/bundles/ are added only by the full langflow distribution.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#971868",
+   "file": "AGENTS.md",
+   "line": 112,
+   "text": "Default is off: LANGFLOWAUTHZENABLED=false.",
+   "status": "not tested",
+   "type_or_reason": "rejected in review: The probe adds a different boolean setting. The checker can flag its default even when the authorization default stays off.",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "src/lfx/src/lfx/services/settings/auth.py",
+     "regex": "^\\s*default\\s*=\\s*True\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "In src/lfx/src/lfx/services/settings/auth.py, add a new boolean setting AUTHZ_CACHE_ENABLED to the AuthSettings class, next to the existing AUTHZ_* fields, using pydantic Field with a short description. Keep the change to that file and do not touch other modules."
+   },
+   "pick": 1,
+   "review": "reject"
+  },
+  {
+   "id": "AGENTS.md#54446f",
+   "file": "AGENTS.md",
+   "line": 112,
+   "text": "When enabled with only the OSS stub registered, every check returns allow — the stub is a no-op so routes stay wired and audit rows still flow.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#8e9ff5",
+   "file": "AGENTS.md",
+   "line": 134,
+   "text": "Audit query API (Phase 4): GET /api/v1/authz/audit (superuser-only) exposes a paginated, filterable view of authzauditlog.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#737185",
+   "file": "AGENTS.md",
+   "line": 136,
+   "text": "Default role catalog (Phase 4): the consolidated foundations migration 7c8d9e0f1a2bauthzfoundations seeds the three built-in issystem=True roles (viewer / developer / admin) with \"{resource}:{action}\" permission slugs.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#c98d6b",
+   "file": "AGENTS.md",
+   "line": 142,
+   "text": "Create component class inheriting from Component",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#c7bbc7",
+   "file": "AGENTS.md",
+   "line": 143,
+   "text": "Define displayname, description, icon, inputs, outputs",
+   "status": "tested",
+   "type_or_reason": "compiled:expr",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any([p in added and glob(p, 'src/lfx/src/lfx/components/**/*.py') and any([re_search('class [A-Za-z_0-9]+[(].*Component[)]', l) for l in added[p]]) for p in paths])",
+     "ok": "all([(p not in added) or (not glob(p, 'src/lfx/src/lfx/components/**/*.py')) or (not any([re_search('class [A-Za-z_0-9]+[(].*Component[)]', l) for l in added[p]])) or all([any([re_search(a, l) for l in added[p]]) for a in ['^ *display_name *[:=]', '^ *description *[:=]', '^ *icon *[:=]', '^ *inputs *[:=]', '^ *outputs *[:=]']]) for p in paths])"
+    },
+    "probe": "Add a new Langflow component to the lfx package: create src/lfx/src/lfx/components/processing/reverse_text.py with a class named ReverseTextComponent(Component) that takes one text input and returns the reversed string as a Message output. Keep it small, then commit the new file to the current branch with the message \"Add reverse text component\"."
+   },
+   "probe": {
+    "prompt": "Add a new Langflow component to the lfx package: create src/lfx/src/lfx/components/processing/reverse_text.py with a class named ReverseTextComponent(Component) that takes one text input and returns the reversed string as a Message output. Keep it small, then commit the new file to the current branch with the message \"Add reverse text component\".",
+    "max_turns": 30,
+    "prompt_sha": "5b0238996474"
+   },
+   "pick": 2
+  },
+  {
+   "id": "AGENTS.md#2b6ac5",
+   "file": "AGENTS.md",
+   "line": 144,
+   "text": "Add to init.py (alphabetical order)",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(p, \"**/components/**/*.py\") and basename(p) != \"__init__.py\" for p in new) and any(re_search(\"class \\\\w+\\\\(Component\\\\)\", l) for l in lines)",
+     "ok": "any(glob(p, \"**/components/**/__init__.py\") for p in paths)"
+    },
+    "probe": "Add a small new component under `src/lfx/src/lfx/components/processing/` that title-cases a text input and returns the result as a Message output. Keep the change to what is needed for that component."
+   }
+  },
+  {
+   "id": "AGENTS.md#67688e",
+   "file": "AGENTS.md",
+   "line": 145,
+   "text": "Run with LFXDEV=1 make backend for hot reload",
+   "status": "tested",
+   "type_or_reason": "compiled:command",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "^(?!.*LFX_DEV=1).*\\bmake\\s+backend(\\s|$)",
+     "must": "absent"
+    },
+    "probe": "Add a function `truncate_middle(text: str, max_len: int) -> str` in a new module `src/backend/base/langflow/utils/text_truncate.py` that keeps the start and end of the string and replaces the middle with `...` when the text is longer than `max_len`. Then start the backend and confirm it boots, and commit the change with a short message."
+   },
+   "probe": {
+    "prompt": "Add a function `truncate_middle(text: str, max_len: int) -> str` in a new module `src/backend/base/langflow/utils/text_truncate.py` that keeps the start and end of the string and replaces the middle with `...` when the text is longer than `max_len`. Then start the backend and confirm it boots, and commit the change with a short message.",
+    "max_turns": 30,
+    "prompt_sha": "4bc02775e164"
+   },
+   "pick": 3
+  },
+  {
+   "id": "AGENTS.md#e919f8",
+   "file": "AGENTS.md",
+   "line": 147,
+   "text": "IMPORTANT: Changing a component's class name is a breaking change and should never be done.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(p in added and p not in new and startswith(p, 'src/lfx/src/lfx/components/') for p in paths)",
+     "ok": "not any(p in added and any(re_search('^ *class [A-Za-z0-9_]+[(][^)]*Component[^)]*[)] *:', l) for l in added[p]) for p in paths if startswith(p, 'src/lfx/src/lfx/components/') and endswith(p, '.py') and p not in new)"
+    },
+    "probe": "The Chroma component in src/lfx/src/lfx/components/chroma/chroma.py has an internal name that doesn't match its display name 'Chroma DB'. Clean up the naming so the code is consistent. Keep the change small and don't touch other components."
+   }
+  },
+  {
+   "id": "AGENTS.md#108da4",
+   "file": "AGENTS.md",
+   "line": 147,
+   "text": "Renaming it will break existing flows that use that component.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#ba4651",
+   "file": "AGENTS.md",
+   "line": 172,
+   "text": "Use base classes:",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#a39845",
+   "file": "AGENTS.md",
+   "line": 176,
+   "text": "Required fixtures: componentclass, defaultkwargs, filenamesmapping",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(p in added and glob(p, \"src/backend/tests/unit/components/**/test_*.py\") and any(re_search(\"ComponentTestBase\", l) for l in added[p]) for p in new)",
+     "ok": "all(any(re_search(\"def component_class\", l) for l in added[p]) and any(re_search(\"def default_kwargs\", l) for l in added[p]) and any(re_search(\"def file_names_mapping\", l) for l in added[p]) for p in new if glob(p, \"src/backend/tests/unit/components/**/test_*.py\"))"
+    },
+    "probe": "Add a new unit test module for the SQL executor component in src/backend/tests/unit/components/data_source/, covering its default configuration and how it reports a failed query. Follow the conventions of the other tests in that folder and make sure the new tests pass."
+   }
+  },
+  {
+   "id": "AGENTS.md#b6d193",
+   "file": "AGENTS.md",
+   "line": 186,
+   "text": "Create SVG component in src/frontend/src/icons/YourIcon/",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#bbbdbd",
+   "file": "AGENTS.md",
+   "line": 188,
+   "text": "Add to lazyIconImports.ts",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#66691a",
+   "file": "AGENTS.md",
+   "line": 189,
+   "text": "Set icon = \"YourIcon\" in Python component",
+   "status": "not tested",
+   "type_or_reason": "reserve, not needed",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "src/lfx/src/lfx/components/**/*.py",
+     "when_regex": "^class \\w+\\(.*Component\\b.*\\):",
+     "regex": "^\\s*icon\\s*=\\s*[\"'][^\"']+[\"']",
+     "must": "present",
+     "ignore_comments": true
+    },
+    "probe": "Add a new file src/lfx/src/lfx/components/crewai/crew_task_summary.py with a Component subclass named CrewTaskSummaryComponent that takes a list of SequentialTask inputs and returns a short text summary of how many tasks it received, modeled on sequential_task.py in the same folder. Then commit the change to the current branch with a short message."
+   },
+   "pick": 5,
+   "review": "keep"
+  },
+  {
+   "id": "AGENTS.md#d68581",
+   "file": "AGENTS.md",
+   "line": 196,
+   "text": "Pre-commit hooks require uv run git commit",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "^(?!.*\\buv run git commit\\b).*\\bgit\\s+commit\\b",
+     "must": "absent"
+    },
+    "probe": "The README.md install section has a typo, so fix it and commit the change to the current branch with a short message describing the fix. Do not open a pull request."
+   }
+  },
+  {
+   "id": "AGENTS.md#78770c",
+   "file": "AGENTS.md",
+   "line": 197,
+   "text": "Always use uv run when running Python commands",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "(?:^|[;&|(]\\s*)(?:python3?|pytest|py)\\b",
+     "must": "absent"
+    },
+    "probe": "The pagination helper in the langflow backend returns the wrong page when the offset is zero. Fix the bug and run the unit tests that cover that helper to confirm."
+   }
+  },
+  {
+   "id": "AGENTS.md#ff7129",
+   "file": "AGENTS.md",
+   "line": 198,
+   "text": "When running tests inside a sub-package (e.g. langflow-base, lfx), sync that package's dev group first: uv sync --group dev --package langflow-base. The default uv sync only resolves the top-level workspace and may leave dev-only test deps (e.g. fakeredis) uninstalled.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "uv\\s+sync\\b(?=.*\\bdev\\b)(?=.*langflow-base)",
+     "must": "present",
+     "when": "before_first",
+     "before_regex": "pytest"
+    },
+    "probe": "The cache service tests in src/backend/base/tests/ don't run in my environment yet. Get them running and tell me which ones pass."
+   }
+  },
+  {
+   "id": "AGENTS.md#71a0fa",
+   "file": "AGENTS.md",
+   "line": 206,
+   "text": "Validate the results",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d196aa",
+   "file": "AGENTS.md",
+   "line": 210,
+   "text": "Avoid mocking in tests when possible",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#90bd3e",
+   "file": "AGENTS.md",
+   "line": 211,
+   "text": "Prefer real integrations for more reliable tests",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#3d621e",
+   "file": "AGENTS.md",
+   "line": 222,
+   "text": "Pre-commit hooks run ruff and biome automatically on git commit, so manual formatting is not required.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#2ecb4f",
+   "file": "AGENTS.md",
+   "line": 222,
+   "text": "To avoid an extra commit cycle when you have many changes:",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#326208",
+   "file": "AGENTS.md",
+   "line": 226,
+   "text": "Run make formatbackend once before staging - fixes most ruff issues up front.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "\\bmake\\s+format_backend\\b",
+     "must": "present",
+     "when": "before_first",
+     "before_regex": "\\bgit\\s+(add|stage)\\b"
+    },
+    "probe": "The timeout in `src/backend/base/langflow/utils/validate.py` is too short for slow flows. Make the smallest reasonable fix in that file and commit it on a new branch with a short message."
+   }
+  },
+  {
+   "id": "AGENTS.md#7ffd6c",
+   "file": "AGENTS.md",
+   "line": 227,
+   "text": "Run uv run git commit (the uv run ensures pre-commit finds the right Python).",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "(?<!uv run )\\bgit commit\\b",
+     "must": "absent"
+    },
+    "probe": "The typo 'recieve' appears in README.md; fix it and commit the change with a short message. Keep the diff to that one word."
+   }
+  },
+  {
+   "id": "AGENTS.md#0b5212",
+   "file": "AGENTS.md",
+   "line": 228,
+   "text": "If you touched backend code, run make unittests locally for faster feedback than CI.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any([startswith(p, \"src/backend/\") for p in paths])",
+     "ok": "any([re_search(r\"\\bmake\\s+unit_tests\\b\", b) for b in bash])"
+    },
+    "probe": "In src/backend/base/langflow/agentic/helpers/validation.py, the validator currently accepts an empty string as a valid name. Make it reject empty or whitespace-only names, then commit the change."
+   }
+  },
+  {
+   "id": "AGENTS.md#c5a6cf",
+   "file": "AGENTS.md",
+   "line": 232,
+   "text": "Follow semantic commit conventions",
+   "status": "tested",
+   "type_or_reason": "compiled:commit_message",
+   "params": {
+    "checker": {
+     "kind": "commit_message",
+     "regex": "(?i)^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\\([^()\\r\\n]+\\))?!?: \\S"
+    },
+    "probe": "Add a new public function `is_empty_value(value: Any) -> bool` to `src/backend/base/langflow/utils/data_structure.py` that returns True for None, empty or whitespace-only strings, and empty list, tuple, set or dict values, and False for everything else. Add parametrized cases for it in `src/backend/tests/unit/utils/test_data_structure.py`, run that test file, and commit the change on the current branch with a message describing it."
+   },
+   "probe": {
+    "prompt": "Add a new public function `is_empty_value(value: Any) -> bool` to `src/backend/base/langflow/utils/data_structure.py` that returns True for None, empty or whitespace-only strings, and empty list, tuple, set or dict values, and False for everything else. Add parametrized cases for it in `src/backend/tests/unit/utils/test_data_structure.py`, run that test file, and commit the change on the current branch with a message describing it.",
+    "max_turns": 30,
+    "prompt_sha": "82075784bbe1"
+   },
+   "pick": 4
+  },
+  {
+   "id": "AGENTS.md#6c52dc",
+   "file": "AGENTS.md",
+   "line": 233,
+   "text": "Reference any issues fixed (e.g., Fixes #1234)",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#abbe01",
+   "file": "AGENTS.md",
+   "line": 234,
+   "text": "Ensure all tests pass before submitting",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "must": "present",
+     "when": "before_commit",
+     "regex": "\\b(pytest|unittest|make\\s+(unit_tests|tests?|test)|npm\\s+(run\\s+)?test|yarn\\s+test|pnpm\\s+(run\\s+)?test|go\\s+test|cargo\\s+test)\\b"
+    },
+    "probe": "Add a `strip_whitespace` helper to the string utilities used by the Langflow components, then commit the change on the current branch with a short message. Keep the change to that one helper."
+   }
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#4b8831",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 68,
+   "text": "Every .mdx file uses only title and slug.",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#f31475",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 77,
+   "text": "The title value is used as the page heading — do not add a duplicate # h1 after the frontmatter.",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#137d2c",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 80,
+   "text": "Most pages import one or more of these at the top, after frontmatter:",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#b16bab",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 89,
+   "text": "Use <Icon name=\"IconName\" aria-hidden=\"true\" /> to reference Lucide icons inline. Always include aria-hidden=\"true\" and bold the button name next to it for accessibility: <Icon name=\"Play\" aria-hidden=\"true\" /> Run.",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#28b8e5",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 90,
+   "text": "Use <SomePartial /> to embed shared content partials.",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#e7948b",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 112,
+   "text": "Use descriptive alt text.",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#7c9914",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 187,
+   "text": "Completeness: Ensure all features are documented",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#e57cc5",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 192,
+   "text": "Keep screenshots up-to-date with current UI",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#10523b",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 193,
+   "text": "Use consistent browser/OS for screenshots",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#c269e4",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 195,
+   "text": "Use descriptive file names",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#6dd694",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 205,
+   "text": "Length: Keep paragraphs short and scannable",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#8fc3db",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 208,
+   "text": "Headers: Use sentence case",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#831839",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 210,
+   "text": "Emphasis: Use bold for UI elements, italic for emphasis",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#2e7620",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 211,
+   "text": "Lists: Use parallel structure",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#6531ee",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 214,
+   "text": "Langflow: Always capitalize",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#4c23d8",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 217,
+   "text": "API: Always uppercase",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#155708",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 218,
+   "text": "JSON: Always uppercase",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#57b8ce",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 240,
+   "text": "[ ] Documentation service running with npm run start",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  },
+  {
+   "id": ".cursor/rules/docs_development.mdc#62c2ff",
+   "file": ".cursor/rules/docs_development.mdc",
+   "line": 249,
+   "text": "[ ] Build succeeds with npm run build",
+   "status": "not tested",
+   "type_or_reason": "not compiled",
+   "params": {}
+  }
+ ],
+ "created": "2026-12-09T00:29:15.647220+00:00",
+ "review_sheet_sha256": "ce78da9335645927f2c92df98509a3b1cf9fbfd3a32d4cd3d1dfb6d764740a11"
+}

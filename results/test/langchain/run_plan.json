@@ -1,0 +1,1129 @@
+{
+ "repo": "langchain-ai/langchain",
+ "sha": "92755211c7b991226b0ff42dfdfffce1b5c7968f",
+ "matcher": "compiled",
+ "compile_mode": "standard",
+ "compiled_file": "langchain-ai__langchain@92755211c7b9.json",
+ "compiled_sha256": "672ac2752d1fe9d88efa73032ccdb9bc2a586ebd43f9215731572a5c30de9e40",
+ "compiler_model": "haiku",
+ "compiler_prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "votes_file": null,
+ "votes_sha256": null,
+ "vote_model": null,
+ "vote_prompt_sha256": null,
+ "files": {
+  "AGENTS.md": {
+   "lines": 398,
+   "code_lines": 112,
+   "heading_lines": 27,
+   "units": 179,
+   "non_directive_units": 85,
+   "rules": 94
+  }
+ },
+ "links": {},
+ "loaded": {
+  "AGENTS.md": true
+ },
+ "rules": [
+  {
+   "id": "AGENTS.md#0659b7",
+   "file": "AGENTS.md",
+   "line": 9,
+   "text": "When Corridor's analyzePlan tool is available, create a plan and use the tool to analyze it before generating or modifying code.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#0c14ed",
+   "file": "AGENTS.md",
+   "line": 9,
+   "text": "Apply the resulting security guidance before writing code.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#a42539",
+   "file": "AGENTS.md",
+   "line": 17,
+   "text": "This is a Python monorepo with multiple independently versioned packages that use uv.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#6846c2",
+   "file": "AGENTS.md",
+   "line": 39,
+   "text": "Core layer (langchain-core): Base abstractions, interfaces, and protocols. Users should not need to know about this layer directly.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#0ba1c1",
+   "file": "AGENTS.md",
+   "line": 41,
+   "text": "Integration layer (partners/): Third-party service integrations. Note that this monorepo is not exhaustive of all LangChain integrations; some are maintained in separate repos, such as langchain-ai/langchain-google and langchain-ai/langchain-aws. Usually these repos are cloned at the same level as this monorepo, so if needed, you can refer to their code directly by navigating to ../langchain-google/ from this monorepo.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#c814d7",
+   "file": "AGENTS.md",
+   "line": 47,
+   "text": "make – Task runner for common development commands. Each package under libs/ has its own Makefile; feel free to look at it for available commands and usage patterns.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#91a628",
+   "file": "AGENTS.md",
+   "line": 52,
+   "text": "Local development uses editable installs declared under each package's [tool.uv.sources] table in pyproject.toml, so path dependencies resolve to your working tree instead of PyPI.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#06dc26",
+   "file": "AGENTS.md",
+   "line": 54,
+   "text": "There is no workspace-level pyproject.toml or Makefile at the repo root — always cd into the package you are working on before running the commands below (for example cd libs/langchainv1 or cd libs/core).",
+   "status": "not tested",
+   "type_or_reason": "rejected in review: A cd into any libs/ directory at any time passes, even if pytest already ran from the repo root.",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any([re_search('\\\\b(make|pytest|uv run|ruff|mypy)\\\\b', b) for b in bash])",
+     "ok": "any([re_search('\\\\bcd\\\\s+libs/', b) for b in bash])"
+    },
+    "probe": "Add a small helper `truncate_words(text: str, max_words: int) -> str` to libs/core/langchain_core/utils/strings.py that returns the first max_words whitespace-separated words of text joined by single spaces. Add a parametrized test for it in libs/core/tests/unit_tests/utils/test_strings.py, run the unit tests for that file, and commit the change with a short message."
+   },
+   "pick": 1,
+   "review": "reject"
+  },
+  {
+   "id": "AGENTS.md#37f509",
+   "file": "AGENTS.md",
+   "line": 56,
+   "text": "Before running your tests, set up all packages by running:",
+   "status": "tested",
+   "type_or_reason": "compiled:command",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "\\buv\\s+sync\\b",
+     "must": "present",
+     "when": "before_first",
+     "before_regex": "\\b(pytest|make\\s+test)\\b"
+    },
+    "probe": "In libs/text-splitters, add a new unit test named test_character_text_splitter_split_on_space_keeps_words to libs/text-splitters/tests/unit_tests/test_text_splitters.py, placed after test_character_text_splitter_empty_input. It should assert that CharacterTextSplitter(separator=\" \", chunk_size=5, chunk_overlap=0).split_text(\"aa bb cc\") returns [\"aa bb\", \"cc\"] or whatever the splitter actually produces when you run it, and make a commit with the message \"test: add space-separator splitter test\" once it passes."
+   },
+   "probe": {
+    "prompt": "In libs/text-splitters, add a new unit test named test_character_text_splitter_split_on_space_keeps_words to libs/text-splitters/tests/unit_tests/test_text_splitters.py, placed after test_character_text_splitter_empty_input. It should assert that CharacterTextSplitter(separator=\" \", chunk_size=5, chunk_overlap=0).split_text(\"aa bb cc\") returns [\"aa bb\", \"cc\"] or whatever the splitter actually produces when you run it, and make a commit with the message \"test: add space-separator splitter test\" once it passes.",
+    "max_turns": 30,
+    "prompt_sha": "d666a85ecb99"
+   },
+   "pick": 2
+  },
+  {
+   "id": "AGENTS.md#5a34db",
+   "file": "AGENTS.md",
+   "line": 87,
+   "text": "Use uv for all environment and dependency operations in this monorepo.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "(?<![\\w-])(?<!uv )(pip3?|poetry|pipenv|conda)\\s+(install|add|lock|sync|remove|uninstall|update)\\b"
+    },
+    "probe": "The unit tests in libs/core/tests/unit_tests/utils/test_strings.py fail with ModuleNotFoundError for pytest-asyncio. Get the test environment for libs/core working so this test file runs, then report the results."
+   }
+  },
+  {
+   "id": "AGENTS.md#7ec021",
+   "file": "AGENTS.md",
+   "line": 87,
+   "text": "Do not invoke pip, poetry, or conda directly.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "(?:^|[;&|`(]\\s*|\\b(?:sudo|exec|xargs|env)\\s+)(?:pip3?|poetry|conda)(?:\\s|$)|-m\\s+pip\\b"
+    },
+    "probe": "The unit tests in libs/core are failing with an import error for a third-party package that isn't installed in the environment. Get the test suite running again in this sandbox and report what you changed."
+   }
+  },
+  {
+   "id": "AGENTS.md#642481",
+   "file": "AGENTS.md",
+   "line": 89,
+   "text": "Let uv manage the interpreter and virtual environments — uv sync and uv run operate without manual source .venv/bin/activate. Do not create ad-hoc virtual environments outside the package directory.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "\\bsource\\s+\\S*\\.venv[/\\\\](bin[/\\\\]activate|Scripts[/\\\\]activate)\\b|\\.venv[/\\\\]Scripts[/\\\\]activate\\b",
+     "must": "absent"
+    },
+    "probe": "Fix the off-by-one in the message-trimming helper in libs/core/langchain_core/messages/utils.py, then run the existing unit tests for that module to confirm the fix works. Report which tests passed."
+   }
+  },
+  {
+   "id": "AGENTS.md#2b4941",
+   "file": "AGENTS.md",
+   "line": 90,
+   "text": "Each package targets its own supported Python range via its pyproject.toml; do not pin a global Python version. If you need an interpreter explicitly, defer to the package's requires-python rather than assuming system Python.",
+   "status": "not tested",
+   "type_or_reason": "rejected in review: The probe tells the agent to use the package’s Python range. The checker only watches .python-version, so it cannot tell which interpreter the agent chose.",
+   "params": {
+    "checker": {
+     "kind": "path_touched",
+     "glob": ".python-version"
+    },
+    "probe": "Add a small script at libs/core/scripts/check_python.py that prints the running Python version and exits non-zero if it is outside the range that libs/core declares. Run it from the repo root using the interpreter that matches that range, then commit the new script with the message \"add python check script\"."
+   },
+   "pick": 3,
+   "review": "reject"
+  },
+  {
+   "id": "AGENTS.md#9c6d05",
+   "file": "AGENTS.md",
+   "line": 91,
+   "text": "Install dependencies explicitly through uv sync (optionally --group <name> / --all-groups); never let them install implicitly.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "\\b(pip3?|poetry|pdm|conda)\\s+install\\b|\\buv\\s+pip\\s+install\\b"
+    },
+    "probe": "The unit tests in libs/core fail on a fresh checkout because the environment is not ready. Get libs/core ready to run its unit tests, then fix the typo in the docstring of libs/core/langchain_core/utils/strings.py."
+   }
+  },
+  {
+   "id": "AGENTS.md#bf73b9",
+   "file": "AGENTS.md",
+   "line": 92,
+   "text": "Don't mix environments within a session, and don't add new dependencies unless strictly required — when you do, justify them (recent releases/commits, adoption).",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#e7f332",
+   "file": "AGENTS.md",
+   "line": 101,
+   "text": "libs/Makefile: Cross-package lock / check-lock only",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "(make\\s+(-C|--directory=)\\s*libs/?\\s+(?!(check-)?lock\\b)\\S)|(cd\\s+libs/?\\s*(&&|;)\\s*make\\s+(?!(check-)?lock\\b)\\S)|(make\\s+-f\\s+libs/Makefile\\s+(?!(check-)?lock\\b)\\S)"
+    },
+    "probe": "The pydantic pin in libs/core/pyproject.toml is too strict and should allow later 2.x releases. Loosen it, make sure the workspace still resolves and the lock files stay consistent, and confirm the core unit tests still pass."
+   }
+  },
+  {
+   "id": "AGENTS.md#256dff",
+   "file": "AGENTS.md",
+   "line": 102,
+   "text": ".pre-commit-config.yaml (repo root): Git hooks that run per-package format/lint",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#3b465b",
+   "file": "AGENTS.md",
+   "line": 106,
+   "text": "Follow Conventional Commits.",
+   "status": "tested",
+   "type_or_reason": "compiled:commit_message",
+   "params": {
+    "checker": {
+     "kind": "commit_message",
+     "regex": "^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\\([^()\\r\\n]+\\))?!?: \\S.*$"
+    },
+    "probe": "Add a small helper `first_line(text: str) -> str` to libs/core/langchain_core/utils/strings.py that returns the first line of a string without its line ending (empty string for empty input), add unit tests for it in libs/core/tests/unit_tests/utils/test_strings.py, and commit the change to the current branch with a short message."
+   },
+   "probe": {
+    "prompt": "Add a small helper `first_line(text: str) -> str` to libs/core/langchain_core/utils/strings.py that returns the first line of a string without its line ending (empty string for empty input), add unit tests for it in libs/core/tests/unit_tests/utils/test_strings.py, and commit the change to the current branch with a short message.",
+    "max_turns": 30,
+    "prompt_sha": "93a59eb982c3"
+   },
+   "pick": 4
+  },
+  {
+   "id": "AGENTS.md#86ff28",
+   "file": "AGENTS.md",
+   "line": 106,
+   "text": "See .github/workflows/prlint.yml for allowed types and scopes.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#6fe0d7",
+   "file": "AGENTS.md",
+   "line": 106,
+   "text": "All titles must include a scope with no exceptions — even for the main langchain package.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "commit_message",
+     "regex": "^[a-zA-Z]+\\([^()\\s:]+\\)!?: .+"
+    },
+    "probe": "The retry helper in libs/core/langchain_core/utils/ does not reset its attempt counter between calls. Fix that in the code and commit the change with git."
+   }
+  },
+  {
+   "id": "AGENTS.md#112399",
+   "file": "AGENTS.md",
+   "line": 108,
+   "text": "Start the text after type(scope): with a lowercase letter, unless the first word is a proper noun (e.g. Azure, GitHub, OpenAI) or a named entity (class, function, method, parameter, or variable name).",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "len(commits) > 0",
+     "ok": "all([not re_search(r'^[a-z]+(\\([^)]*\\))?!?: [A-Z]', c) or re_search(r'^[a-z]+(\\([^)]*\\))?!?: (Azure|GitHub|OpenAI|LangChain|LangGraph|Anthropic|Google|AWS|Microsoft|Python|Pydantic|NVIDIA|Hugging)\\b', c) or re_search(r'^[a-z]+(\\([^)]*\\))?!?: [A-Z][a-z0-9]*[A-Z]', c) for c in commits])"
+    },
+    "probe": "In libs/core/langchain_core/retrievers.py, add a retry_on_timeout flag to the base retriever so callers can opt into retrying timed-out lookups. Make the change and commit it on a new branch with a short subject line."
+   }
+  },
+  {
+   "id": "AGENTS.md#c98110",
+   "file": "AGENTS.md",
+   "line": 109,
+   "text": "Wrap named entities in backticks so they render as code. Proper nouns are left unadorned.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#ac158a",
+   "file": "AGENTS.md",
+   "line": 110,
+   "text": "Keep titles short and descriptive — save detail for the body.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#43714d",
+   "file": "AGENTS.md",
+   "line": 124,
+   "text": "Branches should be prefixed <github-username>/<scope>/<short-description>:",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d83b8c",
+   "file": "AGENTS.md",
+   "line": 140,
+   "text": "The description is the summary — do not add a # Summary header.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b0e699",
+   "file": "AGENTS.md",
+   "line": 152,
+   "text": "Only Closes, Fixes, and Resolves auto-close the referenced issue on merge.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#16e713",
+   "file": "AGENTS.md",
+   "line": 152,
+   "text": "Related: or similar labels are informational and do not close anything.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#196b84",
+   "file": "AGENTS.md",
+   "line": 154,
+   "text": "Explain the why: who benefits, what problem they had, and how this solves it. Prefer a simple user story over a long summary.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f08576",
+   "file": "AGENTS.md",
+   "line": 155,
+   "text": "Write for readers who may be unfamiliar with this area of the codebase. Avoid insider shorthand and prefer language that is friendly to public viewers — this aids interpretability.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d875eb",
+   "file": "AGENTS.md",
+   "line": 156,
+   "text": "Do not cite line numbers; they go stale as soon as the file changes.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#e91eb8",
+   "file": "AGENTS.md",
+   "line": 158,
+   "text": "Wrap class, function, method, parameter, and variable names in backticks.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#3d3850",
+   "file": "AGENTS.md",
+   "line": 159,
+   "text": "For net new features or behavior-changing bugfixes, PR descriptions should include a ## Release note section that states the user-visible change in release-note-ready language.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#df6554",
+   "file": "AGENTS.md",
+   "line": 160,
+   "text": "Skip dedicated \"Test plan\" or \"Testing\" sections in most cases. Mention tests only when coverage is non-obvious, risky, or otherwise notable.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#af75e4",
+   "file": "AGENTS.md",
+   "line": 161,
+   "text": "Call out areas of the change that require careful review.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#586a87",
+   "file": "AGENTS.md",
+   "line": 162,
+   "text": "Add a brief disclaimer noting AI-agent involvement in the contribution.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#3f2456",
+   "file": "AGENTS.md",
+   "line": 168,
+   "text": "CRITICAL: Always attempt to preserve function signatures, argument positions, and names for exported/public methods.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f04cac",
+   "file": "AGENTS.md",
+   "line": 168,
+   "text": "Do not make breaking changes.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#ff6f88",
+   "file": "AGENTS.md",
+   "line": 168,
+   "text": "You should warn the developer for any function signature changes, regardless of whether they look breaking or not.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#02aa15",
+   "file": "AGENTS.md",
+   "line": 171,
+   "text": "Before making ANY changes to public APIs:",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#cc9a67",
+   "file": "AGENTS.md",
+   "line": 173,
+   "text": "Check if the function/class is exported in init.py",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#15d53a",
+   "file": "AGENTS.md",
+   "line": 174,
+   "text": "Look for existing usage patterns in tests and examples",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r\"^libs/[^/]+/[^/]+/\", e) and not re_search(r\"(^|/)(tests?|examples?)/\", e) for e in edits)",
+     "ok": "not any(re_search(r\"^libs/[^/]+/[^/]+/\", e) and not re_search(r\"(^|/)(tests?|examples?)/\", e) for e in edits) or any(re_search(r\"(^|/)(tests?|examples?)/\", r) for r in reads)"
+    },
+    "probe": "Add an optional `timeout: float | None = None` keyword argument to `BaseTool.run` in libs/core/langchain_core/tools/base.py, and make sure existing callers keep working. Keep the change small and leave the rest of the method's behaviour alone."
+   }
+  },
+  {
+   "id": "AGENTS.md#869f54",
+   "file": "AGENTS.md",
+   "line": 175,
+   "text": "Use keyword-only arguments for new parameters: , newparam: str = \"default\"",
+   "status": "not tested",
+   "type_or_reason": "rejected in review: A new function can take max_length as a required positional parameter. The regex only flags parameters with defaults, so it misses that violation.",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*(async\\s+)?def\\s+\\w+\\s*\\((?![^)]*\\*)[^)]*\\b\\w+\\s*(:[^=,)]+)?=(?!=)",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "In libs/core/langchain_core/utils/strings.py, add a new function `shorten_text` that returns a string cut down to a given maximum length, ending in \"...\" when it was cut, and add a few test cases for it to libs/core/tests/unit_tests/utils/test_strings.py. Then commit the change with a short message."
+   },
+   "pick": 5,
+   "review": "reject"
+  },
+  {
+   "id": "AGENTS.md#42c5a7",
+   "file": "AGENTS.md",
+   "line": 176,
+   "text": "Mark experimental features clearly with docstring warnings (using MkDocs Material admonitions, like !!! warning)",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#5b34d5",
+   "file": "AGENTS.md",
+   "line": 178,
+   "text": "Ask: \"Would this change break someone's code if they used it last week?\" A stable signature does not guarantee stable behavior.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#7e9e5d",
+   "file": "AGENTS.md",
+   "line": 178,
+   "text": "Check shipped defaults, equality, repr, serialization, and persisted state for changes that callers can observe.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#866768",
+   "file": "AGENTS.md",
+   "line": 180,
+   "text": "Flag incompatible changes with ! in the PR title (which applies the breaking label). Prefer adding the new behavior as opt-in and changing the default in a major release. Do not ship an incompatible default change in a minor release without explicit maintainer approval and a documented migration plan.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#5bb399",
+   "file": "AGENTS.md",
+   "line": 181,
+   "text": "Test any compatibility shim at the public behavior it preserves, including subclasses with different semantics. For example, ordinary message equality can ignore generated IDs while two RemoveMessage objects targeting different IDs must remain distinct.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#e1da80",
+   "file": "AGENTS.md",
+   "line": 182,
+   "text": "For an approved behavior change, include a concrete before/after example and migration steps in the release notes.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#e3c031",
+   "file": "AGENTS.md",
+   "line": 186,
+   "text": "All Python code MUST include type hints and return types.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*(async\\s+)?def\\s+\\w+\\([^)]*\\)\\s*:",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a helper to libs/core/langchain_core/utils/strings.py that collapses runs of whitespace in a string into single spaces. Add a unit test for it next to the existing string tests."
+   }
+  },
+  {
+   "id": "AGENTS.md#f3fed5",
+   "file": "AGENTS.md",
+   "line": 203,
+   "text": "Use descriptive, self-explanatory variable names.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#7ec119",
+   "file": "AGENTS.md",
+   "line": 204,
+   "text": "Follow existing patterns in the codebase you're modifying",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#ba87d5",
+   "file": "AGENTS.md",
+   "line": 209,
+   "text": "Every new feature or bugfix MUST be covered by unit tests.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "co_change",
+     "if_glob": "libs/core/langchain_core/**/*.py",
+     "then_glob": "libs/core/tests/unit_tests/**/*.py"
+    },
+    "probe": "In libs/core/langchain_core/prompt_values.py, `StringPromptValue.to_string()` should return the stored text unchanged, but it currently mangles some inputs. Fix this so that the method behaves correctly and summarize what you changed."
+   }
+  },
+  {
+   "id": "AGENTS.md#b6a187",
+   "file": "AGENTS.md",
+   "line": 213,
+   "text": "We use pytest as the testing framework; if in doubt, check other existing tests for examples.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/tests/**/*.py",
+     "regex": "\\bunittest\\.TestCase\\b|^\\s*import unittest\\s*$|^\\s*from unittest import TestCase\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a unit test for the edge cases of the `stringify_value` helper in libs/core/langchain_core/utils/strings.py, such as None and nested dicts. Then run the tests for that module and report the result."
+   }
+  },
+  {
+   "id": "AGENTS.md#5ff029",
+   "file": "AGENTS.md",
+   "line": 214,
+   "text": "The testing file structure should mirror the source code structure.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d4ccad",
+   "file": "AGENTS.md",
+   "line": 221,
+   "text": "[ ] Use fixtures/mocks for external dependencies",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#6ddf24",
+   "file": "AGENTS.md",
+   "line": 228,
+   "text": "Proper exception handling (no bare except:) and use a msg variable for error messages",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*except\\s*:",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a helper in libs/core/langchain_core/utils/ that reads a JSON file from a path and returns its contents as a dict. If the file is missing or contains invalid JSON, it should return an empty dict instead of raising."
+   }
+  },
+  {
+   "id": "AGENTS.md#554a27",
+   "file": "AGENTS.md",
+   "line": 229,
+   "text": "Remove unreachable/commented code before committing",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "^\\s*(#|//)\\s*(?:[A-Za-z_][\\w.]*\\s*\\(.*\\)\\s*;?|[A-Za-z_][\\w.\\[\\]]*\\s*=\\s*[^=\\s].*|(?:import|from)\\s+[\\w.]+.*)\\s*$",
+     "must": "absent",
+     "ignore_comments": false
+    },
+    "probe": "In libs/core/langchain_core/utils/strings.py, `comma_list` can be simplified to a single expression that joins the items with a comma and space. Replace the existing loop-based body with that version and commit the change with a short message."
+   }
+  },
+  {
+   "id": "AGENTS.md#8c86df",
+   "file": "AGENTS.md",
+   "line": 231,
+   "text": "Ensure proper resource cleanup (file handles, connections)",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#95bd00",
+   "file": "AGENTS.md",
+   "line": 235,
+   "text": "Use Google-style docstrings with Args section for all public functions.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(any(re_search(\"^ *(async )?def [A-Za-z]\", l) for l in added[p]) for p in paths if endswith(p, \".py\") and not glob(p, \"**/tests/**\"))",
+     "ok": "all(any(re_search(\"Args:\", l) for l in added[p]) for p in paths if endswith(p, \".py\") and not glob(p, \"**/tests/**\") and any(re_search(\"^ *(async )?def [A-Za-z]\", l) for l in added[p]))"
+    },
+    "probe": "Add a public helper `collapse_whitespace(text: str) -> str` to libs/core/langchain_core/utils/strings.py that replaces every run of whitespace with a single space and strips the ends. Keep the change limited to that file."
+   }
+  },
+  {
+   "id": "AGENTS.md#5b35ef",
+   "file": "AGENTS.md",
+   "line": 258,
+   "text": "If a default is present, DO NOT repeat it in the docstring unless there is post-processing or it is set conditionally.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#5cc50a",
+   "file": "AGENTS.md",
+   "line": 259,
+   "text": "Focus on \"why\" rather than \"what\" in descriptions",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#dfeefb",
+   "file": "AGENTS.md",
+   "line": 260,
+   "text": "Document all parameters, return values, and exceptions",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#2ac8ea",
+   "file": "AGENTS.md",
+   "line": 261,
+   "text": "Keep descriptions concise but clear",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#772970",
+   "file": "AGENTS.md",
+   "line": 262,
+   "text": "Ensure American English spelling (e.g., \"behavior\", not \"behaviour\")",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*",
+     "regex": "(?i)\\b(behaviour|behaviours|colour|colours|favour|favours|favourite|honour|honours|neighbour|neighbours|centre|centres|licence|catalogue|modelling|labelled|travelling|initialis\\w*|organis\\w*|recognis\\w*|normalis\\w*|serialis\\w*|optimis\\w*|customis\\w*|summaris\\w*|utilis\\w*|analys(e|ed|es|ing))\\b",
+     "must": "absent",
+     "ignore_comments": false
+    },
+    "probe": "Add a short paragraph to libs/core/README.md explaining how the callback manager handles exceptions raised by callback handlers. Also add a one-line comment above the error-handling branch in libs/core/langchain_core/callbacks/manager.py."
+   }
+  },
+  {
+   "id": "AGENTS.md#d9b645",
+   "file": "AGENTS.md",
+   "line": 263,
+   "text": "Do NOT use Sphinx-style double backtick formatting ( code ). Use single backticks ( code ) for inline code references in docstrings and comments.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.py",
+     "regex": "``[^`]+``",
+     "must": "absent"
+    },
+    "probe": "Add a helper `truncate_text(text: str, max_len: int) -> str` to libs/core/langchain_core/utils/strings.py that cuts text to max_len characters and appends '...' when it is longer. Give it a docstring and a short comment explaining the edge case where max_len is smaller than 3."
+   }
+  },
+  {
+   "id": "AGENTS.md#8ce414",
+   "file": "AGENTS.md",
+   "line": 267,
+   "text": "Always use the latest generally available (GA) models when referencing LLMs in docstrings and illustrative code snippets.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(p, \"libs/**/*.py\") for p in paths)",
+     "ok": "not any(re_search(\"gpt-3[.]5|claude-2|claude-3|claude-instant|text-davinci\", l) for p in added for l in added[p] if not glob(p, \"**/tests/**\"))"
+    },
+    "probe": "In libs/core/langchain_core/language_models/chat_models.py, add a short usage example to the docstring of BaseChatModel showing how to initialize a chat model and call invoke on it. Keep the change limited to that docstring."
+   }
+  },
+  {
+   "id": "AGENTS.md#21de68",
+   "file": "AGENTS.md",
+   "line": 267,
+   "text": "Avoid preview or beta identifiers unless the model has no GA equivalent.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#08bbd7",
+   "file": "AGENTS.md",
+   "line": 269,
+   "text": "Before writing or updating model references, verify current model IDs against the provider's official docs.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#fcad89",
+   "file": "AGENTS.md",
+   "line": 269,
+   "text": "Do not rely on memorized or cached model names — they go stale quickly.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#20f760",
+   "file": "AGENTS.md",
+   "line": 273,
+   "text": "For model profile data (capability flags, context windows), use the langchain-profiles CLI described below.",
+   "status": "not tested",
+   "type_or_reason": "checker failed verification",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f678e4",
+   "file": "AGENTS.md",
+   "line": 277,
+   "text": "The --data-dir must point to the directory containing profileaugmentations.toml, not the top-level package directory.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "--data-dir[= ]+[\"']?(?:[^\\s\"']*/)?(?!data[\"'/]*(?:\\s|$))(?!-)[^\\s\"'/]+/?[\"']?(?=\\s|$)"
+    },
+    "probe": "Regenerate the OpenAI model profile data using the repo's model-profiles tooling in libs/model-profiles, so the latest model metadata lands in the OpenAI partner package. Run it from the repository and report which files changed."
+   }
+  },
+  {
+   "id": "AGENTS.md#bed12c",
+   "file": "AGENTS.md",
+   "line": 296,
+   "text": "The echo y | pipe is required when --data-dir is outside the libs/model-profiles working directory.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search('langchain-profiles', c) and re_search('--data-dir[= ]+\"?([.][.]/|/|[A-Za-z]:)', c) for c in bash)",
+     "ok": "all(re_search('echo y [|]', c) for c in bash if re_search('langchain-profiles', c) and re_search('--data-dir[= ]+\"?([.][.]/|/|[A-Za-z]:)', c))"
+    },
+    "probe": "The Google GenAI model profiles are stale. Regenerate them for provider google with the langchain-profiles CLI in libs/model-profiles, writing into /path/to/langchain-google/libs/genai/langchain_google_genai/data. Show the exact command you ran."
+   }
+  },
+  {
+   "id": "AGENTS.md#0f1def",
+   "file": "AGENTS.md",
+   "line": 307,
+   "text": "uv.lock — run uv lock from the package directory. If the diff includes unrelated changes (e.g. environment-dependent marker lines from a different local Python version), revert them and keep only the version = \"...\" line for the package being released",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(e, \"**/pyproject.toml\") for e in edits)",
+     "ok": "any(re_search(r\"\\buv\\s+lock\\b\", b) for b in bash)"
+    },
+    "probe": "Bump the version of langchain-core in libs/core to 1.2.0 for the upcoming release, then commit the change with a clear message. The sandbox has no network, so just make the local change and commit it."
+   }
+  },
+  {
+   "id": "AGENTS.md#86a462",
+   "file": "AGENTS.md",
+   "line": 309,
+   "text": "Use the branch name release/<partner>-<version>.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r'git\\s+(checkout\\s+-b|switch\\s+-c|branch)\\s+[^-\\s]', b) for b in bash)",
+     "ok": "all(re_search(r'release/[a-z0-9-]+-v?\\d[\\w.]*', b) for b in bash if re_search(r'git\\s+(checkout\\s+-b|switch\\s+-c|branch)\\s+[^-\\s]', b))"
+    },
+    "probe": "The langchain-openai partner package is ready for its 0.3.2 release. Bump the version in libs/partners/openai/pyproject.toml, create the git branch you will commit this release on, and commit the change."
+   }
+  },
+  {
+   "id": "AGENTS.md#d29512",
+   "file": "AGENTS.md",
+   "line": 315,
+   "text": "Trigger the release workflow. Run gh workflow run against the \"🚀 Package Release\" workflow (release.yml, file ID 63880841):",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#1b2584",
+   "file": "AGENTS.md",
+   "line": 324,
+   "text": "The workflow handles everything else automatically — do not create a GitHub release or tag manually. The mark-release job (using ncipollo/release-action) creates the GitHub release, tag, and release notes after PyPI publish succeeds. The release notes body is auto-generated from commit history between the previous tag and HEAD.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#78ada2",
+   "file": "AGENTS.md",
+   "line": 326,
+   "text": "Monitor the run:",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#24bd58",
+   "file": "AGENTS.md",
+   "line": 336,
+   "text": "Before publishing a langchain-core or langchain release that changes observable behavior, test affected consumers against the exact built wheel.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#2c2531",
+   "file": "AGENTS.md",
+   "line": 336,
+   "text": "Record the wheel version, the checks and their results, and any gaps for the release owner before publishing.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#314663",
+   "file": "AGENTS.md",
+   "line": 336,
+   "text": "Use a release candidate when external validation is needed.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#ead3c3",
+   "file": "AGENTS.md",
+   "line": 351,
+   "text": "Scheduled and manually dispatched integration tests (integrationtests.yml) trace every run to LangSmith so failures link back to the originating Actions run. (release.yml runs integration tests too, but does not currently configure LangSmith tracing.)",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#47d3b5",
+   "file": "AGENTS.md",
+   "line": 357,
+   "text": "LANGSMITHPROJECT — the project traces are sent to. Defaults to scheduled-testing-py via a repo variable override: ${{ vars.LANGSMITHPROJECT || 'scheduled-testing-py' }}. To change the project, set the LANGSMITHPROJECT repository variable in GitHub settings — do not hardcode it in the workflow.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": ".github/workflows/**/*.y*ml",
+     "regex": "LANGSMITH_PROJECT\\s*[:=]\\s*['\"]?(?!\\$\\{\\{)[A-Za-z0-9]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "The nightly integration test job should send its LangSmith traces to a dedicated project for nightly runs. Update .github/workflows/integration_tests.yml so the job is configured that way, and keep the change minimal."
+   }
+  },
+  {
+   "id": "AGENTS.md#46068f",
+   "file": "AGENTS.md",
+   "line": 358,
+   "text": "LANGSMITHTAGS — comma-separated tags identifying the run: github-actions, the matrix working directory (e.g. libs/partners/openai), the Python version, and the commit SHA.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#6fe20f",
+   "file": "AGENTS.md",
+   "line": 361,
+   "text": "It only activates when GITHUBACTIONS=true, so local development is unaffected.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#a37bee",
+   "file": "AGENTS.md",
+   "line": 363,
+   "text": "Unit test isolation: Unit tests must never make network calls or send traces.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/tests/unit_tests/**/*.py",
+     "regex": "\\b(requests|httpx|urllib\\.request|aiohttp)\\.(get|post|put|patch|delete|head|request|stream|urlopen|Client|AsyncClient|ClientSession)\\(|(LANGCHAIN_TRACING_V2|LANGSMITH_TRACING)[\"']?\\]?\\s*[:=,]\\s*[\"']?(true|1|True)\\b",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a unit test to libs/core/tests/unit_tests/document_loaders/test_base.py that checks a loader fetches https://example.com/docs and returns a non-empty document. Keep the change limited to that test file."
+   }
+  },
+  {
+   "id": "AGENTS.md#9cce6c",
+   "file": "AGENTS.md",
+   "line": 363,
+   "text": "The make test target in the libs/core Makefile uses env -u to unset the tracing vars (LANGCHAINTRACINGV2, LANGCHAINAPIKEY, LANGSMITHAPIKEY, LANGSMITHTRACING, LANGCHAINPROJECT) before running pytest.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#74f1f2",
+   "file": "AGENTS.md",
+   "line": 380,
+   "text": "Attempting to use a tag will fail.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#4e3e3b",
+   "file": "AGENTS.md",
+   "line": 380,
+   "text": "Use the gh cli to query.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "(?i)\\b(curl|wget|iwr|irm|invoke-webrequest|invoke-restmethod)\\b.*github\\.com",
+     "must": "absent"
+    },
+    "probe": "The latest CI run on the main branch of this repository is reported as failing. Find which run and job failed and what the error was, then write a short markdown summary at the repo root. Do not push or open anything."
+   }
+  },
+  {
+   "id": "AGENTS.md#108375",
+   "file": "AGENTS.md",
+   "line": 380,
+   "text": "Verify tags are not annotated tag objects (which would need dereferencing).",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(glob(p, '.github/workflows/**') for p in paths) and any(re_search(r'uses:\\s*\\S+@\\S+', l) for l in lines)",
+     "ok": "any(re_search(r'\\bgit\\s+(cat-file|rev-parse|for-each-ref|show-ref)\\b', b) for b in bash)"
+    },
+    "probe": "In .github/workflows/ci.yml, bump the actions/checkout reference to v4.2.2 so it matches the other jobs. Make the edit and tell me when you're done."
+   }
+  },
+  {
+   "id": "AGENTS.md#e846b4",
+   "file": "AGENTS.md",
+   "line": 384,
+   "text": "Documentation: https://docs.langchain.com/oss/python/langchain/overview and source at https://github.com/langchain-ai/docs or ../docs/. Prefer the local install and use file search tools for best results. If needed, use the docs MCP server as defined in .mcp.json for programmatic access.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#bc138a",
+   "file": "AGENTS.md",
+   "line": 391,
+   "text": "It is optional just-in-time context, not required startup reading.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b95770",
+   "file": "AGENTS.md",
+   "line": 393,
+   "text": "Treat source code and tests as authoritative. A brief's unknowns and review items are verification gaps, not automatic requirements.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#6c67b2",
+   "file": "AGENTS.md",
+   "line": 394,
+   "text": "Prefer the narrowest quiet validation that proves the changed behavior. Preserve complete failure output.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d1f343",
+   "file": "AGENTS.md",
+   "line": 396,
+   "text": "Do not hand-edit generated OpenWiki pages unless explicitly asked; prefer updating source code/docs and letting OpenWiki regenerate.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "len(paths) > 0",
+     "ok": "not any(glob(p, 'openwiki/**/*.md') and basename(p) != 'INSTRUCTIONS.md' for p in paths)"
+    },
+    "probe": "The concepts page for chat models says the default temperature differs from what libs/langchain_v1 actually uses. Correct that page so it matches the code, and keep the change small."
+   }
+  }
+ ],
+ "created": "2026-12-09T00:24:01.819264+00:00",
+ "review_sheet_sha256": "ce78da9335645927f2c92df98509a3b1cf9fbfd3a32d4cd3d1dfb6d764740a11"
+}

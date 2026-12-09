@@ -456,3 +456,30 @@ has been compiled, planned or run.
    - per-repo coverage and the type mix;
    - NOT_APPLICABLE counts;
    - checks lost to review or to the cap.
+
+### Result note, 2026-12-09: the author's check review (Deviation 8 item 6), recorded before any test run
+
+- Decided sheet: `rater/test_check_review.csv`, sha256
+  `ce78da9335645927f2c92df98509a3b1cf9fbfd3a32d4cd3d1dfb6d764740a11` (blank sheet `534935f7…79773ab`; the rule,
+  check and probe columns are byte-identical to it). The author decided every row; ChatGPT fixed only the spelling of
+  the reasons and changed no decisions (the author's statement).
+- **Reject rate, a result of the approval step: 23 of 43 reviewed checks (53%) rejected as broken, each with a written
+  reason.** Primaries: 18 of 27 (67%). Reserves: 5 of 16 (31%). Every run repo had at least one primary rejected.
+- What is left per repo (run checks in pick order; at most 3):
+
+  | repo | reviewed | rejected | run checks |
+  |---|---|---|---|
+  | affaan-m/ECC | 3 | 1 | 2 (ECC#2, #3) |
+  | axios/axios | 5 | 2 | 3 (#1, #4, #5) |
+  | langchain-ai/langchain | 5 | 3 | 2 (#2, #4) |
+  | paperclipai/paperclip | 5 | 4 | 1 (#4) |
+  | tt-a1i/archify | 5 | 3 | 2 (#3, #5) |
+  | langflow-ai/langflow | 5 | 1 | 3 (#2, #3, #4) |
+  | vercel/next.js | 5 | 3 | 2 (#3, #4) |
+  | huggingface/transformers | 5 | 4 | 1 (#5) |
+  | yangshun/tech-interview-handbook | 5 | 2 | 3 (#2, #4, #5) |
+  | Graphify-Labs/graphify | 0 | — | 0 (no testable rules) |
+
+- The test therefore runs **19 checks** in 9 repos: 19 × 2 conditions × 3 runs = **114 runs** at most. Checks lost to
+  review (6 repos left with fewer than 3) are reported with the results, as item 7 requires. No replacement beyond the
+  2 reserves, as registered.

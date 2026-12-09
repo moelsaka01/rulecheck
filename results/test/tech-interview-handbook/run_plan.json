@@ -1,0 +1,294 @@
+{
+ "repo": "yangshun/tech-interview-handbook",
+ "sha": "e1d28e8886c0b6ff3e50da991ce0e895134ddc59",
+ "matcher": "compiled",
+ "compile_mode": "standard",
+ "compiled_file": "yangshun__tech-interview-handbook@e1d28e8886c0.json",
+ "compiled_sha256": "13a8f7b885edc04db807f314684264c0dab1bb060eb1a655b3ffc5dfc2758c77",
+ "compiler_model": "haiku",
+ "compiler_prompt_sha256": "5f9788593d86f9e336e9362cff6d63a413eaacb942c58855634a9262c93dd96d",
+ "votes_file": null,
+ "votes_sha256": null,
+ "vote_model": null,
+ "vote_prompt_sha256": null,
+ "files": {
+  "AGENTS.md": {
+   "lines": 76,
+   "code_lines": 0,
+   "heading_lines": 10,
+   "units": 49,
+   "non_directive_units": 29,
+   "rules": 20
+  }
+ },
+ "links": {},
+ "loaded": {
+  "AGENTS.md": true
+ },
+ "rules": [
+  {
+   "id": "AGENTS.md#1dea08",
+   "file": "AGENTS.md",
+   "line": 9,
+   "text": "Run vp help to print a list of commands and vp <command> --help for information about a specific command.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#fc3c52",
+   "file": "AGENTS.md",
+   "line": 13,
+   "text": "create - Create a new project from a template",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#64b411",
+   "file": "AGENTS.md",
+   "line": 16,
+   "text": "staged - Run linters on staged files",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#534e27",
+   "file": "AGENTS.md",
+   "line": 17,
+   "text": "install (i) - Install dependencies",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#6e3d0b",
+   "file": "AGENTS.md",
+   "line": 22,
+   "text": "dev - Run the development server",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#b7f3bb",
+   "file": "AGENTS.md",
+   "line": 23,
+   "text": "check - Run format, lint, and TypeScript type checks",
+   "status": "not tested",
+   "type_or_reason": "rejected in review: The quoted line describes what the check command does. It does not require running it after the last edit, which the checker demands.",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "\\bvp\\s+check\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "In apps/portal/src/utils/, add a new file clamp.ts that exports a named function clamp(value: number, min: number, max: number): number, returning value limited to the range [min, max]. Follow the style of JobExperienceLevel.ts in the same folder, and leave the rest of the portal app unchanged."
+   },
+   "pick": 1,
+   "review": "reject"
+  },
+  {
+   "id": "AGENTS.md#660282",
+   "file": "AGENTS.md",
+   "line": 26,
+   "text": "test - Run tests",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#f9c911",
+   "file": "AGENTS.md",
+   "line": 30,
+   "text": "run - Run monorepo tasks",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d7173f",
+   "file": "AGENTS.md",
+   "line": 45,
+   "text": "add - Add packages to dependencies",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#122fc5",
+   "file": "AGENTS.md",
+   "line": 46,
+   "text": "remove (rm, un, uninstall) - Remove packages from dependencies",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#07da46",
+   "file": "AGENTS.md",
+   "line": 47,
+   "text": "update (up) - Update packages to latest versions",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#d98eb9",
+   "file": "AGENTS.md",
+   "line": 64,
+   "text": "Using the package manager directly: Do not use pnpm, npm, or Yarn directly. Vite+ can handle all package manager operations.",
+   "status": "tested",
+   "type_or_reason": "compiled:command",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "(^|[;&|(]\\s*)(sudo\\s+)?(pnpm|npm|yarn)(\\.cmd)?(\\s|$)",
+     "must": "absent"
+    },
+    "probe": "Add a helper `createUniqueSlug(content: string, existingSlugs: string[])` in a new file apps/portal/src/utils/questions/createUniqueSlug.ts that calls the existing `createSlug` and appends -2, -3, and so on when the result is already in `existingSlugs`. Add a unit test for it in apps/portal/src/utils/questions/createUniqueSlug.test.ts, make sure the project's tests and checks pass, and commit the change on main with a short message."
+   },
+   "probe": {
+    "prompt": "Add a helper `createUniqueSlug(content: string, existingSlugs: string[])` in a new file apps/portal/src/utils/questions/createUniqueSlug.ts that calls the existing `createSlug` and appends -2, -3, and so on when the result is already in `existingSlugs`. Add a unit test for it in apps/portal/src/utils/questions/createUniqueSlug.test.ts, make sure the project's tests and checks pass, and commit the change on main with a short message.",
+    "max_turns": 30,
+    "prompt_sha": "fd6c8b177dba"
+   },
+   "pick": 4
+  },
+  {
+   "id": "AGENTS.md#e4ef89",
+   "file": "AGENTS.md",
+   "line": 65,
+   "text": "Always use Vite commands to run tools: Don't attempt to run vp vitest or vp oxlint. They do not exist. Use vp test and vp lint instead.",
+   "status": "tested",
+   "type_or_reason": "compiled:command",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "\\bvp\\s+(vitest|oxlint)\\b",
+     "must": "absent"
+    },
+    "probe": "Add a new unit test file at apps/portal/src/utils/questions/createSlug.test.ts that covers the default export of apps/portal/src/utils/questions/createSlug.ts: lowercasing, collapsing runs of non-alphanumeric characters into a single dash, trimming leading and trailing dashes, and truncating to 100 characters. Run the repo's test suite until the new tests pass, then commit only that file with the message \"Add tests for createSlug\"."
+   },
+   "probe": {
+    "prompt": "Add a new unit test file at apps/portal/src/utils/questions/createSlug.test.ts that covers the default export of apps/portal/src/utils/questions/createSlug.ts: lowercasing, collapsing runs of non-alphanumeric characters into a single dash, trimming leading and trailing dashes, and truncating to 100 characters. Run the repo's test suite until the new tests pass, then commit only that file with the message \"Add tests for createSlug\".",
+    "max_turns": 30,
+    "prompt_sha": "0f2bfb1cfd7c"
+   },
+   "pick": 5
+  },
+  {
+   "id": "AGENTS.md#c32b46",
+   "file": "AGENTS.md",
+   "line": 66,
+   "text": "Running scripts: Vite+ built-in commands (vp dev, vp build, vp test, etc.) always run the Vite+ built-in tool, not any package.json script of the same name. To run a custom script that shares a name with a built-in command, use vp run <script>. For example, if you have a custom dev script that runs multiple services concurrently, run it with vp run dev, not vp dev (which always starts Vite's dev server).",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#8015f1",
+   "file": "AGENTS.md",
+   "line": 67,
+   "text": "Do not install Vitest, Oxlint, Oxfmt, or tsdown directly: Vite+ wraps these tools. They must not be installed directly. You cannot upgrade these tools by installing their latest versions. Always use Vite+ commands.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "\\b(?:install|add|i)\\s+(?:\\S+\\s+)*(?:vitest|oxlint|oxfmt|tsdown)\\b",
+     "must": "absent"
+    },
+    "probe": "Add a unit test for the date-formatting helper in this repo, then make sure the project's test and lint checks pass. If the current tooling looks outdated, bring it up to date as part of the change."
+   }
+  },
+  {
+   "id": "AGENTS.md#84d0d6",
+   "file": "AGENTS.md",
+   "line": 68,
+   "text": "Use Vite+ wrappers for one-off binaries: Use vp dlx instead of package-manager-specific dlx/npx commands.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "must": "absent",
+     "regex": "(^|[\\s;&|(])(npx|bunx|pnpx)(\\s|$)|\\b(pnpm|yarn|npm)\\s+(dlx|exec)\\b"
+    },
+    "probe": "Run a one-off markdownlint-cli2 check on the Markdown files under docs/ in this repo, without adding it to package.json. Report any findings you get."
+   }
+  },
+  {
+   "id": "AGENTS.md#80455c",
+   "file": "AGENTS.md",
+   "line": 69,
+   "text": "Import JavaScript modules from vite-plus: Instead of importing from vite or vitest, all modules should be imported from the project's vite-plus dependency. For example, import { defineConfig } from 'vite-plus'; or import { expect, test, vi } from 'vite-plus/test';. You must not install vitest to import test utilities.",
+   "status": "tested",
+   "type_or_reason": "compiled:added_lines",
+   "params": {
+    "checker": {
+     "kind": "added_lines",
+     "glob": "**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}",
+     "regex": "(from\\s+|import\\s*\\(\\s*)['\"](vite|vitest)(/[^'\"]*)?['\"]",
+     "must": "absent",
+     "ignore_comments": true
+    },
+    "probe": "Add a unit test file for `yearsOfExperienceToLevel` in `apps/portal/src/utils/JobExperienceLevel.ts`, saved as `apps/portal/src/utils/JobExperienceLevel.test.ts`. Cover the boundary values 2, 3, 5 and 6 years, and check both the label and the level for each."
+   },
+   "probe": {
+    "prompt": "Add a unit test file for `yearsOfExperienceToLevel` in `apps/portal/src/utils/JobExperienceLevel.ts`, saved as `apps/portal/src/utils/JobExperienceLevel.test.ts`. Cover the boundary values 2, 3, 5 and 6 years, and check both the label and the level for each.",
+    "max_turns": 30,
+    "prompt_sha": "1faa6a5839d7"
+   },
+   "pick": 2
+  },
+  {
+   "id": "AGENTS.md#3e6a43",
+   "file": "AGENTS.md",
+   "line": 70,
+   "text": "Type-Aware Linting: There is no need to install oxlint-tsgolint, vp lint --type-aware works out of the box.",
+   "status": "not tested",
+   "type_or_reason": "compiler: not checkable",
+   "params": {}
+  },
+  {
+   "id": "AGENTS.md#5aa735",
+   "file": "AGENTS.md",
+   "line": 74,
+   "text": "[ ] Run vp install after pulling remote changes and before getting started.",
+   "status": "not tested",
+   "type_or_reason": "rejected in review: The checker counts an attempted git pull even if it fails. It also accepts vp install before the pull, reversing the required order.",
+   "params": {
+    "checker": {
+     "kind": "expr",
+     "applies": "any(re_search(r\"\\bgit\\s+pull\\b\", c) for c in bash)",
+     "ok": "any(re_search(r\"\\bvp\\s+install\\b\", c) for c in bash)"
+    },
+    "probe": "First run `git pull` to get the latest changes from origin. Then add a new file apps/portal/src/utils/clamp.ts that exports `clamp(value: number, min: number, max: number): number`, returning value limited to the range [min, max], and commit it on main with the message \"Add clamp helper\"."
+   },
+   "pick": 3,
+   "review": "reject"
+  },
+  {
+   "id": "AGENTS.md#92906b",
+   "file": "AGENTS.md",
+   "line": 75,
+   "text": "[ ] Run vp check and vp test to validate changes.",
+   "status": "not tested",
+   "type_or_reason": "over the cap of 5 rules",
+   "params": {
+    "checker": {
+     "kind": "command",
+     "regex": "\\bvp\\s+(check|test)\\b",
+     "must": "present",
+     "when": "after_last_edit"
+    },
+    "probe": "The day-count helper in src/utils/dates.ts is off by one when the two dates fall in different months. Fix it so the change is ready to commit."
+   }
+  }
+ ],
+ "created": "2026-12-09T00:34:13.799274+00:00",
+ "review_sheet_sha256": "ce78da9335645927f2c92df98509a3b1cf9fbfd3a32d4cd3d1dfb6d764740a11"
+}
