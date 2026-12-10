@@ -30,7 +30,9 @@ Code hook and a CI check, and tests both before writing them.
 ## Install
 
 Requirements: Python 3.12 (standard library only), git, and the Claude Code CLI **2.1.322**, signed in. Runs refuse
-any other CLI version, so that results stay comparable.
+any other CLI version, so that results stay comparable. RuleCheck finds the CLI through `RC_CLAUDE` if set, then
+`claude` on PATH, then `~/.local/bin/claude`; if yours is elsewhere, set `RC_CLAUDE` to its full path. `selftest`
+does not need the CLI.
 
 ```
 git clone https://github.com/moelsaka01/rulecheck

@@ -65,8 +65,10 @@ Checked in WRITEUP.md and LAUNCH.md on 2026-12-09; re-check after any edit.
 ## 5. Reproducibility
 
 - [x] **Checked:** the test suite passes (80 tests).
-- [ ] **To do:** after making the repo public, check that the README's `git clone https://github.com/moelsaka01/rulecheck`
-  works and `python -m rulecheck.cli selftest` passes on a clean machine.
+- [x] **Done, 2026-12-10:** after the repo went public, a fresh `git clone https://github.com/moelsaka01/rulecheck`
+  (at `v1.0-study`) ran `python -m rulecheck.cli selftest` with `python -E`: 73 unittest tests OK, exit 0 (pytest
+  in the clone: 80 passed). No install step is needed. The runner found CLI 2.1.322 in `~/.local/bin` although
+  `claude` is not on PATH; README now documents that lookup and `RC_CLAUDE`.
 - [x] **Done:** the release the write-up cites is tagged `v1.0-study` (pushed); `test-freeze` marks the frozen
   checks.
 - [x] **Done:** the follow-up's external tool is recorded in BUILD_LOG (2026-12-09): uv 0.13.13 from PyPI at

@@ -49,7 +49,7 @@ together; never write "agents ignore your rules"; no hype words.
 > Measuring this takes care: I rejected 23 of 43 model-written checks as broken, and in a follow-up one sentence of
 > task wording changed a result from 0 of 3 to 3 of 3.
 >
-> The tool, write-up and all run logs are open source: [link]
+> The tool, write-up and all run logs are open source: https://github.com/moelsaka01/rulecheck
 
 ## X thread (5 posts)
 
@@ -63,7 +63,7 @@ together; never write "agents ignore your rules"; no hype words.
 4. Overall, with the file: 4 of 18 labelled rules not followed (22%, CI 7–39%); mean compliance 77% (CI 62–91%).
    Small sample, wide intervals.
 5. Measuring this is fiddly: 23 of 43 model-written checks were broken, and in a follow-up one task sentence
-   flipped a result from 0/3 to 3/3. Tool, write-up and run logs: [link]
+   flipped a result from 0/3 to 3/3. Tool, write-up and run logs: https://github.com/moelsaka01/rulecheck
 
 ## If asked
 
